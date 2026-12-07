@@ -1,0 +1,694 @@
+/* Dr. Mohammad Rafe Hatshan · academic website
+   Rendering and interactions. Content lives in content/site.js and content/publications.js. */
+(function () {
+  "use strict";
+
+  var SITE = window.SITE || {};
+  var PUBS = (window.PUBLICATIONS || []).slice();
+  var root = document.documentElement;
+  root.classList.add("js");
+
+  /* ------------------------------------------------------------------ */
+  /* Interface text                                                      */
+  /* ------------------------------------------------------------------ */
+  var UI = {
+    en: {
+      skip: "Skip to main content",
+      nav: { home: "Home", about: "About", education: "Education & Career", research: "Research", publications: "Publications", teaching: "Teaching", activities: "Activities", tools: "Digital Tools", contact: "Contact" },
+      lede: {
+        about: "An academic profile in brief.",
+        education: "Academic qualifications and leadership roles. Select an entry for details.",
+        publications: "Peer-reviewed journal articles, searchable and filterable. Each entry links to its DOI.",
+        teaching: "Teaching across all degree levels in chemistry, executive programmes and research supervision.",
+        activities: "Committee work, administrative responsibilities and professional society service.",
+        tools: "Interactive learning resources and digital projects for chemistry education.",
+        contact: "Verified contact details, academic profiles and a digital contact card."
+      },
+      downloadCv: "Download CV", getInTouch: "Get in touch", scrollDown: "Scroll to About",
+      statPubs: "Peer-reviewed articles", statSince: "Publishing since", statLevels: "Teaching levels",
+      timelineFilter: "Filter timeline", all: "All", education: "Education", leadership: "Leadership & Service",
+      outputTitle: "Research output", outputNote: "Peer-reviewed articles per year, from the ORCID record.",
+      viewPubs: "View publications", papers: "articles", paper: "article",
+      searchLabel: "Search publications", searchPh: "Search by title, author, journal or DOI",
+      yearLabel: "Filter by year", allYears: "All years", sortLabel: "Sort order",
+      sortNew: "Newest first", sortOld: "Oldest first", sortJournal: "Journal A–Z",
+      topicFilter: "Filter by research theme", allTopics: "All themes",
+      showing: function (n, total) { return "Showing " + n + " of " + total + " articles"; },
+      noResults: "No publications match your search.", clear: "Clear filters",
+      showAll: function (n) { return "Show all " + n + " articles"; },
+      cite: "Copy citation", cited: "Citation copied",
+      pubSource: "Source: ORCID 0000-0003-3100-5747 and Crossref metadata. Retraction and correction notices are not listed. For the complete and current record see ",
+      and: " and ",
+      topics: { environment: "Environment", nanomaterials: "Nanomaterials", analytical: "Sensing & Analysis", biomedical: "Biomedical", energy: "Energy & Catalysis", computational: "Computational" },
+      executiveTitle: "Executive Master’s Programmes", supervisionTitle: "Research Supervision", coursesTitle: "Courses",
+      conferencesTitle: "Conferences & Workshops", projectsTitle: "Research Projects",
+      openTool: "Open the tool", language: "Language",
+      email: "Email", phone: "Office telephone", office: "Office", facultyPage: "University profile",
+      profilesTitle: "Academic profiles",
+      qrHint: "Scan to open this profile", qrHintContact: "Scan to save my contact details",saveContact: "Save contact (vCard)", downloadQr: "Download QR", shareProfile: "Share profile",
+      linkCopied: "Profile link copied", qrSaved: "QR code downloaded", vcfSaved: "Contact card downloaded", copyFail: "Copy not available in this browser",
+      disclaimer: "Personal academic website. Not an official King Saud University website; colours follow the university identity out of affiliation.",
+      updated: "Last updated", backToTop: "Back to top",
+      themeToLight: "Switch to light theme", themeToDark: "Switch to dark theme", langSwitch: "التبديل إلى العربية",
+      menuOpen: "Open menu", menuClose: "Close menu", newTab: "(opens in a new tab)"
+    },
+    ar: {
+      skip: "انتقل إلى المحتوى الرئيسي",
+      nav: { home: "الرئيسية", about: "نبذة", education: "المؤهلات والمسيرة", research: "البحث العلمي", publications: "المنشورات", teaching: "التدريس", activities: "الأنشطة الأكاديمية", tools: "الأدوات الرقمية", contact: "التواصل" },
+      lede: {
+        about: "تعريف أكاديمي موجز.",
+        education: "المؤهلات العلمية والمناصب القيادية. اختر أي عنصر لعرض تفاصيله.",
+        publications: "أبحاث محكّمة في مجلات علمية، مع إمكانية البحث والتصفية، وكل بحث مرتبط بمعرّفه الرقمي DOI.",
+        teaching: "التدريس في جميع المراحل الجامعية في الكيمياء، والبرامج التنفيذية، والإشراف البحثي.",
+        activities: "العمل في اللجان، والمسؤوليات الإدارية، والخدمة في الجمعيات المهنية.",
+        tools: "موارد تعليمية تفاعلية ومشاريع رقمية لتعليم الكيمياء.",
+        contact: "بيانات تواصل موثقة، وروابط الملفات الأكاديمية، وبطاقة تواصل رقمية."
+      },
+      downloadCv: "تحميل السيرة الذاتية", getInTouch: "تواصل معي", scrollDown: "الانتقال إلى النبذة",
+      statPubs: "بحثًا محكّمًا", statSince: "النشر منذ", statLevels: "مراحل التدريس",
+      timelineFilter: "تصفية المسيرة", all: "الكل", education: "المؤهلات", leadership: "القيادة والخدمة",
+      outputTitle: "الإنتاج البحثي", outputNote: "عدد الأبحاث المحكّمة في كل عام وفق سجل ORCID.",
+      viewPubs: "عرض الأبحاث", papers: "أبحاث", paper: "بحث",
+      searchLabel: "البحث في المنشورات", searchPh: "ابحث بالعنوان أو المؤلف أو المجلة أو DOI",
+      yearLabel: "التصفية حسب السنة", allYears: "كل السنوات", sortLabel: "الترتيب",
+      sortNew: "الأحدث أولًا", sortOld: "الأقدم أولًا", sortJournal: "المجلة أبجديًا",
+      topicFilter: "التصفية حسب المحور البحثي", allTopics: "كل المحاور",
+      showing: function (n, total) { return "عرض " + n + " من أصل " + total; },
+      noResults: "لا توجد منشورات مطابقة للبحث.", clear: "مسح عوامل التصفية",
+      showAll: function (n) { return "عرض جميع الأبحاث (" + n + ")"; },
+      cite: "نسخ الاقتباس", cited: "تم نسخ الاقتباس",
+      pubSource: "المصدر: سجل ORCID 0000-0003-3100-5747 وبيانات Crossref. لا تُدرج إشعارات السحب والتصحيح. للاطلاع على السجل الكامل والمحدّث راجع ",
+      and: " و",
+      topics: { environment: "البيئة", nanomaterials: "المواد النانوية", analytical: "الاستشعار والتحليل", biomedical: "التطبيقات الحيوية", energy: "الطاقة والحفز", computational: "الحاسوبية" },
+      executiveTitle: "برامج الماجستير التنفيذية", supervisionTitle: "الإشراف الأكاديمي والبحثي", coursesTitle: "المقررات",
+      conferencesTitle: "المؤتمرات وورش العمل", projectsTitle: "المشاريع البحثية",
+      openTool: "فتح الأداة", language: "اللغة",
+      email: "البريد الإلكتروني", phone: "هاتف المكتب", office: "المكتب", facultyPage: "الصفحة الجامعية",
+      profilesTitle: "الملفات الأكاديمية",
+      qrHint: "امسح الرمز لفتح هذه الصفحة", qrHintContact: "امسح الرمز لحفظ بيانات التواصل",saveContact: "حفظ جهة الاتصال (vCard)", downloadQr: "تحميل رمز QR", shareProfile: "مشاركة الصفحة",
+      linkCopied: "تم نسخ رابط الصفحة", qrSaved: "تم تحميل رمز QR", vcfSaved: "تم تحميل بطاقة التواصل", copyFail: "النسخ غير متاح في هذا المتصفح",
+      disclaimer: "موقع أكاديمي شخصي، وليس موقعًا رسميًا لجامعة الملك سعود؛ وتتبع ألوانه هوية الجامعة انتماءً إليها.",
+      updated: "آخر تحديث", backToTop: "العودة إلى الأعلى",
+      themeToLight: "التبديل إلى الوضع الفاتح", themeToDark: "التبديل إلى الوضع الداكن", langSwitch: "Switch to English",
+      menuOpen: "فتح القائمة", menuClose: "إغلاق القائمة", newTab: "(يفتح في نافذة جديدة)"
+    }
+  };
+
+  var SECTIONS = ["home", "about", "education", "research", "publications", "teaching", "activities", "tools", "contact"];
+
+  /* ------------------------------------------------------------------ */
+  /* Helpers                                                             */
+  /* ------------------------------------------------------------------ */
+  var lang = "en";
+  function $(id) { return document.getElementById(id); }
+  function tr(v) { if (v == null) return ""; if (typeof v === "string" || typeof v === "number") return String(v); return v[lang] != null ? v[lang] : (v.en || ""); }
+  function ui(key) {
+    var parts = key.split("."), v = UI[lang];
+    for (var i = 0; i < parts.length; i++) { v = v == null ? null : v[parts[i]]; }
+    return v == null ? key : v;
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function get(obj, path) { return path.split(".").reduce(function (o, k) { return o == null ? null : o[k]; }, obj); }
+  function countWord(n) {
+    if (lang === "ar") return n === 1 ? "بحث واحد" : n === 2 ? "بحثان" : (n >= 3 && n <= 10) ? "أبحاث" : "بحثًا";
+    return n === 1 ? "article" : "articles";
+  }
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  var toastTimer;
+  function toast(msg) {
+    var el = $("toast"); el.textContent = msg; el.classList.add("is-visible");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove("is-visible"); }, 2400);
+  }
+  function copyText(text, okMsg) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, function () { fallbackCopy(text, okMsg); });
+    } else { fallbackCopy(text, okMsg); }
+  }
+  function fallbackCopy(text, okMsg) {
+    var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta); toast(ok ? okMsg : ui("copyFail"));
+  }
+  function download(filename, blob) {
+    var url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+  function profileUrl() {
+    var base = (SITE.site && SITE.site.url) || (location.origin + location.pathname);
+    return base.replace(/index\.html$/, "");
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Icons (line icons drawn for this site)                              */
+  /* ------------------------------------------------------------------ */
+  var ICONS = {
+    leaf: '<path d="M5 19c8 0 14-6 14-14-8 0-14 5-14 13v1z"/><path d="M5 19 13 11"/>',
+    lattice: '<path d="M12 3l4.3 2.5v5L12 13l-4.3-2.5v-5zM16.3 10.5l4.3 2.5v5L16.3 20.5 12 18v-5M7.7 10.5 3.4 13v5l4.3 2.5L12 18"/>',
+    peak: '<path d="M3 19h18M3 18c3 0 3.5-1 5-6s1.6-8 2.5-8S12 9 13 13s1.8 5 4 5 2.5-2 3.4-2"/>',
+    cell: '<circle cx="12" cy="12" r="8.5"/><circle cx="13" cy="11" r="3"/><circle cx="7.8" cy="15.3" r=".9"/><circle cx="16.5" cy="16.5" r=".9"/><circle cx="8.5" cy="8" r=".9"/>',
+    bolt: '<path d="M13 2 5 13.5h6L10 22l9-12.5h-6z"/>',
+    orbital: '<ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(-60 12 12)"/><circle cx="12" cy="12" r="1.2"/>',
+    chart: '<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/><circle cx="18.5" cy="5.5" r="1.5"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
+    phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+    building: '<path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5M9 11h.01M12 11h.01M15 11h.01"/>',
+    pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+    chev: '<path d="m6 9 6 6 6-6"/>'
+  };
+  function icon(name, cls) { return '<svg class="' + (cls || "") + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || "") + "</svg>"; }
+  /* Profile marks: neutral monograms rather than third-party logos */
+  var MONO = { scholar: "GS", orcid: "iD", scopus: "Sc", wos: "WoS", ksu: "KSU", linkedin: "in", x: "X", researchgate: "RG" };
+  function monogram(id) {
+    var t = MONO[id] || "•", fs = t.length > 2 ? 7.5 : 9.5;
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="12" y="' + (12 + fs * 0.36) + '" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="' + fs + '" font-weight="500" fill="currentColor">' + t + "</text></svg>";
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Static bindings                                                     */
+  /* ------------------------------------------------------------------ */
+  function applyBindings() {
+    var P = SITE.person || {};
+    var virtual = {
+      hero: { eyebrow: { en: tr2(P.department, "en") + " · " + tr2(P.university, "en"), ar: tr2(P.department, "ar") + " · " + tr2(P.university, "ar") } }
+    };
+    document.querySelectorAll("[data-bind]").forEach(function (el) {
+      var path = el.getAttribute("data-bind");
+      var v = get(SITE, path); if (v == null) v = get(virtual, path);
+      el.textContent = tr(v);
+    });
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var v = ui(el.getAttribute("data-i18n")); if (typeof v === "string") el.textContent = v;
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", ui(el.getAttribute("data-i18n-aria"))); });
+
+    var photo = $("profilePhoto");
+    if (P.photo) photo.src = P.photo;
+    photo.alt = tr(P.photoAlt);
+    var cv = $("cvBtn"); cv.href = P.cvFile || "#"; cv.setAttribute("aria-label", ui("downloadCv") + ": " + tr(P.cvLabel));
+    $("pubSearch").placeholder = ui("searchPh");
+    $("lastUpdated").textContent = SITE.site && SITE.site.lastUpdated ? formatDate(SITE.site.lastUpdated) : "";
+    if (SITE.site && SITE.site.lastUpdated) $("lastUpdated").setAttribute("datetime", SITE.site.lastUpdated);
+
+    document.title = tr(P.name) + " · " + tr(P.title) + " · " + tr(P.university);
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute("content", tr(P.name) + ": " + tr(P.title) + ", " + tr(P.department) + ", " + tr(P.university) + ".");
+  }
+  function tr2(v, l) { return v ? (v[l] || v.en || "") : ""; }
+  function formatDate(iso) {
+    try { return new Date(iso + "T00:00:00").toLocaleDateString(lang === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", { year: "numeric", month: "long", day: "numeric" }); }
+    catch (e) { return iso; }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Navigation                                                          */
+  /* ------------------------------------------------------------------ */
+  function renderNav() {
+    $("navList").innerHTML = SECTIONS.filter(function (s) { return s !== "home"; }).map(function (s) {
+      return '<li><a href="#' + s + '" data-sec="' + s + '">' + esc(ui("nav." + s)) + "</a></li>";
+    }).join("");
+  }
+  function setupNav() {
+    var nav = $("nav"), btn = $("menuToggle");
+    function close() { nav.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-label", ui("menuOpen")); }
+    btn.addEventListener("click", function () {
+      var open = !nav.classList.contains("is-open");
+      nav.classList.toggle("is-open", open); btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", ui(open ? "menuClose" : "menuOpen"));
+      if (open) { var first = nav.querySelector("a"); if (first) first.focus(); }
+    });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("is-open")) { close(); btn.focus(); } });
+    document.addEventListener("click", function (e) { if (nav.classList.contains("is-open") && !e.target.closest("#nav") && !e.target.closest("#menuToggle")) close(); });
+
+    /* Active section highlighting */
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            document.querySelectorAll("#navList a").forEach(function (a) {
+              if (a.getAttribute("data-sec") === en.target.id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+            });
+          }
+        });
+      }, { rootMargin: "-45% 0px -50% 0px" });
+      SECTIONS.forEach(function (s) { var el = $(s); if (el) io.observe(el); });
+    }
+
+    /* Header state + scroll progress + timeline progress */
+    var header = document.querySelector(".site-header"), bar = $("scrollProgress"), tl = $("timeline"), ticking = false;
+    function onScroll() {
+      ticking = false;
+      var y = window.scrollY, h = document.documentElement.scrollHeight - window.innerHeight;
+      header.classList.toggle("is-scrolled", y > 8);
+      bar.style.setProperty("--p", h > 0 ? (y / h).toFixed(4) : 0);
+      if (tl) {
+        var r = tl.getBoundingClientRect(), vh = window.innerHeight;
+        var p = Math.min(1, Math.max(0, (vh * 0.6 - r.top) / r.height));
+        tl.style.setProperty("--tl", p.toFixed(3));
+      }
+    }
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    onScroll();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Hero                                                                */
+  /* ------------------------------------------------------------------ */
+  function renderHeroStats() {
+    var years = PUBS.map(function (p) { return +p.year; }).filter(Boolean);
+    var first = years.length ? Math.min.apply(null, years) : "";
+    var levels = (SITE.teaching && SITE.teaching.levels || []).map(function (l) { return l.code; }).join(" · ");
+    var stats = [
+      { v: PUBS.length, k: ui("statPubs") },
+      { v: first, k: ui("statSince") },
+      { v: levels, k: ui("statLevels") }
+    ];
+    $("heroStats").innerHTML = stats.map(function (s) {
+      return "<div><dt>" + esc(s.k) + "</dt><dd" + (typeof s.v === "string" ? ' class="is-text" dir="ltr"' : "") + ">" + esc(s.v) + "</dd></div>";
+    }).join("");
+  }
+  function setupSpotlight() {
+    var hero = $("home"), lat = hero.querySelector(".hero__lattice");
+    if (reduceMotion || !window.matchMedia("(pointer: fine)").matches) return;
+    var raf = 0, mx = 0, my = 0;
+    hero.addEventListener("pointermove", function (e) {
+      var r = hero.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
+      if (!raf) raf = requestAnimationFrame(function () { raf = 0; lat.style.setProperty("--mx", mx + "px"); lat.style.setProperty("--my", my + "px"); });
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* About                                                               */
+  /* ------------------------------------------------------------------ */
+  function renderAbout() {
+    var A = SITE.about || {};
+    $("aboutText").innerHTML = (A.paragraphs || []).map(function (p) { return "<p>" + esc(tr(p)) + "</p>"; }).join("");
+    $("aboutFacts").innerHTML = (A.facts || []).map(function (f) { return "<div><dt>" + esc(tr(f.label)) + "</dt><dd>" + esc(tr(f.value)) + "</dd></div>"; }).join("");
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Timeline                                                            */
+  /* ------------------------------------------------------------------ */
+  var tlFilter = "all";
+  function renderTimeline() {
+    var items = SITE.timeline || [];
+    var kinds = [["all", ui("all")], ["education", ui("education")], ["leadership", ui("leadership")]];
+    $("timelineFilter").innerHTML = kinds.map(function (k) {
+      return '<button type="button" data-kind="' + k[0] + '" aria-pressed="' + (tlFilter === k[0]) + '">' + esc(k[1]) + "</button>";
+    }).join("");
+    $("timeline").innerHTML = items.map(function (it, i) {
+      var detail = tr(it.detail), has = !!detail, id = "tl-d-" + i;
+      return '<li class="tl-item reveal" data-kind="' + esc(it.kind) + '"' + (tlFilter !== "all" && tlFilter !== it.kind ? " hidden" : "") + ">" +
+        '<svg class="tl-item__node" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1.5 21.1,6.75 21.1,17.25 12,22.5 2.9,17.25 2.9,6.75"/></svg>' +
+        '<button type="button" class="tl-item__btn"' + (has ? ' aria-expanded="false" aria-controls="' + id + '"' : ' aria-disabled="true"') + ">" +
+          '<span class="tl-item__kind">' + esc(ui(it.kind)) + "</span>" +
+          '<span class="tl-item__title">' + esc(tr(it.title)) + "</span>" +
+          (tr(it.period) ? '<span class="tl-item__period">' + esc(tr(it.period)) + "</span>" : "<span></span>") +
+          '<span class="tl-item__place">' + esc(tr(it.place)) + "</span>" +
+          (has ? icon("chev", "tl-item__chev") : "") +
+        "</button>" +
+        (has ? '<div class="tl-item__detail" id="' + id + '"><div><p>' + esc(detail) + "</p></div></div>" : "") +
+      "</li>";
+    }).join("");
+  }
+  function setupTimeline() {
+    $("timelineFilter").addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      tlFilter = b.getAttribute("data-kind");
+      this.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      document.querySelectorAll(".tl-item").forEach(function (li) {
+        li.hidden = !(tlFilter === "all" || li.getAttribute("data-kind") === tlFilter);
+        li.classList.add("is-in");
+      });
+    });
+    $("timeline").addEventListener("click", function (e) {
+      var b = e.target.closest(".tl-item__btn"); if (!b || b.getAttribute("aria-disabled") === "true") return;
+      var li = b.parentElement, open = !li.classList.contains("is-open");
+      li.classList.toggle("is-open", open); b.setAttribute("aria-expanded", String(open));
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Research                                                            */
+  /* ------------------------------------------------------------------ */
+  function topicCount(t) { return PUBS.filter(function (p) { return (p.topics || []).indexOf(t) > -1; }).length; }
+  function renderResearch() {
+    var R = SITE.research || {};
+    $("themes").innerHTML = (R.themes || []).map(function (th, i) {
+      var n = topicCount(th.topic);
+      return '<button type="button" class="theme reveal" data-d="' + (i % 3) * 0.08 + '" data-topic="' + esc(th.topic) + '">' +
+        '<span class="theme__icon">' + icon(th.icon) + "</span>" +
+        "<h3>" + esc(tr(th.title)) + "</h3><p>" + esc(tr(th.text)) + "</p>" +
+        '<span class="theme__foot"><span class="theme__count">' + (lang === "ar" && n <= 2 ? "" : n + " ") + esc(countWord(n)) + '</span><span class="theme__go">' + esc(ui("viewPubs")) + icon("arrow") + "</span></span>" +
+      "</button>";
+    }).join("");
+
+    var proj = R.projects || [];
+    $("projects").innerHTML = proj.length ? "<h3>" + esc(ui("projectsTitle")) + "</h3>" + proj.map(function (p) {
+      return '<div class="panel reveal"><h3>' + esc(tr(p.title)) + "</h3><p>" + esc(tr(p.text)) + "</p>" + (p.status ? '<span class="pub__tag">' + esc(tr(p.status)) + "</span>" : "") + "</div>";
+    }).join("") : "";
+    renderYearChart();
+  }
+  function renderYearChart() {
+    var counts = {}; PUBS.forEach(function (p) { counts[p.year] = (counts[p.year] || 0) + 1; });
+    var ys = Object.keys(counts).map(Number); if (!ys.length) return;
+    var min = Math.min.apply(null, ys), max = Math.max.apply(null, ys), years = [];
+    for (var y = min; y <= max; y++) years.push(y);
+    var peak = Math.max.apply(null, years.map(function (y) { return counts[y] || 0; }));
+    var W = 640, H = 200, pad = 24, bw = (W - pad * 2) / years.length, rtl = lang === "ar";
+    var bars = years.map(function (y, i) {
+      var c = counts[y] || 0, h = c ? Math.max(4, (c / peak) * (H - 60)) : 0;
+      var idx = rtl ? years.length - 1 - i : i, x = pad + idx * bw + bw * 0.22, w = bw * 0.56;
+      return '<g><title>' + y + ": " + c + "</title>" +
+        (c ? '<rect class="bar" x="' + x.toFixed(1) + '" y="' + (H - 28 - h).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2"/>' +
+             '<text class="bar-value" x="' + (x + w / 2).toFixed(1) + '" y="' + (H - 34 - h).toFixed(1) + '" text-anchor="middle">' + c + "</text>" : "") +
+        '<text class="bar-label" x="' + (x + w / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + y + "</text></g>";
+    }).join("");
+    $("yearChart").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(ui("outputNote")) + '"><line class="axis" x1="' + pad + '" x2="' + (W - pad) + '" y1="' + (H - 28) + '" y2="' + (H - 28) + '"/>' + bars + "</svg>";
+  }
+  function setupResearch() {
+    $("themes").addEventListener("click", function (e) {
+      var b = e.target.closest(".theme"); if (!b) return;
+      pubState.topic = b.getAttribute("data-topic"); pubState.limit = 10; renderPubTools(); renderPubs();
+      $("publications").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+      setTimeout(function () { var c = document.querySelector('.chip[aria-pressed="true"]'); if (c) c.focus({ preventScroll: true }); }, reduceMotion ? 0 : 700);
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Publications                                                        */
+  /* ------------------------------------------------------------------ */
+  var pubState = { q: "", year: "all", topic: "all", sort: "new", limit: 10 };
+  var TOPICS = ["environment", "nanomaterials", "analytical", "biomedical", "energy", "computational"];
+  function renderPubTools() {
+    var years = PUBS.map(function (p) { return p.year; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort(function (a, b) { return b - a; });
+    $("pubYear").innerHTML = '<option value="all">' + esc(ui("allYears")) + "</option>" + years.map(function (y) {
+      return '<option value="' + y + '"' + (String(pubState.year) === String(y) ? " selected" : "") + ">" + y + "</option>";
+    }).join("");
+    $("pubSort").innerHTML = [["new", ui("sortNew")], ["old", ui("sortOld")], ["journal", ui("sortJournal")]].map(function (o) {
+      return '<option value="' + o[0] + '"' + (pubState.sort === o[0] ? " selected" : "") + ">" + esc(o[1]) + "</option>";
+    }).join("");
+    $("pubTopics").innerHTML = ['<button type="button" class="chip" data-topic="all" aria-pressed="' + (pubState.topic === "all") + '">' + esc(ui("allTopics")) + " <span>" + PUBS.length + "</span></button>"]
+      .concat(TOPICS.map(function (t) {
+        return '<button type="button" class="chip" data-topic="' + t + '" aria-pressed="' + (pubState.topic === t) + '">' + esc(ui("topics." + t)) + " <span>" + topicCount(t) + "</span></button>";
+      })).join("");
+    var links = (SITE.profiles || []).filter(function (p) { return p.id === "orcid" || p.id === "scholar"; });
+    $("pubSource").innerHTML = esc(ui("pubSource")) + links.map(function (l) {
+      return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(tr(l.label)) + "</a>";
+    }).join(esc(ui("and"))) + ".";
+  }
+  function normalize(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  function highlight(text, q) {
+    var safe = esc(text); if (!q) return safe;
+    var terms = q.split(/\s+/).filter(function (t) { return t.length > 1; }).map(function (t) { return esc(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
+    if (!terms.length) return safe;
+    return safe.replace(new RegExp("(" + terms.join("|") + ")", "gi"), "<mark>$1</mark>");
+  }
+  function filteredPubs() {
+    var terms = normalize(pubState.q).split(/\s+/).filter(Boolean);
+    var list = PUBS.filter(function (p) {
+      if (pubState.year !== "all" && String(p.year) !== String(pubState.year)) return false;
+      if (pubState.topic !== "all" && (p.topics || []).indexOf(pubState.topic) < 0) return false;
+      if (!terms.length) return true;
+      var hay = normalize([p.title, p.authors, p.journal, p.year, p.doi].join(" "));
+      return terms.every(function (t) { return hay.indexOf(t) > -1; });
+    });
+    list.sort(function (a, b) {
+      if (pubState.sort === "old") return a.year - b.year || a.journal.localeCompare(b.journal);
+      if (pubState.sort === "journal") return a.journal.localeCompare(b.journal) || b.year - a.year;
+      return b.year - a.year || a.journal.localeCompare(b.journal);
+    });
+    return list;
+  }
+  function citation(p) {
+    var vol = p.volume ? ", " + p.volume + (p.issue ? "(" + p.issue + ")" : "") : "";
+    return p.authors + " (" + p.year + "). " + p.title + ". " + p.journal + vol + (p.pages ? ", " + p.pages : "") + ". https://doi.org/" + p.doi;
+  }
+  function renderPubs() {
+    var list = filteredPubs(), shown = list.slice(0, pubState.limit), q = pubState.q.trim();
+    $("pubCount").textContent = ui("showing")(shown.length, list.length);
+    if (!list.length) {
+      $("pubList").innerHTML = '<li class="pub-empty"><p>' + esc(ui("noResults")) + '</p><button type="button" class="btn btn--ghost" id="pubClear">' + esc(ui("clear")) + "</button></li>";
+      return;
+    }
+    $("pubList").innerHTML = shown.map(function (p, i) {
+      var idx = PUBS.indexOf(p);
+      var authors = highlight(p.authors, q).replace(/([^,]*Hatshan[^,]*)/, "<strong>$1</strong>");
+      var vol = p.volume ? " <span>" + esc(p.volume) + (p.issue ? "(" + esc(p.issue) + ")" : "") + "</span>" : "";
+      return '<li class="pub" data-delay="' + Math.min(i, 10) * 0.03 + '">' +
+        '<div class="pub__year">' + esc(p.year) + "</div>" +
+        '<div class="pub__body">' +
+          '<h3 class="pub__title" lang="en"><a href="https://doi.org/' + esc(p.doi) + '" target="_blank" rel="noopener noreferrer">' + highlight(p.title, q) + "</a></h3>" +
+          '<p class="pub__authors" lang="en">' + authors + "</p>" +
+          '<p class="pub__venue" lang="en"><em>' + highlight(p.journal, q) + "</em>" + vol + (p.pages ? ", " + esc(p.pages) : "") + "</p>" +
+          '<div class="pub__meta">' +
+            (p.topics || []).map(function (t) { return '<span class="pub__tag">' + esc(ui("topics." + t)) + "</span>"; }).join("") +
+            '<a class="pub__doi" href="https://doi.org/' + esc(p.doi) + '" target="_blank" rel="noopener noreferrer" aria-label="DOI ' + esc(p.doi) + " " + esc(ui("newTab")) + '">doi:' + highlight(p.doi, q) + "</a>" +
+            '<button type="button" class="pub__cite" data-idx="' + idx + '">' + esc(ui("cite")) + "</button>" +
+          "</div>" +
+        "</div></li>";
+    }).join("") + (list.length > shown.length ? '<li class="pub-more"><button type="button" class="btn btn--ghost" id="pubMore">' + esc(ui("showAll")(list.length)) + "</button></li>" : "");
+    applyDelays($("pubList"));
+  }
+  function setupPubs() {
+    var t;
+    $("pubSearch").addEventListener("input", function () { var v = this.value; clearTimeout(t); t = setTimeout(function () { pubState.q = v; pubState.limit = 10; renderPubs(); }, 140); });
+    $("pubYear").addEventListener("change", function () { pubState.year = this.value; pubState.limit = 10; renderPubs(); });
+    $("pubSort").addEventListener("change", function () { pubState.sort = this.value; renderPubs(); });
+    $("pubTopics").addEventListener("click", function (e) {
+      var b = e.target.closest(".chip"); if (!b) return;
+      pubState.topic = b.getAttribute("data-topic"); pubState.limit = 10;
+      this.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c === b)); });
+      renderPubs();
+    });
+    $("pubList").addEventListener("click", function (e) {
+      var c = e.target.closest(".pub__cite"); if (c) { copyText(citation(PUBS[+c.getAttribute("data-idx")]), ui("cited")); return; }
+      if (e.target.closest("#pubMore")) {
+        var firstNew = pubState.limit; pubState.limit = 1e6; renderPubs();
+        var nxt = $("pubList").children[firstNew]; if (nxt) { var a = nxt.querySelector("a"); if (a) a.focus({ preventScroll: true }); }
+        return;
+      }
+      if (e.target.closest("#pubClear")) {
+        pubState = { q: "", year: "all", topic: "all", sort: pubState.sort, limit: 10 }; $("pubSearch").value = "";
+        renderPubTools(); renderPubs(); $("pubSearch").focus();
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Teaching, activities, tools                                         */
+  /* ------------------------------------------------------------------ */
+  function renderTeaching() {
+    var T = SITE.teaching || {};
+    var hex = '<svg class="level__bg" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 89.8,27 89.8,73 50,96 10.2,73 10.2,27"/><circle cx="50" cy="50" r="27"/></svg>';
+    $("levels").innerHTML = (T.levels || []).map(function (l, i) {
+      return '<article class="level reveal" data-d="' + i * 0.08 + '">' + hex + '<div class="level__code">' + esc(l.code) + "</div><h3>" + esc(tr(l.title)) + "</h3><p>" + esc(tr(l.text)) + "</p></article>";
+    }).join("");
+    $("execList").innerHTML = (T.executive || []).map(function (x) {
+      return "<li>" + esc(tr(x)) + (lang === "ar" ? '<span class="en-sub" lang="en">' + esc(x.en) + "</span>" : "") + "</li>";
+    }).join("");
+    $("supList").innerHTML = (T.supervision || []).map(function (x) { return "<li>" + esc(tr(x)) + "</li>"; }).join("");
+    var C = T.courses || [];
+    $("courses").innerHTML = C.length ? '<div class="panel reveal courses-panel"><h3>' + esc(ui("coursesTitle")) + '</h3><ul class="list-lines">' + C.map(function (c) {
+      return "<li><strong dir=\"ltr\">" + esc(c.code || "") + "</strong> " + esc(tr(c.name)) + "</li>";
+    }).join("") + "</ul></div>" : "";
+  }
+  function renderActivities() {
+    var A = SITE.activities || {};
+    $("activityGroups").innerHTML = (A.groups || []).map(function (g, i) {
+      return '<article class="activity reveal" data-d="' + i * 0.08 + '"><h3>' + esc(tr(g.title)) + '</h3><ul class="list-lines">' + g.items.map(function (x) { return "<li>" + esc(tr(x)) + "</li>"; }).join("") + "</ul></article>";
+    }).join("");
+    var C = A.conferences || [];
+    $("conferences").innerHTML = C.length ? '<div class="conf panel reveal"><h3>' + esc(ui("conferencesTitle")) + '</h3><ul class="list-lines">' + C.map(function (c) {
+      return "<li><strong>" + esc(c.year || "") + "</strong> · " + esc(tr(c.title)) + (c.role ? " · " + esc(tr(c.role)) : "") + (c.place ? " · " + esc(tr(c.place)) : "") + "</li>";
+    }).join("") + "</ul></div>" : "";
+  }
+  function renderTools() {
+    $("toolsList").innerHTML = (SITE.tools || []).map(function (t, i) {
+      return '<article class="tool reveal" data-d="' + i * 0.08 + '"><div class="tool__icon">' + icon(t.icon || "chart") + "</div><div>" +
+        "<h3>" + esc(tr(t.title)) + "</h3><p>" + esc(tr(t.text)) + "</p>" +
+        '<div class="tool__tags">' + (t.tags || []).map(function (g) { return "<span>" + esc(tr(g)) + "</span>"; }).join("") +
+        (t.language ? "<span>" + esc(ui("language")) + ": " + esc(tr(t.language)) + "</span>" : "") + "</div>" +
+        (t.url ? '<a class="tool__link" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">' + esc(ui("openTool")) + ' <span class="sr-only">' + esc(ui("newTab")) + "</span>" + icon("ext") + "</a>" : "") +
+      "</div></article>";
+    }).join("");
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Contact, vCard, QR, share                                           */
+  /* ------------------------------------------------------------------ */
+  function renderContact() {
+    var C = SITE.contact || {}, P = SITE.person || {};
+    var lines = [];
+    if (C.email) lines.push('<li><a href="mailto:' + esc(C.email) + '"><span class="contact__icon">' + icon("mail") + '</span><span><span class="contact__label">' + esc(ui("email")) + '</span><span class="contact__value" dir="ltr">' + esc(C.email) + "</span></span></a></li>");
+    if (C.phone) lines.push('<li><a href="tel:' + esc(C.phone) + '"><span class="contact__icon">' + icon("phone") + '</span><span><span class="contact__label">' + esc(ui("phone")) + '</span><span class="contact__value" dir="ltr">' + esc(C.phoneDisplay || C.phone) + "</span></span></a></li>");
+    lines.push('<li><div><span class="contact__icon">' + icon("pin") + '</span><span><span class="contact__label">' + esc(ui("office")) + '</span><span class="contact__value">' + (C.office ? '<bdi dir="ltr">' + esc(C.office) + "</bdi>" + (lang === "ar" ? "، " : ", ") : "") + esc([tr(P.department), tr(P.college), tr(P.university)].join(lang === "ar" ? "، " : ", ")) +"</span></span></div></li>");
+    if (C.facultyPage) lines.push('<li><a href="' + esc(C.facultyPage) + '" target="_blank" rel="noopener noreferrer"><span class="contact__icon">' + icon("building") + '</span><span><span class="contact__label">' + esc(ui("facultyPage")) + '</span><span class="contact__value" dir="ltr">' + esc(C.facultyPage.replace(/^https?:\/\//, "")) + "</span></span></a></li>");
+    $("contactLines").innerHTML = lines.join("");
+    $("profiles").innerHTML = (SITE.profiles || []).map(function (p) {
+      return '<li><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer me">' + monogram(p.id) + "<span>" + esc(tr(p.label)) + '</span><span class="sr-only"> ' + esc(ui("newTab")) + "</span>" + icon("ext", "ext") + "</a></li>";
+    }).join("");
+  }
+  // A transition can be aborted (e.g. the window is resized mid-animation); the DOM update still applies.
+  function viewTransition(fn) {
+    var t = document.startViewTransition(fn), noop = function () {};
+    if (t && t.ready) t.ready.catch(noop);
+    if (t && t.finished) t.finished.catch(noop);
+  }
+  function renderQR() {
+    var el = $("qr"), img = (SITE.contact || {}).qrImage;
+    $("qrHint").textContent = ui(img ? "qrHintContact" : "qrHint");
+    if (img) {
+      el.setAttribute("aria-label", ui("qrHintContact"));
+      el.innerHTML = '<img src="' + esc(img) + '" alt="" width="525" height="525" decoding="async">';
+      el._qr = null; return;
+    }
+    el.setAttribute("aria-label", ui("qrHint") + ": " + profileUrl());
+    if (typeof window.qrcode !== "function") { el.textContent = profileUrl(); return; }
+    var qr = window.qrcode(0, "M"); qr.addData(profileUrl()); qr.make();
+    el.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    var svg = el.querySelector("svg"); if (svg) { svg.setAttribute("aria-hidden", "true"); svg.removeAttribute("width"); svg.removeAttribute("height"); }
+    el._qr = qr;
+  }
+  function vcard() {
+    var P = SITE.person || {}, C = SITE.contact || {};
+    var name = P.name ? P.name.en : "";
+    var plain = name.replace(/^Dr\.?\s*/, "");
+    var parts = plain.split(" "), family = parts.pop(), given = parts.join(" ");
+    function e(s) { return String(s || "").replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/([,;])/g, "\\$1"); }
+    var L = [
+      "BEGIN:VCARD", "VERSION:3.0",
+      "N:" + e(family) + ";" + e(given) + ";;Dr.;",
+      "FN:" + e(name),
+      "ORG:" + e(tr2(P.university, "en")) + ";" + e(tr2(P.college, "en")) + ";" + e(tr2(P.department, "en")),
+      "TITLE:" + e(tr2(P.title, "en")),
+      C.email ? "EMAIL;TYPE=INTERNET,WORK:" + C.email : "",
+      C.phone ? "TEL;TYPE=WORK,VOICE:" + C.phone : "",
+      "ADR;TYPE=WORK:;" + e(C.office ? "Office " + C.office : "") + ";" + e(tr2(P.department, "en") + ", " + tr2(P.college, "en") + ", " + tr2(P.university, "en")) + ";Riyadh;;;Saudi Arabia",
+      "URL:" + profileUrl()
+    ];
+    (SITE.profiles || []).forEach(function (p) { L.push("X-SOCIALPROFILE;TYPE=" + p.id + ":" + p.url); });
+    L.push("NOTE:" + e(tr2(P.title, "en") + ", " + tr2(P.department, "en") + ", " + tr2(P.university, "en")), "END:VCARD");
+    return L.filter(Boolean).join("\r\n") + "\r\n";
+  }
+  function setupContact() {
+    $("vcfBtn").addEventListener("click", function () {
+      download("Mohammad-Hatshan.vcf", new Blob([vcard()], { type: "text/vcard;charset=utf-8" })); toast(ui("vcfSaved"));
+    });
+    $("qrBtn").addEventListener("click", function () {
+      var img = (SITE.contact || {}).qrImage;
+      if (img) {
+        var a = document.createElement("a"); a.href = img; a.download = "Mohammad-Hatshan-QR.png";
+        document.body.appendChild(a); a.click(); a.remove(); toast(ui("qrSaved")); return;
+      }
+      var qr = $("qr")._qr; if (!qr) return;
+      var n = qr.getModuleCount(), scale = 16, margin = 4, size = (n + margin * 2) * scale;
+      var c = document.createElement("canvas"); c.width = c.height = size;
+      var ctx = c.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, size, size); ctx.fillStyle = "#071822";
+      for (var r = 0; r < n; r++) for (var col = 0; col < n; col++) if (qr.isDark(r, col)) ctx.fillRect((col + margin) * scale, (r + margin) * scale, scale, scale);
+      c.toBlob(function (b) { if (b) { download("Mohammad-Hatshan-QR.png", b); toast(ui("qrSaved")); } }, "image/png");
+    });
+    $("shareBtn").addEventListener("click", function () {
+      var P = SITE.person || {}, data = { title: tr(P.name), text: tr(P.title) + " · " + tr(P.university), url: profileUrl() };
+      if (navigator.share) { navigator.share(data).catch(function () {}); }
+      else copyText(profileUrl(), ui("linkCopied"));
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Theme and language                                                  */
+  /* ------------------------------------------------------------------ */
+  function currentTheme() {
+    var t = root.getAttribute("data-theme");
+    if (t === "light" || t === "dark") return t;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function setThemeLabel() { $("themeToggle").setAttribute("aria-label", ui(currentTheme() === "dark" ? "themeToLight" : "themeToDark")); }
+  function setupTheme() {
+    var saved = store("theme"); if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+    $("themeToggle").addEventListener("click", function () {
+      var next = currentTheme() === "dark" ? "light" : "dark";
+      function apply() { root.setAttribute("data-theme", next); store("theme", next); setThemeLabel(); }
+      if (document.startViewTransition && !reduceMotion) viewTransition(apply); else apply();
+    });
+    setThemeLabel();
+  }
+  function setLang(l, animate) {
+    function apply() {
+      lang = l; root.lang = l; root.dir = l === "ar" ? "rtl" : "ltr";
+      var btn = $("langToggle");
+      btn.innerHTML = l === "ar" ? '<span lang="en">EN</span>' : '<span lang="ar">عربي</span>';
+      btn.setAttribute("aria-label", ui("langSwitch"));
+      renderAll();
+      try { var u = new URL(location.href); if (l === "ar") u.searchParams.set("lang", "ar"); else u.searchParams.delete("lang"); history.replaceState(null, "", u); } catch (e) {}
+    }
+    if (!animate || reduceMotion) { apply(); return; }
+    if (document.startViewTransition) { viewTransition(apply); return; }
+    document.body.classList.add("is-switching");
+    setTimeout(function () { apply(); requestAnimationFrame(function () { document.body.classList.remove("is-switching"); }); }, 250);
+  }
+  function setupLang() {
+    $("langToggle").addEventListener("click", function () { var l = lang === "ar" ? "en" : "ar"; store("lang", l); setLang(l, true); });
+  }
+  function initialLang() {
+    var q = null; try { q = new URL(location.href).searchParams.get("lang"); } catch (e) {}
+    if (q === "ar" || q === "en") return q;
+    var s = store("lang"); if (s === "ar" || s === "en") return s;
+    return (navigator.language || "").toLowerCase().indexOf("ar") === 0 ? "ar" : "en";
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Reveal on scroll                                                    */
+  /* ------------------------------------------------------------------ */
+  var revealIO = null;
+  /* Stagger delays are applied through the CSSOM (allowed by the strict CSP, unlike style attributes) */
+  function applyDelays(scope) {
+    (scope || document).querySelectorAll("[data-d]").forEach(function (el) { el.style.setProperty("--d", el.getAttribute("data-d") + "s"); });
+    (scope || document).querySelectorAll("[data-delay]").forEach(function (el) { el.style.animationDelay = el.getAttribute("data-delay") + "s"; });
+  }
+  function observeReveals() {
+    applyDelays();
+    var els = document.querySelectorAll(".reveal:not(.is-in)");
+    if (reduceMotion || !("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("is-in"); }); return; }
+    if (!revealIO) revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); revealIO.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+    els.forEach(function (el) { revealIO.observe(el); });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Boot                                                                */
+  /* ------------------------------------------------------------------ */
+  var booted = false;
+  function renderAll() {
+    var wasIn = booted;
+    applyBindings(); renderNav(); renderHeroStats(); renderAbout(); renderTimeline(); renderResearch();
+    renderPubTools(); renderPubs(); renderTeaching(); renderActivities(); renderTools(); renderContact(); renderQR(); setThemeLabel();
+    $("menuToggle").setAttribute("aria-label", ui("menuOpen"));
+    if (wasIn) document.querySelectorAll(".reveal").forEach(function (el) {
+      var r = el.getBoundingClientRect(); if (r.top < window.innerHeight) el.classList.add("is-in");
+    });
+    observeReveals();
+  }
+
+  function boot() {
+    lang = initialLang();
+    setupTheme();
+    setLang(lang, false);
+    booted = true;
+    setupNav(); setupSpotlight(); setupTimeline(); setupResearch(); setupPubs(); setupContact(); setupLang();
+    var loader = $("loader");
+    function done() { loader.classList.add("is-done"); setTimeout(function () { loader.remove(); }, 700); }
+    if (document.readyState === "complete") setTimeout(done, reduceMotion ? 0 : 450);
+    else window.addEventListener("load", function () { setTimeout(done, reduceMotion ? 0 : 300); });
+    setTimeout(done, 2500); /* never block content on slow fonts */
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
