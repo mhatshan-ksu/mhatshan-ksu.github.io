@@ -1,0 +1,215 @@
+/* =====================================================================
+   SITE CONTENT: edit this file to update the website.
+   Every text field has an English (en) and Arabic (ar) version.
+   Keep the quotes and commas as they are; change only the words inside.
+   Full guide: docs/EDITING.md
+   ===================================================================== */
+
+window.SITE = {
+
+  /* ---------- Basic identity ---------- */
+  person: {
+    name:      { en: "Dr. Mohammad Rafe Hatshan", ar: "د. محمد رافع بن هتشان" },
+    shortName: { en: "Mohammad Hatshan",           ar: "محمد بن هتشان" },
+    initials:  "MH",
+    title:     { en: "Associate Professor of Analytical Chemistry", ar: "أستاذ الكيمياء التحليلية المشارك" },
+    department:{ en: "Department of Chemistry", ar: "قسم الكيمياء" },
+    college:   { en: "College of Science", ar: "كلية العلوم" },
+    university:{ en: "King Saud University", ar: "جامعة الملك سعود" },
+    location:  { en: "Riyadh, Saudi Arabia", ar: "الرياض، المملكة العربية السعودية" },
+    photo:     "assets/img/profile.jpg",
+    photoAlt:  { en: "Portrait of Dr. Mohammad Rafe Hatshan", ar: "صورة د. محمد رافع بن هتشان" },
+    cvFile:    "assets/files/Hatshan-CV-2026.pdf",
+    cvLabel:   { en: "Academic CV (Arabic, PDF)", ar: "السيرة الذاتية (PDF)" },
+    intro: {
+      en: "Analytical chemist and academic leader at King Saud University, teaching across the bachelor’s, master’s and doctoral programmes and publishing on functional nanomaterials, environmental remediation and chemical sensing.",
+      ar: "كيميائي تحليلي وقيادي أكاديمي في جامعة الملك سعود، يدرّس في برامج البكالوريوس والماجستير والدكتوراه، وتتناول أبحاثه المنشورة المواد النانوية الوظيفية ومعالجة الملوثات البيئية والاستشعار الكيميائي."
+    }
+  },
+
+  /* ---------- Contact (shown in Contact section and the vCard) ---------- */
+  contact: {
+    email: "mhatshan@ksu.edu.sa",
+    phone: "+966114675990",
+    phoneDisplay: "+966 11 467 5990",
+    office: "2A135",
+    facultyPage: "https://faculty.ksu.edu.sa/ar/mhatshan",
+    // QR code shown on the digital business card (Dr. Hatshan's own contact-card QR).
+    // Leave "" to show a QR of the website address instead.
+    qrImage: "assets/img/contact-qr.png"
+  },
+
+  /* ---------- Academic and social profiles (verified from the CV) ----------
+     To add ResearchGate later, copy a line and set id: "researchgate". */
+  profiles: [
+    { id: "scholar",  label: "Google Scholar",  url: "https://scholar.google.com/citations?hl=en&user=NGbn-iwAAAAJ" },
+    { id: "orcid",    label: "ORCID",           url: "https://orcid.org/0000-0003-3100-5747" },
+    { id: "scopus",   label: "Scopus",          url: "https://www.scopus.com/authid/detail.uri?authorId=57203391301" },
+    { id: "wos",      label: "Web of Science",  url: "https://www.webofscience.com/wos/author/record/ABG-4543-2020" },
+    { id: "ksu",      label: { en: "KSU Faculty Page", ar: "صفحة جامعة الملك سعود" }, url: "https://faculty.ksu.edu.sa/ar/mhatshan" },
+    { id: "linkedin", label: "LinkedIn",        url: "https://www.linkedin.com/in/dr-mohammad-hatshan-867041238/" },
+    { id: "x",        label: "X",               url: "https://x.com/mohammadhatshan" }
+  ],
+
+  /* ---------- About ---------- */
+  about: {
+    paragraphs: [
+      {
+        en: "Dr. Mohammad Rafe Hatshan is an Associate Professor of Analytical Chemistry in the Department of Chemistry, College of Science, King Saud University. His work brings together teaching, research supervision and academic leadership at department and college level. He served as Director of the Central Laboratory of the College of Science from 2021 to 2024, and as Head of the Department of Chemistry from 2024 to 2026.",
+        ar: "أستاذ الكيمياء التحليلية المشارك بقسم الكيمياء في كلية العلوم بجامعة الملك سعود، يجمع بين التدريس والإشراف البحثي والخبرة القيادية على مستوى القسم والكلية. تولّى إدارة المختبر المركزي بكلية العلوم من 2021 إلى 2024، ثم رئاسة قسم الكيمياء من 2024 إلى 2026."
+      },
+      {
+        en: "He teaches in the bachelor’s, master’s and doctoral programmes in chemistry and in three executive master’s programmes, and supervises student projects, research and theses at all three levels. His university and professional service includes chairing the Strategic Partnerships Committee of the College of Science and serving on the Board of Directors of the Saudi Chemical Society since April 2022.",
+        ar: "يدرّس في برامج البكالوريوس والماجستير والدكتوراه في الكيمياء وفي ثلاثة برامج ماجستير تنفيذية، ويشارك في الإشراف على مشاريع الطلاب وأبحاثهم ورسائلهم في المراحل الثلاث. تشمل خدمته الجامعية والمهنية رئاسة لجنة الشراكات الاستراتيجية بكلية العلوم، وعضوية مجلس إدارة الجمعية الكيميائية السعودية منذ أبريل 2022."
+      },
+      {
+        en: "He received his PhD from Western Michigan University (USA), his master’s degree from the University of Wollongong (Australia) and his bachelor’s degree from King Saud University. His peer-reviewed work spans functional nanomaterials, photocatalytic and adsorptive treatment of pollutants, chemical sensing and the biomedical evaluation of nanoparticles.",
+        ar: "حصل على الدكتوراه من جامعة ويسترن ميشيغان في الولايات المتحدة الأمريكية، والماجستير من جامعة ولونغونغ في أستراليا، والبكالوريوس من جامعة الملك سعود. وتشمل أبحاثه المحكّمة المواد النانوية الوظيفية، والمعالجة الضوئية التحفيزية والامتزازية للملوثات، والاستشعار الكيميائي، والتقييم الحيوي للجسيمات النانوية."
+      }
+    ],
+    facts: [
+      { label: { en: "Rank", ar: "الرتبة" }, value: { en: "Associate Professor", ar: "أستاذ مشارك" } },
+      { label: { en: "Field", ar: "التخصص" }, value: { en: "Analytical Chemistry", ar: "الكيمياء التحليلية" } },
+      { label: { en: "Affiliation", ar: "جهة العمل" }, value: { en: "Department of Chemistry, College of Science, King Saud University", ar: "قسم الكيمياء، كلية العلوم، جامعة الملك سعود" } },
+      { label: { en: "Societies", ar: "الجمعيات" }, value: { en: "Saudi Chemical Society (Board) · American Chemical Society", ar: "الجمعية الكيميائية السعودية (مجلس الإدارة) · الجمعية الكيميائية الأمريكية" } }
+    ]
+  },
+
+  /* ---------- Timeline: education + leadership ----------
+     kind: "education" or "leadership". Leave "period" empty ("") if unknown. */
+  timeline: [
+    { kind: "leadership", period: { en: "2024 – 2026", ar: "2024 – 2026" },
+      title: { en: "Head of the Department of Chemistry", ar: "رئيس قسم الكيمياء" },
+      place: { en: "College of Science, King Saud University", ar: "كلية العلوم، جامعة الملك سعود" },
+      detail:{ en: "Academic and administrative leadership of the Department of Chemistry.", ar: "القيادة الأكاديمية والإدارية لقسم الكيمياء." } },
+    { kind: "leadership", period: { en: "2023", ar: "2023" },
+      title: { en: "Chair, Strategic Partnerships Committee", ar: "رئيس لجنة الشراكات الاستراتيجية" },
+      place: { en: "College of Science, King Saud University", ar: "كلية العلوم، جامعة الملك سعود" },
+      detail:{ en: "Chairing the college-level committee responsible for strategic partnerships.", ar: "رئاسة اللجنة المعنية بالشراكات الاستراتيجية على مستوى الكلية." } },
+    { kind: "leadership", period: { en: "Since April 2022", ar: "منذ أبريل 2022" },
+      title: { en: "Member, Board of Directors", ar: "عضو مجلس الإدارة" },
+      place: { en: "Saudi Chemical Society", ar: "الجمعية الكيميائية السعودية" },
+      detail:{ en: "Serving on the board of the national professional society for chemistry.", ar: "عضوية مجلس إدارة الجمعية الكيميائية السعودية." } },
+    { kind: "leadership", period: { en: "2021 – 2024", ar: "2021 – 2024" },
+      title: { en: "Director of the Central Laboratory", ar: "مدير المختبر المركزي" },
+      place: { en: "College of Science, King Saud University", ar: "كلية العلوم، جامعة الملك سعود" },
+      detail:{ en: "Managing the Central Laboratory of the College of Science and overseeing its work.", ar: "إدارة المختبر المركزي بكلية العلوم والإشراف على أعماله." } },
+    { kind: "leadership", period: { en: "2018 – 2024", ar: "2018 – 2024" },
+      title: { en: "Coordinator, Analytical Chemistry Division", ar: "منسق شعبة الكيمياء التحليلية" },
+      place: { en: "Department of Chemistry, King Saud University", ar: "قسم الكيمياء، جامعة الملك سعود" },
+      detail:{ en: "Coordinating the affairs of the Analytical Chemistry Division within the department.", ar: "تنسيق شؤون شعبة الكيمياء التحليلية في القسم." } },
+    { kind: "education", period: { en: "", ar: "" },
+      title: { en: "Doctor of Philosophy (PhD)", ar: "الدكتوراه" },
+      place: { en: "Western Michigan University, United States", ar: "جامعة ويسترن ميشيغان، الولايات المتحدة الأمريكية" },
+      detail:{ en: "", ar: "" } },
+    { kind: "education", period: { en: "", ar: "" },
+      title: { en: "Master’s Degree", ar: "الماجستير" },
+      place: { en: "University of Wollongong, Australia", ar: "جامعة ولونغونغ، أستراليا" },
+      detail:{ en: "", ar: "" } },
+    { kind: "education", period: { en: "", ar: "" },
+      title: { en: "Bachelor’s Degree", ar: "البكالوريوس" },
+      place: { en: "King Saud University, Saudi Arabia", ar: "جامعة الملك سعود، المملكة العربية السعودية" },
+      detail:{ en: "", ar: "" } }
+  ],
+
+  /* ---------- Research themes ----------
+     "topic" links each theme to the publication filter (see content/publications.js). */
+  research: {
+    intro: {
+      en: "Themes drawn from the peer-reviewed record. Select a theme to see the related publications.",
+      ar: "محاور مستخلصة من الأبحاث المحكّمة المنشورة. اختر محورًا لعرض الأبحاث المرتبطة به."
+    },
+    themes: [
+      { topic: "environment", icon: "leaf",
+        title: { en: "Environmental Remediation", ar: "المعالجة البيئية" },
+        text:  { en: "Photocatalytic degradation of dyes and pharmaceuticals, adsorption of arsenic and phosphate, CO₂ capture and pollutant recovery.", ar: "التحلل الضوئي التحفيزي للأصباغ والمركبات الدوائية، وامتزاز الزرنيخ والفوسفات، واحتجاز ثاني أكسيد الكربون واسترجاع الملوثات." } },
+      { topic: "nanomaterials", icon: "lattice",
+        title: { en: "Functional Nanomaterials", ar: "المواد النانوية الوظيفية" },
+        text:  { en: "Green and controlled synthesis of metal-oxide heterostructures, silver and gold nanostructures, graphene-based composites and MOFs.", ar: "التحضير الأخضر والمتحكَّم به لتراكيب أكاسيد الفلزات، وتراكيب الفضة والذهب النانوية، والمركبات القائمة على الجرافين، والأطر الفلزية العضوية." } },
+      { topic: "analytical", icon: "peak",
+        title: { en: "Chemical Sensing & Analysis", ar: "الاستشعار والتحليل الكيميائي" },
+        text:  { en: "Electrochemical and colorimetric sensing, chromogenic probes for toxic vapours, and validated GC–MS methods for genotoxic impurities.", ar: "الاستشعار الكهروكيميائي واللوني، والمجسات اللونية للأبخرة السامة، وطرق GC–MS مصادق عليها لتقدير الشوائب السامة جينيًا." } },
+      { topic: "biomedical", icon: "cell",
+        title: { en: "Nanomedicine & Bio-evaluation", ar: "الطب النانوي والتقييم الحيوي" },
+        text:  { en: "Anticancer, antimicrobial and toxicity assessment of engineered and plant-mediated nanoparticles.", ar: "تقييم النشاط المضاد للسرطان والمضاد للميكروبات والسمية للجسيمات النانوية المصنّعة والمحضّرة نباتيًا." } },
+      { topic: "energy", icon: "bolt",
+        title: { en: "Energy & Catalysis", ar: "الطاقة والحفز" },
+        text:  { en: "Hydrogen and oxygen evolution electrocatalysis, hydrogen storage, biodiesel production and energy-storage materials.", ar: "الحفز الكهربائي لتوليد الهيدروجين والأكسجين، وتخزين الهيدروجين، وإنتاج وقود الديزل الحيوي، ومواد تخزين الطاقة." } },
+      { topic: "computational", icon: "orbital",
+        title: { en: "Computational Chemistry", ar: "الكيمياء الحاسوبية" },
+        text:  { en: "DFT and COSMO-RS modelling of adsorption and non-covalent interactions, and molecular docking.", ar: "نمذجة الامتزاز والتآثرات غير التساهمية بنظرية الكثافة الوظيفية و COSMO-RS، والالتحام الجزيئي." } }
+    ],
+    /* Optional: ongoing research projects. Example:
+       { title: {en:"...", ar:"..."}, text: {en:"...", ar:"..."}, status: {en:"Ongoing", ar:"جارٍ"} } */
+    projects: []
+  },
+
+  /* ---------- Teaching ---------- */
+  teaching: {
+    levels: [
+      { code: "BSc", title: { en: "Bachelor’s Programme", ar: "مرحلة البكالوريوس" },
+        text: { en: "Teaching courses in the Bachelor of Science in Chemistry programme.", ar: "تدريس مقررات في برنامج البكالوريوس في الكيمياء." } },
+      { code: "MSc", title: { en: "Master’s Programme", ar: "مرحلة الماجستير" },
+        text: { en: "Teaching courses in the Master’s programme in Chemistry.", ar: "تدريس مقررات في برنامج الماجستير في الكيمياء." } },
+      { code: "PhD", title: { en: "Doctoral Programme", ar: "مرحلة الدكتوراه" },
+        text: { en: "Teaching courses in the Doctoral programme in Chemistry.", ar: "تدريس مقررات في برنامج الدكتوراه في الكيمياء." } }
+    ],
+    executive: [
+      { en: "Forensic Sciences", ar: "العلوم الجنائية" },
+      { en: "Environmental Impact Assessment", ar: "تقييم الأثر البيئي" },
+      { en: "Emergency, Crisis and Disaster Management", ar: "إدارة الأزمات والطوارئ والكوارث" }
+    ],
+    supervision: [
+      { en: "Supervising undergraduate graduation projects.", ar: "الإشراف على مشاريع التخرج لطلاب البكالوريوس." },
+      { en: "Supervising master’s research and theses.", ar: "الإشراف على أبحاث ورسائل طلاب الماجستير." },
+      { en: "Supervising doctoral research.", ar: "الإشراف على أبحاث طلاب الدكتوراه." }
+    ],
+    /* Optional: specific courses. Example: { code: "CHEM 321", name: {en:"Instrumental Analysis", ar:"التحليل الآلي"} } */
+    courses: []
+  },
+
+  /* ---------- Academic activities ---------- */
+  activities: {
+    groups: [
+      { title: { en: "College of Science", ar: "على مستوى كلية العلوم" }, items: [
+        { en: "Chair, Strategic Partnerships Committee", ar: "رئيس لجنة الشراكات الاستراتيجية" },
+        { en: "Member, Business Committee", ar: "عضو لجنة الأعمال" },
+        { en: "Member, Interdisciplinary Graduate Programmes", ar: "عضو برامج الدراسات العليا البينية" }
+      ]},
+      { title: { en: "Department of Chemistry", ar: "على مستوى قسم الكيمياء" }, items: [
+        { en: "Member, Graduate Studies Committee", ar: "عضو لجنة الدراسات العليا" },
+        { en: "Member, Study Plans and Learning Resources Committee", ar: "عضو لجنة الخطط الدراسية ومصادر التعلم" },
+        { en: "Member, Alumni and Human Resources Committee", ar: "عضو لجنة الخريجين والموارد البشرية" },
+        { en: "Coordinator, Analytical Chemistry Division", ar: "منسق شعبة الكيمياء التحليلية" }
+      ]},
+      { title: { en: "Scientific & Professional Societies", ar: "الجمعيات العلمية والمهنية" }, items: [
+        { en: "Member, Board of Directors, Saudi Chemical Society", ar: "عضو مجلس إدارة الجمعية الكيميائية السعودية" },
+        { en: "Member, American Chemical Society", ar: "عضو الجمعية الكيميائية الأمريكية" }
+      ]}
+    ],
+    /* Optional: conferences and workshops. The block appears automatically when you add items. Example:
+       { year: "2025", title: {en:"...", ar:"..."}, role: {en:"Invited speaker", ar:"متحدث"}, place: {en:"Riyadh", ar:"الرياض"} } */
+    conferences: []
+  },
+
+  /* ---------- Digital academic tools ---------- */
+  tools: [
+    {
+      icon: "chart",
+      title: { en: "Chemical Data Lab", ar: "مختبر البيانات الكيميائية" },
+      text: {
+        en: "An interactive Arabic teaching lab built on open Saudi environmental data: air quality across the regions, desalinated-water production and Riyadh weather records, with gas-concentration, water-hardness and combustion-CO₂ calculators and guided analytical exercises.",
+        ar: "مختبر تعليمي تفاعلي باللغة العربية مبني على بيانات بيئية سعودية مفتوحة: جودة الهواء في المناطق، وإنتاج المياه المحلاة، وأرصاد طقس الرياض، مع حاسبات لتركيز الغازات وعسر الماء وثاني أكسيد الكربون الناتج من الاحتراق، وتمارين تحليلية موجّهة."
+      },
+      tags: [ { en: "Open data", ar: "بيانات مفتوحة" }, { en: "Calculators", ar: "حاسبات" }, { en: "Analytical exercises", ar: "تمارين تحليلية" } ],
+      url: "https://claude.ai/artifact/3dtep3PfUBZvtSKxj1e8uU",
+      language: { en: "Arabic", ar: "عربي" }
+    }
+  ],
+
+  /* ---------- Site settings ---------- */
+  site: {
+    url: "https://mhatshan-ksu.github.io/",          /* set to the live address after deployment, e.g. https://username.github.io/ */
+    lastUpdated: "2026-12-07"
+  }
+};
