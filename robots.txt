@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mhatshan-ksu.github.io/sitemap.xml
