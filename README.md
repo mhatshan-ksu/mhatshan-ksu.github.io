@@ -11,6 +11,7 @@ Personal academic website of **Dr. Mohammad Rafe Hatshan**, Associate Professor 
 - **Research themes** linked to the publication filter, plus a per-year output chart
 - **Publication library**: 40 peer-reviewed articles from ORCID + Crossref, with search, theme and year filters, sorting, DOI links and one-click citation copy
 - Teaching, academic activities and **digital tools** sections
+- **Research team** and **supervised students** sections (photo cards, degree/status filters); each appears automatically once it has entries
 - **Digital business card**: contact-card QR code, downloadable vCard (`.vcf`), QR image download, native share / copy link
 - Scroll-triggered reveals, view transitions, loading screen, scroll progress; all reduced when the visitor prefers reduced motion
 - Accessibility: skip link, landmarks, keyboard support, visible focus, ARIA states, contrast-checked colours
@@ -27,12 +28,13 @@ The only third-party code is the MIT-licensed [qrcode-generator](https://github.
 
 ```
 index.html                 page skeleton, meta tags, structured data
-content/site.js            ALL editable text: profile, bio, timeline, teaching, activities, tools, links
+content/site.js            ALL editable text: profile, bio, timeline, team, students, teaching, activities, tools, links
 content/publications.js    publication list
 assets/css/styles.css      design system and layout
 assets/js/app.js           rendering, language/theme, filters, QR, vCard
 assets/img/                portrait, icons, social-share card
 assets/files/              CV (PDF)
+lab/index.html             Chemical Data Lab (self-contained Arabic teaching tool; uses Chart.js, PapaParse and SheetJS from cdnjs and the KAPSARC open-data API)
 docs/EDITING.md            how to update content (English + Arabic)
 docs/DESIGN.md             colour palette and typography specification
 docs/QA-REPORT.md          quality-assurance and test report
