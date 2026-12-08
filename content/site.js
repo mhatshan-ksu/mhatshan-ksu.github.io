@@ -211,6 +211,16 @@ window.SITE = {
         url:   { en: "https://faculty.ksu.edu.sa/en/mrshaik", ar: "https://faculty.ksu.edu.sa/ar/mrshaik" }
       },
       {
+        name:  { en: "Dr. Mufsir Kuniyil", ar: "د. مفسر كونييل" },
+        role:  { en: "Lecturer", ar: "محاضر" },
+        focus: {   /* summarised from his ORCID publication titles; confirmed by Dr. Hatshan */
+          en: "Green synthesis of nanomaterials for photocatalysis and energy storage",
+          ar: "التخليق الأخضر للمواد النانوية لتطبيقات الحفز الضوئي وتخزين الطاقة"
+        },
+        photo: "assets/img/team/mufsir-kuniyil.jpg",   /* from his KSU faculty page */
+        url:   "https://orcid.org/0000-0001-8038-1381"
+      },
+      {
         name:  { en: "Naif Khalaf Almutairi", ar: "أ. نايف بن خلف المطيري" },
         role:  { en: "Lecturer", ar: "محاضر" },
         focus: {
