@@ -14,8 +14,17 @@
   var UI = {
     en: {
       skip: "Skip to main content",
-      nav: { home: "Home", about: "About", education: "Education & Career", research: "Research", publications: "Publications", teaching: "Teaching", activities: "Activities", tools: "Digital Tools", contact: "Contact" },
+      nav: { home: "Home", about: "About", education: "Education & Career", research: "Research", publications: "Publications", team: "Team", teaching: "Teaching", students: "Students", activities: "Activities", tools: "Digital Tools", contact: "Contact" },
+      title: { team: "Research Team", students: "Supervised Students" },
+      degreeFilter: "Filter by degree", statusFilter: "Filter by status", allDegrees: "All degrees", allStatus: "All",
+      degree: { phd: "PhD", msc: "MSc", bsc: "BSc" }, degreeLong: { phd: "Doctoral", msc: "Master’s", bsc: "Undergraduate" },
+      status: { current: "Current", graduated: "Graduated" },
+      studentCount: function (n, total) { return n === total ? (total === 1 ? "1 student" : total + " students") : "Showing " + n + " of " + total + " students"; },
+      graduatedIn: "Graduated", currentStudent: "Current student", thesis: "Thesis", now: "Now",
+      noStudents: "No students match these filters.", profileLink: "Profile",
       lede: {
+        team: "Researchers and staff working with Dr. Hatshan.",
+        students: "Students supervised by Dr. Hatshan, current and graduated.",
         about: "An academic profile in brief.",
         education: "Academic qualifications and leadership roles. Select an entry for details.",
         publications: "Peer-reviewed journal articles, searchable and filterable. Each entry links to its DOI.",
@@ -54,8 +63,20 @@
     },
     ar: {
       skip: "انتقل إلى المحتوى الرئيسي",
-      nav: { home: "الرئيسية", about: "نبذة", education: "المؤهلات والمسيرة", research: "البحث العلمي", publications: "المنشورات", teaching: "التدريس", activities: "الأنشطة الأكاديمية", tools: "الأدوات الرقمية", contact: "التواصل" },
+      nav: { home: "الرئيسية", about: "نبذة", education: "المؤهلات والمسيرة", research: "البحث العلمي", publications: "المنشورات", team: "فريق العمل", teaching: "التدريس", students: "الطلاب", activities: "الأنشطة الأكاديمية", tools: "الأدوات الرقمية", contact: "التواصل" },
+      title: { team: "فريق العمل", students: "الطلاب المُشرَف عليهم" },
+      degreeFilter: "التصفية حسب الدرجة", statusFilter: "التصفية حسب الحالة", allDegrees: "كل الدرجات", allStatus: "الكل",
+      degree: { phd: "دكتوراه", msc: "ماجستير", bsc: "بكالوريوس" }, degreeLong: { phd: "دكتوراه", msc: "ماجستير", bsc: "بكالوريوس" },
+      status: { current: "حاليون", graduated: "متخرجون" },
+      studentCount: function (n, total) {
+        function w(k) { return k === 1 ? "طالب واحد" : k === 2 ? "طالبان" : (k >= 3 && k <= 10) ? k + " طلاب" : k + " طالبًا"; }
+        return n === total ? w(total) : "عرض " + n + " من أصل " + total;
+      },
+      graduatedIn: "تخرّج", currentStudent: "طالب حالي", thesis: "الرسالة", now: "حاليًا",
+      noStudents: "لا يوجد طلاب مطابقون لهذه التصفية.", profileLink: "الملف",
       lede: {
+        team: "الباحثون والفريق العامل مع د. محمد بن هتشان.",
+        students: "الطلاب الذين أشرف عليهم د. محمد بن هتشان، الحاليون والمتخرجون.",
         about: "تعريف أكاديمي موجز.",
         education: "المؤهلات العلمية والمناصب القيادية. اختر أي عنصر لعرض تفاصيله.",
         publications: "أبحاث محكّمة في مجلات علمية، مع إمكانية البحث والتصفية، وكل بحث مرتبط بمعرّفه الرقمي DOI.",
@@ -94,7 +115,14 @@
     }
   };
 
-  var SECTIONS = ["home", "about", "education", "research", "publications", "teaching", "activities", "tools", "contact"];
+  var SECTIONS = ["home", "about", "education", "research", "publications", "team", "teaching", "students", "activities", "tools", "contact"];
+  /* Optional sections are shown only when they have content */
+  function hasContent(s) {
+    if (s === "team") return !!(SITE.team && SITE.team.members && SITE.team.members.length);
+    if (s === "students") return !!(SITE.students && SITE.students.list && SITE.students.list.length);
+    return true;
+  }
+  function visibleSections() { return SECTIONS.filter(hasContent); }
 
   /* ------------------------------------------------------------------ */
   /* Helpers                                                             */
@@ -209,9 +237,20 @@
   /* Navigation                                                          */
   /* ------------------------------------------------------------------ */
   function renderNav() {
-    $("navList").innerHTML = SECTIONS.filter(function (s) { return s !== "home"; }).map(function (s) {
+    var vis = visibleSections();
+    $("navList").innerHTML = vis.filter(function (s) { return s !== "home"; }).map(function (s) {
       return '<li><a href="#' + s + '" data-sec="' + s + '">' + esc(ui("nav." + s)) + "</a></li>";
     }).join("");
+    /* Show/hide optional sections, number the visible ones (01, 02 …) and alternate their backgrounds */
+    SECTIONS.forEach(function (s) { var el = $(s); if (el) el.hidden = !hasContent(s); });
+    var n = 0;
+    vis.forEach(function (s) {
+      if (s === "home") return;
+      var el = $(s); if (!el) return;
+      var idx = el.querySelector(".section-head__index"); if (idx) idx.textContent = (++n < 10 ? "0" : "") + n;
+      if (s !== "contact") el.classList.toggle("section--tint", n % 2 === 0);
+    });
+    document.body.classList.toggle("nav-long", vis.length > 9);
   }
   function setupNav() {
     var nav = $("nav"), btn = $("menuToggle");
@@ -521,6 +560,86 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* Research team and supervised students                               */
+  /* ------------------------------------------------------------------ */
+  function initials(name) {
+    var n = tr2(name, "en").replace(/^(Dr|Prof|Mr|Ms|Mrs|Eng)\.?\s+/i, "").trim().split(/\s+/);
+    return ((n[0] || "").charAt(0) + (n.length > 1 ? n[n.length - 1].charAt(0) : "")).toUpperCase();
+  }
+  function avatar(p, cls) {
+    var hex = '<svg class="avatar__hex" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,2 91.6,26 91.6,74 50,98 8.4,74 8.4,26"/></svg>';
+    var inner = p.photo
+      ? '<img src="' + esc(p.photo) + '" alt="" width="192" height="192" loading="lazy" decoding="async">'
+      : '<span class="avatar__initials" aria-hidden="true">' + esc(initials(p.name)) + "</span>";
+    return '<div class="avatar ' + (cls || "") + '">' + hex + '<div class="avatar__frame">' + inner + "</div></div>";
+  }
+  function personLink(p) {
+    if (!p.url) return "";
+    return '<a class="person__link" href="' + esc(tr(p.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(ui("profileLink")) +
+      ' <span class="sr-only">' + esc(tr(p.name)) + " " + esc(ui("newTab")) + "</span>" + icon("ext") + "</a>";
+  }
+  function renderTeam() {
+    var M = (SITE.team && SITE.team.members) || [];
+    $("teamList").innerHTML = M.map(function (p, i) {
+      return '<li class="person reveal" data-d="' + (i % 4) * 0.07 + '">' + avatar(p) +
+        '<h3 class="person__name">' + esc(tr(p.name)) + "</h3>" +
+        (p.role ? '<p class="person__role">' + esc(tr(p.role)) + "</p>" : "") +
+        (p.focus ? '<p class="person__focus">' + esc(tr(p.focus)) + "</p>" : "") +
+        personLink(p) + "</li>";
+    }).join("");
+  }
+
+  var stuDegree = "all", stuStatus = "all";
+  function renderStudents() {
+    var L = (SITE.students && SITE.students.list) || [];
+    if (!L.length) { $("studentList").innerHTML = ""; return; }
+    var degrees = ["phd", "msc", "bsc"].filter(function (d) { return L.some(function (s) { return s.degree === d; }); });
+    var statuses = ["current", "graduated"].filter(function (d) { return L.some(function (s) { return s.status === d; }); });
+    if (degrees.indexOf(stuDegree) < 0) stuDegree = "all";
+    if (statuses.indexOf(stuStatus) < 0) stuStatus = "all";
+    function seg(id, opts, cur, allLabel, labels) {
+      var el = $(id);
+      el.hidden = opts.length < 2;   /* no filter needed when there is only one kind */
+      el.innerHTML = [["all", allLabel]].concat(opts.map(function (o) { return [o, labels[o]]; })).map(function (o) {
+        return '<button type="button" data-v="' + o[0] + '" aria-pressed="' + (cur === o[0]) + '">' + esc(o[1]) + "</button>";
+      }).join("");
+    }
+    seg("degreeFilter", degrees, stuDegree, ui("allDegrees"), UI[lang].degree);
+    seg("statusFilter", statuses, stuStatus, ui("allStatus"), UI[lang].status);
+
+    var order = { phd: 0, msc: 1, bsc: 2 };
+    var shown = L.slice().sort(function (a, b) {
+      if ((a.status === "current") !== (b.status === "current")) return a.status === "current" ? -1 : 1;
+      if ((order[a.degree] || 0) !== (order[b.degree] || 0)) return (order[a.degree] || 0) - (order[b.degree] || 0);
+      return String(b.year || "").localeCompare(String(a.year || ""));
+    }).filter(function (s) {
+      return (stuDegree === "all" || s.degree === stuDegree) && (stuStatus === "all" || s.status === stuStatus);
+    });
+    $("studentCount").textContent = ui("studentCount")(shown.length, L.length);
+    $("studentList").innerHTML = shown.length ? shown.map(function (s) {
+      var deg = UI[lang].degree[s.degree] || "";
+      var when = s.status === "graduated" ? ui("graduatedIn") + (s.year ? " " + esc(s.year) : "") : ui("currentStudent");
+      var thesis = tr(s.thesis);
+      return '<li class="student">' + avatar(s, "avatar--sm") + '<div class="student__body">' +
+        '<p class="student__meta"><span class="student__deg">' + esc(deg) + "</span><span>" + when + "</span></p>" +
+        '<h3 class="person__name">' + esc(tr(s.name)) + "</h3>" +
+        (thesis ? '<p class="student__thesis"><span class="sr-only">' + esc(ui("thesis")) + ': </span><bdi dir="auto">' + esc(thesis) + "</bdi></p>" : "") +
+        (s.now && tr(s.now) ? '<p class="student__now"><span>' + esc(ui("now")) + ":</span> " + esc(tr(s.now)) + "</p>" : "") +
+        personLink(s) + "</div></li>";
+    }).join("") : '<li class="students__empty">' + esc(ui("noStudents")) + "</li>";
+  }
+  function setupStudents() {
+    function bind(id, set) {
+      $(id).addEventListener("click", function (e) {
+        var b = e.target.closest("button"); if (!b) return;
+        set(b.getAttribute("data-v")); renderStudents();
+      });
+    }
+    bind("degreeFilter", function (v) { stuDegree = v; });
+    bind("statusFilter", function (v) { stuStatus = v; });
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Contact, vCard, QR, share                                           */
   /* ------------------------------------------------------------------ */
   function renderContact() {
@@ -669,7 +788,7 @@
   function renderAll() {
     var wasIn = booted;
     applyBindings(); renderNav(); renderHeroStats(); renderAbout(); renderTimeline(); renderResearch();
-    renderPubTools(); renderPubs(); renderTeaching(); renderActivities(); renderTools(); renderContact(); renderQR(); setThemeLabel();
+    renderPubTools(); renderPubs(); renderTeam(); renderTeaching(); renderStudents(); renderActivities(); renderTools(); renderContact(); renderQR(); setThemeLabel();
     $("menuToggle").setAttribute("aria-label", ui("menuOpen"));
     if (wasIn) document.querySelectorAll(".reveal").forEach(function (el) {
       var r = el.getBoundingClientRect(); if (r.top < window.innerHeight) el.classList.add("is-in");
@@ -682,7 +801,7 @@
     setupTheme();
     setLang(lang, false);
     booted = true;
-    setupNav(); setupSpotlight(); setupTimeline(); setupResearch(); setupPubs(); setupContact(); setupLang();
+    setupNav(); setupSpotlight(); setupTimeline(); setupResearch(); setupPubs(); setupStudents(); setupContact(); setupLang();
     var loader = $("loader");
     function done() { loader.classList.add("is-done"); setTimeout(function () { loader.remove(); }, 700); }
     if (document.readyState === "complete") setTimeout(done, reduceMotion ? 0 : 450);
