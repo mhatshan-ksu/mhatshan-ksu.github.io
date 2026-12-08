@@ -168,6 +168,83 @@ window.SITE = {
     courses: []
   },
 
+  /* ---------- Research team ----------
+     The section and its menu link appear automatically once the list has at least one person.
+     Photos: put a square image (400 × 400 px or larger) in assets/img/team/ and give its path in "photo".
+     Leave "photo" as "" to show the person's initials instead. "url" (optional): ORCID, LinkedIn or a web page.
+     Example:
+       {
+         name:  { en: "Dr. Full Name", ar: "د. الاسم الكامل" },
+         role:  { en: "Postdoctoral Researcher", ar: "باحث ما بعد الدكتوراه" },
+         focus: { en: "Nanomaterials for water treatment", ar: "المواد النانوية لمعالجة المياه" },
+         photo: "assets/img/team/full-name.jpg",
+         url:   ""
+       },
+  */
+  team: {
+    members: [
+      {
+        name:  { en: "Prof. Farooq Adil Syed", ar: "أ.د. فاروق عادل سيد" },
+        role:  { en: "Professor / Research Scientist", ar: "أستاذ / باحث علمي" },
+        focus: {
+          en: "Synthesis of nanomaterials (graphene-based composites and metal or metal-oxide nanoparticles) for energy storage and catalysis",
+          ar: "تخليق المواد النانوية (مركبات قائمة على الجرافين وجسيمات نانوية من الفلزات وأكاسيدها) لتخزين الطاقة والحفز"
+        },
+        photo: "assets/img/team/farooq-adil-syed.jpg",   /* from his KSU faculty page */
+        url:   "https://orcid.org/0000-0002-2768-1235"
+      },
+      {
+        name:  { en: "Prof. Mujeeb Khan", ar: "أ.د. مجيب خان" },
+        role:  { en: "Professor", ar: "أستاذ" },
+        focus: {
+          en: "Nanomaterials synthesis and their advanced applications",
+          ar: "تخليق المواد النانوية وتطبيقاتها المتقدمة"
+        },
+        photo: "assets/img/team/mujeeb-khan.jpg",   /* from his KSU faculty page */
+        url:   "https://orcid.org/0000-0002-4088-6913"
+      },
+      {
+        name:  { en: "Prof. Mohammed Rafi Shaik", ar: "أ.د. محمد رافي شيخ" },
+        role:  { en: "Professor", ar: "أستاذ" },
+        focus: { en: "Green chemistry", ar: "الكيمياء الخضراء" },   /* from his KSU page intro */
+        photo: "assets/img/team/mohammed-rafi-shaik.jpg",   /* provided by Dr. Hatshan */
+        url:   { en: "https://faculty.ksu.edu.sa/en/mrshaik", ar: "https://faculty.ksu.edu.sa/ar/mrshaik" }
+      },
+      {
+        name:  { en: "Naif Khalaf Almutairi", ar: "أ. نايف بن خلف المطيري" },
+        role:  { en: "Lecturer", ar: "محاضر" },
+        focus: {
+          en: "Hydrogen-bonded organic frameworks (HOFs) and their applications",
+          ar: "الأطر العضوية المترابطة بالروابط الهيدروجينية (HOFs) وتطبيقاتها"
+        },
+        photo: "assets/img/team/naif-almutairi.jpg",   /* provided by Dr. Hatshan */
+        url:   { en: "https://faculty.ksu.edu.sa/en/nalmutairi3", ar: "https://faculty.ksu.edu.sa/ar/nalmutairi3" }
+      }
+    ]
+  },
+
+  /* ---------- Supervised students ----------
+     The section and its menu link appear automatically once the list has at least one student.
+     degree: "phd", "msc" or "bsc"     status: "current" or "graduated"     year: graduation year ("" for current students)
+     Photos go in assets/img/students/ (square, 400 × 400 px or larger); "" shows initials.
+     "thesis" may be English only: thesis: "Title of the thesis"
+     "now" (optional): the graduate's current position.
+     Example:
+       {
+         name:   { en: "Full Name", ar: "الاسم الكامل" },
+         degree: "phd",
+         status: "graduated",
+         year:   "2024",
+         thesis: { en: "Title of the thesis", ar: "عنوان الرسالة" },
+         now:    { en: "Assistant Professor, …", ar: "أستاذ مساعد، …" },
+         photo:  "assets/img/students/full-name.jpg",
+         url:    ""
+       },
+  */
+  students: {
+    list: []
+  },
+
   /* ---------- Academic activities ---------- */
   activities: {
     groups: [
@@ -202,7 +279,7 @@ window.SITE = {
         ar: "مختبر تعليمي تفاعلي باللغة العربية مبني على بيانات بيئية سعودية مفتوحة: جودة الهواء في المناطق، وإنتاج المياه المحلاة، وأرصاد طقس الرياض، مع حاسبات لتركيز الغازات وعسر الماء وثاني أكسيد الكربون الناتج من الاحتراق، وتمارين تحليلية موجّهة."
       },
       tags: [ { en: "Open data", ar: "بيانات مفتوحة" }, { en: "Calculators", ar: "حاسبات" }, { en: "Analytical exercises", ar: "تمارين تحليلية" } ],
-      url: "https://claude.ai/artifact/3dtep3PfUBZvtSKxj1e8uU",
+      url: "lab/",          /* hosted with this website: lab/index.html */
       language: { en: "Arabic", ar: "عربي" }
     }
   ],
