@@ -537,6 +537,59 @@ button, input, select { font: inherit; color: inherit; }
 .conf h3 { font-size: 1.6rem; margin-bottom: 12px; }
 @media (max-width: 980px) { .activity-grid { grid-template-columns: 1fr; } }
 
+/* ---------- Research team & supervised students ---------- */
+.section[hidden] { display: none; }
+.avatar { position: relative; width: 132px; height: 132px; margin: 0 auto 18px; flex: none; }
+.avatar__hex { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--line-strong); stroke-width: 1; transition: stroke .35s, transform .6s var(--ease); }
+.avatar__frame {
+  position: absolute; inset: 14%; border-radius: 50%; overflow: hidden;
+  background: linear-gradient(145deg, var(--accent-soft), var(--surface)); box-shadow: 0 0 0 1px var(--line);
+  display: grid; place-items: center;
+}
+.avatar__frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.avatar__initials { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 2rem; letter-spacing: .04em; color: var(--accent-text); direction: ltr; }
+.avatar--sm { width: 84px; height: 84px; margin: 0; }
+.avatar--sm .avatar__initials { font-size: 1.35rem; }
+
+.people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 18px; }
+.person {
+  padding: 30px 24px 26px; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  transition: box-shadow .35s var(--ease), border-color .35s, transform .35s var(--ease);
+}
+.person:hover { box-shadow: var(--shadow-md); border-color: var(--line-strong); transform: translateY(-2px); }
+.person:hover .avatar__hex, .student:hover .avatar__hex { stroke: var(--accent); transform: rotate(30deg); }
+.person__name { font-size: 1.4rem; line-height: 1.25; margin: 0 0 6px; }
+.person__role { margin: 0 0 8px; font-size: .86rem; font-weight: 500; color: var(--accent-text); }
+.person__focus { margin: 0 0 12px; font-size: .92rem; color: var(--muted); }
+.person__link { display: inline-flex; align-items: center; gap: 6px; font-size: .86rem; font-weight: 500; text-decoration: none; }
+.person__link svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+
+.student-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.student-filters .segmented { margin-bottom: 0; }
+.student-filters .segmented[hidden] { display: none; }
+.students { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.student {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: start; padding: 24px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  transition: box-shadow .35s var(--ease), border-color .35s;
+}
+.student:hover { box-shadow: var(--shadow-md); border-color: var(--line-strong); }
+.student__meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 6px; font-size: .8rem; color: var(--muted); }
+.student__deg { padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+.student__thesis { margin: 0 0 8px; font-size: .94rem; font-style: italic; color: var(--ink-soft); }
+:root[lang="ar"] .student__thesis { font-style: normal; }
+.student__now { margin: 0 0 8px; font-size: .88rem; color: var(--muted); }
+.student__now span { font-weight: 600; color: var(--ink-soft); }
+.students__empty { grid-column: 1 / -1; padding: 28px; text-align: center; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: var(--radius); }
+@media (max-width: 860px) { .students { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .student { grid-template-columns: 1fr; } }
+
+/* Longer menu once the optional sections are shown */
+@media (min-width: 1081px) and (max-width: 1320px) {
+  .nav-long .nav__list a { padding-inline: 7px; font-size: .8rem; }
+  .nav-long .nav__list a::after { inset-inline: 7px; }
+}
+
 /* ---------- Tools ---------- */
 .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px; }
 .tool {
