@@ -68,4 +68,20 @@ Tested 7 December 2026 on a local static server in a Chromium-based browser, at 
 ## Not covered locally
 
 - Firefox and Safari were not available in this environment; the code uses only widely supported features (View Transitions and Web Share are progressive enhancements with fallbacks).
-- Live checks of the GitHub Pages address are done after publishing (see the deployment notes in the final summary).
+11. Research team and supervised students sections added (empty until names and photos are supplied). Tested with temporary sample data in the browser only: both sections and their menu links appear, sections renumber 01–10 and backgrounds keep alternating; degree/status filters (PhD/MSc × current/graduated) give correct counts and an empty-state message; photo and initials avatars render; menu fits without overflow at 1100 and 1200 px in both languages; no horizontal scrolling at 375 px; no console errors. With the lists empty the page is unchanged (sections and menu links hidden, numbering 01–08).
+12. Chemical Data Lab moved from claude.ai into the website as `lab/index.html` (copied byte-for-byte from the published artifact, sha256 verified; only a "back to the website" link added in its footer). Tested locally: Chart.js, PapaParse and SheetJS load; the KAPSARC open-data refresh succeeds ("updated from the source"); 6 datasets, chart, regression, statistics and calculators work; 0 console errors. The Digital Tools card now links to `lab/`, and the sitemap includes it.
+
+## Live site (GitHub Pages)
+
+Published 7 December 2026 to https://mhatshan-ksu.github.io/ from https://github.com/mhatshan-ksu/mhatshan-ksu.github.io (24 files). Checked on the live address:
+
+| Test | Result |
+|---|---|
+| All 18 site files (HTML, CSS, JS, images, CV PDF, manifest, sitemap, robots) return HTTP 200; unknown address returns the custom 404 page with a working link home | Pass |
+| Canonical URL, `og:url`, absolute `og:image`, sitemap and robots point to the live address | Pass |
+| Arabic title «أستاذ الكيمياء التحليلية المشارك», office 2A135, contact-card QR shown (525 px image loaded), footer note removed | Pass |
+| Language EN ↔ AR (`dir`, `lang`, `?lang=ar`), theme light ↔ dark | Pass |
+| Publication search "graphene" → 5; Computational → 3; timeline Education → 3 entries | Pass |
+| All five web fonts load under the Content Security Policy; 0 console errors from the site | Pass |
+| 375 px mobile: no horizontal scrolling; hero and business card render correctly in Arabic | Pass |
+| 0 duplicate IDs, 0 dead in-page links | Pass |
