@@ -54,7 +54,7 @@ Open `content/publications.js`, copy one block from `{` to `},` and paste it at 
   },
 ```
 
-`topics` can contain: `environment`, `analytical`, `biomedical`, `energy`, `computational`, `nanomaterials`. The counts, filters, chart and hero statistics update automatically.
+`topics` can contain: `environment`, `analytical`, `biomedical`, `energy`, `computational`, `nanomaterials`. The counts, filters and hero statistics update automatically.
 
 ### Add ResearchGate (or any profile)
 In `profiles`, add a line:
@@ -125,7 +125,7 @@ A tool can be hosted with the website itself: put it in its own folder (for exam
 ## دليل التحديث المختصر (بالعربية)
 
 - **كل النصوص** موجودة في الملف `content/site.js`، وكل نص له نسختان: `en` للإنجليزية و `ar` للعربية. عدّل الكلمات داخل علامات التنصيص فقط، واترك الفواصل والأقواس كما هي.
-- **المنشورات** في الملف `content/publications.js`: انسخ أي بحث من `{` إلى `},` والصقه في أعلى القائمة ثم عدّل بياناته. تتحدث الأعداد والتصفية والرسم البياني تلقائيًا.
+- **المنشورات** في الملف `content/publications.js`: انسخ أي بحث من `{` إلى `},` والصقه في أعلى القائمة ثم عدّل بياناته. تتحدث الأعداد والتصفية تلقائيًا.
 - **الصورة الشخصية**: استبدل الملف `assets/img/profile.jpg` بصورة مربعة بالاسم نفسه (يُفضّل 800 × 800 بكسل أو أكبر).
 - **فريق العمل**: ضع صورة كل عضو (مربعة، 400 × 400 بكسل أو أكبر) في المجلد `assets/img/team/`، ثم أضف بياناته في `team.members` داخل `content/site.js` (الاسم، الصفة، مجال العمل، مسار الصورة). يظهر القسم ورابطه في القائمة تلقائيًا عند إضافة أول عضو.
 - **الطلاب المُشرَف عليهم**: ضع الصور في `assets/img/students/` وأضف كل طالب في `students.list`: الاسم، والدرجة (`phd` أو `msc` أو `bsc`)، والحالة (`current` حالي أو `graduated` متخرج)، وسنة التخرج، وعنوان الرسالة، ووظيفته الحالية (اختياري). إذا تُركت الصورة فارغة `""` تظهر الأحرف الأولى من الاسم.
