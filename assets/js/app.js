@@ -26,7 +26,7 @@
         team: "Researchers and staff working with Dr. Hatshan.",
         students: "Students supervised by Dr. Hatshan, current and graduated.",
         about: "An academic profile in brief.",
-        education: "Academic qualifications and leadership roles. Select an entry for details.",
+        education: "Academic qualifications and leadership roles.",
         publications: "Peer-reviewed journal articles, searchable and filterable. Each entry links to its DOI.",
         teaching: "Teaching across all degree levels in chemistry, executive programmes and research supervision.",
         activities: "Committee work, administrative responsibilities and professional society service.",
@@ -35,7 +35,7 @@
       },
       downloadCv: "Download CV", getInTouch: "Get in touch", scrollDown: "Scroll to About",
       statPubs: "Peer-reviewed articles", statSince: "Publishing since", statLevels: "Teaching levels",
-      timelineFilter: "Filter timeline", all: "All", education: "Education", leadership: "Leadership & Service",      viewPubs: "View publications", papers: "articles", paper: "article",
+      degreesTitle: "Academic Qualifications", rolesTitle: "Leadership & Service", all: "All", education: "Education", leadership: "Leadership & Service",      viewPubs: "View publications", papers: "articles", paper: "article",
       searchLabel: "Search publications", searchPh: "Search by title, author, journal or DOI",
       yearLabel: "Filter by year", allYears: "All years", sortLabel: "Sort order",
       sortNew: "Newest first", sortOld: "Oldest first", sortJournal: "Journal A–Z",
@@ -76,7 +76,7 @@
         team: "الباحثون والفريق العامل مع د. محمد بن هتشان.",
         students: "الطلاب الذين أشرف عليهم د. محمد بن هتشان، الحاليون والمتخرجون.",
         about: "تعريف أكاديمي موجز.",
-        education: "المؤهلات العلمية والمناصب القيادية. اختر أي عنصر لعرض تفاصيله.",
+        education: "المؤهلات العلمية والمناصب القيادية.",
         publications: "أبحاث محكّمة في مجلات علمية، مع إمكانية البحث والتصفية، وكل بحث مرتبط بمعرّفه الرقمي DOI.",
         teaching: "التدريس في جميع المراحل الجامعية في الكيمياء، والبرامج التنفيذية، والإشراف البحثي.",
         activities: "العمل في اللجان، والمسؤوليات الإدارية، والخدمة في الجمعيات المهنية.",
@@ -85,7 +85,7 @@
       },
       downloadCv: "تحميل السيرة الذاتية", getInTouch: "تواصل معي", scrollDown: "الانتقال إلى النبذة",
       statPubs: "بحثًا محكّمًا", statSince: "النشر منذ", statLevels: "مراحل التدريس",
-      timelineFilter: "تصفية المسيرة", all: "الكل", education: "المؤهلات", leadership: "القيادة والخدمة",      viewPubs: "عرض الأبحاث", papers: "أبحاث", paper: "بحث",
+      degreesTitle: "المؤهلات العلمية", rolesTitle: "المناصب القيادية والخدمة", all: "الكل", education: "المؤهلات", leadership: "القيادة والخدمة",      viewPubs: "عرض الأبحاث", papers: "أبحاث", paper: "بحث",
       searchLabel: "البحث في المنشورات", searchPh: "ابحث بالعنوان أو المؤلف أو المجلة أو DOI",
       yearLabel: "التصفية حسب السنة", allYears: "كل السنوات", sortLabel: "الترتيب",
       sortNew: "الأحدث أولًا", sortOld: "الأقدم أولًا", sortJournal: "المجلة أبجديًا",
@@ -275,18 +275,13 @@
       SECTIONS.forEach(function (s) { var el = $(s); if (el) io.observe(el); });
     }
 
-    /* Header state + scroll progress + timeline progress */
-    var header = document.querySelector(".site-header"), bar = $("scrollProgress"), tl = $("timeline"), ticking = false;
+    /* Header state + scroll progress */
+    var header = document.querySelector(".site-header"), bar = $("scrollProgress"), ticking = false;
     function onScroll() {
       ticking = false;
       var y = window.scrollY, h = document.documentElement.scrollHeight - window.innerHeight;
       header.classList.toggle("is-scrolled", y > 8);
       bar.style.setProperty("--p", h > 0 ? (y / h).toFixed(4) : 0);
-      if (tl) {
-        var r = tl.getBoundingClientRect(), vh = window.innerHeight;
-        var p = Math.min(1, Math.max(0, (vh * 0.6 - r.top) / r.height));
-        tl.style.setProperty("--tl", p.toFixed(3));
-      }
     }
     window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
     onScroll();
@@ -330,43 +325,36 @@
   /* ------------------------------------------------------------------ */
   /* Timeline                                                            */
   /* ------------------------------------------------------------------ */
-  var tlFilter = "all";
+  /* Education & career: degrees as a row of cards, leadership roles as a compact timeline.
+     Data stays in SITE.timeline (kind "education" / "leadership"); "detail" is kept in the data but not shown. */
+  var CAP = '<svg class="degree__cap" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6.5 11.6v4.2c0 1.3 2.5 2.7 5.5 2.7s5.5-1.4 5.5-2.7v-4.2"/><path d="M21 10v5"/></svg>';
+  var HEX = '<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,3 90.7,26.5 90.7,73.5 50,97 9.3,73.5 9.3,26.5"/></svg>';
+  function splitPlace(s) {
+    var i = Math.max(s.lastIndexOf(","), s.lastIndexOf("،"));
+    return i > 0 ? [s.slice(0, i).trim(), s.slice(i + 1).trim()] : [s, ""];
+  }
   function renderTimeline() {
     var items = SITE.timeline || [];
-    var kinds = [["all", ui("all")], ["education", ui("education")], ["leadership", ui("leadership")]];
-    $("timelineFilter").innerHTML = kinds.map(function (k) {
-      return '<button type="button" data-kind="' + k[0] + '" aria-pressed="' + (tlFilter === k[0]) + '">' + esc(k[1]) + "</button>";
-    }).join("");
-    $("timeline").innerHTML = items.map(function (it, i) {
-      var detail = tr(it.detail), has = !!detail, id = "tl-d-" + i;
-      return '<li class="tl-item reveal" data-kind="' + esc(it.kind) + '"' + (tlFilter !== "all" && tlFilter !== it.kind ? " hidden" : "") + ">" +
-        '<svg class="tl-item__node" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1.5 21.1,6.75 21.1,17.25 12,22.5 2.9,17.25 2.9,6.75"/></svg>' +
-        '<button type="button" class="tl-item__btn"' + (has ? ' aria-expanded="false" aria-controls="' + id + '"' : ' aria-disabled="true"') + ">" +
-          '<span class="tl-item__kind">' + esc(ui(it.kind)) + "</span>" +
-          '<span class="tl-item__title">' + esc(tr(it.title)) + "</span>" +
-          (tr(it.period) ? '<span class="tl-item__period">' + esc(tr(it.period)) + "</span>" : "<span></span>") +
-          '<span class="tl-item__place">' + esc(tr(it.place)) + "</span>" +
-          (has ? icon("chev", "tl-item__chev") : "") +
-        "</button>" +
-        (has ? '<div class="tl-item__detail" id="' + id + '"><div><p>' + esc(detail) + "</p></div></div>" : "") +
+    var degrees = items.filter(function (it) { return it.kind === "education"; });
+    var roles = items.filter(function (it) { return it.kind !== "education"; });
+    $("degrees").innerHTML = degrees.map(function (it, i) {
+      var pl = splitPlace(tr(it.place)), period = tr(it.period);
+      return '<li class="degree reveal" data-d="' + (i * 0.08) + '">' +
+        '<span class="degree__badge">' + HEX + CAP + "</span>" +
+        '<h4 class="degree__title">' + esc(tr(it.title)) + "</h4>" +
+        '<p class="degree__uni">' + esc(pl[0]) + "</p>" +
+        (pl[1] ? '<p class="degree__country">' + esc(pl[1]) + "</p>" : "") +
+        (period ? '<p class="degree__period">' + esc(period) + "</p>" : "") +
       "</li>";
     }).join("");
-  }
-  function setupTimeline() {
-    $("timelineFilter").addEventListener("click", function (e) {
-      var b = e.target.closest("button"); if (!b) return;
-      tlFilter = b.getAttribute("data-kind");
-      this.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-      document.querySelectorAll(".tl-item").forEach(function (li) {
-        li.hidden = !(tlFilter === "all" || li.getAttribute("data-kind") === tlFilter);
-        li.classList.add("is-in");
-      });
-    });
-    $("timeline").addEventListener("click", function (e) {
-      var b = e.target.closest(".tl-item__btn"); if (!b || b.getAttribute("aria-disabled") === "true") return;
-      var li = b.parentElement, open = !li.classList.contains("is-open");
-      li.classList.toggle("is-open", open); b.setAttribute("aria-expanded", String(open));
-    });
+    $("roles").innerHTML = roles.map(function (it, i) {
+      var period = tr(it.period);
+      return '<li class="role reveal" data-d="' + ((i % 2) * 0.07) + '">' +
+        (period ? '<span class="role__period">' + esc(period) + "</span>" : "") +
+        '<h4 class="role__title">' + esc(tr(it.title)) + "</h4>" +
+        '<p class="role__place">' + esc(tr(it.place)) + "</p>" +
+      "</li>";
+    }).join("");
   }
 
   /* ------------------------------------------------------------------ */
@@ -779,7 +767,7 @@
     setupTheme();
     setLang(lang, false);
     booted = true;
-    setupNav(); setupSpotlight(); setupTimeline(); setupResearch(); setupPubs(); setupStudents(); setupContact(); setupLang();
+    setupNav(); setupSpotlight(); setupResearch(); setupPubs(); setupStudents(); setupContact(); setupLang();
     var loader = $("loader");
     function done() { loader.classList.add("is-done"); setTimeout(function () { loader.remove(); }, 700); }
     if (document.readyState === "complete") setTimeout(done, reduceMotion ? 0 : 450);
