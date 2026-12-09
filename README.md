@@ -8,7 +8,7 @@ Personal academic website of **Dr. Mohammad Rafe Hatshan**, Associate Professor 
 - **Light and dark** themes (follows the device, with a manual toggle)
 - Hero with portrait, academic title and affiliation; downloadable **CV (PDF)**
 - **Interactive timeline** of education and leadership roles (filter + expandable entries)
-- **Research themes** linked to the publication filter, plus a per-year output chart
+- **Research themes** linked to the publication filter
 - **Publication library**: 40 peer-reviewed articles from ORCID + Crossref, with search, theme and year filters, sorting, DOI links and one-click citation copy
 - Teaching, academic activities and **digital tools** sections
 - **Research team** and **supervised students** sections (photo cards, degree/status filters); each appears automatically once it has entries
