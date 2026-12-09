@@ -35,9 +35,7 @@
       },
       downloadCv: "Download CV", getInTouch: "Get in touch", scrollDown: "Scroll to About",
       statPubs: "Peer-reviewed articles", statSince: "Publishing since", statLevels: "Teaching levels",
-      timelineFilter: "Filter timeline", all: "All", education: "Education", leadership: "Leadership & Service",
-      outputTitle: "Research output", outputNote: "Peer-reviewed articles per year, from the ORCID record.",
-      viewPubs: "View publications", papers: "articles", paper: "article",
+      timelineFilter: "Filter timeline", all: "All", education: "Education", leadership: "Leadership & Service",      viewPubs: "View publications", papers: "articles", paper: "article",
       searchLabel: "Search publications", searchPh: "Search by title, author, journal or DOI",
       yearLabel: "Filter by year", allYears: "All years", sortLabel: "Sort order",
       sortNew: "Newest first", sortOld: "Oldest first", sortJournal: "Journal A–Z",
@@ -87,9 +85,7 @@
       },
       downloadCv: "تحميل السيرة الذاتية", getInTouch: "تواصل معي", scrollDown: "الانتقال إلى النبذة",
       statPubs: "بحثًا محكّمًا", statSince: "النشر منذ", statLevels: "مراحل التدريس",
-      timelineFilter: "تصفية المسيرة", all: "الكل", education: "المؤهلات", leadership: "القيادة والخدمة",
-      outputTitle: "الإنتاج البحثي", outputNote: "عدد الأبحاث المحكّمة في كل عام وفق سجل ORCID.",
-      viewPubs: "عرض الأبحاث", papers: "أبحاث", paper: "بحث",
+      timelineFilter: "تصفية المسيرة", all: "الكل", education: "المؤهلات", leadership: "القيادة والخدمة",      viewPubs: "عرض الأبحاث", papers: "أبحاث", paper: "بحث",
       searchLabel: "البحث في المنشورات", searchPh: "ابحث بالعنوان أو المؤلف أو المجلة أو DOI",
       yearLabel: "التصفية حسب السنة", allYears: "كل السنوات", sortLabel: "الترتيب",
       sortNew: "الأحدث أولًا", sortOld: "الأقدم أولًا", sortJournal: "المجلة أبجديًا",
@@ -392,24 +388,6 @@
     $("projects").innerHTML = proj.length ? "<h3>" + esc(ui("projectsTitle")) + "</h3>" + proj.map(function (p) {
       return '<div class="panel reveal"><h3>' + esc(tr(p.title)) + "</h3><p>" + esc(tr(p.text)) + "</p>" + (p.status ? '<span class="pub__tag">' + esc(tr(p.status)) + "</span>" : "") + "</div>";
     }).join("") : "";
-    renderYearChart();
-  }
-  function renderYearChart() {
-    var counts = {}; PUBS.forEach(function (p) { counts[p.year] = (counts[p.year] || 0) + 1; });
-    var ys = Object.keys(counts).map(Number); if (!ys.length) return;
-    var min = Math.min.apply(null, ys), max = Math.max.apply(null, ys), years = [];
-    for (var y = min; y <= max; y++) years.push(y);
-    var peak = Math.max.apply(null, years.map(function (y) { return counts[y] || 0; }));
-    var W = 640, H = 200, pad = 24, bw = (W - pad * 2) / years.length, rtl = lang === "ar";
-    var bars = years.map(function (y, i) {
-      var c = counts[y] || 0, h = c ? Math.max(4, (c / peak) * (H - 60)) : 0;
-      var idx = rtl ? years.length - 1 - i : i, x = pad + idx * bw + bw * 0.22, w = bw * 0.56;
-      return '<g><title>' + y + ": " + c + "</title>" +
-        (c ? '<rect class="bar" x="' + x.toFixed(1) + '" y="' + (H - 28 - h).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2"/>' +
-             '<text class="bar-value" x="' + (x + w / 2).toFixed(1) + '" y="' + (H - 34 - h).toFixed(1) + '" text-anchor="middle">' + c + "</text>" : "") +
-        '<text class="bar-label" x="' + (x + w / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + y + "</text></g>";
-    }).join("");
-    $("yearChart").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(ui("outputNote")) + '"><line class="axis" x1="' + pad + '" x2="' + (W - pad) + '" y1="' + (H - 28) + '" y2="' + (H - 28) + '"/>' + bars + "</svg>";
   }
   function setupResearch() {
     $("themes").addEventListener("click", function (e) {
