@@ -1,0 +1,83 @@
+/* Event contact card: one phone screen, dark KSU navy, the QR on a white tile so any camera reads it. */
+:root {
+  --navy-900: #061520;
+  --navy-800: #081A25;
+  --navy-700: #0B2231;
+  --ksu-blue: #0084BD;
+  --blue-300: #7CC6EA;
+  --cream: #EEEBE1;
+  --muted: rgba(238, 235, 225, .66);
+  --line: rgba(124, 198, 234, .28);
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--navy-800);
+  color: var(--cream);
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+.card {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(14px, 2.6vh, 26px);
+  padding: max(22px, env(safe-area-inset-top)) 22px max(18px, env(safe-area-inset-bottom));
+  text-align: center;
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(0, 132, 189, .30), transparent 60%),
+    radial-gradient(90% 50% at 50% 100%, rgba(0, 132, 189, .14), transparent 70%),
+    linear-gradient(180deg, var(--navy-700), var(--navy-900));
+}
+.card__pattern {
+  position: absolute;
+  width: min(150vw, 900px);
+  top: -28vh;
+  left: 50%;
+  transform: translateX(-50%);
+  fill: none;
+  stroke: var(--line);
+  stroke-width: .6;
+  opacity: .55;
+  pointer-events: none;
+}
+.card > :not(.card__pattern) { position: relative; }
+
+/* Identity */
+.card__head { display: grid; justify-items: center; gap: 2px; }
+.card__photo { position: relative; width: clamp(68px, 11vh, 96px); aspect-ratio: 1; margin-bottom: 10px; }
+.card__photo svg { position: absolute; inset: -9%; width: 118%; height: 118%; fill: none; stroke: var(--blue-300); stroke-width: 2; opacity: .8; }
+.card__photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 2px solid rgba(255, 255, 255, .9); }
+.card__name { font-family: "Amiri", serif; font-weight: 700; font-size: clamp(1.55rem, 3.6vh, 2rem); line-height: 1.25; }
+.card__name-en { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: clamp(1.05rem, 2.4vh, 1.3rem); color: var(--blue-300); letter-spacing: .01em; }
+.card__title { margin-top: 8px; font-size: clamp(.92rem, 2vh, 1.05rem); font-weight: 500; }
+.card__title-en { font-size: clamp(.74rem, 1.6vh, .85rem); color: var(--muted); }
+
+/* QR: white tile with a generous quiet zone */
+.card__qr { display: grid; justify-items: center; gap: 12px; }
+.card__qr img {
+  display: block;
+  width: min(80vw, 46vh, 400px);
+  height: auto;
+  padding: clamp(10px, 2.4vw, 16px);
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .2), 0 18px 50px -12px rgba(0, 0, 0, .55), 0 0 0 7px rgba(0, 132, 189, .22);
+}
+.card__qr figcaption { display: grid; gap: 1px; font-size: clamp(.86rem, 1.9vh, 1rem); font-weight: 500; }
+.card__qr figcaption [lang="en"] { font-size: .8em; font-weight: 400; color: var(--muted); }
+
+/* Footer */
+.card__foot { display: grid; gap: 4px; font-size: clamp(.74rem, 1.6vh, .84rem); color: var(--muted); }
+.card__foot p { padding-top: 12px; border-top: 1px solid var(--line); }
+.card__foot a { font-family: "IBM Plex Mono", monospace; color: var(--blue-300); text-decoration: none; letter-spacing: .02em; }
+.card__foot a:focus-visible { outline: 2px solid var(--blue-300); outline-offset: 3px; border-radius: 3px; }
+
+/* Wide screens (projector, laptop): keep the phone proportions */
+@media (min-width: 700px) { .card { max-width: 520px; margin-inline: auto; border-inline: 1px solid var(--line); } body { background: var(--navy-900); } }
