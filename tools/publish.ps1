@@ -62,9 +62,27 @@ $today = (Get-Date).ToString("yyyy-MM-dd")
 [IO.File]::WriteAllText((Join-Path $Root "sitemap.xml"), "<?xml version=`"1.0`" encoding=`"UTF-8`"?>`n<urlset xmlns=`"http://www.sitemaps.org/schemas/sitemap/0.9`">`n  <url><loc>$SiteUrl</loc><lastmod>$today</lastmod></url>`n  <url><loc>$($SiteUrl)?lang=ar</loc><lastmod>$today</lastmod></url>`n  <url><loc>$($SiteUrl)lab/</loc><lastmod>$today</lastmod></url>`n</urlset>`n", $utf8)
 [IO.File]::WriteAllText((Join-Path $Root "robots.txt"), "User-agent: *`nAllow: /`nSitemap: $($SiteUrl)sitemap.xml`n", $utf8)
 
-# --- Upload files (only those that changed) ---
+# --- Cache-busting: stamp each local .css/.js reference with a short hash of that file ---
+# Browsers keep GitHub Pages files for ~10 minutes; without this a returning visitor can get
+# the new HTML with an old cached script, which breaks the page.
+function Set-AssetStamps($htmlPath) {
+  if (-not (Test-Path $htmlPath)) { return }
+  $dir = Split-Path -Parent $htmlPath
+  $doc = [IO.File]::ReadAllText($htmlPath)
+  $doc = [regex]::Replace($doc, '(?<attr>(?:href|src)=")(?<path>(?!https?:|//)[^"?#]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"', {
+    param($m)
+    $file = Join-Path $dir ($m.Groups['path'].Value -replace '/', '\')
+    if (-not (Test-Path $file)) { return $m.Value }
+    $hash = -join ([Security.Cryptography.SHA1]::Create().ComputeHash([IO.File]::ReadAllBytes($file))[0..3] | ForEach-Object { $_.ToString("x2") })
+    $m.Groups['attr'].Value + $m.Groups['path'].Value + "?v=" + $hash + '"'
+  })
+  [IO.File]::WriteAllText($htmlPath, $doc, $utf8)
+}
+foreach ($page in @("index.html", "404.html", "card\index.html")) { Set-AssetStamps (Join-Path $Root $page) }
+
+# --- Upload files (only those that changed); HTML pages go last so they never point at files not yet uploaded ---
 $skip = '\\(\.git|node_modules)\\'
-$files = Get-ChildItem $Root -Recurse -File -Force | Where-Object { $_.FullName -notmatch $skip }
+$files = Get-ChildItem $Root -Recurse -File -Force | Where-Object { $_.FullName -notmatch $skip } | Sort-Object { $_.Extension -eq ".html" }, FullName
 $n = 0
 foreach ($f in $files) {
   $rel = $f.FullName.Substring($Root.Length + 1).Replace('\', '/')
