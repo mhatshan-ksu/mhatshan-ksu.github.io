@@ -159,8 +159,8 @@ button, input, select { font: inherit; color: inherit; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); flex-shrink: 0; }
 .brand:hover { color: var(--ink); }
 .brand__mark { width: 40px; height: 40px; }
-.brand__mark polygon, .vcard__mark polygon { fill: none; stroke: var(--accent); stroke-width: 1.6; }
-.brand__mark text, .vcard__mark text { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 15px; fill: var(--ink); letter-spacing: .5px; }
+.brand__mark polygon { fill: none; stroke: var(--accent); stroke-width: 1.6; }
+.brand__mark text { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 15px; fill: var(--ink); letter-spacing: .5px; }
 .brand__text { display: flex; flex-direction: column; line-height: 1.2; }
 .brand__name { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; }
 .brand__sub { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
@@ -656,26 +656,35 @@ button, input, select { font: inherit; color: inherit; }
 @media (max-width: 860px) { .contact { grid-template-columns: 1fr; } }
 @media (max-width: 460px) { .profiles { grid-template-columns: 1fr; } }
 
+/* Contact card: same look as the event card page (card/) */
 .vcard__card {
-  position: relative; padding: 28px; border-radius: 20px; color: var(--blue-950);
-  background: linear-gradient(150deg, #FBFAF5 0%, var(--ksu-cream) 100%);
-  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8), inset 0 0 0 1px rgba(255, 255, 255, .6);
-  overflow: hidden;
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 30px 26px 22px; border-radius: 24px; color: #EEEBE1;
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(0, 132, 189, .32), transparent 60%),
+    radial-gradient(90% 50% at 50% 100%, rgba(0, 132, 189, .14), transparent 70%),
+    linear-gradient(180deg, #0B2231, #061520);
+  border: 1px solid rgba(124, 198, 234, .26);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .85);
 }
-.vcard__card::after {
-  content: ""; position: absolute; inset-inline-end: -60px; top: -60px; width: 220px; height: 220px; opacity: .18;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%230084BD' stroke-width='1'%3E%3Cpolygon points='50,5 89,27.5 89,72.5 50,95 11,72.5 11,27.5'/%3E%3Ccircle cx='50' cy='50' r='26'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+.vcard__pattern {
+  position: absolute; z-index: -1; width: 160%; top: -42%; left: 50%; transform: translateX(-50%);
+  fill: none; stroke: rgba(124, 198, 234, .28); stroke-width: .6; opacity: .55; pointer-events: none;
 }
-.vcard__top { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px; align-items: start; margin-bottom: 22px; }
-.vcard__mark { width: 52px; height: 52px; }
-.vcard__mark polygon { stroke: #0084BD; }
-.vcard__mark text { fill: #071822; }
-.vcard__name { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; line-height: 1.2; margin: 0 0 4px; }
-.vcard__role { margin: 0; color: #006A98; font-size: .92rem; font-weight: 500; }
-.vcard__org { margin: 4px 0 0; color: #4E5F69; font-size: .82rem; }
-.vcard__qr { width: 212px; height: 212px; margin: 8px auto 10px; padding: 4px; background: #fff; border-radius: 12px; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 0 0 1px rgba(7, 24, 34, .08); }
-.vcard__qr svg, .vcard__qr img { width: 100%; height: 100%; }
-.vcard__hint { text-align: center; font-size: .78rem; color: #4E5F69; margin: 0; }
+.vcard__photo { position: relative; width: 78px; height: 78px; margin: 4px 0 16px; }
+.vcard__photo svg { position: absolute; inset: -9%; width: 118%; height: 118%; fill: none; stroke: #7CC6EA; stroke-width: 2; opacity: .8; }
+.vcard__photo img { width: 100%; height: 100%; display: block; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255, 255, 255, .9); }
+.vcard__name { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; line-height: 1.25; margin: 0; color: #EEEBE1; }
+.vcard__role { margin: 4px 0 0; color: #7CC6EA; font-size: .95rem; font-weight: 500; }
+.vcard__qr {
+  width: 236px; max-width: 100%; aspect-ratio: 1; height: auto; margin: 22px auto 12px; padding: 10px;
+  background: #fff; border-radius: 18px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .2), 0 18px 40px -14px rgba(0, 0, 0, .6), 0 0 0 6px rgba(0, 132, 189, .22);
+}
+.vcard__qr svg, .vcard__qr img { width: 100%; height: 100%; display: block; }
+.vcard__hint { font-size: .86rem; font-weight: 500; color: #EEEBE1; margin: 0; }
+.vcard__org { align-self: stretch; margin: 18px 0 0; padding-top: 12px; border-top: 1px solid rgba(124, 198, 234, .28); color: rgba(238, 235, 225, .66); font-size: .8rem; }
 .vcard__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .vcard__actions .btn { flex: 1 1 auto; min-height: 44px; font-size: .88rem; padding: 0 16px; }
 
