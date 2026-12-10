@@ -669,11 +669,11 @@ button, input, select { font: inherit; color: inherit; }
   box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .85);
 }
 .vcard__pattern {
-  position: absolute; z-index: -1; width: 160%; top: -42%; left: 50%; transform: translateX(-50%);
+  position: absolute; z-index: -1; width: 160%; max-width: none; top: -42%; left: 50%; transform: translateX(-50%);
   fill: none; stroke: rgba(124, 198, 234, .28); stroke-width: .6; opacity: .55; pointer-events: none;
 }
 .vcard__photo { position: relative; width: 78px; height: 78px; margin: 4px 0 16px; }
-.vcard__photo svg { position: absolute; inset: -9%; width: 118%; height: 118%; fill: none; stroke: #7CC6EA; stroke-width: 2; opacity: .8; }
+.vcard__photo svg { position: absolute; inset: -9%; width: 118%; height: 118%; max-width: none; fill: none; stroke: #7CC6EA; stroke-width: 2; opacity: .8; }
 .vcard__photo img { width: 100%; height: 100%; display: block; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255, 255, 255, .9); }
 .vcard__name { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; line-height: 1.25; margin: 0; color: #EEEBE1; }
 .vcard__role { margin: 4px 0 0; color: #7CC6EA; font-size: .95rem; font-weight: 500; }
