@@ -12,7 +12,7 @@ window.SITE = {
     name:      { en: "Dr. Mohammad Rafe Hatshan", ar: "د. محمد رافع بن هتشان" },
     shortName: { en: "Mohammad Hatshan",           ar: "محمد بن هتشان" },
     initials:  "MH",
-    title:     { en: "Associate Professor of Analytical Chemistry", ar: "أستاذ الكيمياء التحليلية المشارك" },
+    title:     { en: "Associate Professor, Analytical Chemistry", ar: "أستاذ الكيمياء التحليلية المشارك" },
     department:{ en: "Department of Chemistry", ar: "قسم الكيمياء" },
     college:   { en: "College of Science", ar: "كلية العلوم" },
     university:{ en: "King Saud University", ar: "جامعة الملك سعود" },
