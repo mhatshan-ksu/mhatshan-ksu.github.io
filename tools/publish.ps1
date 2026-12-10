@@ -55,7 +55,8 @@ $html = [regex]::Replace($html, '\s*<link rel="canonical"[^>]*>', '')
 $html = [regex]::Replace($html, '\s*<meta property="og:url"[^>]*>', '')
 $html = $html.Replace('<meta property="og:type" content="profile">', "<meta property=`"og:type`" content=`"profile`">`n  <meta property=`"og:url`" content=`"$SiteUrl`">")
 $html = $html.Replace('<link rel="manifest" href="site.webmanifest">', "<link rel=`"manifest`" href=`"site.webmanifest`">`n  <link rel=`"canonical`" href=`"$SiteUrl`">")
-$html = [regex]::Replace($html, '<meta property="og:image" content="[^"]*">', "<meta property=`"og:image`" content=`"$($SiteUrl)assets/img/og-card.jpg`">")
+$ogHash = -join ([Security.Cryptography.SHA1]::Create().ComputeHash([IO.File]::ReadAllBytes((Join-Path $Root "assets\img\og-card.jpg")))[0..3] | ForEach-Object { $_.ToString("x2") })
+$html = [regex]::Replace($html, '<meta property="og:image" content="[^"]*">', "<meta property=`"og:image`" content=`"$($SiteUrl)assets/img/og-card.jpg?v=$ogHash`">")   # ?v= makes social apps fetch a changed preview image
 [IO.File]::WriteAllText($idx, $html, $utf8)
 
 $today = (Get-Date).ToString("yyyy-MM-dd")
