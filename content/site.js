@@ -79,7 +79,7 @@ window.SITE = {
      kind: "education" or "leadership". Leave "period" empty ("") if unknown. */
   timeline: [
     { kind: "leadership", period: { en: "2024 – 2026", ar: "2024 – 2026" },
-      title: { en: "Head of the Department of Chemistry", ar: "رئيس قسم الكيمياء" },
+      title: { en: "Head, Department of Chemistry", ar: "رئيس قسم الكيمياء" },
       place: { en: "College of Science, King Saud University", ar: "كلية العلوم، جامعة الملك سعود" },
       detail:{ en: "Academic and administrative leadership of the Department of Chemistry.", ar: "القيادة الأكاديمية والإدارية لقسم الكيمياء." } },
     { kind: "leadership", period: { en: "2023", ar: "2023" },
@@ -91,7 +91,7 @@ window.SITE = {
       place: { en: "Saudi Chemical Society", ar: "الجمعية الكيميائية السعودية" },
       detail:{ en: "Serving on the board of the national professional society for chemistry.", ar: "عضوية مجلس إدارة الجمعية الكيميائية السعودية." } },
     { kind: "leadership", period: { en: "2021 – 2024", ar: "2021 – 2024" },
-      title: { en: "Director of the Central Laboratory", ar: "مدير المختبر المركزي" },
+      title: { en: "Director, Central Laboratory", ar: "مدير المختبر المركزي" },
       place: { en: "College of Science, King Saud University", ar: "كلية العلوم، جامعة الملك سعود" },
       detail:{ en: "Managing the Central Laboratory of the College of Science and overseeing its work.", ar: "إدارة المختبر المركزي بكلية العلوم والإشراف على أعماله." } },
     { kind: "leadership", period: { en: "2018 – 2024", ar: "2018 – 2024" },
