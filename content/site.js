@@ -190,7 +190,7 @@ window.SITE = {
           en: "Synthesis of nanomaterials (graphene-based composites and metal or metal-oxide nanoparticles) for energy storage and catalysis",
           ar: "تخليق المواد النانوية (مركبات قائمة على الجرافين وجسيمات نانوية من الفلزات وأكاسيدها) لتخزين الطاقة والحفز"
         },
-        photo: "assets/img/team/farooq-adil-syed.jpg",   /* from his KSU faculty page */
+        photo: "assets/img/team/farooq-adil-syed.jpg?v=2",   /* provided by Dr. Hatshan; ?v= forces browsers to drop the old cached photo */
         url:   "https://orcid.org/0000-0002-2768-1235"
       },
       {
