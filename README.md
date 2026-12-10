@@ -1,6 +1,6 @@
 # Dr. Mohammad Rafe Hatshan · Academic Website
 
-Personal academic website of **Dr. Mohammad Rafe Hatshan**, Associate Professor of Analytical Chemistry, Department of Chemistry, College of Science, King Saud University.
+Personal academic website of **Dr. Mohammad Rafe Hatshan**, Associate Professor, Analytical Chemistry, Department of Chemistry, College of Science, King Saud University.
 
 ## Features
 
