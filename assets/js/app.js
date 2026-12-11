@@ -17,7 +17,7 @@
     en: {
       skip: "Skip to main content",
       news: { more: "Read more", showAll: function (n) { return "Show all " + n + " updates"; }, showLess: "Show fewer" },
-      media: { play: function (t) { return "Play video: " + t; }, watchOn: function (h) { return "Watch on " + h; }, showAll: function (n) { return "Show all " + n + " items"; } },
+      media: { play: function (t) { return "Play video: " + t; }, watchOn: function (h) { return "Watch on " + h; }, showAll: function (n) { return "Show all " + n + " items"; }, clip: function (k) { return "Clip " + k; }, clips: "Clips" },
       nav: { home: "Home", about: "About", news: "News", media: "Events & Media", education: "Education & Career", research: "Research", publications: "Publications", team: "Team", teaching: "Teaching", students: "Students", activities: "Activities", tools: "Digital Tools", contact: "Contact" },
       title: { team: "Research Team", students: "Supervised Students" },
       degreeFilter: "Filter by degree", statusFilter: "Filter by status", allDegrees: "All degrees", allStatus: "All",
@@ -90,7 +90,7 @@
     ar: {
       skip: "انتقل إلى المحتوى الرئيسي",
       news: { more: "التفاصيل", showAll: function (n) { return "عرض كل المستجدات (" + n + ")"; }, showLess: "عرض أقل" },
-      media: { play: function (t) { return "تشغيل الفيديو: " + t; }, watchOn: function (h) { return "شاهد على " + h; }, showAll: function (n) { return "عرض الكل (" + n + ")"; } },
+      media: { play: function (t) { return "تشغيل الفيديو: " + t; }, watchOn: function (h) { return "شاهد على " + h; }, showAll: function (n) { return "عرض الكل (" + n + ")"; }, clip: function (k) { return "مقطع " + k; }, clips: "المقاطع" },
       nav: { home: "الرئيسية", about: "نبذة", news: "المستجدات", media: "فعاليات ولقاءات إعلامية", education: "المؤهلات والمسيرة", research: "البحث العلمي", publications: "المنشورات", team: "فريق العمل", teaching: "التدريس", students: "الطلاب", activities: "الأنشطة الأكاديمية", tools: "الأدوات الرقمية", contact: "التواصل" },
       title: { team: "فريق العمل", students: "الطلاب المُشرَف عليهم" },
       degreeFilter: "التصفية حسب الدرجة", statusFilter: "التصفية حسب الحالة", allDegrees: "كل الدرجات", allStatus: "الكل",
@@ -726,38 +726,54 @@
     return m ? m[1] : "";
   }
   function hostOf(u) { try { return new URL(u).hostname.replace(/^(www|m|mobile)\./, ""); } catch (e) { return ""; } }
+  /* The video cell may hold several links (one per clip), separated by spaces or new lines.
+     Each is a YouTube link, a clip stored on this site (assets/video/…mp4), or any other web link. */
+  function parseClip(s) {
+    if (ytId(s)) return { kind: "yt", id: ytId(s), url: s };
+    if (/^assets\/video\/[\w.-]+\.(?:mp4|webm)$/i.test(s)) return { kind: "file", url: s };
+    if (/^https?:\/\/\S+$/i.test(s)) return { kind: "ext", url: s };
+    return null;
+  }
   function mediaFromCSV(text) {
     var rows = parseCSV(text); if (!rows.length) return [];
     var head = rows[0].map(function (h) { return h.trim().toLowerCase(); });
     function col(r, name) { var i = head.indexOf(name); return i < 0 ? "" : String(r[i] || "").trim(); }
     return rows.slice(1).map(function (r) {
       var d = col(r, "date").replace(/[\/.]/g, "-"), m = d.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
-      var v = col(r, "video"); if (!/^https?:\/\/\S+$/i.test(v)) v = "";
       return {
         date: m ? m[1] + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[3]).slice(-2) : d,
         title: { ar: col(r, "title_ar"), en: col(r, "title_en") },
         text: { ar: col(r, "text_ar"), en: col(r, "text_en") },
-        video: v, yt: ytId(v)
+        clips: col(r, "video").split(/[\s,،]+/).map(parseClip).filter(Boolean)
       };
     }).filter(function (n) { return n.title.ar || n.title.en; })
       .sort(function (a, b) { return (/^\d{4}-/.test(b.date) ? b.date : "") > (/^\d{4}-/.test(a.date) ? a.date : "") ? 1 : -1; });
   }
   var PLAY = '<span class="media__btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>';
+  function clipFrame(c, title) {
+    if (c.kind === "yt") return '<div class="media__frame"><button type="button" class="media__play" data-yt="' + esc(c.id) + '" data-title="' + esc(title) + '" aria-label="' + esc(ui("media.play")(title)) + '">' +
+      '<img src="https://i.ytimg.com/vi/' + esc(c.id) + '/hqdefault.jpg" alt="" loading="lazy" decoding="async">' + PLAY + "</button></div>";
+    if (c.kind === "file") return '<div class="media__frame"><video controls playsinline preload="metadata" src="' + esc(c.url) + '#t=0.5" title="' + esc(title) + '"></video></div>';
+    var host = hostOf(c.url);
+    return '<a class="media__frame media__frame--ext" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(ui("media.watchOn")(host)) + ": " + esc(title) + '">' + PLAY +
+      '<span class="media__host">' + esc(host) + "</span></a>";
+  }
+  function clipTitle(t, n, k) { return n.clips.length > 1 ? t + " · " + ui("media.clip")(k + 1) : t; }
   function renderMedia() {
     var list = $("mediaList"); if (!list) return;
     var max = (SITE.media && SITE.media.show) || 3, shown = mediaAll ? MEDIA : MEDIA.slice(0, max);
     list.innerHTML = shown.map(function (n, i) {
-      var t = pick(n.title), x = pick(n.text), dateOK = /^\d{4}-\d{2}-\d{2}$/.test(n.date), host = hostOf(n.video), frame = "";
-      if (n.yt) frame = '<div class="media__frame"><button type="button" class="media__play" data-yt="' + esc(n.yt) + '" data-title="' + esc(t.t) + '" aria-label="' + esc(ui("media.play")(t.t)) + '">' +
-        '<img src="https://i.ytimg.com/vi/' + esc(n.yt) + '/hqdefault.jpg" alt="" loading="lazy" decoding="async">' + PLAY + "</button></div>";
-      else if (n.video) frame = '<a class="media__frame media__frame--ext" href="' + esc(n.video) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(ui("media.watchOn")(host)) + ": " + esc(t.t) + '">' + PLAY +
-        '<span class="media__host">' + esc(host) + "</span></a>";
-      return '<li class="media__item reveal" data-d="' + (Math.min(i, 5) * 0.06) + '">' + frame +
+      var t = pick(n.title), x = pick(n.text), dateOK = /^\d{4}-\d{2}-\d{2}$/.test(n.date), one = n.clips.length === 1 ? n.clips[0] : null;
+      var tabs = n.clips.length > 1 ? '<div class="media__clips" role="group" aria-label="' + esc(ui("media.clips")) + '">' + n.clips.map(function (c, k) {
+        return '<button type="button" class="media__clip" data-k="' + k + '" aria-pressed="' + (k === 0) + '">' + esc(ui("media.clip")(k + 1)) + "</button>";
+      }).join("") + "</div>" : "";
+      return '<li class="media__item' + (n.clips.length > 1 ? " media__item--multi" : "") + ' reveal" data-n="' + i + '" data-d="' + (Math.min(i, 5) * 0.06) + '">' +
+        (n.clips.length ? '<div class="media__stage">' + clipFrame(n.clips[0], clipTitle(t.t, n, 0)) + "</div>" : "") + tabs +
         '<div class="media__body">' +
           (n.date ? '<time class="media__date"' + (dateOK ? ' datetime="' + esc(n.date) + '"' : "") + ">" + esc(dateOK ? formatDate(n.date) : n.date) + "</time>" : "") +
           '<h3 class="media__title" lang="' + t.l + '" dir="auto">' + esc(t.t) + "</h3>" +
           (x.t ? '<p class="media__text" lang="' + x.l + '" dir="auto">' + esc(x.t) + "</p>" : "") +
-          (n.video && !n.yt ? '<a class="news__link" href="' + esc(n.video) + '" target="_blank" rel="noopener noreferrer">' + esc(ui("media.watchOn")(host)) + icon("arrow") + "</a>" : "") +
+          (one && one.kind === "ext" ? '<a class="news__link" href="' + esc(one.url) + '" target="_blank" rel="noopener noreferrer">' + esc(ui("media.watchOn")(hostOf(one.url))) + icon("arrow") + "</a>" : "") +
         "</div></li>";
     }).join("");
     $("mediaFoot").innerHTML = MEDIA.length > max
@@ -781,6 +797,15 @@
   function setupMedia() {
     var list = $("mediaList"), foot = $("mediaFoot"); if (!list) return;
     list.addEventListener("click", function (e) {
+      var tab = e.target.closest(".media__clip");
+      if (tab) {   /* switch clip: the old player is removed, which also stops it */
+        var li = tab.closest(".media__item"), n = MEDIA[+li.getAttribute("data-n")], k = +tab.getAttribute("data-k");
+        if (!n || !n.clips[k] || tab.getAttribute("aria-pressed") === "true") return;
+        li.querySelector(".media__stage").innerHTML = clipFrame(n.clips[k], clipTitle(pick(n.title).t, n, k));
+        li.querySelectorAll(".media__clip").forEach(function (b) { b.setAttribute("aria-pressed", String(b === tab)); });
+        var v = li.querySelector(".media__stage video"); if (v) v.play().catch(function () {});
+        return;
+      }
       var b = e.target.closest(".media__play"); if (!b) return;
       var f = document.createElement("iframe");
       f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(b.getAttribute("data-yt")) + "?autoplay=1&rel=0";
@@ -789,6 +814,10 @@
       f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
       b.replaceWith(f); f.focus();
     });
+    /* only one clip plays at a time across the section */
+    list.addEventListener("play", function (e) {
+      list.querySelectorAll("video").forEach(function (v) { if (v !== e.target) v.pause(); });
+    }, true);
     foot.addEventListener("click", function (e) {
       if (!e.target.closest("#mediaMore")) return;
       var max = (SITE.media && SITE.media.show) || 3, opening = !mediaAll; mediaAll = opening; renderMedia();
