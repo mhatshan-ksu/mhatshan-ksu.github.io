@@ -211,7 +211,10 @@ window.SITE = {
       {
         name:  { en: "Prof. Mohammed Rafi Shaik", ar: "أ.د. محمد رافي شيخ" },
         role:  { en: "Professor", ar: "أستاذ" },
-        focus: { en: "Green chemistry", ar: "الكيمياء الخضراء" },   /* from his KSU page intro */
+        focus: {   /* provided by Dr. Hatshan (2026-12-11) */
+          en: "Catalysis, materials science, nanotechnology, polymers and green chemistry",
+          ar: "الحفز الكيميائي، وعلوم المواد، وتقنية النانو، والبوليمرات، والكيمياء الخضراء"
+        },
         photo: "assets/img/team/mohammed-rafi-shaik.jpg",   /* provided by Dr. Hatshan */
         url:   "https://orcid.org/0000-0003-2937-317X"   /* provided by Dr. Hatshan; ORCID record checked: Prof. Mohammed Rafi Shaik, King Saud University */
       },
