@@ -956,7 +956,7 @@
         '<div><dd dir="ltr">' + first + "–" + last + "</dd><dt>" + esc(T.span) + "</dt></div>" +
       "</dl>" +
       '<div class="tp-grid2"><figure class="tp-chart">' +
-        '<figcaption class="tp-cap">' + esc(T.chart) + "</figcaption>" +
+        /* no visible caption (removed at Dr. Hatshan's request); the chart keeps it as its screen-reader label */
         '<ul class="tp-legend"><li><span class="tp-key tp-key--shared"></span>' + esc(T.legShared) + '</li><li><span class="tp-key tp-key--solo"></span>' + esc(T.legSolo) + "</li></ul>" +
         '<div class="tp-plot"><div class="tp-svg"></div><div class="tp-tip" role="status" hidden></div></div>' +
         '<details class="tp-details"><summary>' + esc(T.table) + "</summary>" + table + "</details>" +
