@@ -830,11 +830,12 @@
 
   /* Autoplay: a site clip starts by itself when most of it is on screen and pauses when it
      leaves. Browsers only allow this muted, so a "sound on" button sits over the player.
-     Skipped for visitors who ask for reduced motion or for data saving, and on slow (2G/3G)
-     connections; they still get the player and start it with a tap. */
+     Skipped for visitors who ask for reduced motion or for data saving, and on 2G connections;
+     they still get the player and start it with a tap. (3G is not excluded: Chrome's estimate
+     reports "3g" for many ordinary home and office connections.) */
   var soundOn = false, mediaIO = null, conn = navigator.connection;
   var autoplayOK = !reduceMotion && "IntersectionObserver" in window &&
-    !(conn && (conn.saveData || /2g|3g/.test(conn.effectiveType || "")));
+    !(conn && (conn.saveData || /2g/.test(conn.effectiveType || "")));
   function armVideo(v, userStarted) {
     if (v.getAttribute("data-armed")) return;
     v.setAttribute("data-armed", "1");
