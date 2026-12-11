@@ -249,6 +249,7 @@ window.SITE = {
      Photos go in assets/img/students/ (square, 400 × 400 px or larger); "" shows initials.
      "thesis" may be English only: thesis: "Title of the thesis"
      "now" (optional): the graduate's current position.
+     gender: "f" (optional) uses the feminine Arabic wording (طالبة حالية / تخرّجت).
      Example:
        {
          name:   { en: "Full Name", ar: "الاسم الكامل" },
@@ -291,6 +292,18 @@ window.SITE = {
         thesis: "Fabrication and Characterization of Chitosan/PVP Composite Films for Enhanced Lead Ion Removal from Wastewater",
         photo:  "assets/img/students/rakan-khayat.jpg",   /* provided by Dr. Hatshan */
         url:    "https://www.linkedin.com/in/rakan-khayat-080423248"
+      },
+      {
+        /* provided by Dr. Hatshan (2026-12-11); graduated 2023 (1445 AH) */
+        name:   { en: "Fatimah Nasser Abdulaziz Aldhuwayhi", ar: "فاطمه ناصر عبدالعزيز الضويحي" },
+        gender: "f",
+        degree: "msc",
+        status: "graduated",
+        year:   "2023",
+        thesis: "Spectroscopic Studies of Highly Reduced Graphene Oxide-Vanadium Oxide Nanocatalysts for Environmental Remediation",
+        now:    { en: "Secondary-school chemistry teacher, public education", ar: "معلمة كيمياء للمرحلة الثانوية في التعليم العام" },
+        photo:  "",
+        url:    "https://www.linkedin.com/in/fatimah-aldhuwayhi-msc-987986172"
       }
     ]
   },
