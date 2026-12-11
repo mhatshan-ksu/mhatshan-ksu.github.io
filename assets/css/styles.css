@@ -713,6 +713,13 @@ button, input, select { font: inherit; color: inherit; }
 .media__frame { position: relative; display: block; aspect-ratio: 16 / 9; background: #0B2231; overflow: hidden; }
 .media__frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .media__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.media__frame video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; object-fit: contain; }
+@media (min-width: 900px) { .media__item--multi { grid-column: span 2; } }
+.media__clips { display: flex; flex-wrap: wrap; gap: 6px; padding: 14px 20px 0; }
+.media__clip { font: inherit; font-size: .82rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink-soft); cursor: pointer; }
+.media__clip:hover { border-color: var(--accent); color: var(--accent); }
+.media__clip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.media__clip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .media__play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
 .media__play:focus-visible, .media__frame--ext:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 .media__btn { position: absolute; top: 50%; left: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; background: rgba(11, 34, 49, .78); display: grid; place-items: center; transition: transform .2s ease, background-color .2s ease; }
