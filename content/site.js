@@ -244,6 +244,8 @@ window.SITE = {
   /* ---------- Supervised students ----------
      The section and its menu link appear automatically once the list has at least one student.
      degree: "phd", "msc" or "bsc"     status: "current" or "graduated"     year: graduation year (for current students: expected year, or "")
+     A current student with an expected year moves to "graduated" automatically once that year has ended
+     (e.g. year "2027" → shown as graduated 2027 from 1 January 2028). If graduation is delayed, change the year.
      Photos go in assets/img/students/ (square, 400 × 400 px or larger); "" shows initials.
      "thesis" may be English only: thesis: "Title of the thesis"
      "now" (optional): the graduate's current position.
