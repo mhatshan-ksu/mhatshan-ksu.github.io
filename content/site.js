@@ -213,7 +213,7 @@ window.SITE = {
         role:  { en: "Professor", ar: "أستاذ" },
         focus: { en: "Green chemistry", ar: "الكيمياء الخضراء" },   /* from his KSU page intro */
         photo: "assets/img/team/mohammed-rafi-shaik.jpg",   /* provided by Dr. Hatshan */
-        url:   { en: "https://faculty.ksu.edu.sa/en/mrshaik", ar: "https://faculty.ksu.edu.sa/ar/mrshaik" }
+        url:   "https://orcid.org/0000-0003-2937-317X"   /* provided by Dr. Hatshan; ORCID record checked: Prof. Mohammed Rafi Shaik, King Saud University */
       },
       {
         name:  { en: "Dr. Mufsir Kuniyil", ar: "د. مفسر كونييل" },
