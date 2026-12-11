@@ -705,6 +705,28 @@ button, input, select { font: inherit; color: inherit; }
   .news__date { padding-top: 0; }
 }
 
+/* Events & media: cards with an optional video on top */
+.media { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: clamp(18px, 2.5vw, 28px); align-items: start; }
+.media__item { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
+.media__item:focus { outline: none; }
+.media__item:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.media__frame { position: relative; display: block; aspect-ratio: 16 / 9; background: #0B2231; overflow: hidden; }
+.media__frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.media__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.media__play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.media__play:focus-visible, .media__frame--ext:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.media__btn { position: absolute; top: 50%; left: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; background: rgba(11, 34, 49, .78); display: grid; place-items: center; transition: transform .2s ease, background-color .2s ease; }
+.media__btn svg { width: 26px; height: 26px; fill: #fff; margin-left: 4px; }
+.media__play:hover .media__btn, .media__frame--ext:hover .media__btn { transform: scale(1.08); background: var(--accent); }
+.media__frame--ext { background: radial-gradient(circle at 30% 20%, #1f5677, #0B2231 70%); text-decoration: none; }
+.media__host { position: absolute; bottom: 10px; inset-inline-start: 14px; color: #fff; opacity: .85; font-family: var(--font-mono); font-size: .78rem; letter-spacing: .03em; }
+.media__body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px; }
+.media__date { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .04em; color: var(--muted); }
+.media__title { font-size: 1.12rem; line-height: 1.4; margin: 0; text-align: start; }
+.media__text { margin: 0; color: var(--ink-soft); font-size: .95rem; white-space: pre-line; text-align: start; }
+.media__body .news__link { margin-top: 4px; }
+@media (prefers-reduced-motion: reduce) { .media__btn { transition: none; } }
+
 /* ---------- Citation impact (publications) ---------- */
 .cites {
   margin-bottom: 36px; padding: clamp(22px, 3.5vw, 34px);
