@@ -285,6 +285,53 @@
     catch (e) { return iso; }
   }
 
+  /* Dates typed in the Google Sheet. Accepted forms, single days or ranges:
+     2026-11-21 · 2026/11/21 · 21/11/2026 · 21 Nov 2026 · 21 نوفمبر 2026 · Nov 21, 2026
+     21-27 Nov 2026 · 28 Nov - 2 Dec 2026 · 2026-11-21 - 2026-11-27
+     Anything else is shown as typed and listed after the dated items. */
+  var MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12,
+    "يناير": 1, "فبراير": 2, "مارس": 3, "أبريل": 4, "ابريل": 4, "إبريل": 4, "مايو": 5, "يونيو": 6, "يوليو": 7,
+    "أغسطس": 8, "اغسطس": 8, "سبتمبر": 9, "أكتوبر": 10, "اكتوبر": 10, "نوفمبر": 11, "ديسمبر": 12 };
+  function monthNum(w) { w = String(w).toLowerCase(); return MONTHS[w] || (/^[a-z]{3}/.test(w) && MONTHS[w.slice(0, 3)]) || 0; }
+  function isoOf(y, m, d) {
+    y = +y; m = +m; d = +d; if (!m || !d || y < 1900) return "";
+    var t = new Date(y, m - 1, d); if (t.getMonth() !== m - 1 || t.getDate() !== d) return "";
+    return y + "-" + ("0" + m).slice(-2) + "-" + ("0" + d).slice(-2);
+  }
+  function parseSheetDate(raw) {
+    var out = { raw: String(raw || "").trim(), from: "", to: "" }, m;
+    var s = out.raw.replace(/[٠-٩]/g, function (c) { return String(c.charCodeAt(0) - 1632); })
+      .replace(/[–—]/g, "-").replace(/\s*-\s*/g, "-").replace(/[,،]/g, " ").replace(/\s+/g, " ").trim();
+    if ((m = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})(?:-(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2}))?$/))) {
+      out.from = isoOf(m[1], m[2], m[3]); if (m[4]) out.to = isoOf(m[4], m[5], m[6]);
+    } else if ((m = s.match(/^(\d{1,2})(?:-(\d{1,2}))? ([^\d\s-]+)(?:-(\d{1,2}) ([^\d\s-]+))? (\d{4})$/))) {
+      var m1 = monthNum(m[3]);
+      out.from = isoOf(m[6], m1, m[1]);
+      if (m[2]) out.to = isoOf(m[6], m1, m[2]);
+      else if (m[4]) out.to = isoOf(m[6], monthNum(m[5]), m[4]);
+    } else if ((m = s.match(/^([^\d\s-]+) (\d{1,2})(?:-(\d{1,2}))? (\d{4})$/))) {
+      out.from = isoOf(m[4], monthNum(m[1]), m[2]); if (m[3]) out.to = isoOf(m[4], monthNum(m[1]), m[3]);
+    } else if ((m = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/))) {
+      out.from = isoOf(m[3], m[2], m[1]);   /* day first, as written in Saudi Arabia */
+    }
+    if (!out.from || out.to <= out.from) out.to = "";
+    return out;
+  }
+  function formatDateRange(d) {
+    if (!d.from) return d.raw;
+    if (!d.to) return formatDate(d.from);
+    try {
+      var f = new Intl.DateTimeFormat(lang === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", { year: "numeric", month: "long", day: "numeric" });
+      if (f.formatRange) return f.formatRange(new Date(d.from + "T00:00:00"), new Date(d.to + "T00:00:00"));
+    } catch (e) { /* fall through */ }
+    return formatDate(d.from) + " – " + formatDate(d.to);
+  }
+  function dateTag(cls, d) {
+    if (!d.raw) return "";
+    return '<time class="' + cls + '"' + (d.from ? ' datetime="' + esc(d.from) + '"' : "") + ">" + esc(formatDateRange(d)) + "</time>";
+  }
+  function newestFirst(a, b) { return (b.date.from || "").localeCompare(a.date.from || ""); }
+
   /* ------------------------------------------------------------------ */
   /* Navigation                                                          */
   /* ------------------------------------------------------------------ */
@@ -662,16 +709,15 @@
     var head = rows[0].map(function (h) { return h.trim().toLowerCase(); });
     function col(r, name) { var i = head.indexOf(name); return i < 0 ? "" : String(r[i] || "").trim(); }
     return rows.slice(1).map(function (r) {
-      var d = col(r, "date").replace(/[\/.]/g, "-"), m = d.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
       var link = col(r, "link");
       return {
-        date: m ? m[1] + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[3]).slice(-2) : d,
+        date: parseSheetDate(col(r, "date")),
         title: { ar: col(r, "title_ar"), en: col(r, "title_en") },
         text: { ar: col(r, "text_ar"), en: col(r, "text_en") },
         link: /^https?:\/\/\S+$/i.test(link) ? link : ""
       };
     }).filter(function (n) { return n.title.ar || n.title.en; })
-      .sort(function (a, b) { return (/^\d{4}-/.test(b.date) ? b.date : "") > (/^\d{4}-/.test(a.date) ? a.date : "") ? 1 : -1; });
+      .sort(newestFirst);
   }
   function pick(v) {   /* the page language, else the other one */
     var other = lang === "ar" ? "en" : "ar";
@@ -681,9 +727,9 @@
     var list = $("newsList"); if (!list) return;
     var max = (SITE.news && SITE.news.show) || 3, shown = newsAll ? NEWS : NEWS.slice(0, max);
     list.innerHTML = shown.map(function (n, i) {
-      var t = pick(n.title), x = pick(n.text), dateOK = /^\d{4}-\d{2}-\d{2}$/.test(n.date);
+      var t = pick(n.title), x = pick(n.text);
       return '<li class="news__item reveal" data-d="' + (Math.min(i, 5) * 0.06) + '">' +
-        (n.date ? '<time class="news__date"' + (dateOK ? ' datetime="' + esc(n.date) + '"' : "") + ">" + esc(dateOK ? formatDate(n.date) : n.date) + "</time>" : "") +
+        dateTag("news__date", n.date) +
         '<div class="news__body">' +
           '<h3 class="news__title" lang="' + t.l + '" dir="auto">' + esc(t.t) + "</h3>" +
           (x.t ? '<p class="news__text" lang="' + x.l + '" dir="auto">' + esc(x.t) + "</p>" : "") +
@@ -739,15 +785,14 @@
     var head = rows[0].map(function (h) { return h.trim().toLowerCase(); });
     function col(r, name) { var i = head.indexOf(name); return i < 0 ? "" : String(r[i] || "").trim(); }
     return rows.slice(1).map(function (r) {
-      var d = col(r, "date").replace(/[\/.]/g, "-"), m = d.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
       return {
-        date: m ? m[1] + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[3]).slice(-2) : d,
+        date: parseSheetDate(col(r, "date")),
         title: { ar: col(r, "title_ar"), en: col(r, "title_en") },
         text: { ar: col(r, "text_ar"), en: col(r, "text_en") },
         clips: col(r, "video").split(/[\s,،]+/).map(parseClip).filter(Boolean)
       };
     }).filter(function (n) { return n.title.ar || n.title.en; })
-      .sort(function (a, b) { return (/^\d{4}-/.test(b.date) ? b.date : "") > (/^\d{4}-/.test(a.date) ? a.date : "") ? 1 : -1; });
+      .sort(newestFirst);
   }
   var PLAY = '<span class="media__btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>';
   function clipFrame(c, title) {
@@ -763,14 +808,14 @@
     var list = $("mediaList"); if (!list) return;
     var max = (SITE.media && SITE.media.show) || 3, shown = mediaAll ? MEDIA : MEDIA.slice(0, max);
     list.innerHTML = shown.map(function (n, i) {
-      var t = pick(n.title), x = pick(n.text), dateOK = /^\d{4}-\d{2}-\d{2}$/.test(n.date), one = n.clips.length === 1 ? n.clips[0] : null;
+      var t = pick(n.title), x = pick(n.text), one = n.clips.length === 1 ? n.clips[0] : null;
       var tabs = n.clips.length > 1 ? '<div class="media__clips" role="group" aria-label="' + esc(ui("media.clips")) + '">' + n.clips.map(function (c, k) {
         return '<button type="button" class="media__clip" data-k="' + k + '" aria-pressed="' + (k === 0) + '">' + esc(ui("media.clip")(k + 1)) + "</button>";
       }).join("") + "</div>" : "";
       return '<li class="media__item' + (n.clips.length > 1 ? " media__item--multi" : "") + ' reveal" data-n="' + i + '" data-d="' + (Math.min(i, 5) * 0.06) + '">' +
         (n.clips.length ? '<div class="media__stage">' + clipFrame(n.clips[0], clipTitle(t.t, n, 0)) + "</div>" : "") + tabs +
         '<div class="media__body">' +
-          (n.date ? '<time class="media__date"' + (dateOK ? ' datetime="' + esc(n.date) + '"' : "") + ">" + esc(dateOK ? formatDate(n.date) : n.date) + "</time>" : "") +
+          dateTag("media__date", n.date) +
           '<h3 class="media__title" lang="' + t.l + '" dir="auto">' + esc(t.t) + "</h3>" +
           (x.t ? '<p class="media__text" lang="' + x.l + '" dir="auto">' + esc(x.t) + "</p>" : "") +
           (one && one.kind === "ext" ? '<a class="news__link" href="' + esc(one.url) + '" target="_blank" rel="noopener noreferrer">' + esc(ui("media.watchOn")(hostOf(one.url))) + icon("arrow") + "</a>" : "") +
@@ -785,9 +830,11 @@
 
   /* Autoplay: a site clip starts by itself when most of it is on screen and pauses when it
      leaves. Browsers only allow this muted, so a "sound on" button sits over the player.
-     Skipped for visitors who ask for reduced motion or for data saving. */
-  var soundOn = false, mediaIO = null;
-  var autoplayOK = !reduceMotion && "IntersectionObserver" in window && !(navigator.connection && navigator.connection.saveData);
+     Skipped for visitors who ask for reduced motion or for data saving, and on slow (2G/3G)
+     connections; they still get the player and start it with a tap. */
+  var soundOn = false, mediaIO = null, conn = navigator.connection;
+  var autoplayOK = !reduceMotion && "IntersectionObserver" in window &&
+    !(conn && (conn.saveData || /2g|3g/.test(conn.effectiveType || "")));
   function armVideo(v, userStarted) {
     if (v.getAttribute("data-armed")) return;
     v.setAttribute("data-armed", "1");
