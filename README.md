@@ -30,6 +30,7 @@ The only third-party code is the MIT-licensed [qrcode-generator](https://github.
 index.html                 page skeleton, meta tags, structured data
 content/site.js            ALL editable text: profile, bio, timeline, team, students, teaching, activities, tools, links
 content/publications.js    publication list
+content/team-publications.js  team research-output figures (generated; do not edit by hand)
 assets/css/styles.css      design system and layout
 assets/js/app.js           rendering, language/theme, filters, QR, vCard
 assets/img/                portrait, icons, social-share card
@@ -39,12 +40,15 @@ docs/EDITING.md            how to update content (English + Arabic)
 docs/DESIGN.md             colour palette and typography specification
 docs/QA-REPORT.md          quality-assurance and test report
 tools/publish.ps1          one-command publish/update to GitHub Pages (Windows, no Git needed)
+tools/team-pubs.ps1        refreshes content/team-publications.js from the team's public ORCID records
 404.html, robots.txt, sitemap.xml, site.webmanifest, .nojekyll
 ```
 
 ## Updating
 
 See **[docs/EDITING.md](docs/EDITING.md)**. In short: edit `content/site.js` or `content/publications.js`, replace files in `assets/`, then publish.
+
+To refresh the team research-output graphic (for example after new papers, or after adding a team member's ORCID link in `content/site.js`), run `powershell -ExecutionPolicy Bypass -File .\tools\team-pubs.ps1`, then publish. Each article is counted once even when several team members co-authored it (matched by DOI).
 
 ## Publishing
 
