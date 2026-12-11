@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="assets/css/styles.css?v=766b11c8">
+  <link rel="stylesheet" href="assets/css/styles.css?v=ed47a80d">
   <link rel="preload" as="image" href="assets/img/profile.jpg">
 
   <script type="application/ld+json">
@@ -239,6 +239,8 @@
           <p class="section-head__lede" data-i18n="lede.team"></p>
         </header>
         <ul class="people" id="teamList"></ul>
+        <!-- Team research output (data: content/team-publications.js, built by tools/team-pubs.ps1) -->
+        <div class="tpubs reveal" id="teamPubs" hidden></div>
       </div>
     </section>
 
@@ -414,8 +416,9 @@
 
   <script src="content/site.js?v=e5da07fb"></script>
   <script src="content/publications.js?v=e5e13975"></script>
+  <script src="content/team-publications.js?v=8b1b39d0"></script>
   <script src="assets/js/vendor/qrcode.min.js?v=c90587a7"></script>
-  <script src="assets/js/app.js?v=3ea8aeec"></script>
+  <script src="assets/js/app.js?v=bae027f7"></script>
   <!-- Visit counter: GoatCounter (no cookies) -->
   <script data-goatcounter="https://mhatshan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
