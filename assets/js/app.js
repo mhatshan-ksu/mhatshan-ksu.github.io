@@ -76,7 +76,7 @@
         chart: "Journal articles per year, each article counted once", legShared: "Co-authored by 2+ team members", legSolo: "Other team articles",
         tip: function (y, t, s) { return "<strong>" + y + "</strong>" + t + (t === 1 ? " article" : " articles") + "<br>" + s + " co-authored by 2+ members"; },
         table: "Show as table", year: "Year", articles: "Articles", coauthored: "Co-authored",
-        source: function (d) { return "Source: the team’s public ORCID records, updated automatically (last updated " + d + "). Correction and retraction notices are excluded."; }
+        source: function (d) { return "Source: the team’s public ORCID records, updated automatically (last updated " + d + ")."; }
       },
       cit: {
         title: "Citation impact", total: "Citations", h: "h-index", i10: "i10-index", chart: "Citations per year", sortCited: "Most cited",
@@ -150,7 +150,7 @@
         chart: "الأبحاث المنشورة في كل سنة، ويُحسب كل بحث مرة واحدة", legShared: "بمشاركة عضوين أو أكثر", legSolo: "أبحاث أخرى للفريق",
         tip: function (y, t, s) { return "<strong>" + y + "</strong>" + t + " بحث<br>" + s + " منها بمشاركة عضوين أو أكثر"; },
         table: "عرض كجدول", year: "السنة", articles: "الأبحاث", coauthored: "مشتركة",
-        source: function (d) { return "المصدر: سجلات ORCID العامة للفريق، وتتحدّث تلقائيًا (آخر تحديث " + d + "). ولا تُحسب إشعارات التصحيح والسحب."; }
+        source: function (d) { return "المصدر: سجلات ORCID العامة للفريق، وتتحدّث تلقائيًا (آخر تحديث " + d + ")."; }
       },
       cit: {
         title: "أثر الاستشهادات", total: "استشهادًا", h: "مؤشر h", i10: "مؤشر i10", chart: "الاستشهادات في كل سنة", sortCited: "الأكثر استشهادًا",
