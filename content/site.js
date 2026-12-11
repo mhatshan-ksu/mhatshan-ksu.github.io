@@ -256,6 +256,16 @@ window.SITE = {
          url:    ""
        },
   */
+
+  /* ---------------- NEWS & UPDATES ----------------
+     Written in Dr. Hatshan's Google Sheet ("Publish to web" as CSV); the page reads it on every visit.
+     Columns: date (YYYY-MM-DD) | title_ar | title_en | text_ar | text_en | link
+     Only date + one title are needed. The section stays hidden while the sheet has no rows. */
+  news: {
+    sheet: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSMG8-JTyhEY2G-mEw9MCrTErCktZQENdxViw-VYC_gbOvIltyYfkBWF395HhiHWzQE-X5fGjbG59zb/pub?gid=0&single=true&output=csv",
+    show: 3
+  },
+
   students: {
     list: [
       {
