@@ -289,7 +289,7 @@ window.SITE = {
         status: "current",
         year:   "2027",
         thesis: "Fabrication and Characterization of Chitosan/PVP Composite Films for Enhanced Lead Ion Removal from Wastewater",
-        photo:  "",
+        photo:  "assets/img/students/rakan-khayat.jpg",   /* provided by Dr. Hatshan */
         url:    "https://www.linkedin.com/in/rakan-khayat-080423248"
       }
     ]
