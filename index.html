@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#0B2231" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#FAF8F2" media="(prefers-color-scheme: light)">
   <meta name="color-scheme" content="light dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://mhatshan.goatcounter.com; connect-src 'self' https://mhatshan.goatcounter.com https://formspree.io https://pub.orcid.org https://api.crossref.org https://api.openalex.org; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://mhatshan.goatcounter.com; connect-src 'self' https://mhatshan.goatcounter.com https://formspree.io https://pub.orcid.org https://api.crossref.org https://api.openalex.org https://docs.google.com https://*.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <meta property="og:type" content="profile">
@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="assets/css/styles.css?v=9cb54dfe">
+  <link rel="stylesheet" href="assets/css/styles.css?v=22c3aa54">
   <link rel="preload" as="image" href="assets/img/profile.jpg">
 
   <script type="application/ld+json">
@@ -160,6 +160,19 @@
           <div class="about__text reveal" id="aboutText"></div>
           <aside class="about__facts reveal" aria-label="Key facts"><dl id="aboutFacts"></dl></aside>
         </div>
+      </div>
+    </section>
+
+    <!-- NEWS & UPDATES: rows come from Dr. Hatshan's published Google Sheet (content/site.js → news.sheet) -->
+    <section class="section" id="news" aria-labelledby="newsTitle" hidden>
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-head__index"></span>
+          <h2 id="newsTitle" data-i18n="nav.news"></h2>
+          <p class="section-head__lede" data-i18n="lede.news"></p>
+        </header>
+        <ol class="news" id="newsList"></ol>
+        <div class="news__foot" id="newsFoot"></div>
       </div>
     </section>
 
@@ -416,11 +429,11 @@
     </div>
   </noscript>
 
-  <script src="content/site.js?v=76335527"></script>
+  <script src="content/site.js?v=03c24206"></script>
   <script src="content/publications.js?v=e5e13975"></script>
   <script src="content/team-publications.js?v=cf3ac3ca"></script>
   <script src="assets/js/vendor/qrcode.min.js?v=c90587a7"></script>
-  <script src="assets/js/app.js?v=a685609f"></script>
+  <script src="assets/js/app.js?v=c2282ff9"></script>
   <!-- Visit counter: GoatCounter (no cookies) -->
   <script data-goatcounter="https://mhatshan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
