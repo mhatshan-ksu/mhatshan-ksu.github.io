@@ -73,6 +73,12 @@
         tip: function (y, t, s) { return "<strong>" + y + "</strong>" + t + (t === 1 ? " article" : " articles") + "<br>" + s + " co-authored by 2+ members"; },
         table: "Show as table", year: "Year", articles: "Articles", coauthored: "Co-authored",
         source: function (d) { return "Source: the team’s public ORCID records, updated automatically (last updated " + d + "). An article written by several team members is counted once (matched by DOI). Correction and retraction notices are excluded."; }
+      },
+      cit: {
+        title: "Citation impact", total: "Citations", h: "h-index", i10: "i10-index", chart: "Citations per year", sortCited: "Most cited",
+        citedBy: function (n) { return "Cited by " + n; },
+        tip: function (y, n, cur) { return "<strong>" + y + (cur ? " (so far)" : "") + "</strong>" + n + (n === 1 ? " citation" : " citations"); },
+        source: function (n, d) { return "Source: OpenAlex, counted only for the " + n + " articles listed below, updated automatically (last updated " + d + "). Google Scholar usually shows higher figures because it also counts theses, books and preprints."; }
       }
     },
     ar: {
@@ -139,6 +145,12 @@
         tip: function (y, t, s) { return "<strong>" + y + "</strong>" + t + " بحث<br>" + s + " منها بمشاركة عضوين أو أكثر"; },
         table: "عرض كجدول", year: "السنة", articles: "الأبحاث", coauthored: "مشتركة",
         source: function (d) { return "المصدر: سجلات ORCID العامة للفريق، وتتحدّث تلقائيًا (آخر تحديث " + d + "). البحث المشترك بين أكثر من عضو يُحسب مرة واحدة (بمطابقة المعرّف DOI)، ولا تُحسب إشعارات التصحيح والسحب."; }
+      },
+      cit: {
+        title: "أثر الاستشهادات", total: "استشهادًا", h: "مؤشر h", i10: "مؤشر i10", chart: "الاستشهادات في كل سنة", sortCited: "الأكثر استشهادًا",
+        citedBy: function (n) { return "الاستشهادات: " + n; },
+        tip: function (y, n, cur) { return "<strong>" + y + (cur ? " (حتى الآن)" : "") + "</strong>" + n + " استشهادًا"; },
+        source: function (n, d) { return "المصدر: OpenAlex، ومحسوبة فقط للأبحاث الـ" + n + " المدرجة أدناه، وتتحدّث تلقائيًا (آخر تحديث " + d + "). تُظهر Google Scholar عادةً أرقامًا أعلى لأنها تحتسب أيضًا الرسائل الجامعية والكتب والمسودات."; }
       }
     }
   };
@@ -428,7 +440,10 @@
     $("pubYear").innerHTML = '<option value="all">' + esc(ui("allYears")) + "</option>" + years.map(function (y) {
       return '<option value="' + y + '"' + (String(pubState.year) === String(y) ? " selected" : "") + ">" + y + "</option>";
     }).join("");
-    $("pubSort").innerHTML = [["new", ui("sortNew")], ["old", ui("sortOld")], ["journal", ui("sortJournal")]].map(function (o) {
+    var sorts = [["new", ui("sortNew")], ["old", ui("sortOld")], ["journal", ui("sortJournal")]];
+    if (CITES) sorts.splice(1, 0, ["cited", ui("cit.sortCited")]);
+    if (!CITES && pubState.sort === "cited") pubState.sort = "new";
+    $("pubSort").innerHTML = sorts.map(function (o) {
       return '<option value="' + o[0] + '"' + (pubState.sort === o[0] ? " selected" : "") + ">" + esc(o[1]) + "</option>";
     }).join("");
     $("pubTopics").innerHTML = ['<button type="button" class="chip" data-topic="all" aria-pressed="' + (pubState.topic === "all") + '">' + esc(ui("allTopics")) + " <span>" + PUBS.length + "</span></button>"]
@@ -457,6 +472,7 @@
       return terms.every(function (t) { return hay.indexOf(t) > -1; });
     });
     list.sort(function (a, b) {
+      if (pubState.sort === "cited" && CITES) return (citesOf(b) - citesOf(a)) || b.year - a.year;
       if (pubState.sort === "old") return a.year - b.year || a.journal.localeCompare(b.journal);
       if (pubState.sort === "journal") return a.journal.localeCompare(b.journal) || b.year - a.year;
       return b.year - a.year || a.journal.localeCompare(b.journal);
@@ -486,6 +502,7 @@
           '<p class="pub__venue" lang="en"><em>' + highlight(p.journal, q) + "</em>" + vol + (p.pages ? ", " + esc(p.pages) : "") + "</p>" +
           '<div class="pub__meta">' +
             (p.topics || []).map(function (t) { return '<span class="pub__tag">' + esc(ui("topics." + t)) + "</span>"; }).join("") +
+            (CITES && citesOf(p) ? '<span class="pub__cites">' + esc(ui("cit.citedBy")(citesOf(p))) + "</span>" : "") +
             '<a class="pub__doi" href="https://doi.org/' + esc(p.doi) + '" target="_blank" rel="noopener noreferrer" aria-label="DOI ' + esc(p.doi) + " " + esc(ui("newTab")) + '">doi:' + highlight(p.doi, q) + "</a>" +
             '<button type="button" class="pub__cite" data-idx="' + idx + '">' + esc(ui("cite")) + "</button>" +
           "</div>" +
@@ -516,6 +533,161 @@
         renderPubTools(); renderPubs(); $("pubSearch").focus();
       }
     });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Live publication list (ORCID + Crossref) and citations (OpenAlex)    */
+  /* ------------------------------------------------------------------ */
+  /* content/publications.js is the curated list and shows at once. After the page loads, Dr. Hatshan's
+     public ORCID record is read: any journal article not yet in the list is added with its details from
+     Crossref (research themes are suggested from title keywords). Citation counts for every listed
+     article come from OpenAlex; the h-index and i10-index are computed from those counts only.
+     Results are kept in the browser for 12 hours. Nothing here needs a key or a sign-in. */
+  var CITES = null, CITE_YEARS = null, CITE_AT = "";
+  function doiKey(d) { return String(d || "").toLowerCase().trim().replace(/^https?:\/\/(dx\.)?doi\.org\//, ""); }
+  function citesOf(p) { return CITES ? (CITES[doiKey(p.doi)] || 0) : 0; }
+  var TOPIC_WORDS = {
+    environment: /water|wastewater|sewage|pollut|remediat|adsor|dye|environment|soil|heavy metal|contamin|degradation/i,
+    nanomaterials: /nano|graphene|quantum dot|metal.organic framework|\bmof|composite/i,
+    analytical: /sensor|sensing|detect|determination|chromatograph|spectro|electrochemical|assay|extraction|quantif/i,
+    biomedical: /antibacterial|antimicrobial|anticancer|cancer|cytotox|toxicity|antioxidant|drug|cell|wound|biolog|pharma|medic/i,
+    energy: /battery|supercapacit|energy|hydrogen|catal|fuel|solar|electrode|biodiesel|oxidation/i,
+    computational: /\bdft\b|density functional|docking|molecular dynamics|simulation|computational|in silico|cosmo/i
+  };
+  function guessTopics(title) { return TOPICS.filter(function (t) { return TOPIC_WORDS[t].test(title); }); }
+  function stripTags(s) {   /* inert parse: nothing in the markup can run or load */
+    var t = new DOMParser().parseFromString(String(s || ""), "text/html").body.textContent || "";
+    return t.replace(/\s+/g, " ").trim();
+  }
+  function getJSON(url, headers) { return fetch(url, { headers: headers || {} }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+
+  function orcidNewArticles() {
+    var orcid = ((SITE.profiles || []).filter(function (p) { return p.id === "orcid"; })[0] || {}).url || "";
+    var m = orcid.match(/(\d{4}-\d{4}-\d{4}-\d{3}[\dX])/); if (!m) return Promise.resolve([]);
+    var have = {}; PUBS.forEach(function (p) { have[doiKey(p.doi)] = 1; });
+    var notice = /^\s*(correction|corrigendum|erratum|retraction|retracted|expression of concern|withdrawn|withdrawal)\b/i;
+    return getJSON("https://pub.orcid.org/v3.0/" + m[1] + "/works", { Accept: "application/json" }).then(function (j) {
+      var fresh = [];
+      (j.group || []).forEach(function (g) {
+        var s = (g["work-summary"] || [])[0]; if (!s || s.type !== "journal-article") return;
+        var title = s.title && s.title.title ? s.title.title.value : ""; if (notice.test(title)) return;
+        var doi = ""; ((g["external-ids"] && g["external-ids"]["external-id"]) || []).some(function (e) { if (e["external-id-type"] === "doi") { doi = doiKey(e["external-id-value"]); return true; } });
+        if (!doi || have[doi]) return; have[doi] = 1;
+        fresh.push({ doi: doi, year: s["publication-date"] && s["publication-date"].year ? +s["publication-date"].year.value : 0, title: title });
+      });
+      return Promise.all(fresh.slice(0, 20).map(function (f) {
+        return getJSON("https://api.crossref.org/works/" + encodeURIComponent(f.doi)).then(function (c) {
+          var x = c.message || {}, dp = (x.issued && x.issued["date-parts"] && x.issued["date-parts"][0]) || [];
+          var title = stripTags((x.title || [])[0] || f.title);
+          if (notice.test(title)) return null;
+          return {
+            year: f.year || dp[0] || 0, title: title,
+            authors: (x.author || []).map(function (a) { return [a.given, a.family].filter(Boolean).join(" ") || a.name || ""; }).filter(Boolean).join(", "),
+            journal: stripTags((x["container-title"] || [])[0] || ""), volume: x.volume || "", issue: x.issue || "", pages: x.page || x["article-number"] || "",
+            doi: f.doi, topics: guessTopics(title), auto: true
+          };
+        }).catch(function () { return null; });
+      })).then(function (list) { return list.filter(function (p) { return p && p.year && p.title && p.journal; }); });
+    }).catch(function () { return []; });
+  }
+  function openAlexCites(dois) {
+    var chunks = []; for (var i = 0; i < dois.length; i += 50) chunks.push(dois.slice(i, i + 50));
+    return Promise.all(chunks.map(function (c) {
+      var f = c.map(function (d) { return "https://doi.org/" + d; }).join("|");
+      return getJSON("https://api.openalex.org/works?filter=doi:" + encodeURIComponent(f) + "&per-page=50&select=doi,cited_by_count,counts_by_year").then(function (j) { return j.results || []; });
+    })).then(function (parts) {
+      var cites = {}, years = {};
+      parts.forEach(function (rs) { rs.forEach(function (w) {
+        cites[doiKey(w.doi)] = w.cited_by_count || 0;
+        (w.counts_by_year || []).forEach(function (cy) { years[cy.year] = (years[cy.year] || 0) + (cy.cited_by_count || 0); });
+      }); });
+      return { cites: cites, years: years };
+    });
+  }
+  function applyLive(d) {
+    (d.added || []).forEach(function (p) { if (!PUBS.some(function (q) { return doiKey(q.doi) === doiKey(p.doi); })) PUBS.push(p); });
+    if (d.cites) { CITES = d.cites; CITE_YEARS = d.years || {}; CITE_AT = d.date || ""; }
+    renderHeroStats(); renderResearch(); renderPubTools(); renderPubs(); renderCites();
+  }
+  function refreshPublications() {
+    if (!window.fetch) return;
+    var key = "pubsLive:v1", cached = null;
+    try { cached = JSON.parse(store(key) || "null"); } catch (e) {}
+    if (cached && cached.at && Date.now() - cached.at < 12 * 3600e3) { applyLive(cached); return; }
+    orcidNewArticles().then(function (added) {
+      var all = PUBS.map(function (p) { return doiKey(p.doi); }).concat(added.map(function (p) { return p.doi; }));
+      return openAlexCites(all).catch(function () { return null; }).then(function (oa) {
+        var dt = new Date(), d = { at: Date.now(), date: dt.getFullYear() + "-" + ("0" + (dt.getMonth() + 1)).slice(-2) + "-" + ("0" + dt.getDate()).slice(-2), added: added };
+        if (oa && Object.keys(oa.cites).length) { d.cites = oa.cites; d.years = oa.years; }
+        if (d.cites || added.length) store(key, JSON.stringify(d));
+        applyLive(d);
+      });
+    });
+  }
+
+  /* Citation impact panel */
+  function renderCites() {
+    var box = $("citeBox"); if (!box) return;
+    if (!CITES) { box.hidden = true; return; }
+    var counted = PUBS.filter(function (p) { return CITES[doiKey(p.doi)] != null; });
+    var c = counted.map(citesOf).sort(function (a, b) { return b - a; });
+    var total = c.reduce(function (s, v) { return s + v; }, 0), h = 0;
+    c.forEach(function (v, i) { if (v >= i + 1) h = i + 1; });
+    var i10 = c.filter(function (v) { return v >= 10; }).length;
+    var T = UI[lang].cit, nowY = new Date().getFullYear();
+    var ys = Object.keys(CITE_YEARS || {}).map(Number).filter(function (y) { return y <= nowY && CITE_YEARS[y] > 0; });
+    var years = [];   /* continuous range: a year with no citations shows as zero, not as a gap */
+    if (ys.length) for (var yr = Math.min.apply(null, ys); yr <= Math.max.apply(null, ys); yr++) { years.push(yr); if (!CITE_YEARS[yr]) CITE_YEARS[yr] = 0; }
+    box.hidden = false;
+    box.innerHTML =
+      '<div class="cites__head"><h3 class="cites__title">' + esc(T.title) + "</h3></div>" +
+      '<div class="cites__grid"><dl class="cites__stats">' +
+        '<div><dd>' + total.toLocaleString(lang === "ar" ? "ar-SA-u-nu-latn" : "en-GB") + "</dd><dt>" + esc(T.total) + "</dt></div>" +
+        "<div><dd>" + h + "</dd><dt>" + esc(T.h) + "</dt></div>" +
+        "<div><dd>" + i10 + "</dd><dt>" + esc(T.i10) + "</dt></div>" +
+      "</dl>" +
+      '<figure class="cites__chart"><figcaption class="tp-cap">' + esc(T.chart) + '</figcaption><div class="tp-plot cites__plot"><div class="tp-svg"></div><div class="tp-tip" role="status" hidden></div></div></figure></div>' +
+      '<p class="tp-source">' + esc(T.source(counted.length, formatDate(CITE_AT || new Date().toISOString().slice(0, 10)))) + "</p>";
+
+    var plot = box.querySelector(".cites__plot"), tip = plot.querySelector(".tp-tip"), holder = plot.querySelector(".tp-svg");
+    var max = 0; years.forEach(function (y) { max = Math.max(max, CITE_YEARS[y]); });
+    var step = niceStep(max), top = Math.max(step, Math.ceil(max / step) * step);
+    function svgFor(W) {
+      var H = 190, padL = 38, padR = 4, padT = 20, padB = 24, n = years.length || 1, cw = (W - padL - padR) / n, bw = Math.max(4, Math.min(24, cw - 6));
+      function yy(v) { return padT + (H - padT - padB) * (1 - v / top); }
+      var s = "";
+      for (var g = 0; g <= top; g += step) s += '<line class="tp-grid" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + yy(g) + '" y2="' + yy(g) + '"/><text class="tp-axis" x="' + (padL - 8) + '" y="' + (yy(g) + 4) + '" text-anchor="end">' + g + "</text>";
+      years.forEach(function (y, i) {
+        var v = CITE_YEARS[y], x = padL + i * cw + (cw - bw) / 2, y1 = yy(v), y0 = yy(0), r = Math.min(4, y0 - y1, bw / 2), cx = x + bw / 2;
+        s += '<g class="tp-col" data-y="' + y + '">';
+        if (y0 - y1 > 0) s += '<path class="cites__bar' + (y === nowY ? " is-partial" : "") + '" d="M' + x + "," + y0 + "V" + (y1 + r) + "Q" + x + "," + y1 + " " + (x + r) + "," + y1 + "H" + (x + bw - r) + "Q" + (x + bw) + "," + y1 + " " + (x + bw) + "," + (y1 + r) + "V" + y0 + 'Z"/>';
+        s += '<rect class="tp-hit" x="' + (padL + i * cw) + '" y="' + padT + '" width="' + cw + '" height="' + (H - padT - padB) + '"/></g>';
+        if (n <= 12 || i % 2 === (n - 1) % 2) s += '<text class="tp-axis" x="' + cx + '" y="' + (H - 6) + '" text-anchor="middle">' + (n > 8 ? "’" + String(y).slice(2) : y) + "</text>";
+      });
+      s += '<line class="tp-base" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + yy(0) + '" y2="' + yy(0) + '"/>';
+      return '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(T.chart) + '">' + s + "</svg>";
+    }
+    function show(gEl) {
+      plot.querySelectorAll(".tp-col.is-on").forEach(function (o) { o.classList.remove("is-on"); }); gEl.classList.add("is-on");
+      var y = +gEl.getAttribute("data-y"); tip.innerHTML = T.tip(y, CITE_YEARS[y], y === nowY); tip.hidden = false;
+      var pr = plot.getBoundingClientRect(), hr = gEl.querySelector(".tp-hit").getBoundingClientRect(), tw = tip.offsetWidth;
+      tip.style.left = Math.max(0, Math.min(pr.width - tw, hr.left - pr.left + hr.width / 2 - tw / 2)) + "px";
+    }
+    function draw() {
+      var w = Math.floor(plot.clientWidth); if (!w || w === draw.w) return; draw.w = w;
+      holder.innerHTML = svgFor(w); tip.hidden = true;
+      plot.querySelectorAll(".tp-col").forEach(function (gEl) { gEl.addEventListener("mouseenter", function () { show(gEl); }); gEl.addEventListener("click", function () { show(gEl); }); });
+    }
+    plot.addEventListener("mouseleave", function () { tip.hidden = true; plot.querySelectorAll(".tp-col.is-on").forEach(function (o) { o.classList.remove("is-on"); }); });
+    draw();
+    if (!renderCites.ro && "ResizeObserver" in window) renderCites.ro = new ResizeObserver(function () { if (renderCites.draw) renderCites.draw(); });
+    renderCites.draw = draw;
+    if (renderCites.ro) { renderCites.ro.disconnect(); renderCites.ro.observe(plot); }
+  }
+  function niceStep(max) {
+    if (max <= 10) return 2;
+    var raw = max / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / mag;
+    return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * mag;
   }
 
   /* ------------------------------------------------------------------ */
@@ -977,7 +1149,7 @@
   function renderAll() {
     var wasIn = booted;
     applyBindings(); renderNav(); renderHeroStats(); renderAbout(); renderTimeline(); renderResearch();
-    renderPubTools(); renderPubs(); renderTeam(); renderTeaching(); renderStudents(); renderActivities(); renderTools(); renderContact(); renderQR(); renderMsgCount(); setThemeLabel();
+    renderPubTools(); renderPubs(); renderCites(); renderTeam(); renderTeaching(); renderStudents(); renderActivities(); renderTools(); renderContact(); renderQR(); renderMsgCount(); setThemeLabel();
     $("menuToggle").setAttribute("aria-label", ui("menuOpen"));
     if (wasIn) document.querySelectorAll(".reveal").forEach(function (el) {
       var r = el.getBoundingClientRect(); if (r.top < window.innerHeight) el.classList.add("is-in");
@@ -996,6 +1168,7 @@
     if (document.readyState === "complete") setTimeout(done, reduceMotion ? 0 : 450);
     else window.addEventListener("load", function () { setTimeout(done, reduceMotion ? 0 : 300); });
     setTimeout(done, 2500); /* never block content on slow fonts */
+    setTimeout(refreshPublications, 1200); /* after first paint: live list and citations */
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
