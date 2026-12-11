@@ -272,6 +272,16 @@ window.SITE = {
     show: 3
   },
 
+  /* ---------------- EVENTS & MEDIA ----------------
+     Same Google Sheet, tab "فعاليات ولقاءات" (published to web as CSV on its own).
+     Columns: date (YYYY-MM-DD) | title_ar | title_en | text_ar | text_en | video
+     video: a YouTube link plays inside the page; any other link (X, a news site) opens at its source.
+     The section stays hidden while the tab has no rows. */
+  media: {
+    sheet: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSMG8-JTyhEY2G-mEw9MCrTErCktZQENdxViw-VYC_gbOvIltyYfkBWF395HhiHWzQE-X5fGjbG59zb/pub?gid=941036279&single=true&output=csv",
+    show: 3
+  },
+
   students: {
     list: [
       {
