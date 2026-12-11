@@ -992,7 +992,15 @@
 
   var stuDegree = "all", stuStatus = "all";
   function renderStudents() {
-    var L = (SITE.students && SITE.students.list) || [];
+    /* A current student whose expected year has ended is shown as graduated that year
+       (Dr. Hatshan's choice, 2026-12-11). Set status: "current" with a later year to override. */
+    var thisYear = new Date().getFullYear();
+    var L = ((SITE.students && SITE.students.list) || []).map(function (s) {
+      if (s.status === "current" && /^\d{4}$/.test(String(s.year || "")) && +s.year < thisYear) {
+        var g = {}; for (var k in s) g[k] = s[k]; g.status = "graduated"; return g;
+      }
+      return s;
+    });
     if (!L.length) { $("studentList").innerHTML = ""; return; }
     var degrees = ["phd", "msc", "bsc"].filter(function (d) { return L.some(function (s) { return s.degree === d; }); });
     var statuses = ["current", "graduated"].filter(function (d) { return L.some(function (s) { return s.status === d; }); });
