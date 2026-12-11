@@ -57,7 +57,16 @@
       disclaimer: "Personal academic website. Not an official King Saud University website; colours follow the university identity out of affiliation.",
       updated: "Last updated", backToTop: "Back to top",
       themeToLight: "Switch to light theme", themeToDark: "Switch to dark theme", langSwitch: "التبديل إلى العربية",
-      menuOpen: "Open menu", menuClose: "Close menu", newTab: "(opens in a new tab)"
+      menuOpen: "Open menu", menuClose: "Close menu", newTab: "(opens in a new tab)",
+      msg: {
+        title: "Send a message", lede: "Write to Dr. Hatshan directly. Your email address is used only to reply to you.",
+        name: "Full name", email: "Email address", subject: "Subject", body: "Message", send: "Send message", sending: "Sending…",
+        words: function (n, max) { return n + " / " + max + " words"; },
+        tooLong: function (max) { return "Please shorten the message to " + max + " words or fewer."; },
+        required: "Please fill in all fields.", badEmail: "Please enter a valid email address.",
+        sent: "Thank you. Your message has been sent.", failed: "The message could not be sent. Please try again, or email directly at ",
+        mailOpened: "Your email app has opened with the message. Press Send there to deliver it."
+      }
     },
     ar: {
       skip: "انتقل إلى المحتوى الرئيسي",
@@ -107,7 +116,16 @@
       disclaimer: "موقع أكاديمي شخصي، وليس موقعًا رسميًا لجامعة الملك سعود؛ وتتبع ألوانه هوية الجامعة انتماءً إليها.",
       updated: "آخر تحديث", backToTop: "العودة إلى الأعلى",
       themeToLight: "التبديل إلى الوضع الفاتح", themeToDark: "التبديل إلى الوضع الداكن", langSwitch: "Switch to English",
-      menuOpen: "فتح القائمة", menuClose: "إغلاق القائمة", newTab: "(يفتح في نافذة جديدة)"
+      menuOpen: "فتح القائمة", menuClose: "إغلاق القائمة", newTab: "(يفتح في نافذة جديدة)",
+      msg: {
+        title: "أرسل رسالة", lede: "راسل د. محمد بن هتشان مباشرة. يُستخدم بريدك الإلكتروني للرد عليك فقط.",
+        name: "الاسم الكامل", email: "البريد الإلكتروني", subject: "عنوان الموضوع", body: "نص الرسالة", send: "إرسال الرسالة", sending: "جارٍ الإرسال…",
+        words: function (n, max) { return n + " / " + max + " كلمة"; },
+        tooLong: function (max) { return "يُرجى اختصار الرسالة إلى " + max + " كلمة أو أقل."; },
+        required: "يُرجى تعبئة جميع الحقول.", badEmail: "يُرجى كتابة بريد إلكتروني صحيح.",
+        sent: "شكرًا لك، تم إرسال رسالتك.", failed: "تعذّر إرسال الرسالة. حاول مرة أخرى، أو راسل مباشرة على ",
+        mailOpened: "فُتح تطبيق البريد لديك وفيه الرسالة، اضغط «إرسال» هناك لإيصالها."
+      }
     }
   };
 
@@ -684,6 +702,52 @@
       if (navigator.share) { navigator.share(data).catch(function () {}); }
       else copyText(profileUrl(), ui("linkCopied"));
     });
+    setupMessageForm();
+  }
+
+  /* Message form ------------------------------------------------------ */
+  function maxWords() { return (SITE.contact && SITE.contact.messageWords) || 300; }
+  function wordCount(s) { var t = String(s).trim(); return t ? t.split(/\s+/).length : 0; }
+  function renderMsgCount() {
+    var body = $("msgBody"), out = $("msgCount"); if (!body || !out) return;
+    var n = wordCount(body.value), max = maxWords();
+    out.textContent = ui("msg.words")(n, max);
+    out.classList.toggle("is-over", n > max);
+    body.setAttribute("aria-invalid", n > max ? "true" : "false");
+  }
+  function setMsgStatus(text, kind, mailLink) {
+    var el = $("msgStatus"); el.textContent = text; el.className = "msg__status" + (kind ? " is-" + kind : "");
+    if (mailLink) { var a = document.createElement("a"); a.href = "mailto:" + mailLink; a.textContent = mailLink; a.dir = "ltr"; el.appendChild(a); }
+  }
+  function setupMessageForm() {
+    var form = $("msgForm"); if (!form) return;
+    var C = SITE.contact || {};
+    $("msgBody").addEventListener("input", function () { renderMsgCount(); if ($("msgStatus").classList.contains("is-error")) setMsgStatus(""); });
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var f = { name: $("msgName").value.trim(), email: $("msgEmail").value.trim(), subject: $("msgSubject").value.trim(), message: $("msgBody").value.trim() };
+      if ($("msgGotcha").value) return; /* bot */
+      if (!f.name || !f.email || !f.subject || !f.message) { setMsgStatus(ui("msg.required"), "error"); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email)) { setMsgStatus(ui("msg.badEmail"), "error"); $("msgEmail").focus(); return; }
+      if (wordCount(f.message) > maxWords()) { setMsgStatus(ui("msg.tooLong")(maxWords()), "error"); $("msgBody").focus(); return; }
+
+      if (!C.formId) { /* no form service configured: hand the message to the visitor's email app */
+        var body = f.message + "\n\n— " + f.name + " <" + f.email + ">";
+        location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(f.subject) + "&body=" + encodeURIComponent(body);
+        setMsgStatus(ui("msg.mailOpened"), "ok"); return;
+      }
+      var btn = $("msgSend"), label = btn.querySelector("span");
+      btn.disabled = true; label.textContent = ui("msg.sending"); setMsgStatus("");
+      fetch("https://formspree.io/f/" + encodeURIComponent(C.formId), {
+        method: "POST", headers: { "Accept": "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify({ name: f.name, email: f.email, _replyto: f.email, _subject: "[Website] " + f.subject, subject: f.subject, message: f.message, _language: lang })
+      }).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        form.reset(); renderMsgCount(); setMsgStatus(ui("msg.sent"), "ok");
+      }).catch(function () {
+        setMsgStatus(ui("msg.failed"), "error", C.email);
+      }).then(function () { btn.disabled = false; label.textContent = ui("msg.send"); });
+    });
   }
 
   /* ------------------------------------------------------------------ */
@@ -754,7 +818,7 @@
   function renderAll() {
     var wasIn = booted;
     applyBindings(); renderNav(); renderHeroStats(); renderAbout(); renderTimeline(); renderResearch();
-    renderPubTools(); renderPubs(); renderTeam(); renderTeaching(); renderStudents(); renderActivities(); renderTools(); renderContact(); renderQR(); setThemeLabel();
+    renderPubTools(); renderPubs(); renderTeam(); renderTeaching(); renderStudents(); renderActivities(); renderTools(); renderContact(); renderQR(); renderMsgCount(); setThemeLabel();
     $("menuToggle").setAttribute("aria-label", ui("menuOpen"));
     if (wasIn) document.querySelectorAll(".reveal").forEach(function (el) {
       var r = el.getBoundingClientRect(); if (r.top < window.innerHeight) el.classList.add("is-in");
