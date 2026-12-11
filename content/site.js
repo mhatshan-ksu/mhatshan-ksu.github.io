@@ -219,11 +219,11 @@ window.SITE = {
         url:   "https://orcid.org/0000-0003-2937-317X"   /* provided by Dr. Hatshan; ORCID record checked: Prof. Mohammed Rafi Shaik, King Saud University */
       },
       {
-        name:  { en: "Dr. Mufsir Kuniyil", ar: "د. مفسر كونييل" },
+        name:  { en: "Dr. Mufsir Kuniyil", ar: "د. مفسر كونييل" },   /* title "Dr." confirmed by Dr. Hatshan (2026-12-11) */
         role:  { en: "Lecturer", ar: "محاضر" },
-        focus: {   /* summarised from his ORCID publication titles; confirmed by Dr. Hatshan */
-          en: "Green synthesis of nanomaterials for photocatalysis and energy storage",
-          ar: "التخليق الأخضر للمواد النانوية لتطبيقات الحفز الضوئي وتخزين الطاقة"
+        focus: {   /* provided by Dr. Hatshan (2026-12-11) */
+          en: "Nanocomposites, heterogeneous catalysis, graphene and nanomaterials",
+          ar: "المواد النانوية المركّبة، والحفز غير المتجانس، والجرافين، والمواد النانوية"
         },
         photo: "assets/img/team/mufsir-kuniyil.jpg",   /* from his KSU faculty page */
         url:   "https://orcid.org/0000-0001-8038-1381"
