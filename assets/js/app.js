@@ -77,8 +77,7 @@
       cit: {
         title: "Citation impact", total: "Citations", h: "h-index", i10: "i10-index", chart: "Citations per year", sortCited: "Most cited",
         citedBy: function (n) { return "Cited by " + n; },
-        tip: function (y, n, cur) { return "<strong>" + y + (cur ? " (so far)" : "") + "</strong>" + n + (n === 1 ? " citation" : " citations"); },
-        source: function (n, d) { return "Source: OpenAlex, counted only for the " + n + " articles listed below, updated automatically (last updated " + d + "). Google Scholar usually shows higher figures because it also counts theses, books and preprints."; }
+        tip: function (y, n, cur) { return "<strong>" + y + (cur ? " (so far)" : "") + "</strong>" + n + (n === 1 ? " citation" : " citations"); }
       }
     },
     ar: {
@@ -149,8 +148,7 @@
       cit: {
         title: "أثر الاستشهادات", total: "استشهادًا", h: "مؤشر h", i10: "مؤشر i10", chart: "الاستشهادات في كل سنة", sortCited: "الأكثر استشهادًا",
         citedBy: function (n) { return "الاستشهادات: " + n; },
-        tip: function (y, n, cur) { return "<strong>" + y + (cur ? " (حتى الآن)" : "") + "</strong>" + n + " استشهادًا"; },
-        source: function (n, d) { return "المصدر: OpenAlex، ومحسوبة فقط للأبحاث الـ" + n + " المدرجة أدناه، وتتحدّث تلقائيًا (آخر تحديث " + d + "). تُظهر Google Scholar عادةً أرقامًا أعلى لأنها تحتسب أيضًا الرسائل الجامعية والكتب والمسودات."; }
+        tip: function (y, n, cur) { return "<strong>" + y + (cur ? " (حتى الآن)" : "") + "</strong>" + n + " استشهادًا"; }
       }
     }
   };
@@ -646,8 +644,7 @@
         "<div><dd>" + h + "</dd><dt>" + esc(T.h) + "</dt></div>" +
         "<div><dd>" + i10 + "</dd><dt>" + esc(T.i10) + "</dt></div>" +
       "</dl>" +
-      '<figure class="cites__chart"><figcaption class="tp-cap">' + esc(T.chart) + '</figcaption><div class="tp-plot cites__plot"><div class="tp-svg"></div><div class="tp-tip" role="status" hidden></div></div></figure></div>' +
-      '<p class="tp-source">' + esc(T.source(counted.length, formatDate(CITE_AT || new Date().toISOString().slice(0, 10)))) + "</p>";
+      '<figure class="cites__chart"><figcaption class="tp-cap">' + esc(T.chart) + '</figcaption><div class="tp-plot cites__plot"><div class="tp-svg"></div><div class="tp-tip" role="status" hidden></div></div></figure></div>';
 
     var plot = box.querySelector(".cites__plot"), tip = plot.querySelector(".tp-tip"), holder = plot.querySelector(".tp-svg");
     var max = 0; years.forEach(function (y) { max = Math.max(max, CITE_YEARS[y]); });
