@@ -157,8 +157,8 @@ th{color:var(--muted);font-weight:500}
 
 /* exercises */
 ol.tasks{list-style:none;margin:0;padding:0;counter-reset:t;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr))}
-ol.tasks li{counter-increment:t;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
-ol.tasks li::before{content:counter(t,decimal-leading-zero);font-family:var(--font-display);font-weight:800;color:var(--c);font-size:40px;line-height:1;direction:ltr;text-align:right}
+ol.tasks > li{counter-increment:t;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+ol.tasks > li::before{content:counter(t,decimal-leading-zero);font-family:var(--font-display);font-weight:800;color:var(--c);font-size:40px;line-height:1;direction:ltr;text-align:right}
 ol.tasks p{margin:0;font-size:15.5px;color:var(--muted)}
 ol.tasks .tags{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0;padding:0;list-style:none}
 ol.tasks .tags li{all:unset;font-size:12.5px;border-radius:999px;padding:0 10px;background:color-mix(in srgb,var(--c) var(--tint),var(--surface));color:var(--c);font-weight:500}
@@ -206,6 +206,103 @@ footer b{color:#FFFFFF;font-family:var(--font-display);font-weight:700;font-size
 .filebtn:hover{background:var(--c);color:var(--surface)}
 ol.refs .url{display:block;direction:ltr;text-align:left;font-family:var(--font-mono);font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 .live{margin:18px 0 0;font-size:14.5px;color:var(--muted)}
+
+/* shared buttons */
+button.act{font:inherit;font-size:15px;font-weight:600;background:var(--c);color:var(--surface);border:2px solid var(--c);border-radius:10px;padding:8px 16px;cursor:pointer}
+button.act:hover{background:var(--ink);border-color:var(--ink)}
+button.ghost.sm,button.act.sm{font-size:14px;padding:6px 12px}
+
+/* chart: excluded points and table highlight */
+.chartnote{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:14px;color:var(--muted);margin-top:-6px}
+.chartnote b{color:var(--ink);font-weight:600}
+#preview tr:not(:first-child){cursor:pointer}
+#preview tr.hot td{background:color-mix(in srgb,var(--c) var(--tint),var(--surface))}
+#preview tr.off td{color:var(--muted);text-decoration:line-through}
+
+/* air-quality map */
+.aqmap{margin-top:22px}
+.aqmap h3{font-family:var(--font-display);font-weight:700;font-size:22px;margin-bottom:4px}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:start}
+.tilemap{max-width:640px;margin:0 auto}
+svg.ksa{display:block;width:100%;height:auto;overflow:visible}
+svg.ksa .rg{fill:color-mix(in srgb,var(--c) var(--k,0%),var(--surface));stroke:var(--surface);stroke-width:1.6;stroke-linejoin:round;cursor:pointer;outline:none}
+svg.ksa .rg.na{fill:url(#naHatch)}
+svg.ksa .na-bg{fill:var(--surface)} svg.ksa .na-ln{stroke:var(--line);stroke-width:3}
+svg.ksa .rg:hover{stroke:var(--ink);stroke-width:2}
+svg.ksa .rg:focus-visible{stroke:var(--sun);stroke-width:4}
+svg.ksa .rg[aria-pressed="true"]{stroke:var(--sun);stroke-width:4}
+svg.ksa .lb{font-family:var(--font-body);font-size:12.5px;font-weight:600;fill:var(--ink);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:color-mix(in srgb,var(--surface) 70%,transparent);stroke-width:2.5px}
+svg.ksa .lb.dk{fill:var(--surface);stroke:color-mix(in srgb,var(--ink) 25%,transparent)}
+svg.ksa .lv{font-family:var(--font-mono);font-weight:600;font-size:12px}
+svg.ksa .lb.sm{stroke:var(--surface);stroke-width:3.5px}
+svg.ksa .north{font-family:var(--font-mono);font-size:13px;fill:var(--muted);text-anchor:end}
+.scale{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;color:var(--muted);font-family:var(--font-mono);margin-top:12px;direction:ltr}
+.scale i{flex:0 1 200px;height:12px;border-radius:999px;background:linear-gradient(to right,color-mix(in srgb,var(--c) 12%,var(--surface)),var(--c))}
+.scale .na{width:14px;height:14px;border-radius:4px;background:repeating-linear-gradient(45deg,var(--surface) 0 4px,var(--line) 4px 6px);border:1px solid var(--line)}
+.mapinfo{background:var(--bg);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.mapinfo h4{font-family:var(--font-display);font-weight:700;font-size:20px;margin:0}
+.mapinfo table td,.mapinfo table th{padding:6px 8px}
+.mapinfo tr.sel td{background:color-mix(in srgb,var(--c) var(--tint),var(--surface));color:var(--ink);font-weight:600}
+.mapinfo .v{font-family:var(--font-mono);direction:ltr;text-align:left}
+
+/* interactive exercises */
+.tprog{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 18px;font-size:15px}
+.tprog b{font-family:var(--font-mono);color:var(--c)}
+.tprog .bar{flex:1 1 200px;height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.tprog .bar i{display:block;height:100%;width:0;background:var(--c);border-radius:999px}
+ol.tasks > li.done{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.tdone{display:none;align-self:flex-start;font-size:13px;font-weight:600;color:var(--surface);background:var(--c);border-radius:999px;padding:0 12px}
+li.done > .tdone{display:inline-block}
+.ti{display:flex;flex-direction:column;gap:10px;margin-top:4px;padding-top:12px;border-top:1px dashed var(--line)}
+.tbtns{display:flex;flex-wrap:wrap;gap:8px}
+.chk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,8.5em) 1.4em;align-items:center;gap:6px 10px;font-size:14.5px;color:var(--ink);line-height:1.6}
+.ti input[type=text],.ti select,.ti textarea{font:inherit;font-size:15px;min-height:40px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;width:100%}
+.ti input[type=text]{font-family:var(--font-mono);direction:ltr;text-align:left}
+.ti textarea{min-height:84px;resize:vertical;line-height:1.7}
+.ti input:hover,.ti select:hover,.ti textarea:hover{border-color:var(--c)}
+.ti input:focus-visible,.ti textarea:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+.chk .mk{font-weight:700;font-size:18px;text-align:center}
+.chk.ok input,.chk.ok select{border-color:var(--teal)} .chk.ok .mk{color:var(--teal)}
+.chk.bad input,.chk.bad select{border-color:var(--pink)} .chk.bad .mk{color:var(--pink)}
+.chk.param span:first-child{color:var(--muted)}
+.fb{font-size:14.5px;border-radius:10px;padding:8px 12px;background:color-mix(in srgb,var(--sun) 22%,var(--surface));color:var(--ink)}
+.fb.ok{background:color-mix(in srgb,var(--teal) 14%,var(--surface))}
+.ti details{font-size:14.5px}
+.ti summary{cursor:pointer;font-weight:600;color:var(--c)}
+.ti details p{margin:6px 0 0}
+.sol{background:var(--bg);border-radius:10px;padding:10px 14px;font-size:14.5px;line-height:1.9;color:var(--ink)}
+.sol p{margin:0 0 6px;color:var(--ink)}
+.sol p:last-child{margin:0}
+.sol .eqn{font-family:var(--font-mono);direction:ltr;text-align:left;font-size:13.5px;overflow-x:auto;white-space:nowrap}
+.note-l{font-size:14px;color:var(--muted)}
+
+/* quiz */
+.quiz{margin-top:22px}
+.quiz h3{font-family:var(--font-display);font-weight:700;font-size:22px;margin-bottom:4px}
+.qlist{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;counter-reset:q}
+.qlist > li{counter-increment:q;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.qlist fieldset{border:0;margin:0;padding:0;min-width:0}
+.qlist legend{font-weight:600;padding:0;margin-bottom:10px;line-height:1.8;font-size:16px}
+.qlist legend::before{content:counter(q) ". ";font-family:var(--font-mono);color:var(--c)}
+.qopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:8px}
+label.qopt{display:flex;flex-direction:row;align-items:center;gap:10px;min-width:0;flex:none;font-size:15px;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;line-height:1.6}
+label.qopt:hover{border-color:var(--c)}
+label.qopt input{accent-color:var(--c);margin:0;flex:none;width:18px;height:18px}
+label.qopt.right{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--surface))}
+label.qopt.wrong{border-color:var(--pink);background:color-mix(in srgb,var(--pink) 10%,var(--surface))}
+.qexp{margin:10px 0 0;font-size:14.5px;color:var(--muted);line-height:1.8}
+.qexp b{color:var(--ink)}
+.qfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+#qScore{font-weight:600;font-size:16px}
+.n{font-family:var(--font-mono);direction:ltr;unicode-bidi:isolate}
+
+@media (max-width:760px){
+  .mapwrap{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .chk{grid-template-columns:minmax(0,1fr) minmax(0,7em) 1.2em;font-size:14px}
+  svg.ksa .lb{font-size:15px} svg.ksa .lv{font-size:14.5px}
+}
 </style>
 </head>
 <body>
@@ -300,6 +397,27 @@ ol.refs .url{display:block;direction:ltr;text-align:left;font-family:var(--font-
       <div class="go"><a class="open" href="#analyze" data-ds="wxd">افتح في أداة التحليل</a></div>
     </article>
   </div>
+  <div class="panel aqmap" role="region" aria-labelledby="mapTitle">
+    <div>
+      <h3 id="mapTitle">خريطة جودة الهواء</h3>
+      <p class="sub">اختر الملوث والسنة، ثم اضغط على أي منطقة لترى قيمها كلها وترتيبها بين المناطق. حدود المناطق من OpenStreetMap مبسّطة للعرض <sup class="ref"><a href="#ref-6">[6]</a></sup>.</p>
+    </div>
+    <div class="row">
+      <label for="mPol">الملوث
+        <select id="mPol"></select>
+      </label>
+      <label for="mYear">السنة
+        <select id="mYear"></select>
+      </label>
+    </div>
+    <div class="mapwrap">
+      <div>
+        <div class="tilemap" id="tileMap" role="group" aria-label="مناطق المملكة ملوّنة حسب تركيز الملوث المختار"></div>
+        <div class="scale" id="mapScale" aria-hidden="true"></div>
+      </div>
+      <div class="mapinfo" id="mapInfo" aria-live="polite"></div>
+    </div>
+  </div>
   <p id="liveStatus" class="live" role="status"></p>
   <p class="notice">البيانات منشورة من جهاتها بتراخيص مفتوحة ومنقولة هنا كما نُشرت، مع تقريب قيم جودة الهواء إلى منزلتين عشريتين. عند استخدامها في تقرير اذكر المرجع المبيّن في قسم المراجع.</p>
 </section>
@@ -330,6 +448,7 @@ ol.refs .url{display:block;direction:ltr;text-align:left;font-family:var(--font-
       </label>
     </div>
     <div class="chartbox"><canvas id="chart" role="img" aria-label="رسم بياني للعمودين المختارين"></canvas></div>
+    <div class="chartnote" id="offNote" role="status"></div>
     <div class="reg" id="reg" hidden></div>
     <div class="stats" id="stats"></div>
     <div>
@@ -422,7 +541,12 @@ ol.refs .url{display:block;direction:ltr;text-align:left;font-family:var(--font-
   <div class="shead">
     <div class="num" aria-hidden="true">4</div>
     <h2>التمارين التطبيقية</h2>
-    <p class="sub">كل تمرين يُحل ببيانات القسم الأول وأدوات هذه الصفحة، وينتهي بتفسير كيميائي مكتوب مع توثيق المرجع.</p>
+    <p class="sub">كل تمرين يُحل ببيانات القسم الأول وأدوات هذه الصفحة. افتح البيانات بزر واحد، أدخل أرقامك واضغط «تحقق»، واكتب تفسيرك الكيميائي. يُحفظ تقدمك في متصفحك فقط.</p>
+  </div>
+  <div class="tprog">
+    <span>أنجزت <b id="tDone">0</b> من <b id="tAll">6</b> تمارين</span>
+    <div class="bar" role="progressbar" id="tBarBox" aria-label="نسبة التمارين المنجزة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="tBar"></i></div>
+    <button type="button" class="ghost" id="tReset">ابدأ من جديد</button>
   </div>
   <ol class="tasks">
     <li>
@@ -462,6 +586,18 @@ ol.refs .url{display:block;direction:ltr;text-align:left;font-family:var(--font-
       <span class="use">البيانات: جودة الهواء في مناطق المملكة <sup class="ref"><a href="#ref-1">[1]</a></sup></span>
     </li>
   </ol>
+  <div class="panel quiz" id="quiz" role="region" aria-labelledby="quizTitle">
+    <div>
+      <h3 id="quizTitle">اختبار سريع</h3>
+      <p class="sub">خمسة أسئلة من البيانات والحاسبات والمفاهيم. تتغير الأرقام والأسئلة في كل مرة، فأعد المحاولة كما تشاء.</p>
+    </div>
+    <ol class="qlist" id="qList"></ol>
+    <div class="qfoot">
+      <button type="button" class="act" id="qCheck">صحّح إجاباتي</button>
+      <button type="button" class="ghost" id="qNew">أسئلة جديدة</button>
+      <span id="qScore" role="status"></span>
+    </div>
+  </div>
 </section>
 
 <section id="refs">
@@ -476,6 +612,7 @@ ol.refs .url{display:block;direction:ltr;text-align:left;font-family:var(--font-
     <li id="ref-3"><div>الإدارة الوطنية الأمريكية للمحيطات والغلاف الجوي <span class="en">(NOAA)</span>. <span class="en">Saudi Arabia Hourly Climate Integrated Surface Data</span>، محطة <span class="en">KING KHALED INTL</span>، أرصاد عام 2024. منشورة على بوابة بيانات كابسارك بترخيص <span class="en">Public Domain</span>. المتوسطات الشهرية محسوبة من الأرصاد الساعية بعد استبعاد القيم المفقودة. <span class="url">data.kapsarc.org/explore/dataset/saudi-hourly-weather-data</span></div></li>
     <li id="ref-4"><div>هيئة المسح الجيولوجي الأمريكية. <span class="en">U.S. Geological Survey, Water Science School: Hardness of Water</span>. تصنيف عسر الماء بوحدة mg/L CaCO₃.</div></li>
     <li id="ref-5"><div>ثابت الغازات <span class="en">R = 8.314462618 J·mol⁻¹·K⁻¹</span> حسب <span class="en">CODATA 2018</span>، والكتل المولية محسوبة من الأوزان الذرية القياسية للاتحاد الدولي للكيمياء البحتة والتطبيقية <span class="en">(IUPAC)</span>.</div></li>
+    <li id="ref-6"><div>حدود المناطق الإدارية في خريطة جودة الهواء: <span class="en">geoBoundaries, Saudi Arabia ADM1 (gbOpen)</span>، مأخوذة من بيانات <span class="en">© OpenStreetMap contributors</span> بترخيص <span class="en">Open Database License (ODbL) 1.0</span>، ومبسّطة هنا للعرض فقط ولا تُستخدم مرجعًا للحدود. <span class="url">geoboundaries.org · openstreetmap.org/copyright</span></div></li>
   </ol>
   <p class="accessed">تُقرأ بيانات المرجعين [1] و[2] من الناشر عند كل فتح للصفحة. تاريخ النسخة المحفوظة داخل الصفحة: 22 نوفمبر 2026.</p>
 </section>
@@ -601,7 +738,7 @@ function setData(rows,meta){
   hideErr();
   var labelCol=null;
   for(var i=0;i<cols.length;i++){if(numeric.indexOf(cols[i])<0){labelCol=cols[i];break;}}
-  state={rows:rows,cols:cols,numeric:numeric,labelCol:labelCol,seq:meta.seq||null};
+  state={rows:rows,cols:cols,numeric:numeric,labelCol:labelCol,seq:meta.seq||null,off:{}};
   var x=$("xcol"),y=$("ycol");
   x.innerHTML="";y.innerHTML="";
   x.add(new Option("ترتيب الصف",INDEX));
@@ -627,39 +764,60 @@ function loadDs(id){
 function showErr(m){var e=$("err");e.textContent=m;e.hidden=false;}
 function hideErr(){$("err").hidden=true;}
 
+var barIdx=[];
+function rowName(r,i){return state.labelCol&&r[state.labelCol]!==""&&r[state.labelCol]!=null?String(r[state.labelCol]):"الصف "+(i+1);}
+function toggleOff(i){
+  if(state.off[i]) delete state.off[i]; else state.off[i]=true;
+  setTimeout(render,0);
+}
+function hotRow(i){
+  var t=$("preview");
+  [].forEach.call(t.rows,function(tr,k){tr.classList.toggle("hot",i!=null&&k===i+1);});
+}
 function render(){
-  var xc=$("xcol").value, yc=$("ycol").value, rows=state.rows;
+  var xc=$("xcol").value, yc=$("ycol").value, rows=state.rows, off=state.off||{};
   var xNumeric=xc!==INDEX && state.numeric.indexOf(xc)>=0;
   var seq=xNumeric && state.seq===xc;
-  var pts=[],labels=[],ys=[];
+  var pts=[],bars=[],ys=[],offNames=[];
   rows.forEach(function(r,i){
     var y=num(r[yc]); if(!isFinite(y)) return;
-    if(xNumeric){var x=num(r[xc]); if(!isFinite(x)) return; pts.push({x:x,y:y,l:state.labelCol?String(r[state.labelCol]):""});}
-    else{labels.push(xc===INDEX?String(i+1):String(r[xc]));}
-    ys.push(y);
+    if(xNumeric){var x=num(r[xc]); if(!isFinite(x)) return; pts.push({x:x,y:y,l:state.labelCol?String(r[state.labelCol]):"",i:i,off:!!off[i]});}
+    else bars.push({y:y,lab:xc===INDEX?String(i+1):String(r[xc]),i:i,off:!!off[i]});
+    if(off[i]) offNames.push(rowName(r,i)); else ys.push(y);
   });
   renderStats(ys,yc);
   renderPreview();
+  renderOffNote(offNames);
   var reg=$("reg");
   var ink=css("--ink"),muted=css("--muted"),line=css("--line"),accent=css("--pink");
-  var MAX=2000, stride=Math.max(1,Math.ceil(ys.length/MAX));
-  var datasets,type;
+  var MAX=2000, stride=Math.max(1,Math.ceil((pts.length||bars.length)/MAX));
+  var datasets,type,labels=[];
   if(xNumeric){
     type="scatter";
-    var shown=pts.filter(function(_,i){return i%stride===0;});
+    var on=pts.filter(function(p){return !p.off;}), offp=pts.filter(function(p){return p.off;});
+    var shown=on.filter(function(_,i){return i%stride===0;});
     datasets=[{label:yc,data:shown,backgroundColor:accent,borderColor:accent,pointRadius:4.5,pointHoverRadius:7,showLine:seq,borderWidth:2}];
-    var f=seq?null:linreg(pts);
+    var f=seq?null:linreg(on);
     if(f){
-      var xs=pts.map(function(p){return p.x;}),x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs);
-      datasets.push({label:"خط الانحدار",type:"line",data:[{x:x0,y:f.a+f.b*x0},{x:x1,y:f.a+f.b*x1}],borderColor:ink,borderWidth:1.5,borderDash:[6,5],pointRadius:0});
-      reg.textContent="y = "+fmt(f.b)+" x "+(f.a<0?"− ":"+ ")+fmt(Math.abs(f.a))+"     R² = "+fmt(f.r2)+"     n = "+pts.length;
+      var xs=on.map(function(p){return p.x;}),x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs);
+      datasets.push({label:"خط الانحدار",type:"line",data:[{x:x0,y:f.a+f.b*x0},{x:x1,y:f.a+f.b*x1}],borderColor:ink,borderWidth:1.5,borderDash:[6,5],pointRadius:0,pointHoverRadius:0});
+      reg.textContent="y = "+fmt(f.b)+" x "+(f.a<0?"− ":"+ ")+fmt(Math.abs(f.a))+"     R² = "+fmt(f.r2)+"     n = "+on.length;
       reg.hidden=false;
     }else reg.hidden=true;
+    if(offp.length) datasets.push({label:"نقاط مستبعدة",data:offp,backgroundColor:"rgba(0,0,0,0)",borderColor:muted,pointRadius:5,pointHoverRadius:7,borderWidth:2,showLine:false});
   }else{
     type="bar";reg.hidden=true;
-    datasets=[{label:yc,data:ys.filter(function(_,i){return i%stride===0;}),backgroundColor:accent,borderRadius:4}];
-    labels=labels.filter(function(_,i){return i%stride===0;});
-    if(labels.length>60){type="line";datasets[0].borderColor=accent;datasets[0].borderWidth=2;datasets[0].pointRadius=0;}
+    var sb=bars.filter(function(_,i){return i%stride===0;});
+    labels=sb.map(function(b){return b.lab;});
+    barIdx=sb.map(function(b){return b.i;});
+    datasets=[{label:yc,data:sb.map(function(b){return b.y;}),backgroundColor:sb.map(function(b){return b.off?line:accent;}),borderColor:sb.map(function(b){return b.off?muted:accent;}),borderWidth:sb.map(function(b){return b.off?1.5:0;}),borderRadius:4}];
+    if(labels.length>60){type="line";datasets[0].backgroundColor=accent;datasets[0].borderColor=accent;datasets[0].borderWidth=2;datasets[0].pointRadius=0;}
+  }
+  function hitRow(els){
+    if(!els||!els.length||!chart) return null;
+    var e=els[0],d=chart.data.datasets[e.datasetIndex],raw=d&&d.data[e.index];
+    if(raw&&typeof raw==="object") return raw.i!=null?raw.i:null;
+    return type==="bar"?barIdx[e.index]:null;
   }
   if(typeof Chart==="undefined"){showErr("تعذر تحميل مكتبة الرسم. تحقق من اتصال الإنترنت ثم أعد فتح الصفحة.");return;}
   if(chart) chart.destroy();
@@ -672,12 +830,26 @@ function render(){
     options:{
       responsive:true,maintainAspectRatio:false,animation:false,
       scales:{x:axis(xc===INDEX?"ترتيب الصف":xc),y:axis(yc)},
+      onClick:function(evt,els){var i=hitRow(els);if(i!=null) toggleOff(i);},
+      onHover:function(evt,els){
+        var i=hitRow(els);
+        if(evt&&evt.native&&evt.native.target) evt.native.target.style.cursor=i!=null?"pointer":"default";
+        hotRow(i);
+      },
       plugins:{
-        legend:{display:xNumeric&&!seq,labels:{color:ink,boxWidth:14}},
-        tooltip:{rtl:true,callbacks:{label:function(c){
-          var r=c.raw;
-          if(r && typeof r==="object"){return (r.l?r.l+": ":"")+"("+fmt(r.x)+" ، "+fmt(r.y)+")";}
-          return fmt(c.parsed.y);
+        legend:{display:xNumeric&&(!seq||datasets.length>1),labels:{color:ink,boxWidth:14}},
+        tooltip:{rtl:true,filter:function(c){var r=c.raw;return !(r&&typeof r==="object"&&r.i==null);},callbacks:{label:function(c){
+          var r=c.raw,i=null,s;
+          if(r && typeof r==="object"){
+            if(r.i==null) return null;
+            i=r.i; s=(r.l?r.l+": ":"")+"("+fmt(r.x)+" ، "+fmt(r.y)+")";
+          }else{i=barIdx[c.dataIndex]; s=fmt(c.parsed.y);}
+          return s+(i!=null&&state.off[i]?" · مستبعدة":"");
+        },footer:function(items){
+          if(!items.length) return "";
+          var r=items[0].raw,i=(r&&typeof r==="object")?r.i:barIdx[items[0].dataIndex];
+          if(i==null) return "";
+          return state.off[i]?"اضغط لإعادتها إلى الحساب":"اضغط لاستبعادها من الحساب";
         }}}
       }
     }
@@ -713,10 +885,27 @@ function renderPreview(){
   var cols=state.cols.slice(0,12);
   var tr=t.insertRow();
   cols.forEach(function(c){var th=document.createElement("th");th.textContent=c;tr.appendChild(th);});
-  state.rows.slice(0,15).forEach(function(r){
+  state.rows.slice(0,15).forEach(function(r,i){
     var row=t.insertRow();
     cols.forEach(function(c){row.insertCell().textContent=(r[c]==null||r[c]==="")?"–":String(r[c]);});
+    if(state.off&&state.off[i]) row.className="off";
+    row.tabIndex=0;
+    row.title=state.off&&state.off[i]?"اضغط لإعادة الصف إلى الحساب":"اضغط لاستبعاد الصف من الحساب";
+    row.addEventListener("click",function(){toggleOff(i);});
+    row.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleOff(i);}});
   });
+}
+function renderOffNote(names){
+  var box=$("offNote");box.textContent="";
+  if(!names.length){
+    box.appendChild(document.createTextNode("اضغط على أي نقطة في الرسم أو صف في الجدول لاستبعاده من الحساب، فتتحدث الإحصاءات وخط الانحدار فورًا. اضغط مرة أخرى لإعادته."));
+    return;
+  }
+  box.appendChild(document.createTextNode("مستبعد من الحساب: "));
+  var b=document.createElement("b");b.textContent=names.join("، ");box.appendChild(b);
+  var btn=document.createElement("button");btn.type="button";btn.className="ghost sm";btn.textContent="أعد كل النقاط";
+  btn.addEventListener("click",function(){state.off={};render();});
+  box.appendChild(btn);
 }
 function ownFile(rows,name){
   var ok=setData(rows,{own:true,note:name});
@@ -765,6 +954,7 @@ function fillSel(){
     a.addEventListener("click",function(){loadDs(d.id);});
     box.appendChild(a);
   });
+  if(typeof mapRender==="function") mapRender();
 }
 fillSel();
 $("dsSel").addEventListener("change",function(e){
@@ -921,8 +1111,487 @@ function comb(){
 ["gDir","gGas","gPpb","gT","gP"].forEach(function(id){$(id).addEventListener("input",gas);});
 ["wCa","wMg"].forEach(function(id){$(id).addEventListener("input",water);});
 ["cFuel","cMass"].forEach(function(id){$(id).addEventListener("input",comb);});
+/* ---------- shared helpers for the interactive parts ---------- */
+var REDUCE=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+function dsById(id){var d=null;DS.forEach(function(q){if(q.id===id)d=q;});return d;}
+function mk(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function keep(k,v){
+  try{
+    if(arguments.length<2){var s=localStorage.getItem(k);return s?JSON.parse(s):null;}
+    localStorage.setItem(k,JSON.stringify(v));
+  }catch(e){}
+  return null;
+}
+function jump(id){var t=$(id);if(t) t.scrollIntoView({behavior:REDUCE?"auto":"smooth",block:"start"});}
+function hasOpt(sel,v){return [].some.call(sel.options,function(o){return o.value===v;});}
+function goAnalyze(id,x,y){
+  loadDs(id);
+  if(x&&hasOpt($("xcol"),x)) $("xcol").value=x;
+  if(y&&hasOpt($("ycol"),y)) $("ycol").value=y;
+  render();
+  jump("analyze");
+}
+var POL_COL=function(p){return p+" (µg/m³)";};
+
+/* ---------- air-quality map ----------
+   Region boundaries: geoBoundaries gbOpen SAU ADM1 (OpenStreetMap contributors, ODbL 1.0),
+   simplified and projected to SVG units (equirectangular, x scaled by cos 24°). See reference [6]. */
+var SAU_RAW={"Eastern Region":{"d":"M296.6,142L298.5,143.4L302.5,154L304.1,155.7L312,160L316.6,160.9L323.4,167.3L331.7,168.2L341.8,174.7L348.5,174.1L355,181L365.3,185.2L366.6,191.2L366.4,221.7L367.2,230.7L370,233.6L377.6,238.8L385.1,246.2L389.4,254.7L390,264.6L367.6,445.8L366.4,466L370.1,455.8L386.4,433.8L412.6,420L459.3,414.8L493.5,408.2L577.6,377.5L596.3,316.1L583.4,294.4L581.4,296.7L509.7,287.3L482,250.8L481.9,246.9L480.4,247L477.8,244.7L473.3,246L474.5,241.5L479.6,237.1L476.7,235.5L474.1,239.2L468.2,240.3L463.4,238L460.1,231.9L458.9,232.6L457.8,228L456.6,227.4L453.7,221.9L453.8,223.1L453.1,222.7L453.1,218.4L451.2,211.7L448.1,208.3L448.6,211.4L443.5,205L443.3,203.1L442.7,203.8L441.8,202.8L441.2,201.3L444,203.1L444.8,205.3L444.7,203.4L440.4,197L441.1,195.5L440.4,193.9L438.3,192.7L437.4,193.7L437.8,190.9L437,189.9L438.3,187.2L441.4,191.6L441.1,192.4L441.8,192.1L442.1,187.8L442.5,188.7L443.6,187.7L444.1,182L443,181.2L443.4,180.5L442.2,180.2L443.4,178.8L442.9,177.3L441.9,180.4L441.1,179.9L441.2,178.1L440.3,179.3L440.3,178.4L439.5,179.1L438.6,178.1L438,175.9L439.8,176.8L439.9,175.8L439.6,174.9L438,175.8L437.2,170.5L438.4,172.8L440.8,172.4L442,173.7L436.1,167.2L433.7,166.9L433.5,165.7L433.1,166.4L431.3,165.1L431.3,165.8L428.2,163.3L429,161.7L427.5,161.9L426.6,161L429.5,160L426.6,160.8L425.7,159.8L425.3,158.2L425.9,156.3L426.6,157.9L425.9,156.3L426.9,154L424.9,157.7L423,153.3L424.1,152.4L425.2,154L427.1,153L429,153.4L424.7,151.8L423,152.1L422.1,154L422.6,154.7L423,153.5L422.4,155.5L424.3,156.7L423.2,157.7L424,159L421.8,159.2L421.5,158.2L421.1,159.6L422.5,160.1L421.7,160.2L419.6,159L420.9,156.7L419.6,156.8L419.2,158.3L418.3,157.1L418.3,152.7L417.3,152.1L415.4,153.1L415.9,151.4L417,150.8L416.4,150.1L415,151.1L412.8,150.2L413.2,149.1L414,149.7L414.6,149L414.5,149.9L417.6,148.5L418.1,149.6L416.5,146.5L410.5,145.5L408.5,143.6L406.7,145.3L407,143.5L405.1,144.1L405.1,143.4L405.8,144L405.1,143L405.9,143L406,142L405,142.5L404.2,139.8L403.3,140.8L404.1,137.5L404.6,137.2L403.9,139.6L404.9,137.7L405.7,138.3L405,140.5L406.3,139.1L406.3,137.5L402.3,133.4L403.6,132L400.8,131.5L398.8,129.3L399.1,126L395.7,121.8L396.5,119.4L394.5,120.2L396.2,119.1L395.4,116.8L393.4,115.6L373,115.9L370.3,111.9L369.7,106.3L366.3,101.3L341,98.2L337.2,99.4L326.7,98.4L325.4,100.5L319.3,103.5L318.3,105.1L317,105.2L315.5,107.9L301.6,107.9L301.3,109.6L298.7,111.6L305,119.5L307.1,125.6L306.5,126.6L303.3,127.8L301.2,135.7Z","cx":441.2,"cy":287.2},"Najran Region":{"d":"M374.2,391.9L352.5,396.1L304.7,400.4L294.8,399.2L283.6,392.5L283.6,397.6L279.6,400.4L279,401.8L280.4,409L279.5,412.7L276.6,415.1L271.4,416.8L268.9,421.5L259,432.3L260.1,438.9L258.9,447.3L260,451.8L258.4,456.5L260.3,458.3L263.2,458.1L264.4,459.2L268.2,459.4L269.5,457.2L271,457.1L272.3,458.3L273,457L279.4,456.3L285,457.1L287.4,456.2L303.3,456.2L308.4,459.3L328,461.9L335.5,462.4L346.3,460.9L353.3,471.1L358.4,471.1L366.4,466L367.6,445.8Z","cx":320.5,"cy":430.1},"Northern Borders Region":{"d":"M326.7,98.4L289.4,95.2L215.5,36.5L197.4,28.4L168.6,10.8L134.6,4.5L129.1,9.2L100,17L99.5,17.8L99.9,28.4L97.9,33.3L101,33.7L102.5,35.4L103.6,35L103,36.7L104.5,36.4L105.3,37.2L105.5,42.5L106.4,44.2L116.6,41.9L121.5,42L123.1,43.5L128.4,40.9L134.8,40.8L137.8,41.4L140.6,43.2L147.2,42.5L150.1,44.4L153.3,43.3L159.6,48L162.6,47.7L165.4,45.2L176.3,48L185.4,47.2L187.9,48.2L188.2,54.9L190.6,52.8L196.8,52.5L202.8,54.6L200.7,57.4L201,59.1L205.9,60.7L212.5,67.9L207.2,69.9L206.1,73.4L201.7,73L199.2,76.2L196.3,76.6L196.9,85L199.4,84.4L199.2,87.7L201.6,91.7L202.1,96.9L196.7,98L194.8,105.2L210.5,107.3L214.4,105L216.7,106.7L226.4,108.7L227.9,109.6L229.3,112.8L232,113L235.2,114.6L234.9,118.1L236.4,118.9L236.2,120.1L238.1,119.5L243.9,121.9L248.5,118.8L252.3,119.6L253.4,118.7L254.2,120.9L254.6,118.4L257,119.1L259.9,117.8L263.6,119.4L265,118.6L266.8,121.4L265.9,124L267.5,129.6L266.7,133.4L268.4,135.2L271.5,133L273.8,132.9L277.1,134.4L284.1,139.5L289.4,146.5L295.2,144.1L298.4,139.9L298.5,138.5L301.2,135.7L303.3,127.8L307.1,125.9L304.6,118.8L298.6,112.1L301.3,109.6L301.3,107.9L315.5,107.9L317,105.2L318.3,105.1L319.3,103.5L325.4,100.5Z","cx":215.1,"cy":70.1},"Hayel Region":{"d":"M194.8,105.2L171.9,104.8L151.2,115.3L139.3,130.1L140.3,132.6L148.7,136.1L152.3,139.2L154.4,144.1L154.9,149.5L157.3,154.1L156.6,158.9L154.2,157.6L152.7,155.6L150.5,156.1L149.5,159L143.1,167L142.8,169.2L143.4,170.3L147.5,170.9L147.7,172.9L150.3,175L153.8,181.1L153.9,185.2L155.9,188.8L156,209.4L157.4,212.3L160.1,213.5L169.7,215.1L169.8,212.3L170.9,210.8L177,211.2L179.7,207.3L181.7,206.2L186.8,206.6L189.3,208.8L191.7,209.3L194.9,206.4L197.9,201.5L204.1,201.8L205.4,199.1L208,197L208.2,194.4L210.9,194.8L211.6,190.4L214,189.5L215.1,187.8L217.6,188.6L218.4,187.6L217.6,182.8L220.9,179L222.6,178.7L223.2,180.4L224.4,177.5L225.9,177.8L230.4,174.5L233.1,170.4L233,168.1L238,166.7L239.4,165.1L241.4,166.4L244.4,163.9L247.2,159L247.1,156.2L250.6,155L250.5,153.9L248.6,153.1L249.2,150L251.9,149.4L252.8,147.5L254.4,148.2L255.4,147.3L261.2,146.8L261.6,133.6L267.1,128.6L265.9,124L266.7,121L264.7,118.5L263.6,119.4L259.9,117.8L257,119.1L254.6,118.4L254.2,120.9L253.4,118.7L252.3,119.6L248.5,118.8L243.9,121.9L238.1,119.5L236.2,120.1L236.4,118.9L234.9,118.1L235.2,114.6L232,113L229.3,112.8L227.9,109.6L226.4,108.7L216.7,106.7L214.4,105L210.5,107.3Z","cx":196.3,"cy":151.8},"Riyadh Region":{"d":"M296.6,142L294.3,144.9L289.4,146.5L293.7,153.5L294.3,164.8L289,161.3L282.1,162.6L280.7,164.6L280.1,174.5L283.4,191.3L287.2,199.6L291.4,202.5L289.3,208.5L282,205.3L279.7,207.7L270.7,210.3L268.3,213.7L261.7,214.5L261.6,217.3L260.4,218.4L258.1,219L255.3,217.4L253.8,217.7L248.5,223.6L245.1,223.7L244.6,224.4L244,227.1L246.2,226L247.2,226.9L244.4,228.9L245.6,230.5L243.7,231.7L246.6,231.6L247,232.3L244.5,237.7L243,238.9L238.4,237.9L236.6,238.7L235.1,241.1L228.9,241.1L225.2,233.2L216.7,233L215.5,238.5L213.1,242L213.8,244.9L212.7,248.9L212.4,261.2L216,264.5L219.4,277.1L223.6,286.3L226,287.7L240,288.9L241.5,290.4L240.6,297.3L241.6,299.2L244.6,300.2L249.2,299L254.5,300.2L253.9,306.6L255.4,317.5L252.9,322.3L253.4,328L252.1,335.7L259.8,347.5L264,351.1L270.5,359.6L270.9,362.2L268.2,367.2L267.2,374.4L272.6,382.3L283.1,392L294.8,399.2L304.7,400.4L352.5,396.1L374.2,391.9L390,264.6L388.9,252.6L385.1,246.2L377.6,238.8L370,233.6L367.2,230.7L366.4,221.7L366.6,191.2L365.3,185.2L355,181L348.5,174.1L341.8,174.7L331.7,168.2L323.4,167.3L316.6,160.9L312,160L304.1,155.7L302.5,154L298.5,143.4Z","cx":313.1,"cy":283.5},"\u0027Asir Region":{"d":"M283.6,392.5L272.6,382.3L267.2,374.4L268,367.9L270.7,362.8L270.8,360.3L264.5,351.7L259.8,347.5L251.9,351.9L247.7,350.8L239.6,352.5L236.1,355.7L230.9,358.3L220.8,367L217.8,365.9L214,358.3L212.2,363.7L214.2,367.4L208.6,371.9L208.1,376.4L204.6,383.7L207.7,383.2L209.2,384.8L208.3,391.9L210.1,395.7L209.1,399.6L207.2,401.4L201.5,401.3L198.4,403.7L196.2,402.2L195.9,411.9L197.7,414.7L202.5,414.8L205.5,416L207.9,423.8L206.7,429.2L210.3,428.8L211.3,429.7L210.9,437.2L215.6,437.4L217.8,441.6L224.5,441.9L226.9,446.1L229.5,448.8L231.3,449.4L232.3,448.7L234.7,441.1L238.8,438.6L239.6,439.5L239.5,443.3L242.4,444.8L244.6,448.8L247.5,449.8L250.1,453.2L252.9,452.2L254.7,452.8L258.4,456.5L260,451.8L258.9,447.3L260.1,438.9L259,432.3L268.9,421.5L271.4,416.8L276.6,415.1L279.5,412.7L280.4,409L279,401.8L279.6,400.4L283.6,397.6Z","cx":241,"cy":399.9},"Makkah Region":{"d":"M212.7,256.3L208.6,255.6L206,256.4L205.5,258.3L206.5,263L205.1,266.1L192.6,273.3L193.4,275L197.7,277.5L197.6,279.4L191,282.7L179.2,293L175.6,298.5L168.8,296.7L163.1,301L159.2,300.6L159,294.2L153.6,291L155.7,284.6L154.6,280.8L150.7,281L142.2,283.7L141.3,280L134.8,280.4L127,271.7L119.6,272.5L120.1,276.3L123.1,280.1L123.3,285.2L124.3,286.4L124.2,285.5L126.7,286.7L128.2,289.6L126.8,290L124.7,287.3L128.6,293.4L129.3,292.8L128.6,293.7L131.8,300L131.2,300.5L131.7,305.1L132.4,304.5L132,303.6L133,303.6L131.5,305.4L131.7,307.5L130.1,309.9L129.5,313.2L130.4,311.1L130.5,314.2L129.4,314.2L129.2,316.6L128,316.6L128.7,314.9L127,315.7L128.1,317.6L127.6,319L129.2,321.6L130.1,321.1L129.3,321.7L131.3,325L133.8,322.9L131.4,325.2L132.1,330.4L132.7,331.2L133.3,330.4L134.2,331.7L133.1,332.3L134.3,334.1L133.9,335.3L131.7,336.9L133.6,340.2L134.3,343.7L136.5,345.7L137.6,349.1L139.4,349.8L139.2,350.9L141.8,352.2L141.7,353L140.8,352.4L141.8,354.7L142.7,355.1L141.9,353.3L142.9,354L142.6,355.2L143.9,357.8L146.4,360.3L145.3,360.2L149.5,365.5L155.5,369.5L154.2,368.2L156.7,369.4L160.1,369.1L161.7,371.6L163.6,371.6L165,374.4L168,375.4L172.1,378.5L172,380.5L175.2,384.8L176.2,385.1L175.2,383.8L177.7,383.7L179.3,385.7L179.5,389.8L178.8,389.5L184,392.9L183.7,397.4L186.3,400.1L187.1,404.5L189.6,405.5L188.7,409.5L189.5,411.8L191.9,412.9L190.9,417.2L192.2,420.1L195.1,421.1L196.8,423.1L196.7,424.3L197.3,424.1L198.3,429.8L199.5,430.5L198.8,431.7L199.8,431.6L201.5,436L203,432.7L206.2,430.4L207.9,423.8L204.9,415.5L197.7,414.7L196.6,413.8L195.8,410.7L196,402.8L196.2,402.2L198.4,403.7L202.2,401.1L208.5,400.8L210.1,395.7L208.3,391.9L209.2,384.8L208.3,383.5L206.5,383.1L199,384.7L194.9,396L191,396.9L184,390.4L183.7,378.9L179.2,375.5L182.6,371.5L188.8,369.9L192.1,363L191.3,357.2L191.9,355.5L193.6,354.1L196,354.5L198.1,358.9L199.6,360.1L212.4,356.7L214.1,358.5L217.8,365.9L220.8,367L230.9,358.3L236.1,355.7L239.6,352.5L247.7,350.8L251.9,351.9L259.8,347.5L252,335.1L253.4,328L252.9,322.3L255.4,317.5L253.9,306.6L254.5,300.2L249.2,299L244.6,300.2L241.6,299.2L240.6,297.3L241.5,290.4L240,288.9L226,287.7L223.6,286.3L219.4,277.1L216,264.5L212.6,261.8Z","cx":190.9,"cy":327.5},"Tabuk Region":{"d":"M151.2,115.3L149.1,113.1L137.8,108.9L128,100.8L117.2,94L114.6,93.5L107.2,95.6L106.7,94.4L108,91.4L112.1,85.8L106.7,82.7L98.7,79.9L89.8,73.8L87,70.6L66,74.6L59,85.9L46.9,95.7L15.6,90.4L15.2,93.9L12.5,100.4L12.2,107.1L10.5,111.6L11.4,115.9L7.8,123.8L7.3,126.9L6.5,126.6L4.8,129L5.9,129L6.3,131.2L8.7,127.7L9.9,128.9L9.5,130.1L10.4,130.1L10,129L11.6,128.6L11.1,129.8L12.6,128.5L12.6,129.8L16.8,128.6L17.8,129.3L17.2,128.2L23.1,130.5L21.5,131.9L24.3,133.5L26.9,138.2L28.9,138.9L31.6,143.6L31.8,146.4L33.4,149.4L37.6,152.8L39.5,155.7L39.3,159.2L45.8,165.5L47.6,170.6L51.8,174.5L58.8,189.8L61,191.4L64.6,192.4L64.3,195.8L62.9,197.9L65.8,201.4L67.3,202.3L67.3,200.8L67.9,201L69.4,203.5L71.2,204.2L72.9,208.7L75.1,210.5L76,214.4L79.6,218.2L80.4,220.9L79.7,222.1L80.9,224.3L79.9,226.9L80.4,228.1L79.1,229.7L77.2,229.4L77.8,230.4L79.4,230.4L79.1,233L81.1,234L81.8,235.6L82.4,235.2L83.7,238.3L85.2,237.3L87,233.3L88.5,234.4L94.9,235L96.7,232.7L95.3,231.4L98.7,230.4L101.8,231.4L102.3,228.4L101.7,227.6L100.1,228.3L97.5,224.3L97.1,218.7L94.9,216L95.2,213.9L93.2,207.4L96.6,204L96.6,202.9L88.2,198.2L87.5,193L82,186.4L83.6,183.2L78.7,183.2L79.3,179.7L76.1,176L76.9,170.9L73.1,167.8L71,167.6L71.6,161.2L70.3,160.3L68.3,160.9L66.2,159.5L66.1,153.8L72.3,148.8L76.3,149.8L80.5,149.3L81.7,151.4L84.6,151L91.8,146.6L95.3,149.8L96.9,149.3L98.8,150.4L99,152.5L97.8,154.1L98.5,157.9L100.4,159.3L101,163L104.3,167.8L111.3,169L119.2,167.3L139.6,168.6L144.9,165.2L151,155.6L153.8,156.2L154.2,157.6L156.4,158.8L157.3,157.5L157.3,154.1L154.9,149.5L154.4,144.1L152.3,139.2L149.9,136.8L140.6,132.8L139.3,131.3L141.7,126.2L148.4,119.5Z","cx":82.1,"cy":134.3},"Al Madinah Region":{"d":"M143.1,167L138.6,168.8L119.2,167.3L111.3,169L104.3,167.8L101,163L100.4,159.3L98.5,157.9L97.8,154.1L99,152.5L98.8,150.4L96.9,149.3L95.3,149.8L91.4,146.5L87.5,149.6L81.7,151.4L80.5,149.3L76.3,149.8L72.3,148.8L66.4,153.5L65.6,155.7L65.9,158.9L67,160.3L68.6,160.9L70.8,160.3L71.6,161.2L71,167.6L73.1,167.8L76.9,170.9L76.1,176L79.3,179.7L78.7,183.2L83.6,183.2L82,186.4L87.5,193L88.2,198.2L96.6,202.9L96.6,204L93.2,207.4L95.2,213.9L94.9,216L97.1,218.7L97.5,224.3L100.1,228.3L101.7,227.6L102.3,228.4L101.8,231.4L98.7,230.4L95.3,231.4L96.7,232.7L94.9,235L88.5,234.4L86.8,233.4L85.2,237.3L83.7,238.3L85.8,241.3L84.9,243.4L89,247.2L90.6,247.1L90.2,245.7L92.3,245.5L97.1,250.1L98.9,250.2L98.5,248.7L99.6,248.3L99.1,249.6L100.7,249.9L99.1,250.3L102,252.6L103.2,252.4L107.9,256.8L108.8,256.5L113.9,261.5L114.7,265.1L116,266L115.4,266.3L116.2,268.9L117.7,269.1L116.5,268.1L117.9,267.9L119.3,272.5L127,271.7L134.8,280.4L141.3,280L142.2,283.7L150.7,281L154.6,280.8L155.7,284.6L153.6,291L159,294.2L159.2,300.6L163.1,301L168.8,296.7L175.6,298.5L179.2,293L191,282.7L197.6,279.4L197.7,277.5L193.4,275L192.6,273.3L205.1,266.1L206.5,263L205.5,258.3L206,256.4L208.6,255.6L212.7,256.3L212.7,248.9L213.8,244.9L213.1,242L215.6,238.1L216.9,228.6L213.9,226.7L208,220.3L204.7,218.5L202.8,215.3L197.2,213L196.1,210L189.9,209L186.8,206.6L180.3,206.8L177,211.2L173.6,211.6L171.2,210.6L169.8,212.3L169.7,215.1L162.1,214L157.4,212.3L155.8,207.9L155.9,188.8L153.9,185.2L153.8,181.1L150.3,175L147.7,172.9L147.5,170.9L143.2,170.1Z","cx":142.7,"cy":226.5},"Al-Qassim Region":{"d":"M267.1,128.6L261.6,133.6L261.2,146.8L255.4,147.3L254.4,148.2L252.8,147.5L251.9,149.4L249.2,150L248.6,153.1L250.5,153.9L250.6,155L247.1,156.2L247.2,159L244.4,163.9L241.4,166.4L239.4,165.1L238,166.7L233,168.1L233.1,170.4L230.4,174.5L225.9,177.8L224.4,177.5L223.2,180.4L222.6,178.7L220.9,179L217.6,182.8L218.7,186L217.6,188.6L215.1,187.8L214,189.5L211.6,190.4L210.9,194.8L208.2,194.4L208,197L205.4,199.1L204.1,201.8L197.3,201.9L194.9,206.4L191.7,209.3L196.1,210L197.2,213L202.8,215.3L204.7,218.5L208,220.3L213.9,226.7L216.5,228.2L216.7,233L225.2,233.2L228.9,241.1L235.1,241.1L237.2,238.4L243,238.9L244.5,237.7L247,232.3L246.6,231.6L243.7,231.7L245.6,230.5L244.4,228.9L246.4,228.1L247.3,226.5L246.2,226L244,227.1L244,225.8L245.1,223.7L248.5,223.6L253.8,217.7L255.3,217.4L258.1,219L260.4,218.4L261.6,217.3L261.7,214.5L268.3,213.7L270.7,210.3L279.7,207.7L282,205.3L289.3,208.5L290.4,206.1L291.4,202.5L287.2,199.6L283.4,191.3L280,171.2L280.8,163.8L282.1,162.6L289,161.3L294.3,164.8L293.7,153.5L290,147.3L282.6,138.2L273.8,132.9L271.5,133L268.1,135L268.1,134L266.7,133.4Z","cx":249.1,"cy":189.4},"Al Bahah Region":{"d":"M214,358.3L211.2,356.5L206.8,358.8L203.4,358.7L199.6,360.1L198.1,358.9L196,354.5L193,354.3L191.3,357.2L192.1,363L188.8,369.9L182.6,371.5L179.3,374.9L180,376.7L183,377.6L183.7,378.9L184,390.4L188.1,393.5L190.4,396.6L192.5,397.1L194.9,396L199,384.7L204.6,383.8L208.1,376.4L208.6,371.9L214.2,367.4L212.2,363.7Z","cx":196.7,"cy":374.4},"Jazan Region":{"d":"M206.7,429.2L205.3,431.6L202.5,433.3L201.4,436L203.2,437.4L202.9,438.9L203.8,438.4L203.5,439.4L206.7,443.9L210,444.8L209.6,445.3L216.3,450.4L217.1,452.4L218.1,452.4L220.8,455.8L221.8,455.9L223.5,469.1L223.4,466.4L224.2,466L223.2,463.7L225,464.7L224.7,466.3L225.8,467.9L228.7,469.5L227.8,473.2L230.8,475L232.9,477.8L232.3,477.6L233.7,479.7L232.9,479.6L233.6,479.9L233.1,482.8L234.9,485.9L234.2,487.6L236.4,488.6L239.7,488L239.7,485L244.4,483.9L245.2,479.4L247.7,480.3L247,478.4L248.6,475.9L246.2,474.2L245,472.1L246.6,471.3L246.2,468.6L248.1,469.1L247.5,467.3L245.6,466.9L245.9,464.3L247.2,463.1L246.8,461.6L250.6,460.2L247.5,457.7L247.9,454.8L250.1,453.2L247.5,449.8L244.6,448.8L242.4,444.8L239.5,443.3L239.6,439.5L238.8,438.6L234.7,441.1L232.3,448.7L230.7,449.4L226.9,446.1L224.5,441.9L217.8,441.6L215.6,437.4L210.9,437.2L211.3,429.7L210.3,428.8ZM206.2,472.9L207.2,474.5L206.7,475.5L207.9,475.6L209.5,478L212.4,479.8L216,479.2L216.3,480.2L215.1,480.9L218.4,482.3L218.5,478.5L217.6,479.1L218.1,478.1L216.6,477.4L215.5,475.1L214,477.2L215.4,478.1L214,478.5L213.1,477.3L210.1,477.1L209,474.4ZM208.5,472.7L209.7,475.1L213.4,476.9L210.9,474.4L212.8,473.6L211.3,472.5L211.2,471Z","cx":231,"cy":457.8},"Al Jawf Region":{"d":"M100,17L72.9,24.5L100.9,55.2L91.6,60.4L87,70.6L89.8,73.8L98.7,79.9L106.7,82.7L112.1,85.8L108,91.4L106.7,94.4L107.2,95.6L114.6,93.5L117.2,94L128,100.8L137.8,108.9L149.1,113.1L151.2,115.3L172.1,104.8L194.8,105.2L196.7,98L202,97.2L201.6,91.7L199.2,87.7L199.4,84.4L196.9,85L196.1,77L199.2,76.2L201.7,73L206.1,73.4L207.2,69.9L212.5,67.9L205.9,60.7L201,59.1L200.7,57.4L202.8,54.6L196.8,52.5L190.6,52.8L188.2,54.9L187.9,48.2L185.4,47.2L176.3,48L165.4,45.2L162.6,47.7L159.6,48L153.3,43.3L150.1,44.4L147.2,42.5L140.6,43.2L137.8,41.4L134.8,40.8L128.4,40.9L123.1,43.5L121.5,42L116.6,41.9L106.4,44.2L105.5,42.5L105.3,37.2L104.5,36.4L103,36.7L103.6,35L102.5,35.4L101,33.7L97.9,33.3L99.9,28.4L99.2,20.7Z","cx":145.3,"cy":70.8},"_h":491};
+var SAU_AR={"Eastern Region":"المنطقة الشرقية","Najran Region":"نجران","Northern Borders Region":"الحدود الشمالية","Hayel Region":"حائل","Riyadh Region":"الرياض","'Asir Region":"عسير","Makkah Region":"مكة المكرمة","Tabuk Region":"تبوك","Al Madinah Region":"المدينة المنورة","Al-Qassim Region":"القصيم","Al Bahah Region":"الباحة","Jazan Region":"جازان","Al Jawf Region":"الجوف"};
+var SAU=(function(){var o={};Object.keys(SAU_RAW).forEach(function(k){o[SAU_AR[k]||k]=SAU_RAW[k];});return o;})();
+var MAP_SHORT={"المنطقة الشرقية":"الشرقية","المدينة المنورة":"المدينة","مكة المكرمة":"مكة","الحدود الشمالية":"الحدود الشمالية"};
+/* label offsets in SVG units, only where the centroid labels would collide */
+var MAP_NUDGE={"الجوف":[-18,24],"الحدود الشمالية":[48,-8],"جازان":[-38,10],"الباحة":[-14,-4],"عسير":[14,10],"مكة المكرمة":[-8,0]};
+var SVGNS="http://www.w3.org/2000/svg";
+var mapSel="الرياض";
+function sv(tag,attrs){var e=document.createElementNS(SVGNS,tag);if(attrs)Object.keys(attrs).forEach(function(k){e.setAttribute(k,attrs[k]);});return e;}
+function mapInit(){
+  var p=$("mPol");p.innerHTML="";
+  POLL_ORDER.forEach(function(x){p.add(new Option(x,x));});
+  p.value="PM10";
+  p.addEventListener("change",mapRender);
+  $("mYear").addEventListener("change",mapRender);
+  mapRender();
+}
+function mapRender(){
+  if(!SAU||!$("mPol").options.length) return;
+  var ys=$("mYear"),keepY=ys.value;
+  var aqs=DS.filter(function(d){return d.id.indexOf("aq")===0;});
+  ys.innerHTML="";
+  aqs.forEach(function(d){ys.add(new Option(d.id.slice(2),d.id.slice(2)));});
+  ys.value=keepY&&hasOpt(ys,keepY)?keepY:(aqs.length?aqs[aqs.length-1].id.slice(2):"");
+  var d=dsById("aq"+ys.value); if(!d) return;
+  var pol=$("mPol").value,col=POL_COL(pol);
+  var vals={},fin=[];
+  d.rows.forEach(function(r){var v=num(r[col]);vals[r["المنطقة"]]=v;if(isFinite(v))fin.push(v);});
+  var lo=Math.min.apply(null,fin),hi=Math.max.apply(null,fin);
+  if(!(mapSel in vals)) mapSel=d.rows.length?d.rows[0]["المنطقة"]:"";
+  var box=$("tileMap"),hadFocus=box.contains(document.activeElement);
+  box.textContent="";
+  var svg=sv("svg",{viewBox:"0 0 600 "+SAU._h,"class":"ksa",role:"group","aria-label":"خريطة مناطق المملكة ملوّنة حسب متوسط "+pol+" لعام "+ys.value});
+  var defs=sv("defs"),pat=sv("pattern",{id:"naHatch",width:"6",height:"6",patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"});
+  pat.appendChild(sv("rect",{width:"6",height:"6","class":"na-bg"}));pat.appendChild(sv("line",{x1:"0",y1:"0",x2:"0",y2:"6","class":"na-ln"}));
+  defs.appendChild(pat);svg.appendChild(defs);
+  var gReg=sv("g"),gLab=sv("g",{"aria-hidden":"true"}),selPath=null;
+  Object.keys(SAU).forEach(function(reg){
+    if(reg==="_h") return;
+    var s=SAU[reg],v=vals[reg],has=reg in vals,ok=isFinite(v);
+    var p=sv("path",{d:s.d,"class":"rg"+(ok?"":" na"),tabindex:"0",role:"button"});
+    var k=ok?(hi>lo?12+88*(v-lo)/(hi-lo):60):0;
+    if(ok) p.style.setProperty("--k",k.toFixed(0)+"%");
+    p.setAttribute("aria-label",reg+": "+(ok?fmt(v)+" ميكروغرام لكل متر مكعب":(has?"غير منشور":"لا توجد بيانات")));
+    p.setAttribute("aria-pressed",reg===mapSel?"true":"false");
+    var t=sv("title");t.textContent=reg+(ok?": "+fmt(v)+" µg/m³":": غير منشور");p.appendChild(t);
+    function choose(){mapSel=reg;mapRender();}
+    p.addEventListener("click",choose);
+    p.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();choose();}});
+    if(reg===mapSel) selPath=p; else gReg.appendChild(p);
+    var nd=MAP_NUDGE[reg]||[0,0],x=s.cx+nd[0],y=s.cy+nd[1];
+    var small=reg==="جازان"||reg==="الباحة";
+    var lab=sv("text",{x:x,y:y,"class":"lb"+(k>58&&!small?" dk":"")+(small?" sm":"")});
+    var t1=sv("tspan",{x:x,dy:"-0.15em"});t1.textContent=MAP_SHORT[reg]||reg;
+    var t2=sv("tspan",{x:x,dy:"1.15em","class":"lv"});t2.textContent=ok?fmt(v):"–";
+    lab.appendChild(t1);lab.appendChild(t2);gLab.appendChild(lab);
+  });
+  if(selPath) gReg.appendChild(selPath);
+  svg.appendChild(gReg);svg.appendChild(gLab);
+  var n=sv("text",{x:"588",y:"24","class":"north"});n.textContent="N ↑";svg.appendChild(n);
+  box.appendChild(svg);
+  if(hadFocus&&selPath) selPath.focus();
+  var sc=$("mapScale");sc.textContent="";
+  if(fin.length){
+    sc.appendChild(mk("span",null,fmt(lo)));sc.appendChild(mk("i"));sc.appendChild(mk("span",null,fmt(hi)+" µg/m³"));
+    if(fin.length<d.rows.length){sc.appendChild(mk("span","na"));sc.appendChild(mk("span",null,"غير منشور"));}
+  }
+  mapInfo(d,ys.value,pol);
+}
+function rankOf(d,col,reg){
+  var arr=d.rows.map(function(r){return {r:r["المنطقة"],v:num(r[col])};}).filter(function(o){return isFinite(o.v);}).sort(function(a,b){return b.v-a.v;});
+  var i=-1;arr.forEach(function(o,k){if(o.r===reg)i=k;});
+  return {rank:i+1,n:arr.length};
+}
+function mapInfo(d,year,pol){
+  var box=$("mapInfo");box.textContent="";
+  var row=null;d.rows.forEach(function(r){if(r["المنطقة"]===mapSel)row=r;});
+  if(!row) return;
+  box.appendChild(mk("h4",null,mapSel));
+  box.appendChild(mk("span","note-l","المتوسطات السنوية لعام "+year+" بوحدة µg/m³، والترتيب من الأعلى بين المناطق"));
+  var t=mk("table");var h=t.insertRow();
+  ["الملوث","القيمة","الترتيب"].forEach(function(x){var th=mk("th",null,x);h.appendChild(th);});
+  POLL_ORDER.forEach(function(p){
+    var v=num(row[POL_COL(p)]),tr=t.insertRow();
+    if(p===pol) tr.className="sel";
+    tr.insertCell().textContent=p;
+    var c=tr.insertCell();c.className="v";c.textContent=isFinite(v)?fmt(v):"–";
+    var rk=rankOf(d,POL_COL(p),mapSel);
+    tr.insertCell().textContent=isFinite(v)?rk.rank+" من "+rk.n:"غير منشور";
+  });
+  var sw=mk("div","scroll");sw.appendChild(t);box.appendChild(sw);
+  var btn=mk("button","act sm","قارن المناطق في أداة التحليل");btn.type="button";
+  btn.addEventListener("click",function(){goAnalyze("aq"+year,"المنطقة",POL_COL(pol));});
+  box.appendChild(btn);
+}
+
+/* ---------- interactive exercises ---------- */
+var NO2C=POL_COL("NO₂"),O3C=POL_COL("O₃"),PM10C=POL_COL("PM10"),PM25C=POL_COL("PM2.5");
+var RG=8.314462618,MAIR=0.0289647,G0=9.80665,HST=624.53;
+var GCRIT={3:1.155,4:1.481,5:1.715,6:1.887,7:2.020,8:2.126,9:2.215,10:2.290,11:2.355,12:2.412,13:2.462,14:2.507,15:2.549,16:2.585,17:2.620,18:2.651,19:2.681,20:2.709};
+function lrOf(id,xc,yc){
+  var d=dsById(id);if(!d) return null;
+  var p=[];d.rows.forEach(function(r){var x=num(r[xc]),y=num(r[yc]);if(isFinite(x)&&isFinite(y))p.push({x:x,y:y});});
+  return linreg(p);
+}
+function pmRatios(id){
+  var d=dsById(id);if(!d) return [];
+  return d.rows.map(function(r){return {r:r["المنطقة"],v:num(r[PM25C])/num(r[PM10C])};})
+    .filter(function(o){return isFinite(o.v);}).sort(function(a,b){return a.v-b.v;});
+}
+function findRow(id,key,val){var d=dsById(id),row=null;if(d)d.rows.forEach(function(r){if(num(r[key])===val)row=r;});return row;}
+function airAt(tC,pSl){
+  var T=tC+273.15,pst=pSl*Math.exp(-MAIR*G0*HST/(RG*T));
+  return {T:T,pst:pst,rho:pst*100*MAIR/(RG*T)};
+}
+function vmAt(tC){return RG*(tC+273.15)/101.325;}
+function julyT(){var r=findRow("wxm","الشهر",7);return r?num(r["متوسط الحرارة (°C)"]):NaN;}
+function grubbs(){
+  var d=dsById("aq2022");if(!d) return null;
+  var v=d.rows.map(function(r){return {r:r["المنطقة"],v:num(r[PM10C])};}).filter(function(o){return isFinite(o.v);});
+  var n=v.length,mean=v.reduce(function(a,o){return a+o.v;},0)/n;
+  var s=Math.sqrt(v.reduce(function(a,o){return a+(o.v-mean)*(o.v-mean);},0)/(n-1));
+  var nj=null;v.forEach(function(o){if(o.r==="نجران")nj=o.v;});
+  return {n:n,mean:mean,s:s,x:nj,G:Math.abs(nj-mean)/s,crit:GCRIT[n]||NaN};
+}
+function desalP(year){var r=findRow("desal","السنة",year);return r?num(r["الجبيل"]):NaN;}
+function f4(x){return fmt(x);}
+
+var TASKS=[
+ {id:"t1",
+  opens:[{t:"افتح البيانات 2023",f:function(){goAnalyze("aq2023",NO2C,O3C);}},{t:"افتح 2024",f:function(){goAnalyze("aq2024",NO2C,O3C);}}],
+  checks:[
+   {k:"b23",l:"الميل لعام 2023",v:function(){var f=lrOf("aq2023",NO2C,O3C);return f&&f.b;},rel:.03,abs:.005},
+   {k:"r23",l:"R² لعام 2023",v:function(){var f=lrOf("aq2023",NO2C,O3C);return f&&f.r2;},rel:.05,abs:.003},
+   {k:"r24",l:"R² لعام 2024",v:function(){var f=lrOf("aq2024",NO2C,O3C);return f&&f.r2;},rel:.05,abs:.003}
+  ],
+  hint:"اجعل NO₂ على المحور الأفقي و O₃ على الرأسي، وانقل الميل و R² من السطر الداكن تحت الرسم. ثم غيّر السنة إلى 2024.",
+  sol:function(){
+    var a=lrOf("aq2023",NO2C,O3C),b=lrOf("aq2024",NO2C,O3C);if(!a||!b) return [];
+    var weak=a.r2<0.3&&b.r2<0.3;
+    return [
+     {e:"2023:  O₃ = "+f4(a.b)+" NO₂ "+(a.a<0?"− ":"+ ")+f4(Math.abs(a.a))+"    R² = "+f4(a.r2)},
+     {e:"2024:  O₃ = "+f4(b.b)+" NO₂ "+(b.a<0?"− ":"+ ")+f4(Math.abs(b.a))+"    R² = "+f4(b.r2)},
+     weak?"R² صغير في السنتين، أي أن NO₂ لا يفسّر إلا جزءًا ضئيلًا من تباين O₃ بين المناطق. هذا متوقع: الأوزون ملوث ثانوي يتكون بالتحلل الضوئي لـ NO₂ (NO₂ + hν → NO + O ثم O + O₂ → O₃)، لكن NO يستهلكه قرب المصادر (NO + O₃ → NO₂ + O₂). فالعلاقة غير خطية وتتأثر بشدة الإشعاع والمركبات العضوية المتطايرة وانتقال الكتل الهوائية، ولا تظهر في متوسطات سنوية لمناطق متباعدة."
+         :"قارن قيمتي R² بين السنتين، وفسّر النتيجة بتوازن تكوّن O₃ بالتحلل الضوئي لـ NO₂ واستهلاكه بتفاعل NO + O₃ → NO₂ + O₂."
+    ];
+  }},
+ {id:"t2",
+  opens:[{t:"افتح الحاسبة بالقيم",f:function(){$("gDir").value="m2p";$("gGas").value="46.006";$("gPpb").value="30.52";$("gT").value="25";$("gP").value="101.325";gas();jump("calc");}},
+         {t:"افتح طقس الرياض الشهري",f:function(){goAnalyze("wxm","الشهر","متوسط الحرارة (°C)");}}],
+  checks:[
+   {k:"p25",l:"التركيز عند 25°C (ppb)",v:function(){return 30.52*vmAt(25)/46.006;},rel:.01},
+   {k:"pjul",l:"التركيز عند متوسط حرارة يوليو (ppb)",v:function(){return 30.52*vmAt(julyT())/46.006;},rel:.01},
+   {k:"pct",l:"نسبة الفرق (%)",v:function(){return (vmAt(julyT())/vmAt(25)-1)*100;},rel:.05,abs:.15}
+  ],
+  hint:"ppb = µg/m³ × Vm / M، و Vm = RT/P. خذ الضغط 101.325 kPa في الحالتين، و M(NO₂) = 46.006 g/mol، ومتوسط حرارة يوليو من بيانات الطقس الشهرية.",
+  sol:function(){
+    var tj=julyT(),a=30.52*vmAt(25)/46.006,b=30.52*vmAt(tj)/46.006;
+    return [
+     {e:"Vm(25°C) = 8.3145 × 298.15 / 101.325 = "+f4(vmAt(25))+" L/mol  →  "+f4(a)+" ppb"},
+     {e:"Vm("+tj+"°C) = 8.3145 × "+f4(tj+273.15)+" / 101.325 = "+f4(vmAt(tj))+" L/mol  →  "+f4(b)+" ppb"},
+     {e:"الفرق = ("+f4(b)+" − "+f4(a)+") / "+f4(a)+" × 100 = "+((b/a-1)*100).toFixed(2)+" %"},
+     "الكتلة نفسها من الغاز في المتر المكعب تقابل نسبة خلط أعلى كلما ارتفعت الحرارة، لأن المتر المكعب يحوي مولات أقل من الهواء. لذلك تنص المعايير على حرارة وضغط مرجعيين حتى تكون الأرقام قابلة للمقارنة بين المدن والفصول."
+    ];
+  }},
+ {id:"t3",
+  opens:[{t:"افتح البيانات 2024",f:function(){goAnalyze("aq2024",PM10C,PM25C);}}],
+  checks:[
+   {k:"reg",l:"المنطقة الأقل نسبة (أغلب جسيماتها خشنة)",choice:function(){return REG.slice();},v:function(){var r=pmRatios("aq2024");return r.length?r[0].r:null;}},
+   {k:"val",l:"نسبة PM2.5 / PM10 لهذه المنطقة",v:function(){var r=pmRatios("aq2024");return r.length?r[0].v:null;},rel:.02,abs:.003},
+   {k:"ruh",l:"نسبة PM2.5 / PM10 في الرياض",v:function(){var r=pmRatios("aq2024"),x=null;r.forEach(function(o){if(o.r==="الرياض")x=o.v;});return x;},rel:.02,abs:.003}
+  ],
+  hint:"اقسم PM2.5 على PM10 لكل منطقة من جدول 2024. يمكنك قراءة القيم من الجدول أسفل الرسم أو من خريطة جودة الهواء في القسم الأول.",
+  sol:function(){
+    var r=pmRatios("aq2024");if(!r.length) return [];
+    return [
+     "النسب من الأصغر إلى الأكبر: "+r.map(function(o){return o.r+" "+o.v.toFixed(3);}).join("، ")+".",
+     "PM10 تشمل PM2.5، فالنسبة المنخفضة تعني أن معظم الكتلة جسيمات خشنة بين 2.5 و10 ميكرومتر، وهي في البيئات الصحراوية غالبًا غبار معدني تثيره الرياح. أما النسبة الأعلى فتشير إلى نصيب أكبر للجسيمات الدقيقة الناتجة من الاحتراق والهباء الثانوي (كبريتات ونترات وأمونيوم ومركبات عضوية)."
+    ];
+  }},
+ {id:"t4",
+  opens:[{t:"افتح بيانات اليومين",f:function(){goAnalyze("wxd","الساعة (UTC)","حرارة 15 يوليو (°C)");}}],
+  checks:[
+   {k:"pst",l:"ضغط المحطة 15 يوليو الساعة 12 (hPa)",v:function(){var r=findRow("wxd","الساعة (UTC)",12);return r&&airAt(num(r["حرارة 15 يوليو (°C)"]),num(r["ضغط سطح البحر 15 يوليو (hPa)"])).pst;},rel:.008},
+   {k:"rj",l:"ρ في 15 يناير الساعة 12 (kg/m³)",v:function(){var r=findRow("wxd","الساعة (UTC)",12);return r&&airAt(num(r["حرارة 15 يناير (°C)"]),num(r["ضغط سطح البحر 15 يناير (hPa)"])).rho;},rel:.015},
+   {k:"rs",l:"ρ في 15 يوليو الساعة 12 (kg/m³)",v:function(){var r=findRow("wxd","الساعة (UTC)",12);return r&&airAt(num(r["حرارة 15 يوليو (°C)"]),num(r["ضغط سطح البحر 15 يوليو (hPa)"])).rho;},rel:.015}
+  ],
+  hint:"ضغط المحطة P = P₀ · exp(−M g h / RT) حيث M = 0.0289647 kg/mol و g = 9.80665 m/s² و h = 624.53 m و T حرارة الرصدة بالكلفن. ثم ρ = PM / RT بوحدات SI (الضغط بالباسكال: 1 hPa = 100 Pa).",
+  sol:function(){
+    var r=findRow("wxd","الساعة (UTC)",12);if(!r) return [];
+    var tj=num(r["حرارة 15 يناير (°C)"]),pj=num(r["ضغط سطح البحر 15 يناير (hPa)"]),ts=num(r["حرارة 15 يوليو (°C)"]),ps=num(r["ضغط سطح البحر 15 يوليو (hPa)"]);
+    var a=airAt(tj,pj),b=airAt(ts,ps);
+    return [
+     {e:"15 Jan 12 UTC:  T = "+f4(a.T)+" K,  P = "+pj+" × exp(−"+f4(MAIR*G0*HST/(RG*a.T))+") = "+f4(a.pst)+" hPa,  ρ = "+f4(a.rho)+" kg/m³"},
+     {e:"15 Jul 12 UTC:  T = "+f4(b.T)+" K,  P = "+ps+" × exp(−"+f4(MAIR*G0*HST/(RG*b.T))+") = "+f4(b.pst)+" hPa,  ρ = "+f4(b.rho)+" kg/m³"},
+     "الهواء ظهر يوم صيفي أقل كثافة بنحو "+((1-b.rho/a.rho)*100).toFixed(1)+"% منه ظهر يوم شتوي، لأن الحرارة أعلى والضغط أقل. فالمتر المكعب صيفًا يحوي مولات أقل من الهواء، ولذلك يتغير التركيز الكتلي µg/m³ للملوث حتى لو بقيت نسبة خلطه ppb ثابتة."
+    ];
+  }},
+ {id:"t5",
+  opens:[{t:"افتح بيانات التحلية",f:function(){goAnalyze("desal","السنة","الجبيل");}}],
+  params:[{k:"S",l:"الملوحة التي وجدتها في مصدر موثق (g/L)"}],
+  checks:[
+   {k:"b",l:"الميل (مليون m³ في السنة)",v:function(){var f=lrOf("desal","السنة","الجبيل");return f&&f.b;},rel:.02,abs:.05},
+   {k:"r2",l:"R²",v:function(){var f=lrOf("desal","السنة","الجبيل");return f&&f.r2;},rel:.05,abs:.005},
+   {k:"m",l:"كتلة الأملاح 2019 (مليون طن)",need:"S",v:function(p){return desalP(2019)*p.S/1000;},rel:.02},
+   {k:"mol",l:"مولات NaCl المكافئة (اكتب مثل 2.8e11)",need:"S",v:function(p){return desalP(2019)*1e6*p.S*1000/58.44;},rel:.03}
+  ],
+  hint:"الماء المنتج يكاد يخلو من الأملاح، فالأملاح المزالة ≈ حجم الإنتاج × ملوحة ماء البحر. 1 g/L = 1 kg/m³، و M(NaCl) = 58.44 g/mol.",
+  sol:function(p){
+    var f=lrOf("desal","السنة","الجبيل"),P=desalP(2019),out=[];
+    if(f) out.push({e:"y = "+f4(f.b)+" x "+(f.a<0?"− ":"+ ")+f4(Math.abs(f.a))+"    R² = "+f4(f.r2)});
+    if(f) out.push("الميل "+f4(f.b)+" مليون m³ في السنة و R² = "+f4(f.r2)+"، أي أن الاتجاه الخطي يفسّر جزءًا "+(f.r2<0.5?"محدودًا":"كبيرًا")+" من تغير الإنتاج بين السنوات، فلا يصح الاعتماد عليه وحده للتنبؤ بإنتاج سنة قادمة.");
+    if(isFinite(p.S)&&p.S>0){
+      out.push({e:"m = "+P+" × 10⁶ m³ × "+p.S+" kg/m³ = "+f4(P*p.S/1000)+" × 10⁶ t"});
+      out.push({e:"n(NaCl) = "+f4(P*1e6*p.S*1000)+" g / 58.44 g/mol = "+f4(P*1e6*p.S*1000/58.44)+" mol"});
+    }else out.push("أدخل الملوحة التي وجدتها في مصدر موثق لترى حساب الكتلة والمولات بقيمتك.");
+    return out;
+  }},
+ {id:"t6",
+  opens:[{t:"افتح البيانات 2022",f:function(){goAnalyze("aq2022","المنطقة",PM10C);}}],
+  checks:[
+   {k:"mean",l:"المتوسط (µg/m³)",v:function(){var g=grubbs();return g&&g.mean;},rel:.005},
+   {k:"s",l:"الانحراف المعياري s",v:function(){var g=grubbs();return g&&g.s;},rel:.01},
+   {k:"G",l:"قيمة G لنجران",v:function(){var g=grubbs();return g&&g.G;},rel:.015},
+   {k:"dec",l:"قرارك عند ثقة 95%",choice:function(){return ["أبقي القيمة","أحذف القيمة"];},v:function(){var g=grubbs();return g?(g.G>g.crit?"أحذف القيمة":"أبقي القيمة"):null;}}
+  ],
+  hint:"G = |x − x̄| / s. القيمة الحرجة لاختبار Grubbs ثنائي الطرف عند ثقة 95% و n = 13 هي 2.462. جرّب أيضًا استبعاد نجران بالضغط عليها في الرسم ولاحظ تغير المتوسط والانحراف.",
+  sol:function(){
+    var g=grubbs();if(!g) return [];
+    return [
+     {e:"n = "+g.n+",  x̄ = "+f4(g.mean)+",  s = "+f4(g.s)+",  RSD = "+f4(g.s/g.mean*100)+" %"},
+     {e:"G = |"+g.x+" − "+f4(g.mean)+"| / "+f4(g.s)+" = "+f4(g.G)+"    G_crit(n = "+g.n+", 95%) = "+g.crit},
+     g.G>g.crit?"G أكبر من القيمة الحرجة، فالقيمة شاذة إحصائيًا. ومع ذلك لا تُحذف إلا بعد البحث عن سبب تجريبي أو كيميائي يفسرها."
+               :"G أصغر من القيمة الحرجة، فلا دليل إحصائي على أن قيمة نجران شاذة وتبقى في البيانات. وكيميائيًا، ارتفاع PM10 في منطقة صحراوية تتعرض للعواصف الغبارية قابل للتفسير، فحذفها يخفي معلومة حقيقية عن مصدر الجسيمات."
+    ];
+  }}
+];
+var TKEY="labTasks:v1";
+function tState(){return keep(TKEY)||{};}
+function tSave(s){keep(TKEY,s);}
+function parseAns(s){return num(String(s||"").replace(/[%٪]/g,"").replace(/[×x]\s*10\^?\s*/i,"e"));}
+function okNum(ans,exp,c){
+  if(!isFinite(ans)||exp==null||!isFinite(exp)) return false;
+  var tol=Math.max(c.abs||0,(c.rel||0)*Math.abs(exp));
+  return Math.abs(ans-exp)<=tol+1e-12;
+}
+function tasksInit(){
+  var lis=document.querySelectorAll("#tasks ol.tasks > li");
+  $("tAll").textContent=TASKS.length;
+  TASKS.forEach(function(T,ti){
+    var li=lis[ti];if(!li) return;
+    li.id="task-"+T.id;
+    var badge=mk("span","tdone","✓ أنجزت هذا التمرين");
+    li.insertBefore(badge,li.querySelector("h3"));
+    var box=mk("div","ti");
+    var btns=mk("div","tbtns");
+    T.opens.forEach(function(o){var b=mk("button","act sm",o.t);b.type="button";b.addEventListener("click",o.f);btns.appendChild(b);});
+    box.appendChild(btns);
+    var st=tState()[T.id]||{a:{}};
+    var inputs={};
+    function row(key,label,isParam,choice){
+      var r=mk("div","chk"+(isParam?" param":""));
+      var lid="l-"+T.id+"-"+key;
+      var lab=mk("span",null,label);lab.id=lid;r.appendChild(lab);
+      var inp;
+      if(choice){
+        inp=document.createElement("select");
+        inp.add(new Option("اختر…",""));
+        choice().forEach(function(c){inp.add(new Option(c,c));});
+      }else{
+        inp=document.createElement("input");inp.type="text";inp.inputMode="decimal";inp.autocomplete="off";inp.spellcheck=false;
+      }
+      inp.setAttribute("aria-labelledby",lid);
+      if(st.a[key]!=null) inp.value=st.a[key];
+      inp.addEventListener("input",function(){var s=tState();s[T.id]=s[T.id]||{a:{}};s[T.id].a[key]=inp.value;tSave(s);r.classList.remove("ok","bad");mkr.textContent="";});
+      r.appendChild(inp);
+      var mkr=mk("span","mk");mkr.setAttribute("aria-hidden","true");r.appendChild(mkr);
+      box.appendChild(r);
+      inputs[key]={inp:inp,row:r,mark:mkr};
+    }
+    (T.params||[]).forEach(function(p){row(p.k,p.l,true,null);});
+    T.checks.forEach(function(c){row(c.k,c.l,false,c.choice);});
+    var fb=mk("div","fb");fb.hidden=true;fb.setAttribute("role","status");
+    var act=mk("div","tbtns");
+    var chkBtn=mk("button","act sm","تحقق من إجاباتي");chkBtn.type="button";
+    var solBtn=mk("button","ghost sm","اعرض الحل");solBtn.type="button";solBtn.setAttribute("aria-expanded","false");
+    act.appendChild(chkBtn);act.appendChild(solBtn);
+    box.appendChild(act);box.appendChild(fb);
+    var hint=mk("details");hint.appendChild(mk("summary",null,"تلميح"));hint.appendChild(mk("p",null,T.hint));box.appendChild(hint);
+    var sol=mk("div","sol");sol.hidden=true;box.appendChild(sol);
+    var nl=mk("label","note-l");var nid="note-"+T.id;
+    nl.htmlFor=nid;nl.textContent="تفسيرك الكيميائي (يُحفظ في متصفحك فقط)";
+    nl.style.display="block";nl.style.minWidth="0";
+    var ta=document.createElement("textarea");ta.id=nid;ta.value=st.note||"";
+    ta.addEventListener("input",function(){var s=tState();s[T.id]=s[T.id]||{a:{}};s[T.id].note=ta.value;tSave(s);});
+    box.appendChild(nl);box.appendChild(ta);
+    var use=li.querySelector(".use");li.insertBefore(box,use);
+
+    function params(){var p={};(T.params||[]).forEach(function(q){p[q.k]=parseAns(inputs[q.k].inp.value);});return p;}
+    function fillSol(){
+      sol.textContent="";
+      T.sol(params()).forEach(function(x){
+        var p=mk("p",typeof x==="string"?null:"eqn",typeof x==="string"?x:x.e);sol.appendChild(p);
+      });
+    }
+    chkBtn.addEventListener("click",function(){
+      var p=params(),ok=0,bad=0,tot=T.checks.length,empty=0,needP=false;
+      T.checks.forEach(function(c){
+        var I=inputs[c.k],raw=I.inp.value.trim(),good;
+        I.row.classList.remove("ok","bad");I.mark.textContent="";
+        if(raw===""){empty++;return;}
+        if(c.need&&!(isFinite(p[c.need])&&p[c.need]>0)){needP=true;return;}
+        var exp=c.v(p);
+        good=c.choice?raw===exp:okNum(parseAns(raw),exp,c);
+        I.row.classList.add(good?"ok":"bad");I.mark.textContent=good?"✓":"✗";
+        if(good) ok++; else bad++;
+      });
+      var s=tState();s[T.id]=s[T.id]||{a:{}};
+      if(ok===tot){s[T.id].done=true;}
+      tSave(s);
+      fb.hidden=false;fb.classList.toggle("ok",ok===tot);
+      if(ok===tot) fb.textContent="أحسنت! كل الإجابات صحيحة. اكتب الآن تفسيرك الكيميائي في الخانة أدناه.";
+      else fb.textContent="صحيح "+ok+" من "+tot+"."+(empty?" بقيت "+empty+" خانة فارغة.":"")+(needP?" أدخل الملوحة التي وجدتها أولًا لتُصحَّح خانتا الكتلة والمولات.":"")+(bad?" راجع الخانات المعلّمة بـ ✗، واستعن بالتلميح.":"");
+      tProgress();
+    });
+    solBtn.addEventListener("click",function(){
+      var open=sol.hidden;
+      if(open) fillSol();
+      sol.hidden=!open;solBtn.textContent=open?"أخفِ الحل":"اعرض الحل";solBtn.setAttribute("aria-expanded",open?"true":"false");
+    });
+    T._li=li;
+  });
+  $("tReset").addEventListener("click",function(){
+    if(!window.confirm("سيُمسح تقدمك وإجاباتك وتفسيراتك المحفوظة في هذا المتصفح. هل تريد المتابعة؟")) return;
+    keep(TKEY,{});location.reload();
+  });
+  tProgress();
+}
+function tProgress(){
+  var s=tState(),n=0;
+  TASKS.forEach(function(T){var d=!!(s[T.id]&&s[T.id].done);if(d)n++;if(T._li)T._li.classList.toggle("done",d);});
+  $("tDone").textContent=n;
+  var pct=Math.round(n/TASKS.length*100);
+  $("tBar").style.width=pct+"%";$("tBarBox").setAttribute("aria-valuenow",String(pct));
+}
+
+/* ---------- quick quiz ---------- */
+function rint(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pickOne(a){return a[Math.floor(Math.random()*a.length)];}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function s3(x){return String(+x.toPrecision(3));}
+function mcq(text,right,wrongs,exp){
+  var opts=[right];
+  wrongs.forEach(function(w){if(opts.length<4&&opts.indexOf(w)<0) opts.push(w);});
+  return {text:text,opts:shuffle(opts),right:right,exp:exp};
+}
+function qGas(){
+  var G=[["NO₂",46.006],["SO₂",64.066],["O₃",47.998],["CO",28.010]],g=pickOne(G),ppb=rint(10,90),vm=vmAt(25),u=" µg/m³";
+  var right=s3(ppb*g[1]/vm)+u;
+  return mcq("ما تركيز "+ppb+" ppb من "+g[0]+" بوحدة µg/m³ عند 25°C و 101.325 kPa؟",right,
+    [s3(ppb*g[1]/22.414)+u,s3(ppb*vm/g[1])+u,s3(ppb*28.965/vm)+u,s3(ppb*g[1]/vm/1000)+u],
+    "µg/m³ = ppb × M / Vm، و Vm = RT/P = "+s3(vm)+" L/mol عند 25°C. إذن "+ppb+" × "+g[1]+" / "+s3(vm)+" = "+right+". الرقم 22.414 هو الحجم المولي عند 0°C وليس 25°C.");
+}
+function qHard(){
+  var ca=rint(10,120),mg=rint(2,40),h=2.497*ca+4.118*mg,u=" mg/L";
+  var cls=h<=60?"يسر":h<=120?"متوسط العسر":h<=180?"عسر":"شديد العسر";
+  var right=s3(h)+u;
+  return mcq("عينة ماء فيها Ca²⁺ = "+ca+" mg/L و Mg²⁺ = "+mg+" mg/L. ما عسرها الكلي بوحدة mg/L CaCO₃؟",right,
+    [s3(ca+mg)+u,s3(2.497*ca)+u,s3(2.497*(ca+mg))+u],
+    "العسر = 2.497 × "+ca+" + 4.118 × "+mg+" = "+right+" CaCO₃، وتصنيف العينة: "+cls+". المعاملان هما نسبة الكتلة المولية لـ CaCO₃ إلى كتلتي Ca و Mg (100.09/40.08 و 100.09/24.31).");
+}
+function qComb(){
+  var F=[["الميثان CH₄","CH4"],["البروبان C₃H₈","C3H8"],["الأوكتان C₈H₁₈","C8H18"]],fo=pickOne(F),f=FUELS[fo[1]],m=rint(2,20),u=" kg";
+  var right=s3(m/f.M*f.c*44.009)+u;
+  return mcq("كم كيلوغرامًا من CO₂ ينتج عن الاحتراق التام لـ "+m+" kg من "+fo[0]+"؟",right,
+    [s3(m)+u,s3(m/f.M*f.c*28.010)+u,s3(m/f.M*44.009)+u,s3(m/f.M*f.c*44.009/2)+u,s3(m*f.c)+u],
+    "مولات الوقود = "+m+" kg ÷ "+f.M+" g/mol، وكل مول يعطي "+f.c+" مول CO₂ كتلته المولية 44.009 g/mol، فالناتج "+right+". المعادلة: "+f.eq+".");
+}
+function qData(){
+  var aqs=DS.filter(function(d){return d.id.indexOf("aq")===0;});
+  for(var tries=0;tries<10;tries++){
+    var d=pickOne(aqs),pol=pickOne(POLL_ORDER),col=POL_COL(pol),hi=Math.random()<0.5;
+    var v=d.rows.map(function(r){return {r:r["المنطقة"],v:num(r[col])};}).filter(function(o){return isFinite(o.v);})
+      .sort(function(a,b){return hi?b.v-a.v:a.v-b.v;});
+    if(v.length<4) continue;
+    var w=shuffle(v.slice(1)).slice(0,3);
+    return mcq("في بيانات جودة الهواء لعام "+d.id.slice(2)+"، أي منطقة سجلت "+(hi?"أعلى":"أدنى")+" متوسط سنوي لـ "+pol+"؟",v[0].r,w.map(function(o){return o.r;}),
+      v[0].r+" بقيمة "+fmt(v[0].v)+" µg/m³، مقابل "+w.map(function(o){return o.r+" "+fmt(o.v);}).join("، ")+". تحقق من ذلك على خريطة جودة الهواء.");
+  }
+  return qConcept();
+}
+var CONCEPTS=[
+ ["نسبة PM2.5 إلى PM10 المنخفضة (مثل 0.2) تدل غالبًا على:","غلبة الجسيمات الخشنة مثل الغبار المعدني",["غلبة نواتج الاحتراق والهباء الثانوي","ارتفاع تركيز الأوزون","خطأ في القياس بالضرورة"],"PM10 تشمل PM2.5، فإذا كانت الدقيقة جزءًا صغيرًا من الكلية فمعظم الكتلة جسيمات خشنة، وهي غالبًا غبار معدني، بينما تقع نواتج الاحتراق والهباء الثانوي غالبًا في الجزء الدقيق."],
+ ["عند ثبات الضغط وارتفاع الحرارة، تركيز كتلي ثابت بوحدة µg/m³ لغاز ما يقابله بوحدة ppb قيمة:","أكبر",["أصغر","مساوية","لا يمكن تحديدها"],"ppb = µg/m³ × Vm / M، و Vm = RT/P يزيد مع الحرارة، فتزيد قيمة ppb."],
+ ["قيمة R² = 0.02 بين متغيرين تعني أن:","النموذج الخطي يفسّر نحو 2% فقط من تباين المتغير الرأسي",["المتغيرين لا يرتبطان بأي شكل من الأشكال","الميل يساوي 0.02","98% من النقاط تقع على الخط"],"R² نسبة التباين المفسَّر بالنموذج الخطي. القيمة الصغيرة لا تنفي وجود علاقة غير خطية."],
+ ["قرب مصادر انبعاث NO الكثيفة مثل الطرق المزدحمة يكون تركيز O₃ غالبًا:","أقل، لأن NO يستهلك O₃",["أعلى، لأن NO يتحول مباشرة إلى O₃","غير متأثر بـ NO","مساويًا لتركيز NO"],"تفاعل المعايرة NO + O₃ → NO₂ + O₂ يخفض الأوزون محليًا، بينما يتكون O₃ بعيدًا عن المصادر بالتحلل الضوئي لـ NO₂."],
+ ["في اختبار Grubbs، إذا كانت G المحسوبة أصغر من القيمة الحرجة فإن:","لا يوجد دليل إحصائي كافٍ على أن القيمة شاذة",["القيمة شاذة ويجب حذفها","يجب حذف أكبر قيمة وأصغر قيمة","المتوسط محسوب خطأ"],"G = |x − x̄| / s. تُعد القيمة شاذة إحصائيًا فقط إذا تجاوزت G القيمة الحرجة، ومع ذلك يجب البحث عن سبب تجريبي أو كيميائي قبل حذفها."],
+ ["ما الأيونان المسؤولان أساسًا عن عسر الماء؟","Ca²⁺ و Mg²⁺",["Na⁺ و Cl⁻","K⁺ و NO₃⁻","H⁺ و OH⁻"],"العسر الكلي مجموع تراكيز أيونات الكالسيوم والمغنيسيوم معبرًا عنه بما يكافئها من CaCO₃."],
+ ["لماذا يكون الهواء في الرياض ظهر يوم صيفي أقل كثافة منه ظهر يوم شتوي؟","لأن ρ = PM/RT، وارتفاع T مع انخفاض P يقللان الكثافة",["لأن الكتلة المولية للهواء تزيد صيفًا","لأن الرطوبة صيفًا أعلى بكثير","لأن الجاذبية تقل صيفًا"],"من قانون الغاز المثالي ρ = PM/RT: الحرارة في المقام والضغط في البسط، وكلاهما في الصيف يدفع الكثافة إلى الانخفاض."]
+];
+var conceptBag=[];
+function qConcept(){
+  if(!conceptBag.length) conceptBag=shuffle(CONCEPTS.slice());
+  var c=conceptBag.pop();
+  return mcq(c[0],c[1],c[2],c[3]);
+}
+var QZ=[];
+function quizNew(){
+  QZ=[qData(),qGas(),qHard(),qComb(),qConcept()];
+  var ol=$("qList");ol.textContent="";
+  QZ.forEach(function(q,qi){
+    var li=mk("li"),fs=mk("fieldset");fs.appendChild(mk("legend",null,q.text));
+    var opts=mk("div","qopts");
+    q.opts.forEach(function(o,oi){
+      var lab=mk("label","qopt"),r=document.createElement("input");
+      r.type="radio";r.name="q"+qi;r.value=o;r.id="q"+qi+"o"+oi;lab.htmlFor=r.id;
+      lab.appendChild(r);lab.appendChild(mk("span",/\d/.test(o)&&/^[\d.]/.test(o)?"n":null,o));
+      opts.appendChild(lab);
+    });
+    fs.appendChild(opts);
+    var ex=mk("p","qexp");ex.hidden=true;fs.appendChild(ex);
+    li.appendChild(fs);ol.appendChild(li);
+  });
+  $("qScore").textContent="";
+  $("qCheck").disabled=false;
+}
+function quizCheck(){
+  var score=0,answered=0;
+  QZ.forEach(function(q,qi){
+    var chosen=document.querySelector('input[name="q'+qi+'"]:checked');
+    if(chosen) answered++;
+    [].forEach.call(document.querySelectorAll('input[name="q'+qi+'"]'),function(r){
+      r.disabled=true;
+      var lab=r.parentNode;
+      if(r.value===q.right) lab.classList.add("right");
+      else if(r.checked) lab.classList.add("wrong");
+    });
+    if(chosen&&chosen.value===q.right) score++;
+    var ex=$("qList").children[qi].querySelector(".qexp");
+    ex.textContent="";
+    var b=mk("b",null,chosen?(chosen.value===q.right?"صحيح. ":"الإجابة الصحيحة: "+q.right+". "):"لم تُجب. الإجابة الصحيحة: "+q.right+". ");
+    ex.appendChild(b);ex.appendChild(document.createTextNode(q.exp));ex.hidden=false;
+  });
+  var best=keep("labQuiz:v1")||0;
+  if(score>best){best=score;keep("labQuiz:v1",best);}
+  $("qScore").textContent="نتيجتك "+score+" من "+QZ.length+(best?" · أفضل نتيجة لك "+best+" من "+QZ.length:"");
+  $("qCheck").disabled=true;
+}
+$("qCheck").addEventListener("click",quizCheck);
+$("qNew").addEventListener("click",function(){quizNew();var f=$("qList").querySelector("input");if(f) f.focus();});
+
 gas();water();comb();
 loadDs("aq2023");
+mapInit();
+tasksInit();
+quizNew();
 liveStatus(false,"المعروض نسخة محفوظة بتاريخ 22 نوفمبر 2026. جارٍ التحقق من وجود تحديث عند الناشر.");
 refresh();
 })();
