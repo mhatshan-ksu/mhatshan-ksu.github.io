@@ -243,7 +243,7 @@ window.SITE = {
 
   /* ---------- Supervised students ----------
      The section and its menu link appear automatically once the list has at least one student.
-     degree: "phd", "msc" or "bsc"     status: "current" or "graduated"     year: graduation year ("" for current students)
+     degree: "phd", "msc" or "bsc"     status: "current" or "graduated"     year: graduation year (for current students: expected year, or "")
      Photos go in assets/img/students/ (square, 400 × 400 px or larger); "" shows initials.
      "thesis" may be English only: thesis: "Title of the thesis"
      "now" (optional): the graduate's current position.
@@ -279,6 +279,16 @@ window.SITE = {
         year:   "",
         photo:  "assets/img/students/fahad-alshahrani.jpg",   /* provided by Dr. Hatshan */
         url:    "https://www.linkedin.com/in/fahad-alshahrani-406ab741b"
+      },
+      {
+        /* provided by Dr. Hatshan (2026-12-11); expected graduation 2027 */
+        name:   { en: "Rakan Nawaf Khayat", ar: "راكان نواف خياط" },
+        degree: "bsc",
+        status: "current",
+        year:   "2027",
+        thesis: "Fabrication and Characterization of Chitosan/PVP Composite Films for Enhanced Lead Ion Removal from Wastewater",
+        photo:  "",
+        url:    "https://www.linkedin.com/in/rakan-khayat-080423248"
       }
     ]
   },
