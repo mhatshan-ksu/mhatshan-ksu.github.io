@@ -6,6 +6,7 @@
   var SITE = window.SITE || {};
   var PUBS = (window.PUBLICATIONS || []).slice();
   var NEWS = [];   /* filled from the published Google Sheet (see refreshNews) */
+  var MEDIA = [];  /* events & media rows, from the sheet's second tab (see refreshMedia) */
   var root = document.documentElement;
   root.classList.add("js");
 
@@ -16,7 +17,8 @@
     en: {
       skip: "Skip to main content",
       news: { more: "Read more", showAll: function (n) { return "Show all " + n + " updates"; }, showLess: "Show fewer" },
-      nav: { home: "Home", about: "About", news: "News", education: "Education & Career", research: "Research", publications: "Publications", team: "Team", teaching: "Teaching", students: "Students", activities: "Activities", tools: "Digital Tools", contact: "Contact" },
+      media: { play: function (t) { return "Play video: " + t; }, watchOn: function (h) { return "Watch on " + h; }, showAll: function (n) { return "Show all " + n + " items"; } },
+      nav: { home: "Home", about: "About", news: "News", media: "Events & Media", education: "Education & Career", research: "Research", publications: "Publications", team: "Team", teaching: "Teaching", students: "Students", activities: "Activities", tools: "Digital Tools", contact: "Contact" },
       title: { team: "Research Team", students: "Supervised Students" },
       degreeFilter: "Filter by degree", statusFilter: "Filter by status", allDegrees: "All degrees", allStatus: "All",
       degree: { phd: "PhD", msc: "MSc", bsc: "BSc" }, degreeLong: { phd: "Doctoral", msc: "Master’s", bsc: "Undergraduate" },
@@ -30,6 +32,7 @@
         students: "Students supervised by Dr. Hatshan, current and graduated.",
         about: "An academic profile in brief.",
         news: "Latest news and updates.",
+        media: "Events, talks and media interviews.",
         education: "Academic qualifications and leadership roles.",
         publications: "Peer-reviewed journal articles, searchable and filterable. Each entry links to its DOI.",
         teaching: "Teaching across all degree levels in chemistry, executive programmes and research supervision.",
@@ -87,7 +90,8 @@
     ar: {
       skip: "انتقل إلى المحتوى الرئيسي",
       news: { more: "التفاصيل", showAll: function (n) { return "عرض كل المستجدات (" + n + ")"; }, showLess: "عرض أقل" },
-      nav: { home: "الرئيسية", about: "نبذة", news: "المستجدات", education: "المؤهلات والمسيرة", research: "البحث العلمي", publications: "المنشورات", team: "فريق العمل", teaching: "التدريس", students: "الطلاب", activities: "الأنشطة الأكاديمية", tools: "الأدوات الرقمية", contact: "التواصل" },
+      media: { play: function (t) { return "تشغيل الفيديو: " + t; }, watchOn: function (h) { return "شاهد على " + h; }, showAll: function (n) { return "عرض الكل (" + n + ")"; } },
+      nav: { home: "الرئيسية", about: "نبذة", news: "المستجدات", media: "فعاليات ولقاءات إعلامية", education: "المؤهلات والمسيرة", research: "البحث العلمي", publications: "المنشورات", team: "فريق العمل", teaching: "التدريس", students: "الطلاب", activities: "الأنشطة الأكاديمية", tools: "الأدوات الرقمية", contact: "التواصل" },
       title: { team: "فريق العمل", students: "الطلاب المُشرَف عليهم" },
       degreeFilter: "التصفية حسب الدرجة", statusFilter: "التصفية حسب الحالة", allDegrees: "كل الدرجات", allStatus: "الكل",
       degree: { phd: "دكتوراه", msc: "ماجستير", bsc: "بكالوريوس" }, degreeLong: { phd: "دكتوراه", msc: "ماجستير", bsc: "بكالوريوس" },
@@ -104,6 +108,7 @@
         students: "الطلاب الذين أشرف عليهم د. محمد بن هتشان، الحاليون والمتخرجون.",
         about: "تعريف أكاديمي موجز.",
         news: "آخر الأخبار والمستجدات.",
+        media: "الفعاليات والمحاضرات واللقاءات الإعلامية.",
         education: "المؤهلات العلمية والمناصب القيادية.",
         publications: "أبحاث محكّمة في مجلات علمية، مع إمكانية البحث والتصفية، وكل بحث مرتبط بمعرّفه الرقمي DOI.",
         teaching: "التدريس في جميع المراحل الجامعية في الكيمياء، والبرامج التنفيذية، والإشراف البحثي.",
@@ -160,12 +165,13 @@
     }
   };
 
-  var SECTIONS = ["home", "about", "news", "education", "research", "publications", "team", "teaching", "students", "activities", "tools", "contact"];
+  var SECTIONS = ["home", "about", "news", "media", "education", "research", "publications", "team", "teaching", "students", "activities", "tools", "contact"];
   /* Optional sections are shown only when they have content */
   function hasContent(s) {
     if (s === "team") return !!(SITE.team && SITE.team.members && SITE.team.members.length);
     if (s === "students") return !!(SITE.students && SITE.students.list && SITE.students.list.length);
     if (s === "news") return NEWS.length > 0;
+    if (s === "media") return MEDIA.length > 0;
     return true;
   }
   function visibleSections() { return SECTIONS.filter(hasContent); }
@@ -712,6 +718,85 @@
     });
   }
 
+  /* Events & media: same sheet, own tab. YouTube plays in the page (privacy-enhanced
+     player, loaded only on click); any other video link opens at its source. */
+  var mediaAll = false;
+  function ytId(u) {
+    var m = String(u || "").match(/^https?:\/\/(?:www\.|m\.)?(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})(?![\w-])/i);
+    return m ? m[1] : "";
+  }
+  function hostOf(u) { try { return new URL(u).hostname.replace(/^(www|m|mobile)\./, ""); } catch (e) { return ""; } }
+  function mediaFromCSV(text) {
+    var rows = parseCSV(text); if (!rows.length) return [];
+    var head = rows[0].map(function (h) { return h.trim().toLowerCase(); });
+    function col(r, name) { var i = head.indexOf(name); return i < 0 ? "" : String(r[i] || "").trim(); }
+    return rows.slice(1).map(function (r) {
+      var d = col(r, "date").replace(/[\/.]/g, "-"), m = d.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+      var v = col(r, "video"); if (!/^https?:\/\/\S+$/i.test(v)) v = "";
+      return {
+        date: m ? m[1] + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[3]).slice(-2) : d,
+        title: { ar: col(r, "title_ar"), en: col(r, "title_en") },
+        text: { ar: col(r, "text_ar"), en: col(r, "text_en") },
+        video: v, yt: ytId(v)
+      };
+    }).filter(function (n) { return n.title.ar || n.title.en; })
+      .sort(function (a, b) { return (/^\d{4}-/.test(b.date) ? b.date : "") > (/^\d{4}-/.test(a.date) ? a.date : "") ? 1 : -1; });
+  }
+  var PLAY = '<span class="media__btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>';
+  function renderMedia() {
+    var list = $("mediaList"); if (!list) return;
+    var max = (SITE.media && SITE.media.show) || 3, shown = mediaAll ? MEDIA : MEDIA.slice(0, max);
+    list.innerHTML = shown.map(function (n, i) {
+      var t = pick(n.title), x = pick(n.text), dateOK = /^\d{4}-\d{2}-\d{2}$/.test(n.date), host = hostOf(n.video), frame = "";
+      if (n.yt) frame = '<div class="media__frame"><button type="button" class="media__play" data-yt="' + esc(n.yt) + '" data-title="' + esc(t.t) + '" aria-label="' + esc(ui("media.play")(t.t)) + '">' +
+        '<img src="https://i.ytimg.com/vi/' + esc(n.yt) + '/hqdefault.jpg" alt="" loading="lazy" decoding="async">' + PLAY + "</button></div>";
+      else if (n.video) frame = '<a class="media__frame media__frame--ext" href="' + esc(n.video) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(ui("media.watchOn")(host)) + ": " + esc(t.t) + '">' + PLAY +
+        '<span class="media__host">' + esc(host) + "</span></a>";
+      return '<li class="media__item reveal" data-d="' + (Math.min(i, 5) * 0.06) + '">' + frame +
+        '<div class="media__body">' +
+          (n.date ? '<time class="media__date"' + (dateOK ? ' datetime="' + esc(n.date) + '"' : "") + ">" + esc(dateOK ? formatDate(n.date) : n.date) + "</time>" : "") +
+          '<h3 class="media__title" lang="' + t.l + '" dir="auto">' + esc(t.t) + "</h3>" +
+          (x.t ? '<p class="media__text" lang="' + x.l + '" dir="auto">' + esc(x.t) + "</p>" : "") +
+          (n.video && !n.yt ? '<a class="news__link" href="' + esc(n.video) + '" target="_blank" rel="noopener noreferrer">' + esc(ui("media.watchOn")(host)) + icon("arrow") + "</a>" : "") +
+        "</div></li>";
+    }).join("");
+    $("mediaFoot").innerHTML = MEDIA.length > max
+      ? '<button type="button" class="btn btn--ghost" id="mediaMore" aria-expanded="' + mediaAll + '">' + esc(mediaAll ? ui("news.showLess") : ui("media.showAll")(MEDIA.length)) + "</button>" : "";
+    applyDelays(list);
+    if (typeof observeReveals === "function") observeReveals();
+  }
+  function setMedia(list) {
+    var had = MEDIA.length > 0; MEDIA = list;
+    renderMedia();
+    if (had !== (MEDIA.length > 0)) { renderNav(); if (window.location.hash === "#media" && MEDIA.length) $("media").scrollIntoView(); }
+  }
+  function refreshMedia() {
+    var url = SITE.media && SITE.media.sheet; if (!url || !window.fetch) return;
+    var key = "media:v1";
+    var cached = store(key); if (cached) setMedia(mediaFromCSV(cached));
+    fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (t) { if (!/^﻿?\s*date\s*,/i.test(t)) throw new Error("format"); store(key, t); setMedia(mediaFromCSV(t)); })
+      .catch(function () { /* keep the stored copy */ });
+  }
+  function setupMedia() {
+    var list = $("mediaList"), foot = $("mediaFoot"); if (!list) return;
+    list.addEventListener("click", function (e) {
+      var b = e.target.closest(".media__play"); if (!b) return;
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(b.getAttribute("data-yt")) + "?autoplay=1&rel=0";
+      f.title = b.getAttribute("data-title") || "Video";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
+      b.replaceWith(f); f.focus();
+    });
+    foot.addEventListener("click", function (e) {
+      if (!e.target.closest("#mediaMore")) return;
+      var max = (SITE.media && SITE.media.show) || 3, opening = !mediaAll; mediaAll = opening; renderMedia();
+      if (opening) { var it = list.children[max]; if (it) { it.setAttribute("tabindex", "-1"); it.focus({ preventScroll: true }); } }
+      else { $("media").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); }
+    });
+  }
+
   /* Citation impact panel */
   function renderCites() {
     var box = $("citeBox"); if (!box) return;
@@ -1244,7 +1329,7 @@
   var booted = false;
   function renderAll() {
     var wasIn = booted;
-    applyBindings(); renderNav(); renderHeroStats(); renderAbout(); renderNews(); renderTimeline(); renderResearch();
+    applyBindings(); renderNav(); renderHeroStats(); renderAbout(); renderNews(); renderMedia(); renderTimeline(); renderResearch();
     renderPubTools(); renderPubs(); renderCites(); renderTeam(); renderTeaching(); renderStudents(); renderActivities(); renderTools(); renderContact(); renderQR(); renderMsgCount(); setThemeLabel();
     $("menuToggle").setAttribute("aria-label", ui("menuOpen"));
     if (wasIn) document.querySelectorAll(".reveal").forEach(function (el) {
@@ -1258,8 +1343,8 @@
     setupTheme();
     setLang(lang, false);
     booted = true;
-    setupNav(); setupSpotlight(); setupResearch(); setupPubs(); setupStudents(); setupNews(); setupContact(); setupLang(); setupTeamPubsLive();
-    refreshNews();
+    setupNav(); setupSpotlight(); setupResearch(); setupPubs(); setupStudents(); setupNews(); setupMedia(); setupContact(); setupLang(); setupTeamPubsLive();
+    refreshNews(); refreshMedia();
     var loader = $("loader");
     function done() { loader.classList.add("is-done"); setTimeout(function () { loader.remove(); }, 700); }
     if (document.readyState === "complete") setTimeout(done, reduceMotion ? 0 : 450);
