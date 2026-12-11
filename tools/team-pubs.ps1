@@ -1,5 +1,7 @@
 <#
   Builds content/team-publications.js: the research team's journal articles, counted once each.
+  The website refreshes these figures by itself from ORCID when visitors open the Team section;
+  this stored copy is what shows first, and what stays if ORCID cannot be reached.
 
   Reads the ORCID iDs found in content/site.js (Dr. Hatshan's ORCID profile link and every team
   member whose "url" is an orcid.org address), downloads each public ORCID works list, and merges
@@ -51,13 +53,10 @@ $minY = ($articles | Measure-Object year -Minimum).Minimum; $maxY = ($articles |
 for ($y = $minY; $y -le $maxY; $y++) { $years["$y"] = @(0, 0) }
 foreach ($a in $articles) { $years["$($a.year)"][0]++; if ($a.ids.Count -ge 2) { $years["$($a.year)"][1]++ } }
 
-$perMember = [ordered]@{}
-foreach ($id in $ids) { $perMember[$id] = @($articles | Where-Object { $_.ids -contains $id }).Count }
 
 $total = @($articles).Count
 $shared = @($articles | Where-Object { $_.ids.Count -ge 2 }).Count
 $yearLines = ($years.Keys | ForEach-Object { "    `"$_`": [$($years[$_][0]), $($years[$_][1])]" }) -join ",`n"
-$memberLines = ($perMember.Keys | ForEach-Object { "    `"$_`": $($perMember[$_])" }) -join ",`n"
 $today = (Get-Date).ToString("yyyy-MM-dd")
 
 $js = @"
@@ -71,10 +70,6 @@ window.TEAM_PUBS = {
   /* year: [articles, of which co-authored by two or more team members] */
   years: {
 $yearLines
-  },
-  /* articles per ORCID iD */
-  members: {
-$memberLines
   }
 };
 "@
