@@ -5,6 +5,7 @@
 
   var SITE = window.SITE || {};
   var PUBS = (window.PUBLICATIONS || []).slice();
+  var NEWS = [];   /* filled from the published Google Sheet (see refreshNews) */
   var root = document.documentElement;
   root.classList.add("js");
 
@@ -14,7 +15,8 @@
   var UI = {
     en: {
       skip: "Skip to main content",
-      nav: { home: "Home", about: "About", education: "Education & Career", research: "Research", publications: "Publications", team: "Team", teaching: "Teaching", students: "Students", activities: "Activities", tools: "Digital Tools", contact: "Contact" },
+      news: { more: "Read more", showAll: function (n) { return "Show all " + n + " updates"; }, showLess: "Show fewer" },
+      nav: { home: "Home", about: "About", news: "News", education: "Education & Career", research: "Research", publications: "Publications", team: "Team", teaching: "Teaching", students: "Students", activities: "Activities", tools: "Digital Tools", contact: "Contact" },
       title: { team: "Research Team", students: "Supervised Students" },
       degreeFilter: "Filter by degree", statusFilter: "Filter by status", allDegrees: "All degrees", allStatus: "All",
       degree: { phd: "PhD", msc: "MSc", bsc: "BSc" }, degreeLong: { phd: "Doctoral", msc: "Master’s", bsc: "Undergraduate" },
@@ -26,6 +28,7 @@
         team: "Researchers and staff working with Dr. Hatshan.",
         students: "Students supervised by Dr. Hatshan, current and graduated.",
         about: "An academic profile in brief.",
+        news: "Latest news and updates.",
         education: "Academic qualifications and leadership roles.",
         publications: "Peer-reviewed journal articles, searchable and filterable. Each entry links to its DOI.",
         teaching: "Teaching across all degree levels in chemistry, executive programmes and research supervision.",
@@ -82,7 +85,8 @@
     },
     ar: {
       skip: "انتقل إلى المحتوى الرئيسي",
-      nav: { home: "الرئيسية", about: "نبذة", education: "المؤهلات والمسيرة", research: "البحث العلمي", publications: "المنشورات", team: "فريق العمل", teaching: "التدريس", students: "الطلاب", activities: "الأنشطة الأكاديمية", tools: "الأدوات الرقمية", contact: "التواصل" },
+      news: { more: "التفاصيل", showAll: function (n) { return "عرض كل المستجدات (" + n + ")"; }, showLess: "عرض أقل" },
+      nav: { home: "الرئيسية", about: "نبذة", news: "المستجدات", education: "المؤهلات والمسيرة", research: "البحث العلمي", publications: "المنشورات", team: "فريق العمل", teaching: "التدريس", students: "الطلاب", activities: "الأنشطة الأكاديمية", tools: "الأدوات الرقمية", contact: "التواصل" },
       title: { team: "فريق العمل", students: "الطلاب المُشرَف عليهم" },
       degreeFilter: "التصفية حسب الدرجة", statusFilter: "التصفية حسب الحالة", allDegrees: "كل الدرجات", allStatus: "الكل",
       degree: { phd: "دكتوراه", msc: "ماجستير", bsc: "بكالوريوس" }, degreeLong: { phd: "دكتوراه", msc: "ماجستير", bsc: "بكالوريوس" },
@@ -97,6 +101,7 @@
         team: "الباحثون والفريق العامل مع د. محمد بن هتشان.",
         students: "الطلاب الذين أشرف عليهم د. محمد بن هتشان، الحاليون والمتخرجون.",
         about: "تعريف أكاديمي موجز.",
+        news: "آخر الأخبار والمستجدات.",
         education: "المؤهلات العلمية والمناصب القيادية.",
         publications: "أبحاث محكّمة في مجلات علمية، مع إمكانية البحث والتصفية، وكل بحث مرتبط بمعرّفه الرقمي DOI.",
         teaching: "التدريس في جميع المراحل الجامعية في الكيمياء، والبرامج التنفيذية، والإشراف البحثي.",
@@ -153,11 +158,12 @@
     }
   };
 
-  var SECTIONS = ["home", "about", "education", "research", "publications", "team", "teaching", "students", "activities", "tools", "contact"];
+  var SECTIONS = ["home", "about", "news", "education", "research", "publications", "team", "teaching", "students", "activities", "tools", "contact"];
   /* Optional sections are shown only when they have content */
   function hasContent(s) {
     if (s === "team") return !!(SITE.team && SITE.team.members && SITE.team.members.length);
     if (s === "students") return !!(SITE.students && SITE.students.list && SITE.students.list.length);
+    if (s === "news") return NEWS.length > 0;
     return true;
   }
   function visibleSections() { return SECTIONS.filter(hasContent); }
@@ -620,6 +626,87 @@
         if (d.cites || added.length) store(key, JSON.stringify(d));
         applyLive(d);
       });
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* News & updates (published Google Sheet, CSV)                        */
+  /* ------------------------------------------------------------------ */
+  /* The last good copy is kept in the browser so the section shows at once on the next visit;
+     a fresh copy is read on every visit. Every cell is shown as plain text (escaped). */
+  var newsAll = false;
+  function parseCSV(s) {
+    var rows = [], row = [], f = "", q = false;
+    s = String(s || "").replace(/^﻿/, "");
+    for (var i = 0; i < s.length; i++) {
+      var c = s[i];
+      if (q) { if (c === '"') { if (s[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true;
+      else if (c === ",") { row.push(f); f = ""; }
+      else if (c === "\n" || c === "\r") { if (c === "\r" && s[i + 1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+      else f += c;
+    }
+    if (f || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  }
+  function newsFromCSV(text) {
+    var rows = parseCSV(text); if (!rows.length) return [];
+    var head = rows[0].map(function (h) { return h.trim().toLowerCase(); });
+    function col(r, name) { var i = head.indexOf(name); return i < 0 ? "" : String(r[i] || "").trim(); }
+    return rows.slice(1).map(function (r) {
+      var d = col(r, "date").replace(/[\/.]/g, "-"), m = d.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+      var link = col(r, "link");
+      return {
+        date: m ? m[1] + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[3]).slice(-2) : d,
+        title: { ar: col(r, "title_ar"), en: col(r, "title_en") },
+        text: { ar: col(r, "text_ar"), en: col(r, "text_en") },
+        link: /^https?:\/\/\S+$/i.test(link) ? link : ""
+      };
+    }).filter(function (n) { return n.title.ar || n.title.en; })
+      .sort(function (a, b) { return (/^\d{4}-/.test(b.date) ? b.date : "") > (/^\d{4}-/.test(a.date) ? a.date : "") ? 1 : -1; });
+  }
+  function pick(v) {   /* the page language, else the other one */
+    var other = lang === "ar" ? "en" : "ar";
+    return v[lang] ? { t: v[lang], l: lang } : { t: v[other] || "", l: other };
+  }
+  function renderNews() {
+    var list = $("newsList"); if (!list) return;
+    var max = (SITE.news && SITE.news.show) || 3, shown = newsAll ? NEWS : NEWS.slice(0, max);
+    list.innerHTML = shown.map(function (n, i) {
+      var t = pick(n.title), x = pick(n.text), dateOK = /^\d{4}-\d{2}-\d{2}$/.test(n.date);
+      return '<li class="news__item reveal" data-d="' + (Math.min(i, 5) * 0.06) + '">' +
+        (n.date ? '<time class="news__date"' + (dateOK ? ' datetime="' + esc(n.date) + '"' : "") + ">" + esc(dateOK ? formatDate(n.date) : n.date) + "</time>" : "") +
+        '<div class="news__body">' +
+          '<h3 class="news__title" lang="' + t.l + '" dir="auto">' + esc(t.t) + "</h3>" +
+          (x.t ? '<p class="news__text" lang="' + x.l + '" dir="auto">' + esc(x.t) + "</p>" : "") +
+          (n.link ? '<a class="news__link" href="' + esc(n.link) + '" target="_blank" rel="noopener noreferrer">' + esc(ui("news.more")) + icon("arrow") + "</a>" : "") +
+        "</div></li>";
+    }).join("");
+    $("newsFoot").innerHTML = NEWS.length > max
+      ? '<button type="button" class="btn btn--ghost" id="newsMore" aria-expanded="' + newsAll + '">' + esc(newsAll ? ui("news.showLess") : ui("news.showAll")(NEWS.length)) + "</button>" : "";
+    applyDelays(list);
+    if (typeof observeReveals === "function") observeReveals();
+  }
+  function setNews(list) {
+    var had = NEWS.length > 0; NEWS = list;
+    renderNews();
+    if (had !== (NEWS.length > 0)) { renderNav(); if (window.location.hash === "#news" && NEWS.length) $("news").scrollIntoView(); }
+  }
+  function refreshNews() {
+    var url = SITE.news && SITE.news.sheet; if (!url || !window.fetch) return;
+    var key = "news:v1";
+    var cached = store(key); if (cached) setNews(newsFromCSV(cached));
+    fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (t) { if (!/^﻿?\s*date\s*,/i.test(t)) throw new Error("format"); store(key, t); setNews(newsFromCSV(t)); })
+      .catch(function () { /* keep the stored copy */ });
+  }
+  function setupNews() {
+    var foot = $("newsFoot"); if (!foot) return;
+    foot.addEventListener("click", function (e) {
+      if (!e.target.closest("#newsMore")) return;
+      var max = (SITE.news && SITE.news.show) || 3, opening = !newsAll; newsAll = opening; renderNews();
+      if (opening) { var it = $("newsList").children[max]; if (it) { it.setAttribute("tabindex", "-1"); it.focus({ preventScroll: true }); } }
+      else { $("news").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); }
     });
   }
 
@@ -1145,7 +1232,7 @@
   var booted = false;
   function renderAll() {
     var wasIn = booted;
-    applyBindings(); renderNav(); renderHeroStats(); renderAbout(); renderTimeline(); renderResearch();
+    applyBindings(); renderNav(); renderHeroStats(); renderAbout(); renderNews(); renderTimeline(); renderResearch();
     renderPubTools(); renderPubs(); renderCites(); renderTeam(); renderTeaching(); renderStudents(); renderActivities(); renderTools(); renderContact(); renderQR(); renderMsgCount(); setThemeLabel();
     $("menuToggle").setAttribute("aria-label", ui("menuOpen"));
     if (wasIn) document.querySelectorAll(".reveal").forEach(function (el) {
@@ -1159,7 +1246,8 @@
     setupTheme();
     setLang(lang, false);
     booted = true;
-    setupNav(); setupSpotlight(); setupResearch(); setupPubs(); setupStudents(); setupContact(); setupLang(); setupTeamPubsLive();
+    setupNav(); setupSpotlight(); setupResearch(); setupPubs(); setupStudents(); setupNews(); setupContact(); setupLang(); setupTeamPubsLive();
+    refreshNews();
     var loader = $("loader");
     function done() { loader.classList.add("is-done"); setTimeout(function () { loader.remove(); }, 700); }
     if (document.readyState === "complete") setTimeout(done, reduceMotion ? 0 : 450);
