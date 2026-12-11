@@ -17,7 +17,7 @@
     en: {
       skip: "Skip to main content",
       news: { more: "Read more", showAll: function (n) { return "Show all " + n + " updates"; }, showLess: "Show fewer" },
-      media: { play: function (t) { return "Play video: " + t; }, watchOn: function (h) { return "Watch on " + h; }, showAll: function (n) { return "Show all " + n + " items"; }, clip: function (k) { return "Clip " + k; }, clips: "Clips" },
+      media: { play: function (t) { return "Play video: " + t; }, watchOn: function (h) { return "Watch on " + h; }, showAll: function (n) { return "Show all " + n + " items"; }, clip: function (k) { return "Clip " + k; }, clips: "Clips", unmute: "🔊 Sound on" },
       nav: { home: "Home", about: "About", news: "News", media: "Events & Media", education: "Education & Career", research: "Research", publications: "Publications", team: "Team", teaching: "Teaching", students: "Students", activities: "Activities", tools: "Digital Tools", contact: "Contact" },
       title: { team: "Research Team", students: "Supervised Students" },
       degreeFilter: "Filter by degree", statusFilter: "Filter by status", allDegrees: "All degrees", allStatus: "All",
@@ -90,7 +90,7 @@
     ar: {
       skip: "انتقل إلى المحتوى الرئيسي",
       news: { more: "التفاصيل", showAll: function (n) { return "عرض كل المستجدات (" + n + ")"; }, showLess: "عرض أقل" },
-      media: { play: function (t) { return "تشغيل الفيديو: " + t; }, watchOn: function (h) { return "شاهد على " + h; }, showAll: function (n) { return "عرض الكل (" + n + ")"; }, clip: function (k) { return "مقطع " + k; }, clips: "المقاطع" },
+      media: { play: function (t) { return "تشغيل الفيديو: " + t; }, watchOn: function (h) { return "شاهد على " + h; }, showAll: function (n) { return "عرض الكل (" + n + ")"; }, clip: function (k) { return "مقطع " + k; }, clips: "المقاطع", unmute: "🔊 تشغيل الصوت" },
       nav: { home: "الرئيسية", about: "نبذة", news: "المستجدات", media: "فعاليات ولقاءات إعلامية", education: "المؤهلات والمسيرة", research: "البحث العلمي", publications: "المنشورات", team: "فريق العمل", teaching: "التدريس", students: "الطلاب", activities: "الأنشطة الأكاديمية", tools: "الأدوات الرقمية", contact: "التواصل" },
       title: { team: "فريق العمل", students: "الطلاب المُشرَف عليهم" },
       degreeFilter: "التصفية حسب الدرجة", statusFilter: "التصفية حسب الحالة", allDegrees: "كل الدرجات", allStatus: "الكل",
@@ -780,6 +780,43 @@
       ? '<button type="button" class="btn btn--ghost" id="mediaMore" aria-expanded="' + mediaAll + '">' + esc(mediaAll ? ui("news.showLess") : ui("media.showAll")(MEDIA.length)) + "</button>" : "";
     applyDelays(list);
     if (typeof observeReveals === "function") observeReveals();
+    list.querySelectorAll(".media__stage video").forEach(function (v) { armVideo(v, false); });
+  }
+
+  /* Autoplay: a site clip starts by itself when most of it is on screen and pauses when it
+     leaves. Browsers only allow this muted, so a "sound on" button sits over the player.
+     Skipped for visitors who ask for reduced motion or for data saving. */
+  var soundOn = false, mediaIO = null;
+  var autoplayOK = !reduceMotion && "IntersectionObserver" in window && !(navigator.connection && navigator.connection.saveData);
+  function armVideo(v, userStarted) {
+    if (v.getAttribute("data-armed")) return;
+    v.setAttribute("data-armed", "1");
+    v.muted = userStarted ? false : !soundOn;
+    if (userStarted) soundOn = true;
+    showUnmute(v);
+    if (!autoplayOK) return;
+    if (!mediaIO) mediaIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var el = en.target;
+        if (en.isIntersecting && en.intersectionRatio >= 0.6) { if (!el.getAttribute("data-user-paused") && el.paused) el.play().catch(function () {}); }
+        else if (!el.paused) { el.setAttribute("data-auto-pause", "1"); el.pause(); }
+      });
+    }, { threshold: [0, 0.6] });
+    mediaIO.observe(v);
+  }
+  function showUnmute(v) {
+    var stage = v.closest(".media__stage"); if (!stage) return;
+    var b = stage.querySelector(".media__unmute");
+    if (v.muted && !b) stage.insertAdjacentHTML("beforeend", '<button type="button" class="media__unmute">' + esc(ui("media.unmute")) + "</button>");
+    else if (!v.muted && b) b.remove();
+  }
+  function switchClip(li, k, userStarted) {
+    var n = MEDIA[+li.getAttribute("data-n")]; if (!n || !n.clips[k]) return;
+    var old = li.querySelector(".media__stage video"); if (old && mediaIO) mediaIO.unobserve(old);
+    li.querySelector(".media__stage").innerHTML = clipFrame(n.clips[k], clipTitle(pick(n.title).t, n, k));
+    li.querySelectorAll(".media__clip").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-k") === k)); });
+    var v = li.querySelector(".media__stage video");
+    if (v) { armVideo(v, userStarted); v.play().catch(function () { v.muted = true; showUnmute(v); v.play().catch(function () {}); }); }
   }
   function setMedia(list) {
     var had = MEDIA.length > 0; MEDIA = list;
@@ -799,11 +836,13 @@
     list.addEventListener("click", function (e) {
       var tab = e.target.closest(".media__clip");
       if (tab) {   /* switch clip: the old player is removed, which also stops it */
-        var li = tab.closest(".media__item"), n = MEDIA[+li.getAttribute("data-n")], k = +tab.getAttribute("data-k");
-        if (!n || !n.clips[k] || tab.getAttribute("aria-pressed") === "true") return;
-        li.querySelector(".media__stage").innerHTML = clipFrame(n.clips[k], clipTitle(pick(n.title).t, n, k));
-        li.querySelectorAll(".media__clip").forEach(function (b) { b.setAttribute("aria-pressed", String(b === tab)); });
-        var v = li.querySelector(".media__stage video"); if (v) v.play().catch(function () {});
+        if (tab.getAttribute("aria-pressed") !== "true") switchClip(tab.closest(".media__item"), +tab.getAttribute("data-k"), true);
+        return;
+      }
+      var un = e.target.closest(".media__unmute");
+      if (un) {
+        var uv = un.closest(".media__stage").querySelector("video");
+        if (uv) { uv.muted = false; uv.removeAttribute("data-user-paused"); uv.play().catch(function () {}); }
         return;
       }
       var b = e.target.closest(".media__play"); if (!b) return;
@@ -816,7 +855,24 @@
     });
     /* only one clip plays at a time across the section */
     list.addEventListener("play", function (e) {
-      list.querySelectorAll("video").forEach(function (v) { if (v !== e.target) v.pause(); });
+      e.target.removeAttribute("data-user-paused");
+      list.querySelectorAll("video").forEach(function (v) { if (v !== e.target && !v.paused) { v.setAttribute("data-auto-pause", "1"); v.pause(); } });
+    }, true);
+    /* a pause the visitor makes is respected: that clip is not restarted when scrolled back to */
+    list.addEventListener("pause", function (e) {
+      var v = e.target;
+      if (v.getAttribute("data-auto-pause")) v.removeAttribute("data-auto-pause");
+      else if (!v.ended) v.setAttribute("data-user-paused", "1");
+    }, true);
+    list.addEventListener("volumechange", function (e) {
+      if (!e.target.muted) soundOn = true;
+      showUnmute(e.target);
+    }, true);
+    /* at the end of a clip, the card moves on to its next clip */
+    list.addEventListener("ended", function (e) {
+      var li = e.target.closest(".media__item"), n = li && MEDIA[+li.getAttribute("data-n")];
+      var cur = li && li.querySelector('.media__clip[aria-pressed="true"]');
+      if (n && cur && +cur.getAttribute("data-k") + 1 < n.clips.length) switchClip(li, +cur.getAttribute("data-k") + 1, false);
     }, true);
     foot.addEventListener("click", function (e) {
       if (!e.target.closest("#mediaMore")) return;
