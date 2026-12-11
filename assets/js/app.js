@@ -66,6 +66,14 @@
         required: "Please fill in all fields.", badEmail: "Please enter a valid email address.",
         sent: "Thank you. Your message has been sent.", failed: "The message could not be sent. Please try again, or email directly at ",
         mailOpened: "Your email app has opened with the message. Press Send there to deliver it."
+      },
+      tp: {
+        title: "Team research output", total: "Journal articles by the team", shared: "Co-authored by two or more team members", span: "Publishing years",
+        chart: "Journal articles per year, each article counted once", legShared: "Co-authored by 2+ team members", legSolo: "Other team articles",
+        members: "Articles per team member", membersNote: "An article with several team members counts for each of them here, and once in the totals.",
+        tip: function (y, t, s) { return "<strong>" + y + "</strong>" + t + (t === 1 ? " article" : " articles") + "<br>" + s + " co-authored by 2+ members"; },
+        table: "Show as table", year: "Year", articles: "Articles", coauthored: "Co-authored",
+        source: function (d) { return "Source: public ORCID records of team members, retrieved " + d + ". An article shared by several members is counted once (matched by DOI). Correction and retraction notices are excluded. Members without a linked ORCID record are not included."; }
       }
     },
     ar: {
@@ -125,6 +133,14 @@
         required: "يُرجى تعبئة جميع الحقول.", badEmail: "يُرجى كتابة بريد إلكتروني صحيح.",
         sent: "شكرًا لك، تم إرسال رسالتك.", failed: "تعذّر إرسال الرسالة. حاول مرة أخرى، أو راسل مباشرة على ",
         mailOpened: "فُتح تطبيق البريد لديك وفيه الرسالة، اضغط «إرسال» هناك لإيصالها."
+      },
+      tp: {
+        title: "الإنتاج البحثي للفريق", total: "بحثًا منشورًا للفريق", shared: "بمشاركة عضوين أو أكثر من الفريق", span: "سنوات النشر",
+        chart: "الأبحاث المنشورة في كل سنة، ويُحسب كل بحث مرة واحدة", legShared: "بمشاركة عضوين أو أكثر", legSolo: "أبحاث أخرى للفريق",
+        members: "أبحاث كل عضو", membersNote: "البحث المشترك يُحسب هنا لكل عضو شارك فيه، ويُحسب مرة واحدة في المجموع.",
+        tip: function (y, t, s) { return "<strong>" + y + "</strong>" + t + " بحث<br>" + s + " منها بمشاركة عضوين أو أكثر"; },
+        table: "عرض كجدول", year: "السنة", articles: "الأبحاث", coauthored: "مشتركة",
+        source: function (d) { return "المصدر: سجلات ORCID العامة لأعضاء الفريق، بتاريخ " + d + ". البحث المشترك بين أكثر من عضو يُحسب مرة واحدة (بمطابقة المعرّف DOI)، ولا تُحسب إشعارات التصحيح والسحب. الأعضاء الذين ليس لهم سجل ORCID مرتبط غير مشمولين."; }
       }
     }
   };
@@ -571,6 +587,105 @@
         (p.focus ? '<p class="person__focus">' + esc(tr(p.focus)) + "</p>" : "") +
         personLink(p) + "</li>";
     }).join("");
+    renderTeamPubs();
+  }
+
+  /* Team research output: stacked columns per year + per-member bars */
+  function renderTeamPubs() {
+    var box = $("teamPubs"), D = window.TEAM_PUBS;
+    if (!box || !D || !D.total) { if (box) box.hidden = true; return; }
+    box.hidden = false;
+    var T = UI[lang].tp, years = Object.keys(D.years).sort(), n = years.length;
+    var max = 0; years.forEach(function (y) { max = Math.max(max, D.years[y][0]); });
+    var step = max > 40 ? 20 : max > 20 ? 10 : 5, top = Math.ceil(max / step) * step;
+    var peak = years.reduce(function (a, y) { return D.years[y][0] > D.years[a][0] ? y : a; }, years[0]);
+    /* Drawn at the plot's real pixel width, so text keeps its true size */
+    function chartSvg(W) {
+      var H = W < 480 ? 220 : 260, padL = 30, padR = 4, padT = 22, padB = 26, cw = (W - padL - padR) / n, bw = Math.max(3, Math.min(24, cw - 2));
+      function yy(v) { return padT + (H - padT - padB) * (1 - v / top); }
+      function col(x, y0, y1, r, cls) {   /* column segment, rounded on top when r > 0 */
+        var h = y0 - y1; if (h <= 0) return "";
+        r = Math.min(r, h, bw / 2);
+        return '<path class="' + cls + '" d="M' + x + "," + y0 + "V" + (y1 + r) + "Q" + x + "," + y1 + " " + (x + r) + "," + y1 + "H" + (x + bw - r) + "Q" + (x + bw) + "," + y1 + " " + (x + bw) + "," + (y1 + r) + "V" + y0 + 'Z"/>';
+      }
+      var svg = "";
+      for (var g = 0; g <= top; g += step) {
+        svg += '<line class="tp-grid" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + yy(g) + '" y2="' + yy(g) + '"/>' +
+          '<text class="tp-axis" x="' + (padL - 8) + '" y="' + (yy(g) + 4) + '" text-anchor="end">' + g + "</text>";
+      }
+      var lastLab = -1e9, minGap = 40;
+      years.forEach(function (y, i) {
+        var t = D.years[y][0], s = D.years[y][1], x = padL + i * cw + (cw - bw) / 2, base = yy(0), ys = yy(s), yt = yy(t), cx = x + bw / 2;
+        svg += '<g class="tp-col" data-y="' + y + '">';
+        svg += col(x, base, ys, s === t ? 4 : 0, "tp-shared");
+        if (t > s) svg += col(x, s ? ys - 2 : base, yt, 4, "tp-solo");    /* 2px surface gap between segments */
+        svg += '<rect class="tp-hit" x="' + (padL + i * cw) + '" y="' + padT + '" width="' + cw + '" height="' + (H - padT - padB) + '"/></g>';
+        var want = i === 0 || i === n - 1 || +y % 5 === 0;
+        if (want && cx - lastLab >= minGap && (i === n - 1 || (padL + (n - 0.5) * cw) - cx >= minGap)) { svg += '<text class="tp-axis" x="' + cx + '" y="' + (H - 6) + '" text-anchor="middle">' + y + "</text>"; lastLab = cx; }
+        if (y === peak) svg += '<text class="tp-val" x="' + cx + '" y="' + (yt - 7) + '" text-anchor="middle">' + t + "</text>";
+      });
+      svg += '<line class="tp-base" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + yy(0) + '" y2="' + yy(0) + '"/>';
+      return '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(T.chart) + '">' + svg + "</svg>";
+    }
+
+    /* per-member bars: Dr. Hatshan first, then the team in page order */
+    var people = [{ name: (SITE.person || {}).name, url: (SITE.profiles || []).map(function (p) { return p.url; }).join(" ") }].concat((SITE.team && SITE.team.members) || []);
+    var rows = [];
+    people.forEach(function (p) {
+      var u = typeof p.url === "string" ? p.url : JSON.stringify(p.url || "");
+      Object.keys(D.members).forEach(function (id) { if (u.indexOf(id) >= 0 && !rows.some(function (r) { return r.id === id; })) rows.push({ id: id, name: tr(p.name), n: D.members[id] }); });
+    });
+    var mMax = Math.max.apply(null, rows.map(function (r) { return r.n; }).concat([1]));
+    var memHtml = rows.map(function (r) {
+      return '<li><span class="tp-m__name">' + esc(r.name) + '</span><span class="tp-m__bar"><span data-w="' + (r.n / mMax * 100).toFixed(1) + '"></span></span><span class="tp-m__n">' + r.n + "</span></li>";
+    }).join("");
+
+    var first = years[0], last = years[n - 1];
+    var table = '<table class="tp-table"><thead><tr><th scope="col">' + T.year + '</th><th scope="col">' + T.articles + '</th><th scope="col">' + T.coauthored + "</th></tr></thead><tbody>" +
+      years.slice().reverse().filter(function (y) { return D.years[y][0]; }).map(function (y) { return "<tr><th scope=\"row\">" + y + "</th><td>" + D.years[y][0] + "</td><td>" + D.years[y][1] + "</td></tr>"; }).join("") + "</tbody></table>";
+
+    box.innerHTML =
+      '<h3 class="tp-title">' + esc(T.title) + "</h3>" +
+      '<dl class="tp-stats">' +
+        "<div><dd>" + D.total + "</dd><dt>" + esc(T.total) + "</dt></div>" +
+        "<div><dd>" + D.shared + "</dd><dt>" + esc(T.shared) + "</dt></div>" +
+        '<div><dd dir="ltr">' + first + "–" + last + "</dd><dt>" + esc(T.span) + "</dt></div>" +
+      "</dl>" +
+      '<div class="tp-grid2"><figure class="tp-chart">' +
+        '<figcaption class="tp-cap">' + esc(T.chart) + "</figcaption>" +
+        '<ul class="tp-legend"><li><span class="tp-key tp-key--shared"></span>' + esc(T.legShared) + '</li><li><span class="tp-key tp-key--solo"></span>' + esc(T.legSolo) + "</li></ul>" +
+        '<div class="tp-plot"><div class="tp-svg"></div><div class="tp-tip" role="status" hidden></div></div>' +
+        '<details class="tp-details"><summary>' + esc(T.table) + "</summary>" + table + "</details>" +
+      "</figure>" +
+      '<div class="tp-members"><h4>' + esc(T.members) + '</h4><ul class="tp-m">' + memHtml + '</ul><p class="tp-note">' + esc(T.membersNote) + "</p></div></div>" +
+      '<p class="tp-source">' + esc(T.source(formatDate(D.generated))) + "</p>";
+
+    box.querySelectorAll(".tp-m__bar span").forEach(function (s) { s.style.setProperty("--w", s.getAttribute("data-w") + "%"); });
+    var plot = box.querySelector(".tp-plot"), tip = box.querySelector(".tp-tip"), holder = box.querySelector(".tp-svg");
+    function draw() {
+      var w = Math.floor(plot.clientWidth); if (!w || w === draw.w) return; draw.w = w;
+      holder.innerHTML = chartSvg(w); tip.hidden = true;
+      box.querySelectorAll(".tp-col").forEach(function (gEl) {
+        gEl.addEventListener("mouseenter", function () { show(gEl); });
+        gEl.addEventListener("click", function () { show(gEl); });
+      });
+    }
+    draw();
+    if (!renderTeamPubs.ro && "ResizeObserver" in window) {
+      renderTeamPubs.ro = new ResizeObserver(function () { if (renderTeamPubs.draw) renderTeamPubs.draw(); });
+    }
+    renderTeamPubs.draw = draw;
+    if (renderTeamPubs.ro) { renderTeamPubs.ro.disconnect(); renderTeamPubs.ro.observe(plot); }
+    function show(gEl) {
+      box.querySelectorAll(".tp-col.is-on").forEach(function (o) { o.classList.remove("is-on"); });
+      gEl.classList.add("is-on");
+      var y = gEl.getAttribute("data-y"); tip.innerHTML = T.tip(y, D.years[y][0], D.years[y][1]); tip.hidden = false;
+      var pr = plot.getBoundingClientRect(), hr = gEl.querySelector(".tp-hit").getBoundingClientRect();
+      var cx = hr.left - pr.left + hr.width / 2, tw = tip.offsetWidth;
+      tip.style.left = Math.max(0, Math.min(pr.width - tw, cx - tw / 2)) + "px";
+    }
+    function hide() { tip.hidden = true; box.querySelectorAll(".tp-col.is-on").forEach(function (o) { o.classList.remove("is-on"); }); }
+    plot.addEventListener("mouseleave", hide);
   }
 
   var stuDegree = "all", stuStatus = "all";
