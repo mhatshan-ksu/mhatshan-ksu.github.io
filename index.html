@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#0B2231" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#FAF8F2" media="(prefers-color-scheme: light)">
   <meta name="color-scheme" content="light dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://mhatshan.goatcounter.com; connect-src 'self' https://mhatshan.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://mhatshan.goatcounter.com; connect-src 'self' https://mhatshan.goatcounter.com https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <meta property="og:type" content="profile">
@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="assets/css/styles.css?v=70c87ac7">
+  <link rel="stylesheet" href="assets/css/styles.css?v=766b11c8">
   <link rel="preload" as="image" href="assets/img/profile.jpg">
 
   <script type="application/ld+json">
@@ -351,6 +351,46 @@
             </div>
           </div>
         </div>
+
+        <!-- Message form: sent through Formspree (form id in content/site.js → contact.formId) -->
+        <div class="msg reveal" id="msgBox">
+          <div class="msg__intro">
+            <svg class="msg__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+            <h3 class="msg__title" data-i18n="msg.title"></h3>
+            <p class="msg__lede" data-i18n="msg.lede"></p>
+          </div>
+          <form class="msg__form" id="msgForm" novalidate>
+            <div class="field">
+              <label for="msgName" data-i18n="msg.name"></label>
+              <input id="msgName" name="name" type="text" autocomplete="name" maxlength="120" required>
+            </div>
+            <div class="field">
+              <label for="msgEmail" data-i18n="msg.email"></label>
+              <input id="msgEmail" name="email" type="email" autocomplete="email" maxlength="160" dir="ltr" required>
+            </div>
+            <div class="field field--wide">
+              <label for="msgSubject" data-i18n="msg.subject"></label>
+              <input id="msgSubject" name="subject" type="text" maxlength="160" required>
+            </div>
+            <div class="field field--wide">
+              <label for="msgBody" data-i18n="msg.body"></label>
+              <textarea id="msgBody" name="message" rows="7" required aria-describedby="msgCount"></textarea>
+              <p class="field__count" id="msgCount" aria-live="polite"></p>
+            </div>
+            <!-- Spam trap: hidden from people, bots fill it in -->
+            <div class="field--trap" aria-hidden="true">
+              <label for="msgGotcha">Leave empty</label>
+              <input id="msgGotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="msg__foot field--wide">
+              <p class="msg__status" id="msgStatus" role="status" aria-live="polite"></p>
+              <button class="btn btn--light" type="submit" id="msgSend">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7z"/></svg>
+                <span data-i18n="msg.send"></span>
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
   </main>
@@ -372,10 +412,10 @@
     </div>
   </noscript>
 
-  <script src="content/site.js?v=1a14f673"></script>
+  <script src="content/site.js?v=e5da07fb"></script>
   <script src="content/publications.js?v=e5e13975"></script>
   <script src="assets/js/vendor/qrcode.min.js?v=c90587a7"></script>
-  <script src="assets/js/app.js?v=552aaf9b"></script>
+  <script src="assets/js/app.js?v=3ea8aeec"></script>
   <!-- Visit counter: GoatCounter (no cookies) -->
   <script data-goatcounter="https://mhatshan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
