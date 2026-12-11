@@ -23,6 +23,7 @@
       status: { current: "Current", graduated: "Graduated" },
       studentCount: function (n, total) { return n === total ? (total === 1 ? "1 student" : total + " students") : "Showing " + n + " of " + total + " students"; },
       graduatedIn: "Graduated", currentStudent: "Current student", thesis: "Thesis", now: "Now",
+      expected: function (y) { return "expected " + y; },
       noStudents: "No students match these filters.", profileLink: "Profile",
       lede: {
         team: "Researchers and staff working with Dr. Hatshan.",
@@ -96,6 +97,7 @@
         return n === total ? w(total) : "عرض " + n + " من أصل " + total;
       },
       graduatedIn: "تخرّج", currentStudent: "طالب حالي", thesis: "الرسالة", now: "حاليًا",
+      expected: function (y) { return "التخرج المتوقع " + y; },
       noStudents: "لا يوجد طلاب مطابقون لهذه التصفية.", profileLink: "الملف",
       lede: {
         team: "الباحثون والفريق العامل مع د. محمد بن هتشان.",
@@ -1017,7 +1019,8 @@
     $("studentCount").textContent = ui("studentCount")(shown.length, L.length);
     $("studentList").innerHTML = shown.length ? shown.map(function (s) {
       var deg = UI[lang].degree[s.degree] || "";
-      var when = s.status === "graduated" ? ui("graduatedIn") + (s.year ? " " + esc(s.year) : "") : ui("currentStudent");
+      var when = s.status === "graduated" ? ui("graduatedIn") + (s.year ? " " + esc(s.year) : "")
+        : esc(ui("currentStudent")) + (s.year ? " · " + esc(ui("expected")(s.year)) : "");
       var thesis = tr(s.thesis);
       return '<li class="student">' + avatar(s, "avatar--sm") + '<div class="student__body">' +
         '<p class="student__meta"><span class="student__deg">' + esc(deg) + "</span><span>" + when + "</span></p>" +
