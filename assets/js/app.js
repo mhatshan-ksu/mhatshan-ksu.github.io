@@ -1027,8 +1027,9 @@
     $("studentCount").textContent = ui("studentCount")(shown.length, L.length);
     $("studentList").innerHTML = shown.length ? shown.map(function (s) {
       var deg = UI[lang].degree[s.degree] || "";
-      var when = s.status === "graduated" ? ui("graduatedIn") + (s.year ? " " + esc(s.year) : "")
-        : esc(ui("currentStudent")) + (s.year ? " · " + esc(ui("expected")(s.year)) : "");
+      var fem = s.gender === "f" && lang === "ar";
+      var when = s.status === "graduated" ? esc(fem ? "تخرّجت" : ui("graduatedIn")) + (s.year ? " " + esc(s.year) : "")
+        : esc(fem ? "طالبة حالية" : ui("currentStudent")) + (s.year ? " · " + esc(ui("expected")(s.year)) : "");
       var thesis = tr(s.thesis);
       return '<li class="student">' + avatar(s, "avatar--sm") + '<div class="student__body">' +
         '<p class="student__meta"><span class="student__deg">' + esc(deg) + "</span><span>" + when + "</span></p>" +
