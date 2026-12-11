@@ -70,10 +70,9 @@
       tp: {
         title: "Team research output", total: "Journal articles by the team", shared: "Co-authored by two or more team members", span: "Publishing years",
         chart: "Journal articles per year, each article counted once", legShared: "Co-authored by 2+ team members", legSolo: "Other team articles",
-        members: "Articles per team member", membersNote: "An article with several team members counts for each of them here, and once in the totals.",
         tip: function (y, t, s) { return "<strong>" + y + "</strong>" + t + (t === 1 ? " article" : " articles") + "<br>" + s + " co-authored by 2+ members"; },
         table: "Show as table", year: "Year", articles: "Articles", coauthored: "Co-authored",
-        source: function (d) { return "Source: public ORCID records of team members, retrieved " + d + ". An article shared by several members is counted once (matched by DOI). Correction and retraction notices are excluded. Members without a linked ORCID record are not included."; }
+        source: function (d) { return "Source: the team’s public ORCID records, updated automatically (last updated " + d + "). An article written by several team members is counted once (matched by DOI). Correction and retraction notices are excluded."; }
       }
     },
     ar: {
@@ -137,10 +136,9 @@
       tp: {
         title: "الإنتاج البحثي للفريق", total: "بحثًا منشورًا للفريق", shared: "بمشاركة عضوين أو أكثر من الفريق", span: "سنوات النشر",
         chart: "الأبحاث المنشورة في كل سنة، ويُحسب كل بحث مرة واحدة", legShared: "بمشاركة عضوين أو أكثر", legSolo: "أبحاث أخرى للفريق",
-        members: "أبحاث كل عضو", membersNote: "البحث المشترك يُحسب هنا لكل عضو شارك فيه، ويُحسب مرة واحدة في المجموع.",
         tip: function (y, t, s) { return "<strong>" + y + "</strong>" + t + " بحث<br>" + s + " منها بمشاركة عضوين أو أكثر"; },
         table: "عرض كجدول", year: "السنة", articles: "الأبحاث", coauthored: "مشتركة",
-        source: function (d) { return "المصدر: سجلات ORCID العامة لأعضاء الفريق، بتاريخ " + d + ". البحث المشترك بين أكثر من عضو يُحسب مرة واحدة (بمطابقة المعرّف DOI)، ولا تُحسب إشعارات التصحيح والسحب. الأعضاء الذين ليس لهم سجل ORCID مرتبط غير مشمولين."; }
+        source: function (d) { return "المصدر: سجلات ORCID العامة للفريق، وتتحدّث تلقائيًا (آخر تحديث " + d + "). البحث المشترك بين أكثر من عضو يُحسب مرة واحدة (بمطابقة المعرّف DOI)، ولا تُحسب إشعارات التصحيح والسحب."; }
       }
     }
   };
@@ -590,7 +588,67 @@
     renderTeamPubs();
   }
 
-  /* Team research output: stacked columns per year + per-member bars */
+  /* Team research output ------------------------------------------------
+     Shows the stored figures (content/team-publications.js) at once, then refreshes them from the
+     team's public ORCID records when the section comes into view. The refreshed figures are kept in
+     the browser for 12 hours. Each article is counted once (merged by DOI, else by title). */
+  function teamOrcids() {
+    var urls = (SITE.profiles || []).map(function (p) { return p.url; });
+    ((SITE.team && SITE.team.members) || []).forEach(function (m) { urls.push(typeof m.url === "string" ? m.url : JSON.stringify(m.url || "")); });
+    var ids = [];
+    urls.join(" ").replace(/orcid\.org\/(\d{4}-\d{4}-\d{4}-\d{3}[\dX])/g, function (_, id) { if (ids.indexOf(id) < 0) ids.push(id); });
+    return ids;
+  }
+  function summariseOrcid(lists) {
+    var notice = /^\s*(correction|corrigendum|erratum|retraction|retracted|expression of concern|withdrawn|withdrawal)\b/i;
+    function norm(t) { return String(t || "").toLowerCase().replace(/<[^>]+>/g, "").replace(/[^a-z0-9]/g, ""); }
+    var works = [];
+    lists.forEach(function (j, who) {
+      ((j && j.group) || []).forEach(function (g) {
+        var s = (g["work-summary"] || [])[0]; if (!s || s.type !== "journal-article") return;
+        var title = s.title && s.title.title ? s.title.title.value : "";
+        if (notice.test(title)) return;
+        var y = s["publication-date"] && s["publication-date"].year ? +s["publication-date"].year.value : 0; if (!y) return;
+        var doi = "";
+        ((g["external-ids"] && g["external-ids"]["external-id"]) || []).some(function (e) { if (e["external-id-type"] === "doi") { doi = String(e["external-id-value"]).toLowerCase().trim().replace(/^https?:\/\/(dx\.)?doi\.org\//, ""); return true; } });
+        works.push({ who: who, y: y, doi: doi, t: norm(title) });
+      });
+    });
+    var byTitle = {}; works.forEach(function (w) { if (w.doi) byTitle[w.t] = "d:" + w.doi; });
+    var arts = {};
+    works.forEach(function (w) {
+      var k = w.doi ? "d:" + w.doi : (byTitle[w.t] || "t:" + w.t);
+      var a = arts[k] || (arts[k] = { y: w.y, who: {} });
+      a.y = Math.min(a.y, w.y); a.who[w.who] = 1;
+    });
+    var keys = Object.keys(arts); if (!keys.length) return null;
+    var minY = 1e9, maxY = 0, shared = 0, years = {};
+    keys.forEach(function (k) { minY = Math.min(minY, arts[k].y); maxY = Math.max(maxY, arts[k].y); });
+    for (var y = minY; y <= maxY; y++) years[y] = [0, 0];
+    keys.forEach(function (k) { var a = arts[k], sh = Object.keys(a.who).length > 1; years[a.y][0]++; if (sh) { years[a.y][1]++; shared++; } });
+    var d = new Date();
+    return { generated: d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2), total: keys.length, shared: shared, years: years, live: true };
+  }
+  function refreshTeamPubs() {
+    var ids = teamOrcids(); if (!ids.length || !window.fetch) return;
+    var key = "teamPubs:" + ids.join(","), cached = null;
+    try { cached = JSON.parse(store(key) || "null"); } catch (e) {}
+    if (cached && cached.at && Date.now() - cached.at < 12 * 3600e3 && cached.data) { window.TEAM_PUBS = cached.data; renderTeamPubs(); return; }
+    Promise.all(ids.map(function (id) {
+      return fetch("https://pub.orcid.org/v3.0/" + id + "/works", { headers: { Accept: "application/json" } })
+        .then(function (r) { if (!r.ok) throw new Error("ORCID " + r.status); return r.json(); });
+    })).then(function (lists) {
+      var data = summariseOrcid(lists); if (!data) return;
+      window.TEAM_PUBS = data; store(key, JSON.stringify({ at: Date.now(), data: data })); renderTeamPubs();
+    }).catch(function () { /* keep the stored figures */ });
+  }
+  function setupTeamPubsLive() {
+    var box = $("teamPubs"); if (!box) return;
+    if (!("IntersectionObserver" in window)) { refreshTeamPubs(); return; }
+    var io = new IntersectionObserver(function (en) { if (en.some(function (e) { return e.isIntersecting; })) { io.disconnect(); refreshTeamPubs(); } }, { rootMargin: "600px 0px" });
+    io.observe($("team") || box);
+  }
+
   function renderTeamPubs() {
     var box = $("teamPubs"), D = window.TEAM_PUBS;
     if (!box || !D || !D.total) { if (box) box.hidden = true; return; }
@@ -628,18 +686,6 @@
       return '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(T.chart) + '">' + svg + "</svg>";
     }
 
-    /* per-member bars: Dr. Hatshan first, then the team in page order */
-    var people = [{ name: (SITE.person || {}).name, url: (SITE.profiles || []).map(function (p) { return p.url; }).join(" ") }].concat((SITE.team && SITE.team.members) || []);
-    var rows = [];
-    people.forEach(function (p) {
-      var u = typeof p.url === "string" ? p.url : JSON.stringify(p.url || "");
-      Object.keys(D.members).forEach(function (id) { if (u.indexOf(id) >= 0 && !rows.some(function (r) { return r.id === id; })) rows.push({ id: id, name: tr(p.name), n: D.members[id] }); });
-    });
-    var mMax = Math.max.apply(null, rows.map(function (r) { return r.n; }).concat([1]));
-    var memHtml = rows.map(function (r) {
-      return '<li><span class="tp-m__name">' + esc(r.name) + '</span><span class="tp-m__bar"><span data-w="' + (r.n / mMax * 100).toFixed(1) + '"></span></span><span class="tp-m__n">' + r.n + "</span></li>";
-    }).join("");
-
     var first = years[0], last = years[n - 1];
     var table = '<table class="tp-table"><thead><tr><th scope="col">' + T.year + '</th><th scope="col">' + T.articles + '</th><th scope="col">' + T.coauthored + "</th></tr></thead><tbody>" +
       years.slice().reverse().filter(function (y) { return D.years[y][0]; }).map(function (y) { return "<tr><th scope=\"row\">" + y + "</th><td>" + D.years[y][0] + "</td><td>" + D.years[y][1] + "</td></tr>"; }).join("") + "</tbody></table>";
@@ -656,11 +702,9 @@
         '<ul class="tp-legend"><li><span class="tp-key tp-key--shared"></span>' + esc(T.legShared) + '</li><li><span class="tp-key tp-key--solo"></span>' + esc(T.legSolo) + "</li></ul>" +
         '<div class="tp-plot"><div class="tp-svg"></div><div class="tp-tip" role="status" hidden></div></div>' +
         '<details class="tp-details"><summary>' + esc(T.table) + "</summary>" + table + "</details>" +
-      "</figure>" +
-      '<div class="tp-members"><h4>' + esc(T.members) + '</h4><ul class="tp-m">' + memHtml + '</ul><p class="tp-note">' + esc(T.membersNote) + "</p></div></div>" +
+      "</figure></div>" +
       '<p class="tp-source">' + esc(T.source(formatDate(D.generated))) + "</p>";
 
-    box.querySelectorAll(".tp-m__bar span").forEach(function (s) { s.style.setProperty("--w", s.getAttribute("data-w") + "%"); });
     var plot = box.querySelector(".tp-plot"), tip = box.querySelector(".tp-tip"), holder = box.querySelector(".tp-svg");
     function draw() {
       var w = Math.floor(plot.clientWidth); if (!w || w === draw.w) return; draw.w = w;
@@ -946,7 +990,7 @@
     setupTheme();
     setLang(lang, false);
     booted = true;
-    setupNav(); setupSpotlight(); setupResearch(); setupPubs(); setupStudents(); setupContact(); setupLang();
+    setupNav(); setupSpotlight(); setupResearch(); setupPubs(); setupStudents(); setupContact(); setupLang(); setupTeamPubsLive();
     var loader = $("loader");
     function done() { loader.classList.add("is-done"); setTimeout(function () { loader.remove(); }, 700); }
     if (document.readyState === "complete") setTimeout(done, reduceMotion ? 0 : 450);
