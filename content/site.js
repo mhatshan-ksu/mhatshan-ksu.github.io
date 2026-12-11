@@ -257,7 +257,17 @@ window.SITE = {
        },
   */
   students: {
-    list: []
+    list: [
+      {
+        /* provided by Dr. Hatshan (registrar spelling: ALSHAHRANI, FAHAD MOHAMMED S) */
+        name:   { en: "Fahad Mohammed S. Alshahrani", ar: "فهد محمد سعيد الشهراني" },
+        degree: "bsc",
+        status: "current",
+        year:   "",
+        photo:  "assets/img/students/fahad-alshahrani.jpg",   /* provided by Dr. Hatshan */
+        url:    "https://www.linkedin.com/in/fahad-alshahrani-406ab741b"
+      }
+    ]
   },
 
   /* ---------- Academic activities ---------- */
