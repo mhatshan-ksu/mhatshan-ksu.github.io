@@ -36,7 +36,12 @@ window.SITE = {
     facultyPage: "https://faculty.ksu.edu.sa/ar/mhatshan",
     // QR code shown on the digital business card (Dr. Hatshan's own contact-card QR).
     // Leave "" to show a QR of the website address instead.
-    qrImage: "assets/img/contact-qr.png"
+    qrImage: "assets/img/contact-qr.png",
+    // Message form: the Formspree form id (the part after formspree.io/f/). It is a public form
+    // address, not a secret. Leave "" to open the visitor's email app with the message instead.
+    formId: "mvkrkgbn",
+    // Longest message allowed, in words.
+    messageWords: 300
   },
 
   /* ---------- Academic and social profiles (verified from the CV) ----------
