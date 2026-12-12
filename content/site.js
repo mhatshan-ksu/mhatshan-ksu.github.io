@@ -411,6 +411,72 @@ window.SITE = {
       tags: [ { en: "UV-Vis spectroscopy", ar: "مطيافية UV-Vis" }, { en: "Calibration", ar: "المعايرة" }, { en: "Virtual lab", ar: "مختبر افتراضي" } ],
       url: "apps/uv-vis-lab/",        /* hosted with this website */
       language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
+    },
+    {
+      icon: "chart",
+      title: { en: "Analytical Method Validation Lab", ar: "مختبر التحقق من صلاحية الطرق التحليلية" },
+      text: {
+        en: "Is the method fit for purpose? Work through six interactive stages covering four validation parameters following ICH Q2(R2): calculate, examine the results, then decide for yourself.",
+        ar: "هل الطريقة صالحة للغرض؟ ست مراحل تفاعلية تغطي أربع خصائص للتحقق وفق دليل ICH Q2(R2): احسب، وافحص النتائج، ثم قرّر بنفسك."
+      },
+      tags: [ { en: "Method validation", ar: "التحقق من الطرق" }, { en: "ICH Q2(R2)", ar: "ICH Q2(R2)" }, { en: "Calculations", ar: "حسابات" } ],
+      url: "apps/method-validation/",   /* hosted with this website */
+      language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
+    },
+    {
+      icon: "cell",
+      title: { en: "Titration Simulator", ar: "محاكي المعايرة" },
+      text: {
+        en: "Drop by drop: watch the indicator colour and the pH change, and build the titration curve yourself, in five interactive stages with seven acid–base indicators and complexometric titration with EDTA.",
+        ar: "قطرة بعد قطرة: راقب لون الكاشف وقراءة pH، وابنِ منحنى المعايرة بنفسك، في خمس مراحل تفاعلية تضم سبعة كواشف للحمض والقاعدة ومعايرة المعقدات بـ EDTA."
+      },
+      tags: [ { en: "Titration", ar: "المعايرة" }, { en: "Indicators", ar: "الكواشف" }, { en: "Titration curve", ar: "منحنى المعايرة" } ],
+      url: "apps/titration/",           /* hosted with this website */
+      language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
+    },
+    {
+      icon: "peak",
+      title: { en: "HPLC Method Development Lab", ar: "مختبر تطوير طريقة HPLC" },
+      text: {
+        en: "From the first injection to a robust method: in five interactive stages, change the mobile phase and the column, separate a four-compound sample, and watch the separation improve within the instrument's pressure limit.",
+        ar: "من أول حقنة إلى طريقة متينة: في خمس مراحل تفاعلية، غيّر الطور المتحرك والعمود، وافصل عينة من أربعة مركبات، وشاهد الفصل يتحسن ضمن حد ضغط الجهاز."
+      },
+      tags: [ { en: "HPLC", ar: "HPLC" }, { en: "Method development", ar: "تطوير الطرق" }, { en: "Separation", ar: "الفصل" } ],
+      url: "apps/hplc-method-development/",   /* hosted with this website */
+      language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
+    },
+    {
+      icon: "leaf",
+      title: { en: "Green Nanoparticle Synthesis Lab", ar: "مختبر التخليق الأخضر للجسيمات النانوية" },
+      text: {
+        en: "Make silver nanoparticles with a plant extract in seven animated preparation steps, watch them form from ion to particle, and follow their plasmon resonance peak.",
+        ar: "حضّر جسيمات الفضة النانوية بمستخلص نباتي في سبع خطوات تحضير متحركة، وشاهد تكوّنها من الأيون حتى الجسيم، وتابع قمة الرنين البلازموني."
+      },
+      tags: [ { en: "Green chemistry", ar: "الكيمياء الخضراء" }, { en: "Nanoparticles", ar: "الجسيمات النانوية" }, { en: "Animated steps", ar: "خطوات متحركة" } ],
+      url: "apps/green-nanosynthesis/", /* hosted with this website */
+      language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
+    },
+    {
+      icon: "bolt",
+      title: { en: "Electrochemistry Lab", ar: "مختبر الكيمياء الكهربائية" },
+      text: {
+        en: "From a polished electrode to a voltammogram, from a Tafel slope to hydrogen production: seven animated steps covering cyclic voltammetry, water splitting and its catalysts.",
+        ar: "من تلميع القطب إلى الفولتاموجرام، ومن ميل تافل إلى إنتاج الهيدروجين: سبع خطوات متحركة تغطي الفولتامتري الحلقي وتحليل الماء ومحفزاته."
+      },
+      tags: [ { en: "Cyclic voltammetry", ar: "الفولتامتري الحلقي" }, { en: "Water splitting", ar: "تحليل الماء" }, { en: "Catalysis", ar: "التحفيز" } ],
+      url: "apps/electrochemistry/",    /* hosted with this website */
+      language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
+    },
+    {
+      icon: "lattice",
+      title: { en: "Analytical Chemistry Question Bank", ar: "بنك أسئلة الكيمياء التحليلية" },
+      text: {
+        en: "A thousand questions in eight topics, and twenty fresh ones every round: practise with worked solutions or sit an exam, then review your result by topic.",
+        ar: "ألف سؤال في ثمانية محاور، وعشرون سؤالًا جديدة في كل جولة: تدرّب مع الحلول المفصّلة أو ادخل وضع الاختبار، ثم راجع نتيجتك حسب المحور."
+      },
+      tags: [ { en: "1000 questions", ar: "1000 سؤال" }, { en: "Practice and exam", ar: "تدريب واختبار" }, { en: "Worked solutions", ar: "حلول مفصّلة" } ],
+      url: "apps/question-bank/",       /* hosted with this website */
+      language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
     }
   ],
 
