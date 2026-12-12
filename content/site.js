@@ -488,6 +488,17 @@ window.SITE = {
       tags: [ { en: "GHS pictograms", ar: "رموز GHS" }, { en: "Emergencies", ar: "الطوارئ" }, { en: "Readiness check", ar: "اختبار الجاهزية" } ],
       url: "apps/lab-safety/",          /* hosted with this website */
       language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
+    },
+    {
+      icon: "lens",
+      title: { en: "The Unknown Sample", ar: "لغز العينة المجهولة" },
+      text: {
+        en: "A sample with no name, a limited budget, and the call is yours: four cases at undergraduate and graduate level where you choose the analyses, read the evidence and close the case.",
+        ar: "عينة بلا اسم، وميزانية محدودة، والقرار لك: أربع قضايا لمستوى البكالوريوس والدراسات العليا، تختار فيها التحاليل وتقرأ الأدلة وتغلق القضية."
+      },
+      tags: [ { en: "Case-based", ar: "قضايا تحليلية" }, { en: "Two levels", ar: "مستويان" }, { en: "Quality control", ar: "ضبط الجودة" } ],
+      url: "apps/unknown-sample/",      /* hosted with this website */
+      language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
     }
   ],
 
