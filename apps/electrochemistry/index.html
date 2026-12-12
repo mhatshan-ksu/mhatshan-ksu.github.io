@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر الكيمياء الكهربائية</title>
+<meta name="description" content="Interactive bilingual electrochemistry lab: animated three-electrode cell set-up and cyclic voltammetry, scan-rate analysis, hydrogen-evolution Tafel analysis, a water-electrolyser sandbox and Faraday's-law calculations, using a simulated teaching model.">
+<meta name="theme-color" content="#081A25">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Electrochemistry Lab. Single file, no external scripts.
+   Same design system as the Method Validation, Titration, HPLC and Green Synthesis tools. */
+:root{
+  --navy:#081A25; --navy-2:#0B2231;
+  --blue:#0084BD; --blue-dk:#006A97; --blue-lt:#3FA9DA; --blue-wash:#E6F2F8;
+  --cream:#F3F1EA; --paper:#FBFAF6; --sand:#E3E0D2;
+  --ink:#0E1D27; --ink-soft:#2A3A45; --muted:#5D6E78; --line:#E1DDCF;
+  --brass:#B4975A; --brass-lt:#D8C59B;
+  --ok:#1F7A4D; --ok-wash:#E4F3EA; --bad:#B3261E; --bad-wash:#FBE8E6; --warn:#8A5A00; --warn-wash:#FBF1DC;
+  --body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  --display:"Amiri","IBM Plex Sans Arabic",serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+  --shadow:0 1px 2px rgba(14,29,39,.04),0 14px 36px -20px rgba(14,29,39,.22);
+  --radius:18px;
+}
+html[lang="en"]{--body:"Inter","Segoe UI",Arial,sans-serif;--display:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.8}
+html[lang="en"] body{font-size:16px;line-height:1.7}
+a{color:var(--blue-dk)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+bdi.n,.num{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+h1,h2,h3{margin:0;line-height:1.25}
+
+/* hero */
+.hero{position:relative;color:#EEEBE1;background:radial-gradient(1200px 520px at 85% -10%,rgba(63,169,218,.22),transparent 60%),radial-gradient(900px 480px at 0% 120%,rgba(180,151,90,.16),transparent 60%),linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);overflow:hidden;padding-bottom:92px}
+.hero__lattice{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.hero__lattice path{fill:none;stroke:rgba(255,255,255,.055);stroke-width:1}
+.topbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px;font-size:14px}
+.topbar a{color:#C9D6DD;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.topbar a:hover{color:#fff}
+.lang{font:inherit;font-size:14px;font-weight:600;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 18px;cursor:pointer}
+.lang:hover{background:rgba(255,255,255,.12);border-color:var(--brass-lt)}
+.lang [lang="ar"]{font-family:"IBM Plex Sans Arabic",sans-serif}
+.lang [lang="en"]{font-family:"Inter",sans-serif}
+.hero__in{position:relative;display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center;padding-top:34px}
+.me{position:relative;width:184px;height:184px;margin:0}
+.me__orbit{position:absolute;inset:-7%;width:114%;height:114%;overflow:visible;animation:spin 120s linear infinite}
+.me__orbit>circle{fill:none;stroke:rgba(255,255,255,.2);stroke-width:1.6}
+.me__orbit polygon{fill:none;stroke:var(--blue-lt);stroke-width:2;opacity:.7}
+.me__atoms circle{fill:var(--navy);stroke:var(--blue-lt);stroke-width:3.2}
+@keyframes spin{to{transform:rotate(360deg)}}
+.me__frame{position:absolute;inset:9%;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 24px 60px -20px rgba(0,0,0,.6)}
+.me__frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.04)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-lt);margin:0 0 14px}
+html[lang="ar"] .eyebrow{letter-spacing:0;font-size:14px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--brass)}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,5vw,60px);line-height:1.15;color:#fff}
+html[lang="en"] .hero h1{font-weight:600}
+.lead{font-family:var(--display);font-size:clamp(19px,2.3vw,26px);color:var(--blue-lt);margin:12px 0 0;line-height:1.45}
+html[lang="en"] .lead{font-style:italic}
+.by{margin:18px 0 0;font-size:15px;color:#B7C5CD}
+.by a{color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid var(--brass)}
+.by a:hover{color:var(--brass-lt)}
+.facts{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin-top:54px;border-top:1px solid rgba(255,255,255,.12)}
+.facts div{padding:20px 22px 0;border-inline-start:1px solid rgba(255,255,255,.1)}
+.facts div:first-child{border-inline-start:0;padding-inline-start:0}
+.facts b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(26px,3vw,36px);font-weight:600;color:#fff;line-height:1.1;direction:ltr;unicode-bidi:isolate;text-align:start;font-variant-numeric:lining-nums}
+.facts span{font-size:13.5px;color:#A3B4BE}
+
+/* brief */
+.brief{position:relative;margin-top:-58px;z-index:2}
+.brief__card{display:grid;grid-template-columns:1.35fr 1fr;background:#fff;border-radius:22px;box-shadow:0 30px 70px -30px rgba(8,26,37,.45),0 0 0 1px rgba(14,29,39,.05);overflow:hidden}
+.brief__case{padding:26px 30px;display:flex;gap:20px;align-items:flex-start}
+.brief__icon{flex:none;width:58px;height:58px;border-radius:16px;background:var(--blue-wash);display:grid;place-items:center}
+.brief__icon svg{width:36px;height:36px}
+.label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+html[lang="ar"] .label{letter-spacing:0;font-size:13.5px}
+.brief__case h2{font-family:var(--display);font-size:clamp(21px,2.3vw,27px);font-weight:700;margin:2px 0 6px}
+html[lang="en"] .brief__case h2{font-weight:600}
+.brief__case p{margin:0;color:var(--muted);font-size:14.5px}
+.pill{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--warn-wash);color:var(--warn);border-radius:999px;padding:2px 12px;font-size:12.5px;font-weight:600}
+.brief__group{background:var(--paper);border-inline-start:1px solid var(--line);padding:26px 30px}
+.brief__group label{display:block;font-weight:600;margin-bottom:8px}
+.grp{display:flex;gap:10px}
+.grp input{flex:1;min-width:0;font:inherit;font-family:var(--mono);font-size:20px;text-align:center;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff;direction:ltr}
+.grp input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 4px rgba(0,132,189,.12)}
+.brief__group small{display:block;color:var(--muted);font-size:13px;margin-top:8px;line-height:1.6}
+
+/* buttons */
+.btn{font:inherit;font-size:15px;font-weight:600;border-radius:12px;padding:10px 20px;cursor:pointer;border:0;background:linear-gradient(180deg,#0A8FCB,var(--blue-dk));color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 8px 18px -10px rgba(0,106,151,.8);transition:transform .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--ink-soft)}
+.btn.sm{padding:7px 16px;font-size:14px}
+.btn.gold{background:linear-gradient(180deg,#D2B97C,#9C7F45);color:#1B140A;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 8px 18px -10px rgba(156,127,69,.9)}
+
+/* stepper */
+.steps{position:sticky;top:0;z-index:20;background:rgba(243,241,234,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);margin-top:34px}
+.steps__in{display:flex;align-items:center;gap:18px}
+.steps ol{flex:1;list-style:none;margin:0;padding:12px 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.steps ol::-webkit-scrollbar{display:none}
+.steps li{flex:1 0 auto}
+.steps button{width:100%;font:inherit;font-size:14px;display:flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--muted);padding:6px 12px;border-radius:12px;cursor:pointer;white-space:nowrap}
+.steps button:hover{background:rgba(14,29,39,.04);color:var(--ink)}
+.steps .k{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--sand);font-family:var(--mono);font-size:12px;background:#fff;color:var(--muted);transition:all .2s}
+.steps button[aria-selected="true"]{color:var(--ink);font-weight:600}
+.steps button[aria-selected="true"] .k{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 0 0 4px rgba(8,26,37,.1)}
+.steps button.done .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.prog{flex:none;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.prog__bar{width:110px;height:6px;border-radius:999px;background:var(--sand);overflow:hidden}
+.prog__bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--blue-lt));border-radius:inherit;transition:width .4s}
+
+/* stations */
+main.wrap{padding-top:44px;padding-bottom:56px}
+.station[hidden]{display:none}
+.station{animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.st-head{display:grid;grid-template-columns:auto 1fr;gap:6px 26px;align-items:end;margin-bottom:26px}
+.st-num{grid-row:span 2;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(60px,7vw,92px);line-height:.8;color:transparent;-webkit-text-stroke:1.2px var(--brass);font-weight:600;direction:ltr;font-variant-numeric:lining-nums}
+.st-head h2{font-family:var(--display);font-size:clamp(28px,3.4vw,40px);font-weight:700}
+html[lang="en"] .st-head h2{font-weight:600}
+.st-head h2 em{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;color:var(--blue-dk);font-size:.72em;margin-inline-start:12px;display:inline-block;unicode-bidi:isolate}
+.goal{color:var(--muted);margin:0;max-width:74ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:22px;align-items:start}
+.col{display:grid;gap:22px;min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);min-width:0}
+.card h3{display:flex;align-items:center;gap:10px;font-size:16.5px;font-weight:600;margin-bottom:12px}
+.card h3::before{content:"";width:18px;height:2px;background:var(--brass);border-radius:2px;flex:none}
+.card p{margin:0 0 10px}
+.small{font-size:14.5px;color:var(--ink-soft)}
+.note{background:var(--blue-wash);border-radius:12px;padding:12px 16px;font-size:14.5px;margin:14px 0 0;border-inline-start:3px solid var(--blue)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 12px;text-align:center}
+thead th{font-weight:600;color:var(--muted);font-size:12.5px;letter-spacing:.04em;border-bottom:1.5px solid var(--ink)}
+tbody td,tbody th{border-bottom:1px solid var(--line)}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+td.num{font-size:14.5px}
+.kv th{text-align:start;font-weight:500;color:var(--ink-soft)}
+.kv td{text-align:end}
+.kv td.num{white-space:normal}
+.scroll{overflow-x:auto}
+.eq{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;display:block;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:13.5px;overflow-x:auto;white-space:nowrap;color:var(--ink-soft)}
+
+/* theatre (dark, luxurious stage) */
+.theatre{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 70px -34px rgba(8,26,37,.55);overflow:hidden}
+.stage{position:relative;background:radial-gradient(120% 100% at 18% 0%,#17445F 0%,#0B2231 55%,#071620 100%);padding:14px;min-width:0}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(216,197,155,.18);border-radius:0}
+.stage svg{display:block;width:100%;height:auto;direction:ltr}
+.stage__bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 4px 10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font:inherit;font-family:var(--mono);font-size:13px;width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:#C9D6DD;cursor:pointer;transition:all .2s}
+.chips button.seen{border-color:var(--blue-lt);color:#fff}
+.chips button[aria-current="true"]{background:linear-gradient(180deg,#D2B97C,#9C7F45);border-color:#D8C59B;color:#1B140A;box-shadow:0 0 0 4px rgba(216,197,155,.15)}
+.stage .btn.ghost{background:transparent;color:#EEEBE1;border-color:rgba(216,197,155,.45)}
+.stage .btn.ghost:hover{border-color:#D8C59B;color:#fff}
+.cap{padding:24px 26px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.cap__n{font-family:"Cormorant Garamond",Georgia,serif;font-size:15px;color:var(--brass);font-weight:600;letter-spacing:.1em;direction:ltr;text-align:start}
+.cap h3{font-family:var(--display);font-size:clamp(22px,2.4vw,30px);font-weight:700;margin:0}
+html[lang="en"] .cap h3{font-weight:600}
+.cap p{margin:0}
+.why{background:var(--blue-wash);border-radius:12px;padding:10px 14px;font-size:14.5px;border-inline-start:3px solid var(--blue)}
+.safe{background:var(--warn-wash);border-radius:12px;padding:10px 14px;font-size:14px;border-inline-start:3px solid var(--brass)}
+.why b,.safe b{display:block;font-size:12.5px;letter-spacing:.04em;margin-bottom:2px}
+.cap__nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+svg .sv{font-family:var(--mono);font-size:11px;fill:#C9D6DD}
+svg .sl{font-family:var(--body);font-size:12px;fill:#A3B4BE}
+svg .sh{font-family:var(--body);font-size:13px;font-weight:600;fill:#F3F1EA}
+svg .gold{fill:#D8C59B}
+.darkcard{background:radial-gradient(120% 100% at 18% 0%,#17445F 0%,#0B2231 55%,#071620 100%);border-color:#0B2231}
+.darkcard h3{color:#F3F1EA}
+.darkcard .stage__bar{padding:0 0 8px}
+.darkcard .lcd{font-family:var(--mono);color:#7CE0A0;font-size:14px}
+
+/* charts */
+.chart{width:100%;height:auto;display:block;direction:ltr}
+.chart text{font-family:var(--mono);font-size:10.5px;fill:#6B7B84}
+.chart .lab{font-family:var(--body);font-size:12px;fill:var(--muted)}
+.chart .axis{stroke:#B9C2C7;stroke-width:1}
+.chart .gridl{stroke:#F0EDE4;stroke-width:1}
+.chart .ln{fill:none;stroke-width:2.2;stroke-linejoin:round}
+.chart .vline{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:5 4}
+.chart .zero{stroke:#B9C2C7;stroke-width:1;stroke-dasharray:3 3}
+.chart circle{stroke:#fff;stroke-width:1.4}
+.legend{display:flex;gap:8px 18px;font-size:13px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:8px;vertical-align:0}
+
+/* answers */
+.ask{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:14px}
+.field{min-width:0}
+.field select{max-width:100%;text-overflow:ellipsis}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.field label .u{font-weight:400;color:var(--muted);font-size:12.5px}
+.field input,.field select{width:100%;font:inherit;font-family:var(--mono);font-size:15.5px;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;direction:ltr;text-align:left;background:var(--paper)}
+.field select{font-family:var(--body);font-size:14.5px;direction:inherit;text-align:start}
+.field input:focus,.field select:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(0,132,189,.12)}
+.field.ok input,.field.ok select{border-color:var(--ok);background:var(--ok-wash)}
+.field.bad input,.field.bad select{border-color:var(--bad);background:var(--bad-wash)}
+.field .msg{font-size:12.5px;min-height:1.4em;margin-top:4px}
+.field.ok .msg{color:var(--ok)}
+.field.bad .msg{color:var(--bad)}
+.field.ok .msg::before{content:"✓ "}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;align-items:center}
+.score{font-size:14px;color:var(--muted)}
+details.sol{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+details.sol summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--blue-dk);list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.sol summary::-webkit-details-marker{display:none}
+details.sol summary::after{content:"+";font-family:var(--mono);font-size:18px;color:var(--brass)}
+details.sol[open] summary::after{content:"−"}
+details.sol .body{padding:0 18px 14px;font-size:14.5px}
+.result{margin-top:14px;border-radius:14px;padding:12px 16px;border-inline-start:4px solid;font-size:14.5px}
+.result.ok{background:var(--ok-wash);border-color:var(--ok)}
+.result.bad{background:var(--bad-wash);border-color:var(--bad)}
+.result ul{margin:6px 0 0;padding-inline-start:20px}
+
+/* controls */
+.ctrl{display:grid;gap:16px}
+.ctrl .lbl{display:flex;justify-content:space-between;font-size:14.5px;font-weight:600;margin-bottom:4px;gap:10px}
+.ctrl input[type=range]{width:100%;accent-color:var(--blue)}
+.ctrl select{width:100%;font:inherit;font-size:14.5px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stat span{display:block;font-size:12px;color:var(--muted)}
+.stat b{font-family:var(--mono);font-size:16px;font-weight:500;direction:ltr;unicode-bidi:isolate;display:block;text-align:start}
+.crit{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.crit li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--paper);font-size:14.5px}
+.crit .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700}
+.crit li.pass .ic{background:var(--ok)}
+.crit li.fail .ic{background:var(--bad)}
+.crit li.fail{background:var(--bad-wash);border-color:#F1C9C5}
+.crit .v{font-family:var(--mono);font-size:13.5px;direction:ltr;unicode-bidi:isolate;color:var(--ink-soft)}
+
+/* reference */
+.more{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.more details{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.more summary{cursor:pointer;padding:16px 20px;font-family:var(--display);font-size:20px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
+html[lang="en"] .more summary{font-weight:600}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+";font-family:var(--mono);font-size:18px;color:var(--brass)}
+.more details[open] summary::after{content:"−"}
+.more .body{padding:0 20px 16px;font-size:14.5px}
+.more ol,.more ul{padding-inline-start:20px;margin:0}
+.more li+li{margin-top:6px}
+footer{background:var(--navy);color:#A3B4BE;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;align-items:center;padding-top:26px;padding-bottom:28px}
+footer a{color:#fff;text-decoration:none;border-bottom:1px solid var(--brass)}
+
+@media (prefers-reduced-motion:reduce){.me__orbit,.station{animation:none}}
+@media (max-width:1120px){.prog{display:none}}
+@media (max-width:980px){
+  .grid,.theatre{grid-template-columns:minmax(0,1fr)}
+  .more{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .wrap{padding:0 18px}
+  .hero{padding-bottom:84px}
+  .hero__in{grid-template-columns:1fr;gap:26px;padding-top:14px;text-align:center;justify-items:center}
+  .eyebrow{justify-content:center}
+  .me{width:132px;height:132px}
+  .facts{grid-template-columns:repeat(2,1fr);margin-top:36px}
+  .facts div{padding:16px 14px 0;border-inline-start:0}
+  .facts div:first-child{padding-inline-start:14px}
+  .facts div:nth-child(even){border-inline-start:1px solid rgba(255,255,255,.1)}
+  .facts div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.08);margin-top:16px}
+  .facts div:nth-child(3){grid-column:1/-1}
+  .brief__card{grid-template-columns:minmax(0,1fr)}
+  .brief__group{border-inline-start:0;border-top:1px solid var(--line)}
+  .brief__case,.brief__group{padding:20px}
+  .card{padding:18px}
+  .cap{padding:18px}
+  .stage{padding:8px}
+  .st-head{grid-template-columns:1fr}
+  .st-num{grid-row:auto;font-size:52px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  th,td{padding:8px 7px}
+}
+@media print{.steps,.brief__group,.actions,.lang,.me,.cap__nav,.stage__bar{display:none}.station[hidden]{display:block}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="hero__lattice" aria-hidden="true"><defs><pattern id="hex" width="84" height="48.5" patternUnits="userSpaceOnUse"><path d="M14 0h28l14 24.25-14 24.25H14L0 24.25z"/><path d="M56 24.25h28l14 24.25-14 24.25H56L42 48.5z"/><path d="M56 -24.25h28l14 24.25-14 24.25H56L42 0z"/></pattern></defs><rect width="100%" height="100%" fill="url(#hex)"/></svg>
+  <div class="wrap topbar">
+    <a id="backTop" href="../../?lang=ar"><span aria-hidden="true" id="backArrow">→</span><span data-t="back"></span></a>
+    <button class="lang" id="langBtn" type="button"></button>
+  </div>
+  <div class="wrap hero__in">
+    <figure class="me" aria-hidden="true"><svg class="me__orbit" viewBox="0 0 400 400"><circle cx="200" cy="200" r="192"/><polygon points="200,8 366.3,104 366.3,296 200,392 33.7,296 33.7,104"/><g class="me__atoms"><circle cx="200" cy="8" r="9"/><circle cx="366.3" cy="104" r="9"/><circle cx="366.3" cy="296" r="9"/><circle cx="200" cy="392" r="9"/><circle cx="33.7" cy="296" r="9"/><circle cx="33.7" cy="104" r="9"/></g></svg><span class="me__frame"><img src="../../assets/img/profile.jpg" width="476" height="476" alt=""></span></figure>
+    <div>
+      <p class="eyebrow" data-t="eyebrow"></p>
+      <h1 data-t="h1"></h1>
+      <p class="lead" data-t="lead"></p>
+      <p class="by" data-t="by"></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="facts">
+      <div><b>07</b><span data-t="f1"></span></div>
+      <div><b>CV</b><span data-t="f2"></span></div>
+      <div><b>HER · OER</b><span data-t="f3"></span></div>
+    </div>
+  </div>
+</header>
+
+<section class="wrap brief" aria-labelledby="caseTitle">
+  <div class="brief__card">
+    <div class="brief__case">
+      <div class="brief__icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke-linecap="round"><path d="M7 14v18c0 3 2 4 4 4h18c2 0 4-1 4-4V14" stroke="#0E1D27" stroke-width="1.6"/><path d="M8 22h24v10c0 2-1 3-3 3H11c-2 0-3-1-3-3z" fill="#3FA9DA" fill-opacity=".35"/><path d="M14 6v26M20 4v28M26 6v26" stroke="#0E1D27" stroke-width="1.6"/><circle cx="14" cy="6" r="2" fill="#3DBA6B"/><circle cx="20" cy="4" r="2" fill="#B4975A"/><circle cx="26" cy="6" r="2" fill="#E0574A"/></svg></div>
+      <div>
+        <div class="label" data-t="caseLbl"></div>
+        <h2 id="caseTitle" data-t="caseTitle"></h2>
+        <p data-t="caseTxt"></p>
+        <span class="pill" data-t="sim"></span>
+      </div>
+    </div>
+    <div class="brief__group">
+      <label for="grp" data-t="grpLbl"></label>
+      <div class="grp"><input id="grp" inputmode="numeric" maxlength="4" autocomplete="off"><button class="btn" id="grpGo" type="button" data-t="grpBtn"></button></div>
+      <small data-t="grpHelp"></small>
+    </div>
+  </div>
+</section>
+
+<nav class="steps" id="steps">
+  <div class="wrap steps__in">
+    <ol role="tablist">
+      <li><button role="tab" data-s="prep"><span class="k">01</span><span data-t="tab_prep"></span></button></li>
+      <li><button role="tab" data-s="cv"><span class="k">02</span><span data-t="tab_cv"></span></button></li>
+      <li><button role="tab" data-s="her"><span class="k">03</span><span data-t="tab_her"></span></button></li>
+      <li><button role="tab" data-s="cell"><span class="k">04</span><span data-t="tab_cell"></span></button></li>
+      <li><button role="tab" data-s="far"><span class="k">05</span><span data-t="tab_far"></span></button></li>
+    </ol>
+    <div class="prog" aria-live="polite"><span class="prog__bar"><i id="progBar"></i></span><span id="progTxt"></span></div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 01 -->
+<section class="station" id="s-prep" role="tabpanel">
+  <div class="st-head"><span class="st-num" aria-hidden="true">01</span><h2><span data-t="prep_h"></span><em>From polishing to voltammogram</em></h2><p class="goal" data-t="prep_goal"></p></div>
+  <div class="theatre">
+    <div class="stage">
+      <div class="stage__bar"><div class="chips" id="chips"></div><button class="btn sm ghost" type="button" id="playAll"></button></div>
+      <svg viewBox="0 0 560 350" id="scene" role="img">
+        <defs>
+          <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+          <radialGradient id="halo"><stop offset="0" stop-color="#FFE9B0" stop-opacity=".95"/><stop offset=".4" stop-color="#D8C59B" stop-opacity=".45"/><stop offset="1" stop-color="#D8C59B" stop-opacity="0"/></radialGradient>
+          <linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <linearGradient id="bench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173648"/><stop offset="1" stop-color="#0A1D28"/></linearGradient>
+        </defs>
+        <rect x="0" y="330" width="560" height="20" fill="url(#bench)"/>
+        <line x1="0" y1="330" x2="560" y2="330" stroke="rgba(216,197,155,.35)"/>
+        <g id="sc"></g>
+        <text id="clock" x="548" y="16" text-anchor="end" class="sv" style="font-size:12px;fill:#D8C59B"></text>
+      </svg>
+    </div>
+    <div class="cap">
+      <div class="cap__n" id="capN"></div>
+      <h3 id="capT"></h3>
+      <p id="capB"></p>
+      <div class="why"><b data-t="why"></b><span id="capW"></span></div>
+      <div class="safe"><b data-t="care"></b><span id="capS"></span></div>
+      <div class="cap__nav">
+        <button class="btn ghost sm" type="button" id="prevS" data-t="prev"></button>
+        <button class="btn ghost sm" type="button" id="replay" data-t="replay"></button>
+        <button class="btn sm" type="button" id="nextS" data-t="next"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 CV -->
+<section class="station" id="s-cv" role="tabpanel" hidden>
+  <div class="st-head"><span class="st-num" aria-hidden="true">02</span><h2><span data-t="cv_h"></span><em>Cyclic voltammetry</em></h2><p class="goal" data-t="cv_goal"></p></div>
+  <div class="grid">
+    <div class="col">
+      <div class="card"><h3 data-t="cv_chart"></h3><div id="cCv"></div><div class="legend" id="lCv"></div><p class="small" data-t="cv_hint" style="margin-top:8px"></p></div>
+      <div class="card"><h3 data-t="given_h"></h3><table class="kv" id="tCvGiven"></table>
+        <span class="eq">E½ = (Epa + Epc) / 2        ΔEp = Epa − Epc</span>
+        <span class="eq">ip = 2.69×10⁵ n^(3/2) A D^(1/2) C ν^(1/2)</span>
+        <span class="eq">units: ip A · A cm² · D cm² s⁻¹ · C mol cm⁻³ · ν V s⁻¹</span></div>
+    </div>
+    <div class="col">
+      <div class="card"><h3 data-t="cv_tab"></h3><div class="scroll"><table id="tCv"></table></div></div>
+      <div class="card"><h3 data-t="calc_q"></h3><div class="ask" id="aCv"></div>
+        <div class="actions"><button class="btn" data-check="cv" type="button" data-t="check"></button><span class="score" id="scCv"></span></div>
+        <details class="sol" id="solCv"><summary data-t="sol"></summary><div class="body"></div></details></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 HER -->
+<section class="station" id="s-her" role="tabpanel" hidden>
+  <div class="st-head"><span class="st-num" aria-hidden="true">03</span><h2><span data-t="her_h"></span><em>Hydrogen evolution &amp; Tafel</em></h2><p class="goal" data-t="her_goal"></p></div>
+  <div class="grid">
+    <div class="col">
+      <div class="card"><h3 data-t="her_chart"></h3><div id="cHer"></div></div>
+      <div class="card"><h3 data-t="given_h"></h3><table class="kv" id="tHerGiven"></table>
+        <span class="eq">E(RHE) = E(Ag/AgCl) + 0.197 + 0.0591 pH</span>
+        <span class="eq">E(iR-free) = E − i·Ru      (i &lt; 0 for a cathodic current)</span>
+        <span class="eq">|η| = b·log₁₀ j − b·log₁₀ j₀      (Tafel)</span></div>
+    </div>
+    <div class="col">
+      <div class="card"><h3 data-t="her_tab"></h3><div class="scroll"><table id="tHer"></table></div></div>
+      <div class="card"><h3 data-t="calc_q"></h3><div class="ask" id="aHer"></div>
+        <div class="actions"><button class="btn" data-check="her" type="button" data-t="check"></button><span class="score" id="scHer"></span></div>
+        <details class="sol" id="solHer"><summary data-t="sol"></summary><div class="body"></div></details></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 electrolyser -->
+<section class="station" id="s-cell" role="tabpanel" hidden>
+  <div class="st-head"><span class="st-num" aria-hidden="true">04</span><h2><span data-t="cell_h"></span><em>Design a water electrolyser</em></h2><p class="goal" data-t="cell_goal"></p></div>
+  <div class="grid">
+    <div class="col">
+      <div class="card"><h3 data-t="cell_ctrl"></h3>
+        <div class="ctrl">
+          <div><div class="lbl"><label for="eEl" data-t="c_el"></label></div><select id="eEl"></select></div>
+          <div><div class="lbl"><label for="eH" data-t="c_her"></label></div><select id="eH"></select></div>
+          <div><div class="lbl"><label for="eO" data-t="c_oer"></label></div><select id="eO"></select></div>
+          <div><div class="lbl"><label for="eT" data-t="c_T"></label><bdi class="num" id="vT"></bdi></div><input type="range" id="eT" min="25" max="80" step="1" value="25"></div>
+          <div><div class="lbl"><label for="eJ" data-t="c_j"></label><bdi class="num" id="vJ"></bdi></div><input type="range" id="eJ" min="10" max="1000" step="10" value="100"></div>
+        </div>
+        <div class="actions"><button class="btn ghost sm" type="button" id="eReset" data-t="reset"></button></div></div>
+      <div class="card"><h3 data-t="crit_h"></h3><ul class="crit" id="eCrit"></ul>
+        <div class="actions"><button class="btn" type="button" id="eSubmit" data-t="submit"></button><span class="score" id="scCell"></span></div>
+        <div id="eRes"></div></div>
+    </div>
+    <div class="col">
+      <div class="card darkcard"><h3 data-t="cell_scene"></h3>
+        <svg viewBox="0 0 560 345" id="elz" style="display:block;width:100%;height:auto;direction:ltr" role="img"></svg>
+      </div>
+      <div class="card"><div class="stats" id="eStats" style="margin-top:0"></div></div>
+      <div class="card"><h3 data-t="cell_pol"></h3><div id="cPol"></div><div class="legend" id="lPol"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 Faraday -->
+<section class="station" id="s-far" role="tabpanel" hidden>
+  <div class="st-head"><span class="st-num" aria-hidden="true">05</span><h2><span data-t="far_h"></span><em>Faraday's law &amp; energy</em></h2><p class="goal" data-t="far_goal"></p></div>
+  <div class="grid">
+    <div class="col">
+      <div class="card"><h3 data-t="far_data"></h3><table class="kv" id="tFar"></table>
+        <span class="eq">n(H₂) = I t / (2F)        F = 96485 C mol⁻¹</span>
+        <span class="eq">V = n × 24.465 L mol⁻¹      (25 °C, 1 atm)</span>
+        <span class="eq">FE = V(measured) / V(theoretical)</span>
+        <span class="eq">Energy = E I t        voltage efficiency = 1.481 V / E</span></div>
+      <div class="card"><h3 data-t="far_fig"></h3><div id="fFar"></div></div>
+    </div>
+    <div class="card"><h3 data-t="calc_q"></h3><div class="ask" id="aFar"></div>
+      <div class="actions"><button class="btn" data-check="far" type="button" data-t="check"></button><span class="score" id="scFar"></span></div>
+      <details class="sol" id="solFar"><summary data-t="sol"></summary><div class="body"></div></details></div>
+  </div>
+</section>
+
+<div class="more">
+  <details><summary data-t="m_formulas"></summary><div class="body">
+    <span class="eq">Fe(CN)6³⁻ + e⁻ ⇌ Fe(CN)6⁴⁻</span>
+    <span class="eq">ΔEp ≈ 59/n mV  (reversible, 25 °C)</span>
+    <span class="eq">ip = 2.69×10⁵ n^(3/2) A D^(1/2) C ν^(1/2)</span>
+    <span class="eq">η = b·log(j/j₀)     b = 2.303RT/(αF)</span>
+    <span class="eq">Cathode: 2H₂O + 2e⁻ → H₂ + 2OH⁻</span>
+    <span class="eq">Anode:   4OH⁻ → O₂ + 2H₂O + 4e⁻</span>
+    <span class="eq">E(cell) = E(rev) + |η(HER)| + η(OER) + j·ASR</span>
+    <span class="eq">kWh per kg H₂ = 26.59 × E(cell) / FE</span>
+  </div></details>
+  <details><summary data-t="m_scope"></summary><div class="body" data-t="m_scope_body"></div></details>
+  <details><summary data-t="m_refs"></summary><div class="body"><ol>
+    <li>A. J. Bard, L. R. Faulkner, H. S. White. Electrochemical Methods: Fundamentals and Applications, 3rd ed. Wiley, 2022.</li>
+    <li>N. Elgrishi, K. J. Rountree, B. D. McCarthy, E. S. Rountree, T. T. Eisenhart, J. L. Dempsey. A Practical Beginner's Guide to Cyclic Voltammetry. J. Chem. Educ. 2018, 95, 197–206.</li>
+    <li>R. S. Nicholson. Theory and application of cyclic voltammetry for measurement of electrode reaction kinetics. Anal. Chem. 1965, 37, 1351–1355.</li>
+    <li>T. Shinagawa, A. T. Garcia-Esparza, K. Takanabe. Insight on Tafel slopes from a microkinetic analysis of aqueous electrocatalysis for energy conversion. Sci. Rep. 2015, 5, 13801.</li>
+    <li>C. C. L. McCrory, S. Jung, J. C. Peters, T. F. Jaramillo. Benchmarking heterogeneous electrocatalysts for the oxygen evolution reaction. J. Am. Chem. Soc. 2013, 135, 16977–16987.</li>
+  </ol></div></details>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-t="foot"></span>
+    <a id="backFoot" href="../../?lang=ar" data-t="foot_back"></a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, at, parent) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; }
+
+  /* ================= language ================= */
+  var T = {
+    ar: {
+      title: "مختبر الكيمياء الكهربائية",
+      back: "الموقع الشخصي لـ د. محمد رافع بن هتشان",
+      eyebrow: "أداة تعليمية تفاعلية · الكيمياء الكهربائية والطاقة",
+      h1: "مختبر الكيمياء الكهربائية",
+      lead: "من تلميع القطب إلى الفولتاموجرام، ومن ميل تافل إلى إنتاج الهيدروجين.",
+      by: 'إعداد وتطوير <a href="../../?lang=ar">د. محمد رافع بن هتشان</a>',
+      f1: "خطوات متحركة", f2: "الفولتامتري الحلقي", f3: "تحليل الماء ومحفزاته",
+      caseLbl: "الحالة الدراسية",
+      caseTitle: "من زوج الفيريسيانيد إلى محلل الماء",
+      caseTxt: "تبدأ بالتجربة الكلاسيكية: الفولتامتري الحلقي لفيريسيانيد البوتاسيوم في خلية ثلاثية الأقطاب. ثم تنتقل إلى تفاعل تصاعد الهيدروجين وميل تافل، وتصمم محللًا للماء، وتحسب طاقة إنتاج الهيدروجين بقانون فاراداي.",
+      sim: "نموذج تعليمي محاكى، وليس بيانات تجريبية",
+      grpLbl: "رقم مجموعتك", grpBtn: "ابدأ",
+      grpHelp: "لكل رقم مجموعة بيانات مختلفة في الفولتاموجرامات ومنحنيات الاستقطاب وقانون فاراداي.",
+      tab_prep: "الخلية خطوة بخطوة", tab_cv: "الفولتامتري الحلقي", tab_her: "تصاعد الهيدروجين", tab_cell: "صمّم محلل الماء", tab_far: "فاراداي والطاقة",
+      check: "تحقق من إجاباتي", sol: "الحل خطوة بخطوة", calc_q: "احسب", given_h: "المعطيات",
+      prep_h: "الخلية خطوة بخطوة",
+      prep_goal: "سبع خطوات من تلميع القطب حتى تحليل الماء. شاهد الجهاز يرسم الفولتاموجرام لحظة بلحظة، وانظر في الوقت نفسه إلى سطح القطب لترى الأيونات تُختزل وتتأكسد وطبقة الانتشار تمتد في المحلول.",
+      why: "لماذا؟", care: "انتبه", prev: "السابق", next: "التالي", replay: "↻ أعد الخطوة",
+      cv_h: "الفولتامتري الحلقي",
+      cv_goal: "سجّلت مجموعتك فولتاموجرامات الفيريسيانيد بخمس سرعات مسح. استخرج جهد نصف الموجة وفرق جهدي القمتين، ثم استخدم معادلة راندلز-سيفتشيك لحساب معامل الانتشار.",
+      cv_chart: "الفولتاموجرامات بخمس سرعات مسح",
+      cv_hint: "مرّر المؤشر فوق القمم لقراءة قيمها. التيار الموجب تيار أكسدة (اصطلاح IUPAC).",
+      cv_tab: "قراءات القمم (بعد طرح خط الأساس)",
+      her_h: "تفاعل تصاعد الهيدروجين",
+      her_goal: "قاس فريقك منحنى استقطاب خطيًا لمحفز جديد لتصاعد الهيدروجين بقطب مرجعي Ag/AgCl. حوّل الجهد إلى مقياس قطب الهيدروجين العكوس، وصحّح هبوط الجهد في مقاومة المحلول، ثم استخرج فرط الجهد وميل تافل وتيار التبادل.",
+      her_chart: "منحنى الاستقطاب الخطي كما سُجّل",
+      her_tab: "القراءات",
+      cell_h: "صمّم محلل الماء",
+      cell_goal: "اختر الوسط والمحفزين ودرجة الحرارة وكثافة التيار. المطلوب إنتاج هيدروجين بكثافة تيار عالية وجهد منخفض، بمحفزات مستقرة ومن عناصر وفيرة بدل البلاتين والإيريديوم.",
+      cell_ctrl: "ظروف التشغيل", c_el: "الإلكتروليت", c_her: "محفز المهبط (الهيدروجين)", c_oer: "محفز المصعد (الأكسجين)", c_T: "درجة الحرارة", c_j: "كثافة التيار",
+      crit_h: "المطلوب", submit: "اعتمد التصميم", reset: "ارجع للإعدادات الأولى",
+      cell_scene: "المحلل أثناء التشغيل", cell_pol: "منحنى الاستقطاب ومكونات جهد الخلية",
+      far_h: "قانون فاراداي والطاقة",
+      far_goal: "شغّل فريقك محلل ماء بتيار ثابت وجمع الهيدروجين في أنبوب مدرّج. احسب الكمية النظرية، والكفاءة الفارادية، والطاقة اللازمة لكل كيلوغرام من الهيدروجين.",
+      far_data: "المعطيات", far_fig: "الغازان المجمّعان",
+      m_formulas: "ورقة القوانين", m_scope: "ما لا يغطيه التمرين", m_refs: "المراجع",
+      m_scope_body: "<ul><li>الفولتاموجرامات محسوبة بمحاكاة رقمية للانتشار مع حركية بتلر-فولمر، وكل البيانات الأخرى من نموذج تعليمي مبسّط. ليست قياسات تجريبية.</li><li>قيم المحفزات في المرحلة الرابعة توضيحية تعكس الترتيب المعروف في الأدبيات، وتختلف كثيرًا حسب طريقة التحضير والتحميل.</li><li>تفسير ميل تافل بخطوة واحدة محددة للسرعة تبسيط، والأدبيات الحديثة تناقش حدوده.</li><li>لا يحاكي التمرين مقاومة المحلول في الفولتامتري، ولا تغطية الفقاعات لسطح القطب، ولا تدهور المحفزات مع الزمن.</li></ul>",
+      foot: "مادة تعليمية غير ربحية. البيانات محاكاة لأغراض التدريب.",
+      foot_back: "العودة إلى الموقع الشخصي"
+    },
+    en: {
+      title: "Electrochemistry Lab",
+      back: "Dr. Mohammad Rafe Hatshan · personal site",
+      eyebrow: "Interactive teaching tool · Electrochemistry & energy",
+      h1: "Electrochemistry Lab",
+      lead: "From a polished electrode to a voltammogram, from a Tafel slope to hydrogen production.",
+      by: 'Developed by <a href="../../">Dr. Mohammad Rafe Hatshan</a>',
+      f1: "Animated steps", f2: "Cyclic voltammetry", f3: "Water splitting & catalysts",
+      caseLbl: "Case study",
+      caseTitle: "From the ferricyanide couple to a water electrolyser",
+      caseTxt: "You start with the classic experiment: cyclic voltammetry of potassium ferricyanide in a three-electrode cell. Then you move to the hydrogen evolution reaction and Tafel slopes, design a water electrolyser, and work out the energy cost of hydrogen with Faraday's law.",
+      sim: "Simulated teaching model, not experimental data",
+      grpLbl: "Your group number", grpBtn: "Start",
+      grpHelp: "Each group number gives different voltammograms, polarisation curves and Faraday data.",
+      tab_prep: "The cell, step by step", tab_cv: "Cyclic voltammetry", tab_her: "Hydrogen evolution", tab_cell: "Design an electrolyser", tab_far: "Faraday & energy",
+      check: "Check my answers", sol: "Step-by-step solution", calc_q: "Calculate", given_h: "Data",
+      prep_h: "The cell, step by step",
+      prep_goal: "Seven steps from polishing the electrode to splitting water. Watch the instrument draw the voltammogram in real time while you look at the electrode surface, where ions are reduced and re-oxidised and the diffusion layer spreads into the solution.",
+      why: "Why?", care: "Take care", prev: "Previous", next: "Next", replay: "↻ Replay step",
+      cv_h: "Cyclic voltammetry",
+      cv_goal: "Your group recorded ferricyanide voltammograms at five scan rates. Find the half-wave potential and the peak separation, then use the Randles–Ševčík equation to calculate the diffusion coefficient.",
+      cv_chart: "Voltammograms at five scan rates",
+      cv_hint: "Hover over the peaks to read their values. Positive current is oxidation (IUPAC convention).",
+      cv_tab: "Peak readings (baseline-corrected)",
+      her_h: "Hydrogen evolution reaction",
+      her_goal: "Your team recorded a linear-sweep polarisation curve for a new hydrogen-evolution catalyst against an Ag/AgCl reference. Convert to the reversible hydrogen electrode scale, correct for the voltage lost across the solution resistance, then find the overpotential, Tafel slope and exchange current.",
+      her_chart: "Linear-sweep polarisation curve as recorded",
+      her_tab: "Readings",
+      cell_h: "Design a water electrolyser",
+      cell_goal: "Choose the electrolyte, both catalysts, the temperature and the current density. The goal is hydrogen at high current density and low voltage, with stable catalysts made of abundant elements instead of platinum and iridium.",
+      cell_ctrl: "Operating conditions", c_el: "Electrolyte", c_her: "Cathode catalyst (hydrogen)", c_oer: "Anode catalyst (oxygen)", c_T: "Temperature", c_j: "Current density",
+      crit_h: "Target", submit: "Submit design", reset: "Back to starting settings",
+      cell_scene: "The electrolyser running", cell_pol: "Polarisation curve and cell-voltage breakdown",
+      far_h: "Faraday's law & energy",
+      far_goal: "Your team ran an electrolyser at constant current and collected the hydrogen in a graduated tube. Calculate the theoretical amount, the Faradaic efficiency and the energy needed per kilogram of hydrogen.",
+      far_data: "Data", far_fig: "The collected gases",
+      m_formulas: "Formula sheet", m_scope: "Beyond this exercise", m_refs: "References",
+      m_scope_body: "<ul><li>The voltammograms come from a digital simulation of diffusion with Butler–Volmer kinetics; all other data come from a simplified teaching model. None are experimental measurements.</li><li>Catalyst values in stage 4 are illustrative and follow the ranking reported in the literature; real values depend strongly on preparation and loading.</li><li>Reading a Tafel slope as a single rate-determining step is a simplification whose limits are discussed in recent literature.</li><li>The exercise does not simulate solution resistance in the voltammetry, bubble coverage of the electrode, or catalyst degradation over time.</li></ul>",
+      foot: "Non-profit teaching material. All data are simulated for training.",
+      foot_back: "Back to the personal site"
+    }
+  };
+  var LANG = "ar";
+  function tx(a, e) { return LANG === "ar" ? a : e; }
+  function initLang() {
+    var q = (location.search.match(/[?&]lang=(ar|en)/) || [])[1];
+    if (q) return q;
+    try { var s = localStorage.getItem("ec-lang"); if (s === "ar" || s === "en") return s; } catch (e) { }
+    return /^ar/i.test(navigator.language || "") ? "ar" : "en";
+  }
+  function applyStatic() {
+    var d = T[LANG], h = document.documentElement;
+    h.lang = LANG; h.dir = LANG === "ar" ? "rtl" : "ltr";
+    $$("[data-t]").forEach(function (e) { var v = d[e.getAttribute("data-t")]; e.innerHTML = v == null ? "" : v; });
+    document.title = d.title;
+    var home = LANG === "ar" ? "../../?lang=ar" : "../../";
+    $("#backTop").href = home; $("#backFoot").href = home;
+    $("#backArrow").textContent = LANG === "ar" ? "→" : "←";
+    $("#langBtn").innerHTML = LANG === "ar" ? '<span lang="en">English</span>' : '<span lang="ar">العربية</span>';
+    $("#langBtn").setAttribute("aria-label", LANG === "ar" ? "Switch to English" : "التبديل إلى العربية");
+    $("#steps").setAttribute("aria-label", tx("مراحل المختبر", "Lab stages"));
+  }
+
+  /* ================= helpers ================= */
+  function f(v, d) { return Number(v).toFixed(d); }
+  function N(v, d) { return '<bdi class="n">' + f(v, d) + "</bdi>"; }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function ease(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
+  function seg(p, a, b) { return clamp((p - a) / (b - a), 0, 1); }
+  function mix(a, b, t) { return a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }); }
+  function rgb(c, a) { return a == null ? "rgb(" + c.join(",") + ")" : "rgba(" + c.join(",") + "," + a + ")"; }
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function linreg(x, y) { var n = x.length, sx = 0, sy = 0, sxx = 0, sxy = 0; for (var i = 0; i < n; i++) { sx += x[i]; sy += y[i]; sxx += x[i] * x[i]; sxy += x[i] * y[i]; } var m = (n * sxy - sx * sy) / (n * sxx - sx * sx); return { m: m, c: (sy - m * sx) / n }; }
+  function ext(a, b) { var o = {}, k; for (k in a) o[k] = a[k]; for (k in b) o[k] = b[k]; return o; }
+  function txt(g, x, y, s, cls, anchor, extra) { var t = el("text", ext({ x: x, y: y, "class": cls || "sl", "text-anchor": anchor || "middle" }, extra || {}), g); t.textContent = s; if (/[؀-ۿ]/.test(s)) t.setAttribute("direction", "rtl"); return t; }
+  var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var UID = 0;
+
+  /* ================= CV simulation (explicit finite differences + Butler–Volmer) ================= */
+  var FA = 96485.33, RG = 8.314, FRT = FA / (RG * 298.15);
+  function cvSim(o) {
+    var C = o.C * 1e-6, T = 2 * Math.abs(o.Ei - o.El) / o.v, Nt = o.Nt || 3000, dt = T / Nt, lam = 0.45, dx = Math.sqrt(o.D * dt / lam);
+    var Nx = Math.ceil(6 * Math.sqrt(o.D * T) / dx) + 3;
+    var CO = new Float64Array(Nx), CR = new Float64Array(Nx), nO = new Float64Array(Nx), nR = new Float64Array(Nx);
+    for (var j = 0; j < Nx; j++) { CO[j] = C; nO[j] = C; }
+    var g = o.D / (2 * dx), half = Nt / 2, out = { E: [], i: [], iF: [], prof: [], pt: [], dx: dx, Nx: Nx, T: T, C: C };
+    var every = Math.max(1, Math.round(Nt / 600)), pev = Math.max(1, Math.round(Nt / 240));
+    for (var k = 0; k <= Nt; k++) {
+      var t = k * dt, E = k <= half ? o.Ei - o.v * t : o.El + o.v * (t - T / 2), s;
+      if (k > 0) {
+        for (j = 1; j < Nx - 1; j++) { nO[j] = CO[j] + lam * (CO[j + 1] - 2 * CO[j] + CO[j - 1]); nR[j] = CR[j] + lam * (CR[j + 1] - 2 * CR[j] + CR[j - 1]); }
+        nO[Nx - 1] = C; nR[Nx - 1] = 0; s = CO; CO = nO; nO = s; s = CR; CR = nR; nR = s;
+      }
+      var eta = E - o.E0, kf = o.k0 * Math.exp(clamp(-o.alpha * FRT * eta, -60, 60)), kb = o.k0 * Math.exp(clamp((1 - o.alpha) * FRT * eta, -60, 60));
+      var PO = g * (4 * CO[1] - CO[2]), PR = g * (4 * CR[1] - CR[2]), det = 9 * g * g + 3 * g * (kf + kb);
+      var co0 = (PO * (3 * g + kb) + kb * PR) / det, cr0 = (PR * (3 * g + kf) + kf * PO) / det;
+      CO[0] = co0; CR[0] = cr0;
+      var iF = -FA * o.A * (kf * co0 - kb * cr0), ic = o.Cdl * o.A * (k <= half ? -o.v : o.v);
+      if (k % every === 0) { out.E.push(E); out.iF.push(iF); out.i.push(iF + ic); }
+      if (o.prof && k % pev === 0) { var pr = new Float32Array(Nx); for (j = 0; j < Nx; j++) pr[j] = CO[j] / C; out.prof.push(pr); out.pt.push(t); }
+    }
+    return out;
+  }
+  function refine(E, I, q) { if (q <= 0 || q >= E.length - 1) return [E[q], I[q]]; var y0 = I[q - 1], y1 = I[q], y2 = I[q + 1], d = y0 - 2 * y1 + y2; if (!d) return [E[q], y1]; var u = 0.5 * (y0 - y2) / d; return [E[q] + u * (E[q + 1] - E[q]), y1 - 0.25 * (y0 - y2) * u]; }
+  function peaks(s) {
+    var h = Math.floor(s.E.length / 2), mn = 1e9, mx = -1e9, a = 0, b = 0;
+    for (var q = 0; q < s.E.length; q++) { if (q <= h) { if (s.iF[q] < mn) { mn = s.iF[q]; a = q; } } else if (s.iF[q] > mx) { mx = s.iF[q]; b = q; } }
+    var c = refine(s.E, s.iF, a), an = refine(s.E, s.iF, b);
+    return { Epc: c[0], ipc: -c[1], Epa: an[0], qc: a, qa: b };
+  }
+  var CANON = { C: 5, D: 7.2e-6, k0: 0.03, alpha: 0.5, E0: 0.22, Ei: 0.6, El: -0.15, A: 0.0707, Cdl: 25e-6 };
+  var SIM5 = null, SIMR = null, RATES = [0.025, 0.05, 0.1, 0.2, 0.4];
+  function sim5() { return SIM5 || (SIM5 = cvSim(ext(CANON, { v: 0.1, Nt: 3000, prof: true }))); }
+  function simR() { return SIMR || (SIMR = RATES.map(function (v) { return cvSim(ext(CANON, { v: v, Nt: 2000 })); })); }
+
+  /* ================= electrolyser model ================= */
+  var HERC = {
+    pt: { nm: "Pt/C", prec: true, acid: { b: 30, j0: 1 }, alk: { b: 70, j0: 0.3 } },
+    mos2: { nm: "MoS₂", prec: false, acid: { b: 45, j0: 5e-3 }, alk: { b: 100, j0: 5e-4 } },
+    nimo: { nm: "NiMo", prec: false, acid: null, alk: { b: 40, j0: 0.3 } }
+  };
+  var OERC = {
+    iro2: { nm: "IrO₂", prec: true, acid: { b: 55, j0: 1e-4 }, alk: { b: 50, j0: 1e-4 } },
+    nife: { nm: "NiFe-LDH", prec: false, acid: null, alk: { b: 40, j0: 2e-5 } },
+    co3o4: { nm: "Co₃O₄", prec: false, acid: null, alk: { b: 65, j0: 1e-4 } }
+  };
+  var BAD = { b: 120, j0: 1e-6 };
+  function cellModel(p, jOverride) {
+    var med = p.acid ? "acid" : "alk", h = HERC[p.h][med], o = OERC[p.o][med], TK = p.T + 273.15;
+    var fac = Math.exp(40000 / RG * (1 / 298.15 - 1 / TK)), bs = TK / 298.15, j = jOverride == null ? p.j : jOverride;
+    function eta(c) { c = c || BAD; return c.b * bs / 1000 / Math.LN10 * Math.asinh(j / (2 * c.j0 * fac)); }
+    var Erev = 1.229 - 0.00085 * (p.T - 25), eh = eta(h), eo = eta(o), asr = (p.acid ? 0.20 : 0.70) * Math.exp(-0.012 * (p.T - 25)), ir = asr * j / 1000;
+    var E = Erev + eh + eo + ir;
+    return { E: E, Erev: Erev, eh: eh, eo: eo, ir: ir, stable: !!h && !!o, hOk: !!h, oOk: !!o, prec: HERC[p.h].prec || OERC[p.o].prec, kwh: E * 26.59, VE: 1.481 / E * 100, LH: j / 1000 * 100 / (2 * FA) * 24.465 * 3600, j: j, p: p };
+  }
+
+  /* ================= charts ================= */
+  var CLIP = 0;
+  function ticks(lo, hi, n) {
+    var span = hi - lo || 1, step = Math.pow(10, Math.floor(Math.log10(span / n))), err = span / n / step;
+    step *= err >= 7.5 ? 10 : err >= 3.5 ? 5 : err >= 1.5 ? 2 : 1;
+    var t = [], v = Math.ceil(lo / step - 1e-9) * step;
+    for (; v <= hi + step * 1e-9; v += step) t.push(+v.toFixed(10));
+    return t;
+  }
+  function plot(o) {
+    var W = 560, H = o.h || 260, L = 54, R = 14, Tp = 14, B = 42, id = "cp" + (++CLIP);
+    var X = function (v) { return L + (v - o.xr[0]) / (o.xr[1] - o.xr[0]) * (W - L - R); };
+    var Y = function (v) { return H - B - (v - o.yr[0]) / (o.yr[1] - o.yr[0]) * (H - Tp - B); };
+    var s = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + (o.label || "") + '"><defs><clipPath id="' + id + '"><rect x="' + L + '" y="' + Tp + '" width="' + (W - L - R) + '" height="' + (H - Tp - B) + '"/></clipPath></defs>';
+    ticks(o.yr[0], o.yr[1], 5).forEach(function (t) { s += '<line class="gridl" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(t) + '" y2="' + Y(t) + '"/><text x="' + (L - 8) + '" y="' + (Y(t) + 4) + '" text-anchor="end">' + (o.yfmt ? o.yfmt(t) : t) + "</text>"; });
+    ticks(o.xr[0], o.xr[1], 7).forEach(function (t) { s += '<text x="' + X(t) + '" y="' + (H - B + 17) + '" text-anchor="middle">' + (o.xfmt ? o.xfmt(t) : t) + "</text>"; });
+    if (o.yr[0] < 0 && o.yr[1] > 0) s += '<line class="zero" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(0) + '" y2="' + Y(0) + '"/>';
+    s += '<g clip-path="url(#' + id + ')">';
+    (o.areas || []).forEach(function (a) { s += '<polygon fill="' + a.fill + '" points="' + a.pts.map(function (q) { return X(q[0]).toFixed(1) + "," + Y(q[1]).toFixed(1); }).join(" ") + '"/>'; });
+    (o.lines || []).forEach(function (l) { s += '<line class="' + l.cls + '" x1="' + X(l.x1) + '" x2="' + X(l.x2) + '" y1="' + Y(l.y1) + '" y2="' + Y(l.y2) + '"/>'; });
+    (o.paths || []).forEach(function (p) { s += '<polyline class="ln" style="stroke:' + (p.stroke || "var(--blue)") + (p.dash ? ";stroke-dasharray:5 4" : "") + (p.w ? ";stroke-width:" + p.w : "") + '" points="' + p.pts.map(function (q) { return X(q[0]).toFixed(1) + "," + Y(q[1]).toFixed(1); }).join(" ") + '"/>'; });
+    (o.pts || []).forEach(function (p) { s += '<circle cx="' + X(p.x) + '" cy="' + Y(p.y) + '" r="' + (p.r || 3.8) + '" style="fill:' + (p.fill || "var(--blue)") + '"><title>' + (p.t || "") + "</title></circle>"; });
+    s += "</g>";
+    s += '<line class="axis" x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '"/><line class="axis" x1="' + L + '" x2="' + L + '" y1="' + Tp + '" y2="' + (H - B) + '"/>';
+    s += '<text class="lab" x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + o.xlab + "</text>";
+    s += '<text class="lab" transform="translate(14 ' + ((Tp + H - B) / 2) + ') rotate(-90)" text-anchor="middle">' + o.ylab + "</text>";
+    return s + "</svg>";
+  }
+
+  /* ================= lab objects for the stage ================= */
+  function WE(g, sc) { var e = el("g", {}, g), q = el("g", { transform: "scale(" + (sc || 1) + ")" }, e);
+    el("rect", { x: -5, y: -196, width: 10, height: 22, rx: 2, fill: "#C9AE6E" }, q);
+    el("rect", { x: -12, y: -176, width: 24, height: 164, rx: 5, fill: "#ECE6D6" }, q);
+    el("rect", { x: -8, y: -170, width: 4, height: 150, fill: "rgba(255,255,255,.55)" }, q);
+    el("rect", { x: -12, y: -14, width: 24, height: 14, fill: "#22292E" }, q);
+    el("ellipse", { cx: 0, cy: 0, rx: 12, ry: 3.6, fill: "#0C1013" }, q);
+    el("ellipse", { cx: -3, cy: -0.5, rx: 4, ry: 1, fill: "rgba(255,255,255,.4)" }, q); return e; }
+  function RE(g, sc) { var e = el("g", {}, g), q = el("g", { transform: "scale(" + (sc || 1) + ")" }, e);
+    el("rect", { x: -9, y: -204, width: 18, height: 14, rx: 3, fill: "#2F6FA3" }, q);
+    el("rect", { x: -8, y: -192, width: 16, height: 190, rx: 6, fill: "rgba(170,215,240,.18)", stroke: "rgba(200,230,245,.75)", "stroke-width": 1.3 }, q);
+    el("rect", { x: -6, y: -150, width: 12, height: 142, rx: 4, fill: "rgba(170,215,240,.22)" }, q);
+    el("line", { x1: 0, y1: -192, x2: 0, y2: -36, stroke: "#D7DCE0", "stroke-width": 2 }, q);
+    el("rect", { x: -1.8, y: -66, width: 3.6, height: 32, rx: 1.5, fill: "#6F6A66" }, q);
+    el("rect", { x: -7, y: -9, width: 14, height: 9, rx: 2, fill: "#CBB98A" }, q); return e; }
+  function CE(g, sc) { var e = el("g", {}, g), q = el("g", { transform: "scale(" + (sc || 1) + ")" }, e);
+    el("rect", { x: -6, y: -192, width: 12, height: 130, rx: 4, fill: "rgba(170,215,240,.16)", stroke: "rgba(200,230,245,.7)", "stroke-width": 1.2 }, q);
+    el("rect", { x: -3, y: -200, width: 6, height: 10, rx: 2, fill: "#C9AE6E" }, q);
+    el("line", { x1: 0, y1: -192, x2: 0, y2: -40, stroke: "#E2E6EA", "stroke-width": 1.4 }, q);
+    var d = "M0 -40"; for (var k = 0; k < 8; k++) d += " q7 2.5 0 5 q-7 -2.5 0 -5 m0 5"; el("path", { d: d, fill: "none", stroke: "#E9EDF0", "stroke-width": 1.6 }, q); return e; }
+  function Cell(g, x, y, w, h, level, col) {
+    var id = "cell" + (++UID), cp = el("clipPath", { id: id }, el("defs", {}, g));
+    var d = "M" + x + " " + y + "v" + (h - 18) + "q0 18 18 18h" + (w - 36) + "q18 0 18 -18v" + (-(h - 18));
+    el("path", { d: d + "z" }, cp);
+    el("ellipse", { cx: x + w / 2, cy: y + h + 4, rx: w / 2 + 10, ry: 6, fill: "rgba(0,0,0,.35)", filter: "url(#soft)" }, g);
+    var lq = el("rect", { x: x, y: level, width: w, height: y + h - level, fill: col, "clip-path": "url(#" + id + ")" }, g);
+    var surf = el("line", { x1: x + 1, x2: x + w - 1, y1: level, y2: level, stroke: "rgba(255,255,255,.4)" }, g);
+    var front = el("g", {}, g);
+    return { lq: lq, surf: surf, front: front, glass: function () { el("path", { d: d, fill: "rgba(180,220,240,.05)", stroke: "rgba(200,230,245,.8)", "stroke-width": 1.8 }, front); el("path", { d: "M" + (x + 8) + " " + (y + 12) + "v" + (h - 40), stroke: "rgba(255,255,255,.22)", "stroke-width": 3, "stroke-linecap": "round" }, front); } };
+  }
+  function Bubbles(g, n, col, clipId) {
+    var grp = el("g", clipId ? { "clip-path": "url(#" + clipId + ")" } : {}, g), pool = [];
+    for (var k = 0; k < n; k++) pool.push({ e: el("circle", { r: 0, fill: "rgba(255,255,255,.22)", stroke: col, "stroke-width": 1.3, opacity: 0 }, grp), on: false });
+    return {
+      spawn: function (x, y, r, vy) { for (var k = 0; k < pool.length; k++) if (!pool[k].on) { var b = pool[k]; b.on = true; b.x = x; b.y = y; b.r = r; b.vy = vy; b.ph = Math.random() * 6.28; b.e.setAttribute("r", r); b.e.setAttribute("opacity", 0.9); return; } },
+      step: function (dt, top, now) { pool.forEach(function (b) { if (!b.on) return; b.y -= b.vy * dt; var xx = b.x + 1.6 * Math.sin(now * 0.006 + b.ph); b.e.setAttribute("cx", xx.toFixed(1)); b.e.setAttribute("cy", b.y.toFixed(1)); if (b.y < (typeof top === "function" ? top(b) : top)) { b.on = false; b.e.setAttribute("opacity", 0); } }); },
+      clear: function () { pool.forEach(function (b) { b.on = false; b.e.setAttribute("opacity", 0); }); }
+    };
+  }
+
+  /* ================= 01 the theatre ================= */
+  var YELLOW = "rgba(232,200,96,.38)";
+  function stPolish(g) {
+    el("ellipse", { cx: 280, cy: 290, rx: 196, ry: 52, fill: "#163246" }, g);
+    el("ellipse", { cx: 280, cy: 284, rx: 176, ry: 44, fill: "#5A4A3C" }, g);
+    el("ellipse", { cx: 280, cy: 284, rx: 176, ry: 44, fill: "none", stroke: "rgba(216,197,155,.35)" }, g);
+    var r = mulberry32(3); for (var k = 0; k < 90; k++) { var a = r() * 6.283, rr = Math.sqrt(r()); el("circle", { cx: 280 + 164 * rr * Math.cos(a), cy: 284 + 40 * rr * Math.sin(a), r: 0.7 + r() * 1.3, fill: "#F1ECE0", opacity: 0.6 }, g); }
+    txt(g, 120, 345 - 22, "Al₂O₃ 0.05 µm", "sv", "middle", { style: "fill:#D8C59B" });
+    var trail = el("polyline", { fill: "none", stroke: "rgba(255,233,176,.55)", "stroke-width": 1.6, "stroke-linecap": "round", filter: "url(#glow)" }, g);
+    var e = WE(g, 1);
+    var link = el("line", { stroke: "#3FA9DA", "stroke-dasharray": "4 4", "stroke-width": 1.2 }, g);
+    var ins = el("g", {}, g), cx = 468, cy = 100, R = 66, cid = "pc" + (++UID);
+    el("circle", { cx: cx, cy: cy, r: R + 4, fill: "url(#halo)", opacity: 0.25 }, ins);
+    var cp = el("clipPath", { id: cid }, el("defs", {}, ins)); el("circle", { cx: cx, cy: cy, r: R }, cp);
+    var inner = el("g", { "clip-path": "url(#" + cid + ")" }, ins);
+    el("rect", { x: cx - R, y: cy - R, width: 2 * R, height: 2 * R, fill: "#0A1C27" }, inner);
+    var surf = el("polygon", { fill: "#262D33" }, inner), rough = [], rs = mulberry32(8);
+    for (k = 0; k <= 32; k++) rough.push(rs() - 0.5);
+    var scr = el("g", {}, inner); for (k = 0; k < 14; k++) { var sx = cx - R + rs() * 2 * R, sy = cy + 8 + rs() * 50; el("line", { x1: sx, y1: sy, x2: sx + 10 + rs() * 26, y2: sy + (rs() - 0.5) * 8, stroke: "#8B959C", "stroke-width": 0.9 }, scr); }
+    var shine = el("rect", { x: cx - R - 60, y: cy, width: 50, height: R, fill: "url(#shine)", opacity: 0 }, inner);
+    var refl = el("rect", { x: cx - R, y: cy + 2, width: 2 * R, height: 5, fill: "rgba(255,255,255,.08)", opacity: 0 }, inner);
+    var star = el("path", { d: "M0 -12 L2.5 -2.5 L12 0 L2.5 2.5 L0 12 L-2.5 2.5 L-12 0 L-2.5 -2.5z", fill: "#FFF4D6", filter: "url(#glow)", opacity: 0 }, ins);
+    el("circle", { cx: cx, cy: cy, r: R, fill: "none", stroke: "#D8C59B", "stroke-width": 1.6 }, ins);
+    var lab = txt(ins, cx, cy + R + 18, tx("سطح القطب مكبّرًا", "Electrode surface, magnified"), "sl");
+    var st = txt(ins, cx, cy - R - 8, "", "sv", "middle", { style: "fill:#D8C59B" });
+    return function (p, now) {
+      var th = p * Math.PI * 2 * 3, x = 280 + 100 * Math.sin(th), y = 278 + 20 * Math.sin(2 * th), pts = [];
+      for (var k = 0; k < 70; k++) { var t2 = th - k * 0.07; if (t2 < 0) break; pts.push((280 + 100 * Math.sin(t2)).toFixed(1) + "," + (278 + 20 * Math.sin(2 * t2)).toFixed(1)); }
+      trail.setAttribute("points", pts.join(" ")); trail.setAttribute("opacity", p < 0.97 ? 1 : 0.4);
+      e.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")");
+      link.setAttribute("x1", x); link.setAttribute("y1", y); link.setAttribute("x2", cx - R * 0.8); link.setAttribute("y2", cy + R * 0.6);
+      var s = ease(seg(p, 0.05, 0.78)), amp = (1 - s) * 9 + 0.3, poly = [];
+      for (var q = 0; q <= 32; q++) poly.push((cx - R + q * 2 * R / 32).toFixed(1) + "," + (cy + 4 + rough[q] * amp * 2).toFixed(1));
+      poly.push((cx + R) + "," + (cy + R)); poly.push((cx - R) + "," + (cy + R));
+      surf.setAttribute("points", poly.join(" "));
+      surf.setAttribute("fill", rgb(mix([38, 45, 51], [18, 22, 26], s)));
+      scr.setAttribute("opacity", 1 - s);
+      var sh = seg(p, 0.72, 0.95); shine.setAttribute("opacity", sh > 0 && sh < 1 ? 1 : 0); shine.setAttribute("x", cx - R - 60 + sh * (2 * R + 80));
+      refl.setAttribute("opacity", s);
+      var sp = seg(p, 0.9, 1); star.setAttribute("opacity", sp > 0 ? Math.sin(sp * Math.PI) : 0);
+      star.setAttribute("transform", "translate(" + (cx + 28) + " " + (cy + 14) + ") scale(" + (0.4 + sp) + ") rotate(" + (sp * 90) + ")");
+      st.textContent = s < 0.98 ? tx("خشن", "rough") + " → " + tx("مرآة", "mirror") : tx("سطح كالمرآة", "mirror finish");
+    };
+  }
+  function stAssemble(g) {
+    var c = Cell(g, 190, 150, 180, 176, 196, YELLOW);
+    var eR = RE(g), eW = WE(g), eC = CE(g);
+    c.glass();
+    el("rect", { x: 182, y: 130, width: 196, height: 20, rx: 5, fill: "#DCE3E7" }, g);
+    el("rect", { x: 182, y: 130, width: 196, height: 5, rx: 2.5, fill: "#fff", opacity: 0.6 }, g);
+    var labs = [], defs = [
+      { x: 30, y: 54, a: "start", t: "RE", d: tx("القطب المرجعي: Ag/AgCl", "Reference: Ag/AgCl"), lx: 140, ly: 64, ex: 228, ey: 120 },
+      { x: 400, y: 40, a: "start", t: "WE", d: tx("القطب العامل: كربون زجاجي", "Working: glassy carbon"), lx: 396, ly: 50, ex: 286, ey: 112 },
+      { x: 420, y: 130, a: "start", t: "CE", d: tx("القطب المساعد: بلاتين", "Counter: platinum wire"), lx: 416, ly: 140, ex: 336, ey: 122 }];
+    defs.forEach(function (L) { var lg = el("g", { opacity: 0 }, g); el("line", { x1: L.lx, y1: L.ly, x2: L.ex, y2: L.ey, stroke: "#D8C59B", "stroke-width": 1, "stroke-dasharray": "3 3" }, lg); el("circle", { cx: L.ex, cy: L.ey, r: 2.5, fill: "#D8C59B" }, lg); txt(lg, L.x, L.y, L.t, "sh gold", "start", { style: "font-size:16px" }); txt(lg, L.x, L.y + 18, L.d, "sl", "start", LANG === "ar" ? { "text-anchor": "start" } : {}); labs.push(lg); });
+    txt(g, 280, 344, "5 mM K₃[Fe(CN)₆] · 0.1 M KCl", "sv", "middle", { style: "fill:#E8C860" });
+    var fin = [[230, 304, eR], [280, 312, eW], [330, 304, eC]], wins = [[0.04, 0.32], [0.32, 0.6], [0.6, 0.88]];
+    return function (p) {
+      fin.forEach(function (F, k) { var s = ease(seg(p, wins[k][0], wins[k][1])); F[2].setAttribute("transform", "translate(" + F[0] + " " + (F[1] - 250 * (1 - s)) + ")"); labs[k].setAttribute("opacity", seg(p, wins[k][1] - 0.04, wins[k][1] + 0.06)); });
+    };
+  }
+  function stPurge(g) {
+    var c = Cell(g, 190, 150, 180, 176, 196, YELLOW), id = "pg" + (++UID);
+    var cp = el("clipPath", { id: id }, el("defs", {}, g)); el("rect", { x: 190, y: 196, width: 180, height: 140 }, cp);
+    var mols = [], r = mulberry32(12);
+    for (var k = 0; k < 26; k++) { var mg = el("g", {}, g); el("circle", { cx: -3, cy: 0, r: 3.2, fill: "#E0574A" }, mg); el("circle", { cx: 3, cy: 0, r: 3.2, fill: "#E0574A" }, mg); mols.push({ e: mg, x: 202 + r() * 156, y: 212 + r() * 100, tr: -Math.log(1 - r() * 0.985) / 4.2, ph: r() * 6.28 }); }
+    var bub = Bubbles(g, 40, "rgba(230,240,250,.9)", id);
+    RE(g).setAttribute("transform", "translate(230 304)"); WE(g).setAttribute("transform", "translate(280 312)"); CE(g).setAttribute("transform", "translate(330 304)");
+    el("path", { d: "M498 136 V100 Q498 86 484 86 H372 Q356 86 356 102 V300", fill: "none", stroke: "rgba(210,232,245,.85)", "stroke-width": 4 }, g);
+    c.glass();
+    el("rect", { x: 182, y: 130, width: 196, height: 20, rx: 5, fill: "#DCE3E7" }, g);
+    el("rect", { x: 470, y: 150, width: 56, height: 180, rx: 24, fill: "#3C5C70" }, g);
+    el("rect", { x: 476, y: 160, width: 8, height: 160, rx: 4, fill: "rgba(255,255,255,.15)" }, g);
+    el("rect", { x: 486, y: 134, width: 24, height: 20, rx: 4, fill: "#9AA7AE" }, g);
+    txt(g, 498, 252, "N₂", "sh", "middle", { style: "font-size:18px" });
+    var pct = txt(g, 30, 40, "", "sv", "start", { style: "font-size:14px;fill:#E0574A" });
+    txt(g, 30, 60, tx("الأكسجين الذائب", "dissolved oxygen"), "sl", "start", LANG === "ar" ? {} : {});
+    var last = 0, acc = 0;
+    return function (p, now) {
+      var dt = last ? clamp((now - last) / 1000, 0, 0.05) : 0; last = now;
+      acc += dt * (p < 0.92 ? 26 : 0); while (acc > 1) { acc--; bub.spawn(356 + (Math.random() - 0.5) * 6, 298, 2 + Math.random() * 3, 70 + Math.random() * 40); }
+      bub.step(dt, 198, now);
+      var pm = p * 1.05;
+      mols.forEach(function (m) { var a = seg(pm, m.tr, m.tr + 0.16), y = lerp(m.y, 186, ease(a)); m.e.setAttribute("transform", "translate(" + (m.x + 3 * Math.sin(now * 0.002 + m.ph)).toFixed(1) + " " + (y + 2 * Math.cos(now * 0.0023 + m.ph)).toFixed(1) + ") rotate(" + ((now * 0.05 + m.ph * 60) % 360).toFixed(0) + ")"); m.e.setAttribute("opacity", 1 - a); });
+      pct.textContent = "O₂ " + Math.round(100 * Math.exp(-4.2 * pm)) + " %";
+      $("#clock").textContent = "t = " + f(10 * p, 1) + " min";
+    };
+  }
+  function stConnect(g) {
+    el("rect", { x: 16, y: 92, width: 196, height: 176, rx: 14, fill: "#0E2534", stroke: "rgba(216,197,155,.45)" }, g);
+    el("rect", { x: 30, y: 106, width: 168, height: 104, rx: 8, fill: "#05121A", stroke: "rgba(63,169,218,.45)" }, g);
+    txt(g, 114, 86, tx("جهاز الجهد الثابت", "Potentiostat"), "sh");
+    var lines = ["E1   0.600 V", "E2  −0.150 V", "v    100 mV/s"], tl = lines.map(function (s, k) { return txt(g, 40, 126 + k * 18, "", "sv", "start", { style: "fill:#7CE0A0" }); });
+    var wave = el("polyline", { fill: "none", stroke: "#D8C59B", "stroke-width": 1.6, filter: "url(#glow)" }, g);
+    var ready = txt(g, 186, 126, "READY", "sv", "end", { style: "fill:#7CE0A0;font-weight:600", opacity: 0 });
+    var J = [[60, "#3DBA6B", "WE"], [114, "#EEF1F3", "RE"], [168, "#E0574A", "CE"]];
+    J.forEach(function (q) { el("circle", { cx: q[0], cy: 236, r: 8, fill: "#22343F", stroke: q[1], "stroke-width": 2.4 }, g); txt(g, q[0], 258, q[2], "sv", "middle", { style: "fill:" + q[1] }); });
+    var c = Cell(g, 300, 150, 170, 176, 196, YELLOW);
+    RE(g).setAttribute("transform", "translate(338 304)"); WE(g).setAttribute("transform", "translate(385 312)"); CE(g).setAttribute("transform", "translate(432 304)");
+    c.glass(); el("rect", { x: 292, y: 130, width: 186, height: 20, rx: 5, fill: "#DCE3E7" }, g);
+    var tops = [[385, 118], [338, 102], [432, 110]], leads = [];
+    J.forEach(function (q, k) { var t = tops[k], d = "M" + q[0] + " 244 C" + q[0] + " 330 " + (t[0] - 70) + " " + (t[1] - 80) + " " + t[0] + " " + (t[1] - 4); var pth = el("path", { d: d, fill: "none", stroke: q[1], "stroke-width": 2.6, "stroke-linecap": "round" }, g); var L = 520; pth.setAttribute("stroke-dasharray", L); pth.setAttribute("stroke-dashoffset", L); var clip = el("rect", { x: t[0] - 6, y: t[1] - 10, width: 12, height: 9, rx: 2, fill: q[1], opacity: 0 }, g); leads.push([pth, clip, L]); });
+    return function (p) {
+      lines.forEach(function (s, k) { var a = seg(p, 0.04 + k * 0.1, 0.13 + k * 0.1); tl[k].textContent = s.slice(0, Math.round(s.length * a)); });
+      var w = seg(p, 0.34, 0.5), pts = [], n = 40; for (var k = 0; k <= n * w; k++) { var u = k / n, xx = 40 + u * 148, yy = u < 0.5 ? 168 + u * 2 * 30 : 198 - (u - 0.5) * 2 * 30; pts.push(xx.toFixed(1) + "," + yy.toFixed(1)); } wave.setAttribute("points", pts.join(" "));
+      leads.forEach(function (L, k) { var a = ease(seg(p, 0.5 + k * 0.12, 0.62 + k * 0.12)); L[0].setAttribute("stroke-dashoffset", L[2] * (1 - a)); L[1].setAttribute("opacity", a > 0.98 ? 1 : 0); });
+      ready.setAttribute("opacity", seg(p, 0.9, 0.96));
+    };
+  }
+  var AMB = [224, 169, 74], BLU = [127, 200, 234];
+  function stCV(g) {
+    var S = sim5(), n = S.E.length, imin = Math.min.apply(null, S.i), imax = Math.max.apply(null, S.i);
+    el("rect", { x: 16, y: 20, width: 168, height: 98, rx: 12, fill: "#0E2534", stroke: "rgba(216,197,155,.45)" }, g);
+    var rE = txt(g, 28, 52, "", "sv", "start", { style: "font-size:14px;fill:#7CE0A0" }), rI = txt(g, 28, 76, "", "sv", "start", { style: "font-size:14px;fill:#7CE0A0" });
+    var dir = txt(g, 28, 102, "", "sl", "start", LANG === "ar" ? {} : {});
+    var c = Cell(g, 40, 232, 130, 98, 254, YELLOW);
+    [[70, "#EEF1F3"], [100, "#3DBA6B"], [130, "#E0574A"]].forEach(function (q) { el("line", { x1: q[0], y1: 118, x2: q[0], y2: 200, stroke: q[1], "stroke-width": 1.8 }, g); });
+    RE(g, 0.6).setAttribute("transform", "translate(70 320)"); WE(g, 0.62).setAttribute("transform", "translate(100 324)"); CE(g, 0.6).setAttribute("transform", "translate(130 320)");
+    c.glass();
+    var el1 = []; for (var k = 0; k < 6; k++) el1.push(el("circle", { r: 2.6, fill: "#9FE3FF", filter: "url(#glow)" }, g));
+    el("circle", { cx: 100, cy: 324, r: 8, fill: "none", stroke: "#D8C59B", "stroke-width": 1.2 }, g);
+    el("line", { x1: 108, y1: 322, x2: 214, y2: 282, stroke: "#D8C59B", "stroke-width": 1, "stroke-dasharray": "3 3" }, g);
+    /* CV panel */
+    var X0 = 252, X1 = 540, Y0 = 186, Y1 = 30, ER = [-0.2, 0.65];
+    var lo = imin * 1.12, hi = imax * 1.2;
+    var X = function (E) { return X0 + (E - ER[0]) / (ER[1] - ER[0]) * (X1 - X0); }, Y = function (i) { return Y0 - (i - lo) / (hi - lo) * (Y0 - Y1); };
+    el("rect", { x: 214, y: 16, width: 334, height: 194, rx: 12, fill: "rgba(255,255,255,.03)", stroke: "rgba(216,197,155,.3)" }, g);
+    [-0.2, 0, 0.2, 0.4, 0.6].forEach(function (E) { el("line", { x1: X(E), x2: X(E), y1: Y1, y2: Y0, stroke: "rgba(255,255,255,.06)" }, g); txt(g, X(E), Y0 + 13, f(E, 1), "sv", "middle", { style: "font-size:9.5px" }); });
+    ticks(lo * 1e6, hi * 1e6, 4).forEach(function (v) { var yy = Y(v / 1e6); el("line", { x1: X0, x2: X1, y1: yy, y2: yy, stroke: v === 0 ? "rgba(255,255,255,.25)" : "rgba(255,255,255,.06)", "stroke-dasharray": v === 0 ? "3 3" : "" }, g); txt(g, X0 - 5, yy + 3, String(v), "sv", "end", { style: "font-size:9.5px" }); });
+    txt(g, X1, Y0 - 6, "E / V vs Ag/AgCl", "sv", "end", { style: "font-size:10px;fill:#A3B4BE" });
+    txt(g, 226, 24, "i / µA", "sv", "start", { style: "font-size:10px;fill:#A3B4BE" });
+    var trace = el("polyline", { fill: "none", stroke: "#D8C59B", "stroke-width": 2.2, "stroke-linejoin": "round", filter: "url(#glow)" }, g);
+    var head = el("g", {}, g); el("circle", { r: 12, fill: "url(#halo)" }, head); el("circle", { r: 3.2, fill: "#FFF4D6" }, head);
+    /* nanoscale inset */
+    var IX0 = 214, IX1 = 548, IY0 = 220, IY1 = 334, id = "ns" + (++UID);
+    var cp = el("clipPath", { id: id }, el("defs", {}, g)); el("rect", { x: IX0, y: IY0, width: IX1 - IX0, height: IY1 - IY0, rx: 10 }, cp);
+    var ng = el("g", { "clip-path": "url(#" + id + ")" }, g);
+    el("rect", { x: IX0, y: IY0, width: IX1 - IX0, height: IY1 - IY0, fill: "#061520" }, ng);
+    var dl = el("rect", { x: IX0 + 16, y: IY0, width: 0, height: IY1 - IY0, fill: "rgba(127,200,234,.08)" }, ng);
+    var elec = el("rect", { x: IX0, y: IY0, width: 16, height: IY1 - IY0, fill: "#22292E" }, ng);
+    var glowE = el("rect", { x: IX0 + 12, y: IY0, width: 5, height: IY1 - IY0, fill: "#9FE3FF", filter: "url(#glow)", opacity: 0 }, ng);
+    var Xmax = 3.0 * Math.sqrt(CANON.D * S.T), r = mulberry32(21), ions = [];
+    for (k = 0; k < 74; k++) ions.push({ e: el("circle", { r: 3.4, fill: "#E0A94A" }, ng), u: 0.04 + r() * 0.92, xf: Math.pow(r(), 0.85), y: IY0 + 10 + r() * (IY1 - IY0 - 28), ph: r() * 6.28 });
+    var prof = el("polyline", { fill: "none", stroke: "#E0A94A", "stroke-width": 1.6, opacity: 0.9 }, ng);
+    var profR = el("polyline", { fill: "none", stroke: "#7FC8EA", "stroke-width": 1.4, "stroke-dasharray": "4 3", opacity: 0.9 }, ng);
+    el("rect", { x: IX0, y: IY0, width: IX1 - IX0, height: IY1 - IY0, rx: 10, fill: "none", stroke: "rgba(216,197,155,.45)" }, g);
+    var lgx = IX1 - 10; txt(g, lgx - 14, IY0 + 15, "Fe(III)", "sv", "end", { style: "font-size:10px;fill:#E0A94A" }); el("circle", { cx: lgx - 6, cy: IY0 + 11, r: 3.4, fill: "#E0A94A" }, g);
+    txt(g, lgx - 80, IY0 + 15, "Fe(II)", "sv", "end", { style: "font-size:10px;fill:#7FC8EA" }); el("circle", { cx: lgx - 72, cy: IY0 + 11, r: 3.4, fill: "#7FC8EA" }, g);
+    var phase = txt(g, (IX0 + IX1) / 2 + 8, IY1 - 6, "", "sl", "middle", { style: "font-size:11px;fill:#EEEBE1" });
+    var xs = function (xf) { return IX0 + 18 + xf * (IX1 - IX0 - 22); };
+    return function (p, now) {
+      var u = seg(p, 0.03, 0.97), q = Math.min(n - 1, Math.round(u * (n - 1)));
+      var pts = []; for (var k = 0; k <= q; k += 1) pts.push(X(S.E[k]).toFixed(1) + "," + Y(S.i[k]).toFixed(1));
+      trace.setAttribute("points", pts.join(" "));
+      head.setAttribute("transform", "translate(" + X(S.E[q]).toFixed(1) + " " + Y(S.i[q]).toFixed(1) + ")");
+      var i = S.i[q], ia = Math.abs(i) / Math.max(-imin, imax);
+      rE.textContent = "E = " + f(S.E[q], 3) + " V"; rI.textContent = "i = " + f(i * 1e6, 1) + " µA";
+      var fwd = q <= n / 2;
+      dir.textContent = fwd ? tx("← مسح نحو السالب", "← scanning negative") : tx("مسح عكسي →", "reverse scan →");
+      var pi = Math.min(S.prof.length - 1, Math.round(u * (S.prof.length - 1))), P = S.prof[pi], dx = S.dx;
+      var at = function (xf) { var jj = xf * Xmax / dx, j0 = Math.floor(jj), w = jj - j0; if (j0 >= P.length - 1) return 1; return P[j0] * (1 - w) + P[j0 + 1] * w; };
+      ions.forEach(function (o) { var c = at(o.xf), s = clamp((c - o.u) * 7 + 0.5, 0, 1); o.e.setAttribute("fill", rgb(mix(BLU, AMB, s))); o.e.setAttribute("cx", (xs(o.xf) + 2.2 * Math.sin(now * 0.003 + o.ph)).toFixed(1)); o.e.setAttribute("cy", (o.y + 2.2 * Math.cos(now * 0.0027 + o.ph * 1.3)).toFixed(1)); });
+      var pp = [], pr = [], dmax = 0; for (var s = 0; s <= 60; s++) { var xf = s / 60, c = at(xf); if (c < 0.95) dmax = xf; var yy = IY1 - 22 - c * (IY1 - IY0 - 44); pp.push(xs(xf).toFixed(1) + "," + yy.toFixed(1)); pr.push(xs(xf).toFixed(1) + "," + (IY1 - 22 - (1 - c) * (IY1 - IY0 - 44)).toFixed(1)); }
+      prof.setAttribute("points", pp.join(" ")); profR.setAttribute("points", pr.join(" "));
+      dl.setAttribute("width", Math.max(0, xs(dmax) - IX0 - 16));
+      glowE.setAttribute("fill", i < 0 ? "#9FE3FF" : "#FFD79A"); glowE.setAttribute("opacity", clamp(ia * 1.2, 0, 1));
+      phase.textContent = fwd ? (S.E[q] > 0.32 ? tx("لا تفاعل بعد: الجهد أعلى من E°", "No reaction yet: potential above E°") : tx("اختزال: Fe(III) + e⁻ → Fe(II)", "Reduction: Fe(III) + e⁻ → Fe(II)")) : (S.E[q] < 0.12 ? tx("Fe(II) يتراكم قرب السطح", "Fe(II) builds up near the surface") : tx("أكسدة: Fe(II) → Fe(III) + e⁻", "Oxidation: Fe(II) → Fe(III) + e⁻"));
+      var spd = i < 0 ? 1 : -1; el1.forEach(function (d, k) { var ph = ((k / el1.length) + spd * now * 0.0004 * (0.3 + 2.5 * ia)) % 1; if (ph < 0) ph += 1; d.setAttribute("cx", 100); d.setAttribute("cy", (120 + ph * 78).toFixed(1)); d.setAttribute("opacity", ia > 0.06 ? 0.95 : 0.15); });
+      $("#clock").textContent = "ν = 100 mV/s";
+    };
+  }
+  var RAMP = ["#9CD3EE", "#4FB3E2", "#1C8FC6", "#D8C59B", "#F1DFAE"];
+  function stRates(g) {
+    var SS = simR(), lo = 1e9, hi = -1e9; SS.forEach(function (s) { lo = Math.min(lo, Math.min.apply(null, s.i)); hi = Math.max(hi, Math.max.apply(null, s.i)); });
+    lo *= 1.1; hi *= 1.15;
+    var X0 = 64, X1 = 352, Y0 = 300, Y1 = 34, ER = [-0.2, 0.65];
+    var X = function (E) { return X0 + (E - ER[0]) / (ER[1] - ER[0]) * (X1 - X0); }, Y = function (i) { return Y0 - (i - lo) / (hi - lo) * (Y0 - Y1); };
+    el("rect", { x: 22, y: 20, width: 344, height: 306, rx: 12, fill: "rgba(255,255,255,.03)", stroke: "rgba(216,197,155,.3)" }, g);
+    [-0.2, 0, 0.2, 0.4, 0.6].forEach(function (E) { el("line", { x1: X(E), x2: X(E), y1: Y1, y2: Y0, stroke: "rgba(255,255,255,.06)" }, g); txt(g, X(E), Y0 + 14, f(E, 1), "sv", "middle", { style: "font-size:9.5px" }); });
+    ticks(lo * 1e6, hi * 1e6, 5).forEach(function (v) { var yy = Y(v / 1e6); el("line", { x1: X0, x2: X1, y1: yy, y2: yy, stroke: v === 0 ? "rgba(255,255,255,.25)" : "rgba(255,255,255,.06)" }, g); txt(g, X0 - 5, yy + 3, String(v), "sv", "end", { style: "font-size:9.5px" }); });
+    txt(g, (X0 + X1) / 2, 322, "E / V", "sv", "middle", { style: "font-size:10px;fill:#A3B4BE" }); txt(g, 34, 30, "µA", "sv", "start", { style: "font-size:10px;fill:#A3B4BE" });
+    var tr = SS.map(function (s, k) { return el("polyline", { fill: "none", stroke: RAMP[k], "stroke-width": 2, filter: "url(#glow)" }, g); });
+    /* ip vs sqrt(v) */
+    var PX0 = 410, PX1 = 540, PY0 = 214, PY1 = 64, ips = SS.map(function (s) { return peaks(s).ipc * 1e6; }), ipm = Math.max.apply(null, ips) * 1.15;
+    el("rect", { x: 384, y: 30, width: 164, height: 212, rx: 12, fill: "rgba(255,255,255,.03)", stroke: "rgba(216,197,155,.3)" }, g);
+    txt(g, 466, 50, "iₚ ∝ ν½", "sh gold", "middle", { style: "font-size:14px" });
+    el("line", { x1: PX0, y1: PY0, x2: PX1, y2: PY0, stroke: "rgba(255,255,255,.3)" }, g); el("line", { x1: PX0, y1: PY0, x2: PX0, y2: PY1, stroke: "rgba(255,255,255,.3)" }, g);
+    txt(g, (PX0 + PX1) / 2, PY0 + 18, "ν½ / (V/s)½", "sv", "middle", { style: "font-size:9.5px;fill:#A3B4BE" });
+    var PXf = function (v) { return PX0 + Math.sqrt(v) / 0.7 * (PX1 - PX0); }, PYf = function (ip) { return PY0 - ip / ipm * (PY0 - PY1); };
+    var fitL = el("line", { x1: PX0, y1: PY0, x2: PXf(0.45), y2: PYf(ips[4] / Math.sqrt(0.4) * Math.sqrt(0.45)), stroke: "#D8C59B", "stroke-width": 1.4, "stroke-dasharray": "4 3", opacity: 0 }, g);
+    var dots = RATES.map(function (v, k) { return el("circle", { cx: PXf(v), cy: PYf(ips[k]), r: 4.2, fill: RAMP[k], filter: "url(#glow)", opacity: 0 }, g); });
+    RATES.forEach(function (v, k) { var yy = 262 + k * 14; el("circle", { cx: 398, cy: yy - 4, r: 4, fill: RAMP[k] }, g); txt(g, 410, yy, Math.round(v * 1000) + " mV/s", "sv", "start", { style: "font-size:10.5px" }); });
+    return function (p) {
+      SS.forEach(function (s, k) { var a = seg(p, 0.04 + 0.17 * k, 0.04 + 0.17 * (k + 1)), q = Math.round(a * (s.E.length - 1)), pts = []; for (var m = 0; m <= q; m++) pts.push(X(s.E[m]).toFixed(1) + "," + Y(s.i[m]).toFixed(1)); tr[k].setAttribute("points", a > 0 ? pts.join(" ") : ""); dots[k].setAttribute("opacity", a >= 1 ? 1 : 0); });
+      fitL.setAttribute("opacity", seg(p, 0.88, 0.96));
+      var cur = Math.min(4, Math.floor(seg(p, 0.04, 0.89) * 5)); $("#clock").textContent = "ν = " + Math.round(RATES[cur] * 1000) + " mV/s";
+    };
+  }
+  function stSplit(g) {
+    var id = "ws" + (++UID), cp = el("clipPath", { id: id }, el("defs", {}, g)); el("rect", { x: 92, y: 246, width: 376, height: 80 }, cp);
+    var tid = "wt" + (++UID), tcp = el("clipPath", { id: tid }, el("defs", {}, g)); el("rect", { x: 152, y: 52, width: 36, height: 250 }, tcp); el("rect", { x: 372, y: 52, width: 36, height: 250 }, tcp);
+    el("ellipse", { cx: 280, cy: 334, rx: 200, ry: 6, fill: "rgba(0,0,0,.35)", filter: "url(#soft)" }, g);
+    el("rect", { x: 90, y: 244, width: 380, height: 84, fill: "rgba(140,195,225,.22)" }, g);
+    var tubeLiq = [], tubeGas = [];
+    [150, 370].forEach(function (x) { tubeLiq.push(el("rect", { x: x + 2, y: 52, width: 36, height: 250, fill: "rgba(140,195,225,.22)" }, g)); tubeGas.push(el("rect", { x: x + 2, y: 52, width: 36, height: 0, fill: x < 300 ? "rgba(190,235,255,.30)" : "rgba(255,205,190,.30)" }, g)); });
+    el("rect", { x: 166, y: 282, width: 8, height: 46, fill: "#5E6A72" }, g); el("rect", { x: 386, y: 282, width: 8, height: 46, fill: "#5E6A72" }, g);
+    var bH = Bubbles(g, 60, "rgba(235,245,255,.95)", tid), bO = Bubbles(g, 40, "rgba(255,225,215,.95)", tid);
+    [150, 370].forEach(function (x) { el("path", { d: "M" + x + " 302 V60 q0 -10 10 -10 h20 q10 0 10 10 V302", fill: "rgba(200,230,245,.05)", stroke: "rgba(200,230,245,.85)", "stroke-width": 1.6 }, g); for (var k = 0; k < 11; k++) el("line", { x1: x + 26, x2: x + 40, y1: 70 + k * 20, y2: 70 + k * 20, stroke: "rgba(255,255,255,.35)" }, g); el("rect", { x: x + 14, y: 30, width: 12, height: 14, rx: 2, fill: "#9AA7AE" }, g); });
+    el("path", { d: "M90 236 V320 q0 10 10 10 H460 q10 0 10 -10 V236", fill: "none", stroke: "rgba(200,230,245,.85)", "stroke-width": 1.8 }, g);
+    el("rect", { x: 226, y: 66, width: 108, height: 62, rx: 12, fill: "#0E2534", stroke: "rgba(216,197,155,.55)" }, g);
+    txt(g, 280, 98, "2.0 V", "sv", "middle", { style: "font-size:18px;fill:#7CE0A0" }); txt(g, 280, 118, "DC", "sv", "middle", { style: "font-size:10px" });
+    txt(g, 240, 60, "−", "sh", "middle", { style: "font-size:18px" }); txt(g, 320, 60, "+", "sh", "middle", { style: "font-size:18px" });
+    var wC = el("path", { d: "M226 96 H66 V338 H170 V328", fill: "none", stroke: "#3FA9DA", "stroke-width": 2 }, g);
+    var wA = el("path", { d: "M390 328 V338 H494 V96 H334", fill: "none", stroke: "#E0574A", "stroke-width": 2 }, g);
+    var eDots = []; for (var k = 0; k < 14; k++) eDots.push(el("circle", { r: 2.4, fill: "#9FE3FF", filter: "url(#glow)" }, g));
+    txt(g, 170, 24, "H₂", "sh", "middle", { style: "font-size:17px" }); txt(g, 390, 24, "O₂", "sh", "middle", { style: "font-size:17px;fill:#FFB8A8" });
+    var vH = txt(g, 108, 70, "", "sv", "end"), vO = txt(g, 452, 70, "", "sv", "start");
+    txt(g, 170, 346, tx("المهبط (−)", "cathode (−)"), "sl"); txt(g, 390, 346, tx("المصعد (+)", "anode (+)"), "sl");
+    var eqH = txt(g, 170, 228, "2H₂O + 2e⁻ → H₂ + 2OH⁻", "sv", "middle", { style: "font-size:9.5px;fill:#9FE3FF", opacity: 0 }), eqO = txt(g, 390, 228, "4OH⁻ → O₂ + 2H₂O + 4e⁻", "sv", "middle", { style: "font-size:9.5px;fill:#FFB8A8", opacity: 0 });
+    var ratio = txt(g, 280, 190, "2 : 1", "sh gold", "middle", { style: "font-size:26px", opacity: 0, filter: "url(#glow)" });
+    var LC = wC.getTotalLength(), LA = wA.getTotalLength(), last = 0, aH = 0, aO = 0;
+    return function (p, now) {
+      var dt = last ? clamp((now - last) / 1000, 0, 0.05) : 0; last = now;
+      var run = p > 0.05 && p < 0.97, gH = 200 * ease(seg(p, 0.08, 0.95)), gO = gH / 2;
+      tubeGas[0].setAttribute("height", gH); tubeGas[1].setAttribute("height", gO);
+      aH += run ? dt * 44 : 0; aO += run ? dt * 22 : 0;
+      while (aH > 1) { aH--; bH.spawn(164 + Math.random() * 12, 286 + Math.random() * 30, 1.6 + Math.random() * 1.6, 90 + Math.random() * 50); }
+      while (aO > 1) { aO--; bO.spawn(384 + Math.random() * 12, 286 + Math.random() * 30, 2.4 + Math.random() * 2, 80 + Math.random() * 40); }
+      bH.step(dt, 54 + gH, now); bO.step(dt, 54 + gO, now);
+      eDots.forEach(function (d, k) { var half = k < 7, ph = ((k % 7) / 7 + now * 0.00035) % 1, pt = half ? wA.getPointAtLength(ph * LA) : wC.getPointAtLength(ph * LC); d.setAttribute("cx", pt.x.toFixed(1)); d.setAttribute("cy", pt.y.toFixed(1)); d.setAttribute("opacity", run ? 0.95 : 0.2); });
+      var vh = 40 * ease(seg(p, 0.08, 0.95)); vH.textContent = f(vh, 1) + " mL"; vO.textContent = f(vh / 2, 1) + " mL";
+      eqH.setAttribute("opacity", seg(p, 0.2, 0.3)); eqO.setAttribute("opacity", seg(p, 0.3, 0.4)); ratio.setAttribute("opacity", seg(p, 0.75, 0.85));
+      $("#clock").textContent = "";
+    };
+  }
+
+  var CAP = [
+    { ar: ["تلميع القطب العامل", 'لمّع قطب الكربون الزجاجي على قماش التلميع بمعلّق الألومينا <bdi class="n">0.05 µm</bdi> بحركة على شكل الرقم 8 مدة دقيقة تقريبًا، ثم اشطفه بالماء منزوع الأيونات.', "سطح القطب هو مكان التفاعل. أي طبقة ممتزّة أو خدش يبطئ انتقال الإلكترون ويشوّه الفولتاموجرام، والحركة على شكل 8 توزّع التلميع بالتساوي.", "لا تترك المعلّق يجف على القطب، واشطفه جيدًا حتى لا تبقى حبيبات الألومينا على السطح."],
+      en: ["Polish the working electrode", 'Polish the glassy-carbon electrode on a polishing cloth with <bdi class="n">0.05 µm</bdi> alumina slurry, moving in a figure-eight for about a minute, then rinse with deionised water.', "The electrode surface is where the reaction happens. An adsorbed film or a scratch slows electron transfer and distorts the voltammogram; the figure-eight spreads the polishing evenly.", "Do not let the slurry dry on the electrode, and rinse well so no alumina particles stay on the surface."] },
+    { ar: ["تركيب الخلية ثلاثية الأقطاب", 'ضع المحلول (<bdi class="n">5 mM</bdi> فيريسيانيد البوتاسيوم في <bdi class="n">0.1 M</bdi> KCl) في الخلية، ثم أدخل القطب المرجعي Ag/AgCl، والقطب العامل، والقطب المساعد من البلاتين.', "القطب العامل يحدث عنده التفاعل المدروس، والمرجعي يثبّت الجهد الذي نقيس منه، والمساعد يحمل التيار حتى لا يمر في القطب المرجعي. وكلوريد البوتاسيوم إلكتروليت داعم يجعل الأيونات تصل إلى القطب بالانتشار لا بالهجرة.", "لا تحمّض محلول الفيريسيانيد: الأحماض القوية قد تطلق غاز سيانيد الهيدروجين السام."],
+      en: ["Assemble the three-electrode cell", 'Pour the solution (<bdi class="n">5 mM</bdi> potassium ferricyanide in <bdi class="n">0.1 M</bdi> KCl) into the cell, then insert the Ag/AgCl reference, the working electrode and the platinum counter electrode.', "The working electrode hosts the reaction under study, the reference fixes the potential we measure against, and the counter carries the current so none flows through the reference. KCl is a supporting electrolyte, so ions reach the electrode by diffusion rather than migration.", "Never acidify ferricyanide solution: strong acids can release toxic hydrogen cyanide gas."] },
+    { ar: ["إزالة الأكسجين الذائب", "مرّر غاز النيتروجين في المحلول نحو 10 دقائق، ثم ارفع الأنبوب فوق السطح ليبقى غطاء من النيتروجين أثناء القياس.", "الأكسجين الذائب يُختزل على القطب في المدى نفسه تقريبًا، فيضيف تيارًا لا علاقة له بالمادة المدروسة.", "ثبّت أسطوانة الغاز بالسلسلة، وافتح المنظّم على ضغط منخفض حتى لا يتناثر المحلول."],
+      en: ["Remove dissolved oxygen", "Bubble nitrogen through the solution for about 10 minutes, then lift the tube above the surface to keep a nitrogen blanket during the measurement.", "Dissolved oxygen is reduced at the electrode in roughly the same window, adding a current that has nothing to do with the analyte.", "Chain the gas cylinder securely and open the regulator to a low pressure so the solution does not splash."] },
+    { ar: ["توصيل الجهاز وضبط القياس", 'في كثير من الأجهزة يوصل القطب العامل بالسلك الأخضر، والمرجعي بالأبيض، والمساعد بالأحمر. ثم اضبط المسح من <bdi class="n">0.60</bdi> إلى <bdi class="n">−0.15 V</bdi> والعودة، بسرعة <bdi class="n">100 mV/s</bdi>.', "يبدأ المسح من جهد لا يحدث عنده تفاعل، ثم يتجه إلى جهد سالب يكفي لاختزال الفيريسيانيد، ثم يعود فيؤكسد الناتج.", "صل الأسلاك والجهاز متوقف عن القياس، ولا تجعل القطب العامل يلامس القطب المساعد، فهذا يقصّر الدائرة. وتحقق من دليل جهازك، فألوان الأسلاك تختلف بين الشركات."],
+      en: ["Connect and set up", 'On many instruments the working electrode takes the green lead, the reference the white and the counter the red. Then set the sweep from <bdi class="n">0.60</bdi> to <bdi class="n">−0.15 V</bdi> and back at <bdi class="n">100 mV/s</bdi>.', "The sweep starts where nothing reacts, moves negative far enough to reduce ferricyanide, then returns and re-oxidises the product.", "Connect the leads while the instrument is idle, and do not let the working and counter electrodes touch, which shorts the cell. Check your instrument's manual: lead colours differ between makers."] },
+    { ar: ["تسجيل الفولتاموجرام الحلقي", "يمسح الجهاز الجهد ويسجّل التيار. في المربع السفلي ترى سطح القطب: الأيونات البرتقالية Fe(III) تتحول إلى الزرقاء Fe(II) قربه، وتمتد طبقة الانتشار في المحلول مع الزمن. الخط البرتقالي تركيز Fe(III) والمتقطع تركيز Fe(II).", "القمة تظهر لأن السطح يستهلك المادة أسرع مما يصل إليه بالانتشار: يرتفع التيار ثم يهبط مع اتساع الطبقة الفقيرة بالمادة. وفي المسح العكسي يتأكسد Fe(II) المتجمع قرب السطح فتظهر قمة الأكسدة.", "لا تلمس الأقطاب أو الأسلاك أثناء القياس، وأوقف الخلية قبل إخراج أي قطب."],
+      en: ["Record the cyclic voltammogram", "The instrument sweeps the potential and records the current. The lower panel shows the electrode surface: orange Fe(III) ions turn into blue Fe(II) near it, and the diffusion layer spreads into the solution over time. The orange line is the Fe(III) concentration, the dashed one Fe(II).", "A peak appears because the surface consumes the analyte faster than diffusion can supply it: the current rises, then falls as the depleted layer widens. On the reverse sweep the Fe(II) gathered near the surface is re-oxidised, giving the anodic peak.", "Do not touch electrodes or leads during a scan, and switch the cell off before removing any electrode."] },
+    { ar: ["أثر سرعة المسح", 'كرّر القياس بسرعات من <bdi class="n">25</bdi> إلى <bdi class="n">400 mV/s</bdi>. تكبر القمم مع السرعة، والرسم الصغير يبيّن أن تيار القمة يتناسب مع جذر السرعة.', "إذا كان التفاعل محكومًا بالانتشار فإن تيار القمة يتناسب مع الجذر التربيعي لسرعة المسح (معادلة راندلز-سيفتشيك)، ومن الميل نحسب معامل الانتشار.", "حرّك المحلول قليلًا بين القياسات ثم اتركه يسكن قبل المسح التالي، ليعود التركيز قرب السطح إلى قيمته الأصلية."],
+      en: ["The effect of scan rate", 'Repeat the scan from <bdi class="n">25</bdi> to <bdi class="n">400 mV/s</bdi>. The peaks grow with scan rate, and the small plot shows the peak current rising with the square root of the scan rate.', "For a diffusion-controlled reaction the peak current is proportional to the square root of the scan rate (the Randles–Ševčík equation); the slope gives the diffusion coefficient.", "Stir briefly between scans, then let the solution settle before the next one so the concentration near the surface returns to its bulk value."] },
+    { ar: ["تحليل الماء كهربائيًا", 'في محلول قاعدي، صل قطبين بمصدر جهد مستمر (نحو <bdi class="n">2.0 V</bdi>). يتصاعد الهيدروجين عند المهبط والأكسجين عند المصعد، ويُجمع كل غاز في أنبوب مدرّج.', "كل جزيء هيدروجين يحتاج إلكترونين، وكل جزيء أكسجين يحتاج أربعة، لذلك يكون حجم الهيدروجين ضعف حجم الأكسجين. وهذان التفاعلان موضوع المرحلتين 3 و4.", "الهيدروجين قابل للاشتعال: اعمل في مكان جيد التهوية بعيدًا عن اللهب. ومحلول هيدروكسيد البوتاسيوم كاوٍ، فالبس النظارات والقفازات."],
+      en: ["Split water", 'In an alkaline solution, connect two electrodes to a DC supply (about <bdi class="n">2.0 V</bdi>). Hydrogen forms at the cathode and oxygen at the anode, and each gas is collected in a graduated tube.', "Each hydrogen molecule needs two electrons and each oxygen molecule four, so the hydrogen volume is twice the oxygen volume. These two reactions are the subject of stages 3 and 4.", "Hydrogen is flammable: work in a well-ventilated place away from flames. Potassium hydroxide is corrosive, so wear goggles and gloves."] }
+  ];
+  var STEPS = [{ d: 7500, b: stPolish }, { d: 6500, b: stAssemble }, { d: 8000, b: stPurge }, { d: 7500, b: stConnect }, { d: 13000, b: stCV }, { d: 12000, b: stRates }, { d: 10000, b: stSplit }];
+  var SC = { i: 0, p: 0, playing: false, raf: 0, t0: 0, auto: false, seen: {}, draw: null };
+  function buildStep() { var g = $("#sc"); g.innerHTML = ""; $("#clock").textContent = ""; SC.draw = STEPS[SC.i].b(g); }
+  function goStep(i) {
+    cancelAnimationFrame(SC.raf);
+    SC.i = i; SC.p = 0; SC.seen[i] = true;
+    buildStep(); caption();
+    if (Object.keys(SC.seen).length === 7) markDone("prep");
+    if (REDUCED) { SC.p = 1; SC.draw(1, performance.now()); SC.playing = false; return; }
+    SC.playing = true; SC.t0 = performance.now();
+    var loop = function (now) {
+      SC.p = Math.min(1, (now - SC.t0) / STEPS[i].d);
+      SC.draw(SC.p, now);
+      if (SC.p < 1) SC.raf = requestAnimationFrame(loop);
+      else { SC.playing = false; if (SC.auto && i < 6) setTimeout(function () { if (SC.auto && SC.i === i) goStep(i + 1); }, 1000); else { SC.auto = false; playLbl(); } }
+    };
+    SC.raf = requestAnimationFrame(loop);
+  }
+  function playLbl() { $("#playAll").textContent = SC.auto ? tx("❚❚ إيقاف العرض", "❚❚ Stop show") : tx("▶ شغّل العرض كاملًا", "▶ Play the whole sequence"); }
+  function caption() {
+    var c = CAP[SC.i][LANG];
+    $("#capN").textContent = "STEP " + (SC.i + 1) + " / 7";
+    $("#capT").textContent = c[0]; $("#capB").innerHTML = c[1]; $("#capW").textContent = c[2]; $("#capS").textContent = c[3];
+    $$("#chips button").forEach(function (b, j) { b.setAttribute("aria-current", j === SC.i ? "true" : "false"); b.classList.toggle("seen", !!SC.seen[j]); b.setAttribute("aria-label", tx("الخطوة ", "Step ") + (j + 1) + ": " + CAP[j][LANG][0]); });
+    $("#prevS").disabled = SC.i === 0; $("#nextS").disabled = SC.i === 6;
+    $("#scene").setAttribute("aria-label", c[0]);
+    playLbl();
+  }
+
+  /* ================= answer fields ================= */
+  var FIELDS = {}, D = null, DONE = {}, CUR = "prep", ST = ["prep", "cv", "her", "cell", "far"];
+  function field(st, id, label, unit, expect, tol, opt) {
+    FIELDS[st] = FIELDS[st] || []; FIELDS[st].push({ id: id, type: "num", expect: expect, tol: tol, norm: opt && opt.norm });
+    return '<div class="field" id="f-' + id + '"><label for="i-' + id + '">' + label + (unit ? ' <span class="u">(' + unit + ")</span>" : "") + '</label><input id="i-' + id + '" inputmode="decimal" autocomplete="off" dir="ltr"><div class="msg" aria-live="polite"></div></div>';
+  }
+  function choice(st, id, label, opts, correct, why) {
+    FIELDS[st] = FIELDS[st] || []; FIELDS[st].push({ id: id, type: "sel", expect: function () { return correct; }, why: why });
+    return '<div class="field" id="f-' + id + '" style="grid-column:1/-1"><label for="i-' + id + '">' + label + '</label><select id="i-' + id + '"><option value="">' + tx("اختر", "Choose") + "</option>" +
+      opts.map(function (o, i) { return '<option value="' + i + '">' + o + "</option>"; }).join("") + '</select><div class="msg" aria-live="polite"></div></div>';
+  }
+  function parseNum(s) {
+    s = String(s || "").trim().replace(/[٠-٩]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩".indexOf(c); }).replace(/[−–]/g, "-").replace(/[%\s]/g, "").replace(/[×x]10\^?/i, "e").replace(/٬/g, "").replace(/[٫,]/g, ".");
+    if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s)) return NaN;
+    return parseFloat(s);
+  }
+  var rel = function (p) { return function (e) { return Math.abs(e) * p; }; };
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function check(st) {
+    var list = FIELDS[st] || [], good = 0, tried = 0;
+    list.forEach(function (F) {
+      var box = $("#f-" + F.id), e0 = $("#i-" + F.id), msg = box.querySelector(".msg");
+      box.classList.remove("ok", "bad");
+      if (e0.value.trim() === "") { msg.textContent = ""; return; }
+      tried++;
+      if (F.type === "sel") {
+        var ok = e0.value === String(F.expect());
+        box.classList.add(ok ? "ok" : "bad"); msg.textContent = ok ? tx("صحيح", "Correct") : (F.why ? F.why() : tx("راجع اختيارك.", "Reconsider your choice."));
+        if (ok) good++; return;
+      }
+      var v = parseNum(e0.value), e = F.expect();
+      if (isNaN(v)) { box.classList.add("bad"); msg.textContent = tx("اكتب رقمًا صحيحًا.", "Enter a valid number."); return; }
+      if (F.norm) v = F.norm(v);
+      var tol = typeof F.tol === "function" ? F.tol(e) : F.tol;
+      if (Math.abs(v - e) <= tol) { box.classList.add("ok"); msg.textContent = tx("صحيح", "Correct"); good++; }
+      else { box.classList.add("bad"); msg.textContent = Math.abs(v - e) <= tol * 5 ? tx("قريبة، راجع التقريب أو الوحدات.", "Close: check rounding or units.") : tx("غير صحيحة، راجع الحساب.", "Not correct: recheck the calculation."); }
+    });
+    $("#sc" + cap(st)).textContent = tried ? tx(good + " من " + list.length + " صحيحة", good + " of " + list.length + " correct") : tx("اكتب إجاباتك أولًا.", "Enter your answers first.");
+    if (good === list.length) markDone(st);
+  }
+
+  /* ================= group data ================= */
+  function makeData(g) {
+    var r = mulberry32(g * 7919 + 97), D = { g: g };
+    var cv = { C: [2, 3, 4, 5][Math.floor(r() * 4)], D: +(6.6e-6 + 1.2e-6 * r()).toPrecision(3), k0: 0.012 + 0.03 * r(), E0: +(0.2 + 0.05 * r()).toFixed(3), A: 0.0707, alpha: 0.5, Ei: 0.6, El: -0.15, Cdl: 25e-6 };
+    cv.rows = []; cv.sims = [];
+    RATES.forEach(function (v) { var s = cvSim(ext(cv, { v: v, Nt: 3000 })), pk = peaks(s); cv.sims.push(s); cv.rows.push({ v: v, Epc: +pk.Epc.toFixed(3), Epa: +pk.Epa.toFixed(3), ipc: +(pk.ipc * 1e6 * (1 + (r() - 0.5) * 0.008)).toFixed(2), qc: pk.qc, qa: pk.qa }); });
+    var x = cv.rows.map(function (q) { return Math.sqrt(q.v); }), y = cv.rows.map(function (q) { return q.ipc; }), sxy = 0, sxx = 0;
+    x.forEach(function (xi, i) { sxy += xi * y[i]; sxx += xi * xi; });
+    cv.s0 = sxy / sxx; cv.s1 = linreg(x, y).m;
+    var Cm = cv.C * 1e-6, Dof = function (s) { var q = s * 1e-6 / (2.69e5 * cv.A * Cm); return q * q * 1e6; };
+    cv.D0 = Dof(cv.s0); cv.D1 = Dof(cv.s1);
+    cv.Ehalf = (cv.rows[2].Epa + cv.rows[2].Epc) / 2; cv.dEp = (cv.rows[0].Epa - cv.rows[0].Epc) * 1000;
+    D.cv = cv;
+    var M = [[29, 31], [38, 42], [115, 125]], mi = Math.floor(r() * 3);
+    var her = { b: +(M[mi][0] + (M[mi][1] - M[mi][0]) * r()).toFixed(1), j0: +Math.pow(10, -3 + 1.5 * r()).toPrecision(2), Ru: +(3 + 7 * r()).toFixed(1), acid: r() < 0.5, A: 0.0707, mech: mi };
+    her.pH = her.acid ? 0.30 : 14.00; her.js = [1, 2, 5, 10, 20, 50, 100]; her.E = [];
+    her.js.forEach(function (j) { var eta = -(her.b / 1000) / Math.LN10 * Math.asinh(j / (2 * her.j0)), i = -j * her.A / 1000, Erhe = eta + i * her.Ru; her.E.push(+(Erhe - 0.197 - 0.0591 * her.pH + (r() - 0.5) * 0.0006).toFixed(4)); });
+    her.eta = her.E.map(function (E, k) { var i = -her.js[k] * her.A / 1000; return (E + 0.197 + 0.0591 * her.pH - i * her.Ru) * 1000; });
+    var lr = linreg(her.js.map(Math.log10), her.eta.map(function (e) { return -e; }));
+    her.bfit = lr.m; her.j0fit = Math.pow(10, -lr.c / lr.m); her.eta10 = -her.eta[3];
+    D.her = her;
+    var I = [0.5, 0.75, 1.0, 1.25, 1.5][Math.floor(r() * 5)], tm = [10, 15, 20, 30][Math.floor(r() * 4)], Ec = +(1.75 + 0.3 * r()).toFixed(2), FE = 0.9 + 0.08 * r();
+    var n = I * tm * 60 / (2 * FA) * 1000, Vt = n * 24.465, Vm = +(Vt * FE).toFixed(1);
+    D.far = { I: I, tm: tm, Ec: Ec, n: n, Vt: Vt, Vm: Vm, FEp: Vm / Vt * 100, kwh: (Ec * I * tm * 60 / 3.6e6) / (Vm / 24.465 / 1000 * 2.016 / 1000), VE: 1.481 / Ec * 100 };
+    return D;
+  }
+
+  /* ---------- 02 CV ---------- */
+  var CVC = ["#9CD3EE", "#4FB3E2", "#0084BD", "#0B4F72", "#B4975A"];
+  function renderCv() {
+    var cv = D.cv, lo = 1e9, hi = -1e9;
+    cv.sims.forEach(function (s) { lo = Math.min(lo, Math.min.apply(null, s.i)); hi = Math.max(hi, Math.max.apply(null, s.i)); });
+    var paths = cv.sims.map(function (s, k) { var pts = []; for (var q = 0; q < s.E.length; q += 2) pts.push([s.E[q], s.i[q] * 1e6]); return { pts: pts, stroke: CVC[k], w: 2 }; });
+    var pts = [];
+    cv.sims.forEach(function (s, k) { var R = cv.rows[k]; pts.push({ x: R.Epc, y: s.i[R.qc] * 1e6, fill: CVC[k], t: Math.round(R.v * 1000) + " mV/s · Epc = " + f(R.Epc, 3) + " V" }); pts.push({ x: R.Epa, y: s.i[R.qa] * 1e6, fill: CVC[k], t: Math.round(R.v * 1000) + " mV/s · Epa = " + f(R.Epa, 3) + " V" }); });
+    $("#cCv").innerHTML = plot({ h: 290, xr: [-0.15, 0.6], yr: [Math.floor(lo * 1.1e6 / 10) * 10, Math.ceil(hi * 1.15e6 / 10) * 10], xlab: "E / V vs Ag/AgCl", ylab: "i / µA", paths: paths, pts: pts, xfmt: function (t) { return f(t, 1); } });
+    $("#lCv").innerHTML = RATES.map(function (v, k) { return '<span><span class="dot" style="background:' + CVC[k] + '"></span><bdi class="n">' + Math.round(v * 1000) + " mV/s</bdi></span>"; }).join("");
+    $("#tCvGiven").innerHTML = "<tbody>" + [
+      [tx("المادة", "Analyte"), "K₃[Fe(CN)₆]"], [tx("التركيز", "Concentration"), f(cv.C, 1) + " mM"], [tx("الإلكتروليت الداعم", "Supporting electrolyte"), "0.1 M KCl"],
+      [tx("القطب العامل", "Working electrode"), tx("كربون زجاجي، قطر 3 mm", "glassy carbon, 3 mm")], [tx("المساحة", "Area"), "0.0707 cm²"], ["n", "1"]
+    ].map(function (x) { return "<tr><th>" + x[0] + '</th><td class="num">' + x[1] + "</td></tr>"; }).join("") + "</tbody>";
+    $("#tCv").innerHTML = "<thead><tr><th>ν (mV/s)</th><th>Epc (V)</th><th>Epa (V)</th><th>|ipc| (µA)</th></tr></thead><tbody>" + cv.rows.map(function (R) { return '<tr><td class="num">' + Math.round(R.v * 1000) + '</td><td class="num">' + f(R.Epc, 3) + '</td><td class="num">' + f(R.Epa, 3) + '</td><td class="num">' + f(R.ipc, 2) + "</td></tr>"; }).join("") + "</tbody>";
+    var sTol = Math.max(0.04 * cv.s0, Math.abs(cv.s1 - cv.s0) * 1.3), dTol = Math.max(0.09 * cv.D0, Math.abs(cv.D1 - cv.D0) * 1.3);
+    var dEp400 = (cv.rows[4].Epa - cv.rows[4].Epc) * 1000;
+    $("#aCv").innerHTML =
+      field("cv", "c1", tx("جهد نصف الموجة E½ عند 100 mV/s", "Half-wave potential E½ at 100 mV/s"), "V", function () { return cv.Ehalf; }, 0.002) +
+      field("cv", "c2", tx("فرق جهدي القمتين ΔEp عند 25 mV/s", "Peak separation ΔEp at 25 mV/s"), "mV", function () { return cv.dEp; }, 2) +
+      field("cv", "c3", tx("ميل |ipc| مقابل ν½", "Slope of |ipc| against ν½"), "µA (V/s)⁻½", function () { return cv.s0; }, function () { return sTol; }) +
+      field("cv", "c4", tx("معامل الانتشار D", "Diffusion coefficient D"), "×10⁻⁶ cm² s⁻¹", function () { return cv.D0; }, function () { return dTol; }, { norm: function (v) { return v < 1e-3 ? v * 1e6 : v; } }) +
+      choice("cv", "c5", tx("يزداد ΔEp من " + f(cv.dEp, 0) + " إلى " + f(dEp400, 0) + " mV عند رفع السرعة. ماذا يعني ذلك؟", "ΔEp grows from " + f(cv.dEp, 0) + " to " + f(dEp400, 0) + " mV as the scan rate rises. What does this mean?"),
+        [tx("انتقال الإلكترون بطيء نسبيًا، فالتفاعل شبه عكوس", "Electron transfer is relatively slow: the reaction is quasi-reversible"), tx("عدد الإلكترونات المنتقلة يزداد مع السرعة", "More electrons are transferred at higher scan rates"), tx("الناتج يتفكك كيميائيًا بعد تكوّنه", "The product decomposes chemically after it forms")], 0,
+        function () { return tx("لو كان التفاعل عكوسًا تمامًا لبقي ΔEp قرب 59 mV مهما تغيرت السرعة.", "A fully reversible couple keeps ΔEp near 59 mV at every scan rate."); });
+    var R2 = cv.rows[2], R0 = cv.rows[0];
+    $("#solCv .body").innerHTML =
+      '<span class="eq">E½ = (' + f(R2.Epa, 3) + " + " + f(R2.Epc, 3) + ") / 2 = " + f(cv.Ehalf, 4) + " V</span>" +
+      '<span class="eq">ΔEp = ' + f(R0.Epa, 3) + " − " + f(R0.Epc, 3) + " = " + f(cv.dEp, 0) + " mV</span>" +
+      "<p>" + tx("ارسم |ipc| مقابل جذر السرعة (بوحدة V/s). الميل عبر نقطة الأصل:", "Plot |ipc| against the square root of the scan rate (in V/s). The slope through the origin:") + "</p>" +
+      '<span class="eq">slope = Σ(ν½·ip) / Σ(ν) = ' + f(cv.s0, 2) + " µA (V/s)^-½   (regression with intercept: " + f(cv.s1, 2) + ")</span>" +
+      '<span class="eq">D = [slope / (2.69e5 × 0.0707 × ' + f(cv.C * 1e-6, 7) + ')]² = [' + f(cv.s0 * 1e-6, 8) + " / " + f(2.69e5 * 0.0707 * cv.C * 1e-6, 6) + "]² = " + f(cv.D0, 2) + "×10⁻⁶ cm² s⁻¹</span>" +
+      "<p>" + tx("القيمة قريبة من المنشور لأيون الفيريسيانيد في محلول KCl، وهي نحو 7×10⁻⁶ cm² s⁻¹. وزيادة ΔEp على 59 mV مع السرعة علامة على حركية انتقال إلكترون محدودة.", "The value is close to the literature figure for ferricyanide in KCl, about 7×10⁻⁶ cm² s⁻¹. ΔEp rising above 59 mV with scan rate points to limited electron-transfer kinetics.") + "</p>";
+  }
+
+  /* ---------- 03 HER ---------- */
+  function renderHer() {
+    var h = D.her, curve = [];
+    for (var lj = -2.5; lj <= 2.08; lj += 0.04) { var j = Math.pow(10, lj), eta = -(h.b / 1000) / Math.LN10 * Math.asinh(j / (2 * h.j0)); curve.push([eta - j * h.A / 1000 * h.Ru - 0.197 - 0.0591 * h.pH, -j]); }
+    curve.unshift([curve[0][0] + 0.02, 0]);
+    var xr = [Math.floor((h.E[6] - 0.02) * 20) / 20, Math.ceil((curve[0][0] + 0.01) * 20) / 20];
+    $("#cHer").innerHTML = plot({ h: 270, xr: xr, yr: [-110, 5], xlab: "E / V vs Ag/AgCl", ylab: "j / mA cm⁻²", paths: [{ pts: curve, stroke: "#0084BD", w: 2.4 }], xfmt: function (t) { return f(t, 2); },
+      pts: h.js.map(function (j, k) { return { x: h.E[k], y: -j, fill: "#B4975A", t: "j = −" + j + " mA cm⁻² · E = " + f(h.E[k], 4) + " V" }; }) });
+    $("#tHerGiven").innerHTML = "<tbody>" + [
+      [tx("الإلكتروليت", "Electrolyte"), h.acid ? "0.5 M H₂SO₄ (pH 0.30)" : "1.0 M KOH (pH 14.00)"],
+      [tx("القطب المرجعي", "Reference electrode"), tx("Ag/AgCl (KCl مشبع)، 0.197 V مقابل SHE", "Ag/AgCl (sat. KCl), 0.197 V vs SHE")],
+      [tx("مساحة القطب", "Electrode area"), "0.0707 cm²"],
+      [tx("مقاومة المحلول غير المعوضة Ru", "Uncompensated resistance Ru"), f(h.Ru, 1) + " Ω"]
+    ].map(function (x) { return "<tr><th>" + x[0] + '</th><td class="num">' + x[1] + "</td></tr>"; }).join("") + "</tbody>";
+    $("#tHer").innerHTML = "<thead><tr><th>|j| (mA cm⁻²)</th><th>E (V vs Ag/AgCl)</th></tr></thead><tbody>" + h.js.map(function (j, k) { return '<tr><td class="num">' + j + '</td><td class="num">' + f(h.E[k], 4) + "</td></tr>"; }).join("") + "</tbody>";
+    $("#aHer").innerHTML =
+      field("her", "h1", tx("|η₁₀| بعد التصحيح", "|η₁₀| after correction"), "mV", function () { return h.eta10; }, 3) +
+      field("her", "h2", tx("ميل تافل b", "Tafel slope b"), "mV/dec", function () { return h.bfit; }, rel(0.05)) +
+      field("her", "h3", tx("كثافة تيار التبادل j₀", "Exchange current density j₀"), "mA cm⁻²", function () { return h.j0fit; }, rel(0.3)) +
+      choice("her", "h4", tx("بناء على ميل تافل، أي خطوة تحدد السرعة على الأرجح؟", "From the Tafel slope, which step most likely limits the rate?"),
+        [tx("فولمر: امتزاز الهيدروجين على السطح (≈ 120 mV/dec)", "Volmer: hydrogen adsorption on the surface (≈ 120 mV/dec)"), tx("هايروفسكي: انفصال كهروكيميائي لذرة ممتزة مع بروتون (≈ 40 mV/dec)", "Heyrovsky: electrochemical desorption with a proton (≈ 40 mV/dec)"), tx("تافل: اتحاد ذرتي هيدروجين ممتزتين (≈ 30 mV/dec)", "Tafel: recombination of two adsorbed H atoms (≈ 30 mV/dec)")], 2 - h.mech,
+        function () { return tx("قارن الميل الذي حسبته بالقيم الثلاث.", "Compare the slope you found with the three values."); }) +
+      choice("her", "h5", tx("لماذا نصحح هبوط الجهد iR قبل مقارنة المحفزات؟", "Why correct for the iR drop before comparing catalysts?"),
+        [tx("بدونه يبدو المحفز أسوأ مما هو، لأن جزءًا من الجهد يضيع في مقاومة المحلول لا في التفاعل", "Without it the catalyst looks worse than it is, because part of the voltage is lost in the solution, not the reaction"), tx("لأن التصحيح يزيد فرط الجهد المطلوب", "Because the correction increases the overpotential"), tx("لأن مقاومة المحلول لا تؤثر إلا عند التيارات الصغيرة", "Because solution resistance only matters at small currents")], 0,
+        function () { return tx("فكّر: كم يساوي iR عند 100 mA cm⁻² في بياناتك؟", "Think: how large is iR at 100 mA cm⁻² in your data?"); });
+    var k10 = 3, i10 = -10 * h.A / 1000;
+    var taf = h.js.map(function (j, k) { return [Math.log10(j), -h.eta[k]]; });
+    $("#solHer .body").innerHTML =
+      "<p>" + tx("عند j = 10 mA cm⁻²: التيار i = −10 × 0.0707 = −0.707 mA.", "At j = 10 mA cm⁻²: the current is i = −10 × 0.0707 = −0.707 mA.") + "</p>" +
+      '<span class="eq">E(RHE) = ' + f(h.E[k10], 4) + " + 0.197 + 0.0591×" + f(h.pH, 2) + " = " + f(h.E[k10] + 0.197 + 0.0591 * h.pH, 4) + " V</span>" +
+      '<span class="eq">E(iR-free) = E(RHE) − (' + f(i10, 6) + " A)(" + f(h.Ru, 1) + " Ω) = " + f(h.eta[k10] / 1000, 4) + " V  →  |η₁₀| = " + f(h.eta10, 1) + " mV</span>" +
+      "<p>" + tx("صحّح كل النقاط بالطريقة نفسها، ثم ارسم |η| مقابل log j (رسم تافل):", "Correct every point the same way, then plot |η| against log j (the Tafel plot):") + "</p>" +
+      plot({ h: 220, xr: [0, 2], yr: [0, Math.ceil(Math.max.apply(null, taf.map(function (q) { return q[1]; })) / 50) * 50], xlab: "log₁₀ (j / mA cm⁻²)", ylab: "|η| / mV", pts: taf.map(function (q) { return { x: q[0], y: q[1], fill: "#B4975A" }; }), paths: [{ pts: [[0, -h.bfit * Math.log10(h.j0fit)], [2, h.bfit * (2 - Math.log10(h.j0fit))]], stroke: "#0084BD", dash: true }] }) +
+      '<span class="eq">b = ' + f(h.bfit, 1) + " mV/dec     log j₀ = −(intercept)/b → j₀ = " + h.j0fit.toExponential(2) + " mA cm⁻²</span>" +
+      "<p>" + tx("ميل قريب من " + (h.mech === 0 ? "30" : h.mech === 1 ? "40" : "120") + " mV/dec يشير عادةً إلى خطوة " + (h.mech === 0 ? "تافل" : h.mech === 1 ? "هايروفسكي" : "فولمر") + " محددةً للسرعة.", "A slope near " + (h.mech === 0 ? "30" : h.mech === 1 ? "40" : "120") + " mV/dec usually points to the " + (h.mech === 0 ? "Tafel" : h.mech === 1 ? "Heyrovsky" : "Volmer") + " step as rate-determining.") + "</p>";
+  }
+
+  /* ---------- 04 electrolyser ---------- */
+  var E0P = { acid: true, h: "mos2", o: "co3o4", T: 25, j: 100 }, ELZ = null, ELOOP = { raf: 0, on: false };
+  function cellP() { return { acid: $("#eEl").value === "acid", h: $("#eH").value, o: $("#eO").value, T: +$("#eT").value, j: +$("#eJ").value }; }
+  function cellCrit(m) {
+    return [
+      { ok: m.j >= 300, t: tx("كثافة تيار ≥ 300 mA cm⁻²", "Current density ≥ 300 mA cm⁻²"), v: m.j + " mA cm⁻²" },
+      { ok: m.E <= 1.80, t: tx("جهد الخلية ≤ 1.80 V", "Cell voltage ≤ 1.80 V"), v: f(m.E, 3) + " V" },
+      { ok: m.stable, t: tx("المحفزان مستقران في الإلكتروليت", "Both catalysts stable in the electrolyte"), v: m.stable ? "✓" : "✕" },
+      { ok: !m.prec, t: tx("بلا بلاتين أو إيريديوم", "No platinum or iridium"), v: m.prec ? "Pt / Ir" : "—" }
+    ];
+  }
+  function fillSelects() {
+    var keep = { el: $("#eEl").value, h: $("#eH").value, o: $("#eO").value };
+    $("#eEl").innerHTML = '<option value="acid">' + tx("حمضي: 0.5 M H₂SO₄ مع غشاء PEM", "Acidic: 0.5 M H₂SO₄ with a PEM membrane") + '</option><option value="alk">' + tx("قاعدي: 30% KOH مع فاصل", "Alkaline: 30% KOH with a separator") + "</option>";
+    $("#eH").innerHTML = Object.keys(HERC).map(function (k) { return '<option value="' + k + '">' + HERC[k].nm + (HERC[k].prec ? tx(" (معدن نفيس)", " (precious metal)") : "") + "</option>"; }).join("");
+    $("#eO").innerHTML = Object.keys(OERC).map(function (k) { return '<option value="' + k + '">' + OERC[k].nm + (OERC[k].prec ? tx(" (معدن نفيس)", " (precious metal)") : "") + "</option>"; }).join("");
+    $("#eEl").value = keep.el || (E0P.acid ? "acid" : "alk"); $("#eH").value = keep.h || E0P.h; $("#eO").value = keep.o || E0P.o;
+  }
+  function Electrolyzer(svg) {
+    svg.innerHTML = "";
+    var defs = el("defs", {}, svg);
+    defs.innerHTML = '<filter id="eglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="brassG" x1="0" x2="1"><stop offset="0" stop-color="#8C7440"/><stop offset=".5" stop-color="#E9D7A2"/><stop offset="1" stop-color="#8C7440"/></linearGradient><clipPath id="elzC"><rect x="72" y="206" width="416" height="112" rx="10"/></clipPath>';
+    el("rect", { x: 0, y: 328, width: 560, height: 17, fill: "#0A1D28" }, svg); el("line", { x1: 0, x2: 560, y1: 328, y2: 328, stroke: "rgba(216,197,155,.35)" }, svg);
+    function cyl(x, lab, col) { el("rect", { x: x, y: 30, width: 46, height: 146, rx: 9, fill: "rgba(160,205,230,.08)", stroke: "rgba(190,225,240,.7)", "stroke-width": 1.4 }, svg); var gas = el("rect", { x: x + 2, y: 32, width: 42, height: 0, rx: 7, fill: col }, svg); for (var k = 0; k < 7; k++) el("line", { x1: x + 30, x2: x + 44, y1: 44 + k * 19, y2: 44 + k * 19, stroke: "rgba(255,255,255,.25)" }, svg); txt(svg, x + 23, 22, lab, "sh", "middle", { style: "font-size:15px" }); return gas; }
+    var gH = cyl(18, "H₂", "rgba(159,227,255,.22)"), gO = cyl(496, "O₂", "rgba(255,184,168,.22)");
+    el("path", { d: "M120 206 V190 H41 V176", fill: "none", stroke: "rgba(190,225,240,.6)", "stroke-width": 5, "stroke-linejoin": "round" }, svg);
+    el("path", { d: "M440 206 V190 H519 V176", fill: "none", stroke: "rgba(190,225,240,.6)", "stroke-width": 5, "stroke-linejoin": "round" }, svg);
+    var liq = el("rect", { x: 72, y: 212, width: 416, height: 106, fill: "rgba(120,180,210,.22)", "clip-path": "url(#elzC)" }, svg);
+    var eH = el("rect", { x: 150, y: 222, width: 10, height: 86, rx: 2, fill: "#7F8A91" }, svg), eO = el("rect", { x: 400, y: 222, width: 10, height: 86, rx: 2, fill: "#7F8A91" }, svg);
+    var bub = Bubbles(svg, 140, "rgba(235,245,255,.95)", "elzC"), bubO = Bubbles(svg, 70, "rgba(255,215,200,.95)", "elzC");
+    var flakes = []; for (var k = 0; k < 16; k++) flakes.push({ e: el("rect", { width: 3, height: 3, fill: "#B0653A", opacity: 0, "clip-path": "url(#elzC)" }, svg), on: false });
+    el("line", { x1: 280, y1: 212, x2: 280, y2: 316, stroke: "rgba(255,255,255,.45)", "stroke-dasharray": "5 4" }, svg);
+    el("rect", { x: 70, y: 204, width: 420, height: 116, rx: 12, fill: "none", stroke: "rgba(200,230,245,.85)", "stroke-width": 1.8 }, svg);
+    var wC = el("path", { d: "M214 150 H175 Q155 150 155 170 V222", fill: "none", stroke: "#3FA9DA", "stroke-width": 2.2 }, svg);
+    var wA = el("path", { d: "M405 222 V170 Q405 150 385 150 H346", fill: "none", stroke: "#E0574A", "stroke-width": 2.2 }, svg);
+    var eD = []; for (k = 0; k < 10; k++) eD.push(el("circle", { r: 2.3, fill: "#9FE3FF", filter: "url(#eglow)" }, svg));
+    /* gauge */
+    var cx = 280, cy = 124, R = 60;
+    el("rect", { x: 210, y: 36, width: 140, height: 136, rx: 16, fill: "#0E2534", stroke: "url(#brassG)", "stroke-width": 1.6 }, svg);
+    var pt = function (v, rr) { var a = Math.PI * (1 - (v - 1.2) / 1.2); return [cx + rr * Math.cos(a), cy - rr * Math.sin(a)]; };
+    var arc = function (v1, v2, col) { var a = pt(v1, R), b = pt(v2, R); el("path", { d: "M" + a[0] + " " + a[1] + " A" + R + " " + R + " 0 0 1 " + b[0] + " " + b[1], fill: "none", stroke: col, "stroke-width": 5, "stroke-linecap": "round" }, svg); };
+    arc(1.2, 1.8, "#1F7A4D"); arc(1.8, 2.1, "#C9A24A"); arc(2.1, 2.4, "#B3261E");
+    for (var v = 1.2; v <= 2.4001; v += 0.1) { var a1 = pt(v, R - 8), a2 = pt(v, R - (Math.abs(v * 10 % 4) < 0.01 ? 16 : 12)); el("line", { x1: a1[0], y1: a1[1], x2: a2[0], y2: a2[1], stroke: "#D8C59B", "stroke-width": 1 }, svg); }
+    [1.2, 1.6, 2.0, 2.4].forEach(function (v) { var q = pt(v, R - 26); txt(svg, q[0], q[1] + 3, f(v, 1), "sv", "middle", { style: "font-size:9px" }); });
+    var needle = el("line", { x1: cx, y1: cy, x2: cx - R + 10, y2: cy, stroke: "url(#brassG)", "stroke-width": 2.6, "stroke-linecap": "round", filter: "url(#eglow)" }, svg);
+    el("circle", { cx: cx, cy: cy, r: 6, fill: "url(#brassG)" }, svg);
+    var rd = txt(svg, cx, 158, "", "sv", "middle", { style: "font-size:15px;fill:#7CE0A0" });
+    txt(svg, 204, 144, "−", "sh", "middle", { style: "font-size:16px" }); txt(svg, 356, 144, "+", "sh", "middle", { style: "font-size:16px" });
+    var lH = txt(svg, 155, 336 - 8 - 6, "", "sv", "middle", { style: "font-size:10px" }), lO = txt(svg, 405, 336 - 14, "", "sv", "middle", { style: "font-size:10px" });
+    var warn = txt(svg, 280, 196, "", "sh", "middle", { style: "font-size:12px;fill:#FF8A80" });
+    var S = { m: null, ang: 1.2, last: 0, aH: 0, aO: 0, lvH: 0, lvO: 0, fl: 0 }, LC = wC.getTotalLength(), LA = wA.getTotalLength();
+    return {
+      set: function (m) { S.m = m; lH.textContent = HERC[m.p.h].nm; lO.textContent = OERC[m.p.o].nm; eH.setAttribute("fill", m.hOk ? "#7F8A91" : "#9A5A34"); eO.setAttribute("fill", m.oOk ? "#7F8A91" : "#9A5A34"); warn.textContent = m.stable ? "" : "⚠ " + tx("محفز غير مستقر في هذا الوسط: يذوب أو يتقشر", "Catalyst unstable in this medium: it dissolves or flakes off"); liq.setAttribute("fill", m.p.acid ? "rgba(120,180,210,.22)" : "rgba(150,160,220,.22)"); },
+      frame: function (now) {
+        var m = S.m; if (!m) return; var dt = S.last ? clamp((now - S.last) / 1000, 0, 0.05) : 0.016; S.last = now;
+        S.ang += (clamp(m.E, 1.2, 2.4) - S.ang) * Math.min(1, dt * 4);
+        var q = pt(S.ang, R - 10); needle.setAttribute("x2", q[0].toFixed(1)); needle.setAttribute("y2", q[1].toFixed(1)); rd.textContent = f(m.E, 3) + " V";
+        var rate = 4 + 0.09 * m.j; S.aH += dt * rate; S.aO += dt * rate / 2;
+        while (S.aH > 1) { S.aH--; bub.spawn(lerp(140, 170, Math.random()), 228 + Math.random() * 78, 1.3 + Math.random() * 1.6, 70 + Math.random() * 60); }
+        while (S.aO > 1) { S.aO--; bubO.spawn(lerp(390, 420, Math.random()), 228 + Math.random() * 78, 2 + Math.random() * 2.2, 60 + Math.random() * 50); }
+        bub.step(dt, 212, now); bubO.step(dt, 212, now);
+        S.lvH += dt * m.j * 0.05; S.lvO += dt * m.j * 0.025; if (S.lvH > 140) { S.lvH = 0; S.lvO = 0; }
+        gH.setAttribute("height", S.lvH.toFixed(1)); gO.setAttribute("height", S.lvO.toFixed(1));
+        var sp = 0.00012 + m.j * 0.0000012;
+        eD.forEach(function (d, k) { var half = k < 5, ph = ((k % 5) / 5 + now * sp) % 1, p2 = half ? wA.getPointAtLength(ph * LA) : wC.getPointAtLength(ph * LC); d.setAttribute("cx", p2.x.toFixed(1)); d.setAttribute("cy", p2.y.toFixed(1)); });
+        S.fl += m.stable ? 0 : dt * 6;
+        while (S.fl > 1) { S.fl--; for (var k = 0; k < flakes.length; k++) if (!flakes[k].on) { var fk = flakes[k]; fk.on = true; fk.x = (!m.hOk ? 160 : 410) + Math.random() * 4; fk.y = 230 + Math.random() * 70; fk.e.setAttribute("opacity", 0.9); break; } }
+        flakes.forEach(function (fk) { if (!fk.on) return; fk.y += dt * 30; fk.x += dt * 6; fk.e.setAttribute("x", fk.x.toFixed(1)); fk.e.setAttribute("y", fk.y.toFixed(1)); if (fk.y > 314) { fk.on = false; fk.e.setAttribute("opacity", 0); } });
+      }
+    };
+  }
+  function eLoop() { if (ELOOP.on) return; ELOOP.on = true; var tick = function (now) { if (CUR !== "cell") { ELOOP.on = false; return; } ELZ.frame(now); ELOOP.raf = requestAnimationFrame(tick); }; if (REDUCED) { ELZ.frame(performance.now()); ELOOP.on = false; return; } ELOOP.raf = requestAnimationFrame(tick); }
+  var POLC = ["#C9D3D8", "#3FA9DA", "#E0874A", "#B4975A"];
+  function drawCell() {
+    var p = cellP(), m = cellModel(p);
+    $("#vT").textContent = p.T + " °C"; $("#vJ").textContent = p.j + " mA cm⁻²";
+    $("#eCrit").innerHTML = cellCrit(m).map(function (c) { return '<li class="' + (c.ok ? "pass" : "fail") + '"><span class="ic">' + (c.ok ? "✓" : "✕") + "</span><span>" + c.t + '</span><span class="v">' + c.v + "</span></li>"; }).join("");
+    $("#eStats").innerHTML = [[tx("جهد الخلية", "Cell voltage"), f(m.E, 3) + " V"], ["|η| HER", f(m.eh * 1000, 0) + " mV"], ["η OER", f(m.eo * 1000, 0) + " mV"], ["iR", f(m.ir * 1000, 0) + " mV"], [tx("كفاءة الجهد", "Voltage efficiency"), f(m.VE, 1) + " %"], [tx("الطاقة لكل kg H₂", "Energy per kg H₂"), f(m.kwh, 1) + " kWh"]]
+      .map(function (s) { return '<div class="stat"><span>' + s[0] + "</span><b>" + s[1] + "</b></div>"; }).join("");
+    var a1 = [], a2 = [], a3 = [], a4 = [], top = 0;
+    for (var j = 0; j <= 1000; j += 10) { var q = cellModel(p, Math.max(j, 0.01)); a1.push([j, q.Erev]); a2.push([j, q.Erev + q.eh]); a3.push([j, q.Erev + q.eh + q.eo]); a4.push([j, q.E]); top = Math.max(top, q.E); }
+    var poly = function (up, dn) { return up.concat(dn.slice().reverse()); }, base = a1.map(function (q) { return [q[0], 1.0]; });
+    $("#cPol").innerHTML = plot({ h: 250, xr: [0, 1000], yr: [1.0, Math.max(2.4, Math.ceil(top * 5) / 5)], xlab: tx("كثافة التيار (mA cm⁻²)", "Current density (mA cm⁻²)"), ylab: "E / V", yfmt: function (t) { return f(t, 1); },
+      areas: [{ pts: poly(a1, base), fill: "rgba(201,211,216,.55)" }, { pts: poly(a2, a1), fill: "rgba(63,169,218,.4)" }, { pts: poly(a3, a2), fill: "rgba(224,135,74,.4)" }, { pts: poly(a4, a3), fill: "rgba(180,151,90,.45)" }],
+      lines: [{ cls: "vline", x1: p.j, x2: p.j, y1: 1, y2: 2.6 }, { cls: "zero", x1: 0, x2: 1000, y1: 1.8, y2: 1.8 }], pts: [{ x: p.j, y: m.E, fill: "#081A25", r: 5, t: f(m.E, 3) + " V" }] });
+    $("#lPol").innerHTML = [[POLC[0], tx("جهد الانعكاس", "Reversible voltage")], [POLC[1], tx("فرط جهد الهيدروجين", "HER overpotential")], [POLC[2], tx("فرط جهد الأكسجين", "OER overpotential")], [POLC[3], tx("هبوط iR", "iR drop")]].map(function (x) { return '<span><span class="dot" style="background:' + x[0] + '"></span>' + x[1] + "</span>"; }).join("");
+    ELZ.set(m);
+    if (CUR === "cell") eLoop();
+    return m;
+  }
+  function submitCell() {
+    var m = drawCell(), C = cellCrit(m), fails = C.filter(function (c) { return !c.ok; });
+    if (!fails.length) {
+      $("#eRes").innerHTML = '<div class="result ok"><b>' + tx("تصميمك يحقق المطلوب.", "Your design meets the target.") + "</b> " + tx("ينتج الخلية بمساحة 100 cm² نحو ", "A 100 cm² cell would make about ") + N(m.LH, 1) + tx(" لتر هيدروجين في الساعة، بطاقة ", " L of hydrogen per hour, using ") + N(m.kwh, 1) + tx(" kWh لكل كيلوغرام.", " kWh per kilogram.") + "</div>";
+      $("#scCell").textContent = tx("4 من 4", "4 of 4"); markDone("cell");
+    } else {
+      var hints = [];
+      if (!C[2].ok) hints.push(tx("محفزات النيكل والكوبالت تذوب في الحمض. في الوسط الحمضي لا يصمد إلا البلاتين وأكسيد الإيريديوم.", "Nickel and cobalt catalysts dissolve in acid; in acidic media only platinum and iridium oxide survive."));
+      if (!C[3].ok) hints.push(tx("البلاتين والإيريديوم نادران وغاليان. جرّب محفزات من عناصر وفيرة في وسط تصمد فيه.", "Platinum and iridium are scarce and costly. Try catalysts made of abundant elements, in a medium where they survive."));
+      if (!C[0].ok) hints.push(tx("ارفع كثافة التيار: المحللات الصناعية تعمل عادة فوق 300 mA cm⁻².", "Raise the current density: industrial electrolysers usually run above 300 mA cm⁻²."));
+      if (!C[1].ok) hints.push(tx("الجهد مرتفع. انظر أي جزء في منحنى الاستقطاب هو الأكبر: محفز أفضل يخفض فرط الجهد، والحرارة تسرّع التفاعل وتخفض مقاومة الإلكتروليت.", "The voltage is too high. See which band in the polarisation curve dominates: a better catalyst cuts overpotential, and heat speeds the reaction and lowers the electrolyte resistance."));
+      $("#eRes").innerHTML = '<div class="result bad"><b>' + tx("لم تتحقق كل الشروط بعد:", "Not all targets are met yet:") + "</b><ul>" + hints.map(function (h) { return "<li>" + h + "</li>"; }).join("") + "</ul></div>";
+      $("#scCell").textContent = tx((4 - fails.length) + " من 4", (4 - fails.length) + " of 4");
+    }
+  }
+
+  /* ---------- 05 Faraday ---------- */
+  function renderFar() {
+    var q = D.far, VO = q.Vm / 2;
+    $("#tFar").innerHTML = "<tbody>" + [
+      [tx("التيار الثابت", "Constant current"), f(q.I, 2) + " A"], [tx("الزمن", "Time"), q.tm + " min"], [tx("جهد الخلية", "Cell voltage"), f(q.Ec, 2) + " V"],
+      [tx("حجم الهيدروجين المجمّع (25 °C، 1 atm)", "Hydrogen collected (25 °C, 1 atm)"), f(q.Vm, 1) + " mL"], ["M(H₂)", "2.016 g/mol"]
+    ].map(function (x) { return "<tr><th>" + x[0] + '</th><td class="num">' + x[1] + "</td></tr>"; }).join("") + "</tbody>";
+    var mx = Math.ceil(q.Vt / 50) * 50 + 50, s = '<svg viewBox="0 0 560 250" style="display:block;width:100%;height:auto;direction:ltr" role="img" aria-label="H2 O2">';
+    [[150, q.Vm, "H₂", "#9FD8F2"], [380, VO, "O₂", "#F6C3B5"]].forEach(function (t) { var hgt = 180 * t[1] / mx; s += '<rect x="' + t[0] + '" y="30" width="44" height="186" rx="9" fill="#EEF5F9" stroke="#8FA3AE" stroke-width="1.4"/><rect x="' + (t[0] + 2) + '" y="32" width="40" height="' + hgt.toFixed(1) + '" rx="7" fill="' + t[3] + '"/>'; for (var k = 0; k <= mx; k += 50) { var yy = 32 + 180 * k / mx; s += '<line x1="' + (t[0] + 30) + '" x2="' + (t[0] + 44) + '" y1="' + yy + '" y2="' + yy + '" stroke="#8FA3AE"/><text x="' + (t[0] + 52) + '" y="' + (yy + 4) + '" style="font-family:var(--mono);font-size:10px;fill:#6B7B84">' + k + "</text>"; } s += '<text x="' + (t[0] + 22) + '" y="20" text-anchor="middle" style="font-family:var(--mono);font-size:14px;fill:#0E1D27;font-weight:600">' + t[2] + '</text><text x="' + (t[0] - 10) + '" y="' + (36 + hgt).toFixed(1) + '" text-anchor="end" style="font-family:var(--mono);font-size:12px;fill:#0E1D27">' + f(t[1], 1) + " mL</text>"; });
+    s += '<text x="280" y="244" text-anchor="middle" style="font-family:var(--mono);font-size:11px;fill:#6B7B84">mL</text></svg>';
+    $("#fFar").innerHTML = s;
+    $("#aFar").innerHTML =
+      field("far", "q1", tx("مولات الهيدروجين النظرية", "Theoretical moles of hydrogen"), "mmol", function () { return q.n; }, rel(0.01)) +
+      field("far", "q2", tx("الحجم النظري للهيدروجين", "Theoretical hydrogen volume"), "mL", function () { return q.Vt; }, rel(0.01)) +
+      field("far", "q3", tx("الكفاءة الفارادية", "Faradaic efficiency"), "%", function () { return q.FEp; }, 0.6) +
+      field("far", "q4", tx("الطاقة لكل كيلوغرام هيدروجين منتج", "Energy per kilogram of hydrogen produced"), "kWh/kg", function () { return q.kwh; }, rel(0.015)) +
+      field("far", "q5", tx("كفاءة الجهد (على أساس 1.481 V)", "Voltage efficiency (based on 1.481 V)"), "%", function () { return q.VE; }, 0.5);
+    var Q = q.I * q.tm * 60;
+    $("#solFar .body").innerHTML =
+      '<span class="eq">Q = I t = ' + f(q.I, 2) + " × " + (q.tm * 60) + " = " + f(Q, 0) + " C</span>" +
+      '<span class="eq">n(H₂) = Q / 2F = ' + f(Q, 0) + " / 192971 = " + f(q.n, 3) + " mmol</span>" +
+      '<span class="eq">V = ' + f(q.n, 3) + " × 24.465 = " + f(q.Vt, 1) + " mL</span>" +
+      '<span class="eq">FE = ' + f(q.Vm, 1) + " / " + f(q.Vt, 1) + " = " + f(q.FEp, 1) + " %</span>" +
+      '<span class="eq">E = ' + f(q.Ec, 2) + " × " + f(Q, 0) + " = " + f(q.Ec * Q, 0) + " J = " + f(q.Ec * Q / 3.6e6, 6) + " kWh</span>" +
+      '<span class="eq">m(H₂) = ' + f(q.Vm, 1) + " / 24.465 × 2.016 = " + f(q.Vm / 24.465 * 2.016, 3) + " mg  →  " + f(q.kwh, 1) + " kWh/kg</span>" +
+      '<span class="eq">voltage efficiency = 1.481 / ' + f(q.Ec, 2) + " = " + f(q.VE, 1) + " %</span>" +
+      "<p>" + tx("القيمة 1.481 V هي الجهد المتعادل حراريًا، المقابل للقيمة الحرارية العليا للهيدروجين (نحو 39.4 kWh/kg). الفرق بين طاقتك وهذه القيمة يضيع حرارةً في فرط الجهد والمقاومة، أو في تيار لا ينتج هيدروجينًا.", "1.481 V is the thermoneutral voltage, matching hydrogen's higher heating value (about 39.4 kWh/kg). The gap between your energy and that value is lost as heat in overpotentials and resistance, or as current that makes no hydrogen.") + "</p>";
+  }
+
+  /* ================= navigation ================= */
+  function show(s) {
+    CUR = s;
+    $$(".steps button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.s === s ? "true" : "false"); });
+    $$(".station").forEach(function (x) { x.hidden = x.id !== "s-" + s; });
+    if (s !== "prep") SC.auto = false;
+    if (s === "cell") eLoop();
+    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search + "#" + s);
+  }
+  function markDone(st) { DONE[st] = true; paintDone(); }
+  function paintDone() {
+    $$(".steps button").forEach(function (b) { b.classList.toggle("done", !!DONE[b.dataset.s]); });
+    var n = ST.filter(function (s) { return DONE[s]; }).length;
+    $("#progBar").style.width = (n / ST.length * 100) + "%";
+    $("#progTxt").textContent = tx("أنجزت " + n + " من " + ST.length, n + " of " + ST.length + " done");
+  }
+  function renderAll() {
+    FIELDS = {};
+    renderCv(); renderHer(); renderFar(); fillSelects(); ELZ = Electrolyzer($("#elz")); drawCell(); caption();
+    $$(".field input").forEach(function (i) { i.addEventListener("keydown", function (e) { if (e.key === "Enter") check(i.closest(".station").id.slice(2)); }); });
+    paintDone();
+  }
+  function load(g) {
+    g = Math.max(1, Math.min(9999, Math.round(g) || 1));
+    $("#grp").value = g;
+    try { localStorage.setItem("ec-group", String(g)); } catch (e) { }
+    D = makeData(g);
+    var keepPrep = DONE.prep; DONE = {}; if (keepPrep) DONE.prep = true;
+    ["Cv", "Her", "Cell", "Far"].forEach(function (k) { $("#sc" + k).textContent = ""; });
+    $("#eRes").innerHTML = "";
+    renderAll();
+  }
+  function setLang(l) {
+    var keep = {}; $$(".field input, .field select").forEach(function (i) { keep[i.id] = i.value; });
+    var shown = ["cv", "her", "far"].filter(function (k) { return $("#sc" + cap(k)).textContent.trim() !== ""; }), cellShown = $("#eRes").innerHTML !== "";
+    LANG = l;
+    try { localStorage.setItem("ec-lang", l); } catch (e) { }
+    applyStatic(); renderAll();
+    Object.keys(keep).forEach(function (id) { var i = document.getElementById(id); if (i) i.value = keep[id]; });
+    shown.forEach(check);
+    if (cellShown) submitCell();
+    buildStep(); SC.draw(SC.playing ? SC.p : (SC.p || 1), performance.now());
+  }
+
+  /* ================= wire up ================= */
+  var ch = $("#chips");
+  CAP.forEach(function (c, j) { var b = document.createElement("button"); b.type = "button"; b.textContent = j + 1; b.addEventListener("click", function () { SC.auto = false; goStep(j); }); ch.appendChild(b); });
+  $$(".steps button").forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.s); var top = $("#steps").getBoundingClientRect().top + window.scrollY; if (window.scrollY > top) window.scrollTo({ top: top, behavior: "smooth" }); }); });
+  $$("[data-check]").forEach(function (b) { b.addEventListener("click", function () { check(b.dataset.check); }); });
+  $("#prevS").addEventListener("click", function () { SC.auto = false; if (SC.i > 0) goStep(SC.i - 1); });
+  $("#nextS").addEventListener("click", function () { SC.auto = false; if (SC.i < 6) goStep(SC.i + 1); });
+  $("#replay").addEventListener("click", function () { SC.auto = false; goStep(SC.i); });
+  $("#playAll").addEventListener("click", function () { if (SC.auto) { SC.auto = false; playLbl(); } else { SC.auto = true; goStep(0); } });
+  ["eEl", "eH", "eO", "eT", "eJ"].forEach(function (id) { $("#" + id).addEventListener("input", function () { $("#eRes").innerHTML = ""; $("#scCell").textContent = ""; drawCell(); }); });
+  $("#eReset").addEventListener("click", function () { $("#eEl").value = E0P.acid ? "acid" : "alk"; $("#eH").value = E0P.h; $("#eO").value = E0P.o; $("#eT").value = E0P.T; $("#eJ").value = E0P.j; $("#eRes").innerHTML = ""; $("#scCell").textContent = ""; drawCell(); });
+  $("#eSubmit").addEventListener("click", submitCell);
+  $("#grpGo").addEventListener("click", function () { load(parseNum($("#grp").value)); });
+  $("#grp").addEventListener("keydown", function (e) { if (e.key === "Enter") load(parseNum($("#grp").value)); });
+  $("#langBtn").addEventListener("click", function () { setLang(LANG === "ar" ? "en" : "ar"); });
+
+  LANG = initLang(); applyStatic();
+  var saved = 0; try { saved = parseInt(localStorage.getItem("ec-group"), 10) || 0; } catch (e) { }
+  load(saved || (1 + Math.floor(Math.random() * 99)));
+  var h = (location.hash || "").slice(1);
+  show(ST.indexOf(h) >= 0 ? h : "prep");
+  goStep(0);
+  window.__ec = { data: function () { return D; }, load: load, cvSim: cvSim, peaks: peaks, cellModel: cellModel, cellCrit: cellCrit, setLang: setLang, goStep: goStep, SC: SC, check: check, show: show, elz: function () { return ELZ; } };
+})();
+</script>
+</body>
+</html>
