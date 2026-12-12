@@ -477,6 +477,17 @@ window.SITE = {
       tags: [ { en: "1000 questions", ar: "1000 سؤال" }, { en: "Practice and exam", ar: "تدريب واختبار" }, { en: "Worked solutions", ar: "حلول مفصّلة" } ],
       url: "apps/question-bank/",       /* hosted with this website */
       language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
+    },
+    {
+      icon: "shield",
+      title: { en: "Laboratory Safety", ar: "السلامة في المختبر" },
+      text: {
+        en: "Know the hazards, know where the emergency equipment is, and know what to do in the first seconds: six interactive stations, from the lab door to a readiness check.",
+        ar: "اعرف المخاطر، واعرف مكان أدوات الطوارئ، واعرف ماذا تفعل في الثواني الأولى: ست محطات تفاعلية، من باب المعمل إلى اختبار الجاهزية."
+      },
+      tags: [ { en: "GHS pictograms", ar: "رموز GHS" }, { en: "Emergencies", ar: "الطوارئ" }, { en: "Readiness check", ar: "اختبار الجاهزية" } ],
+      url: "apps/lab-safety/",          /* hosted with this website */
+      language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
     }
   ],
 
