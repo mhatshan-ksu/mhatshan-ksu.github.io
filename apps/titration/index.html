@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محاكي المعايرة</title>
+<meta name="description" content="Interactive bilingual titration simulator: a virtual burette and pH meter, calculations, indicator choice, a titration-curve explorer and EDTA water-hardness titration, with simulated teaching data.">
+<meta name="theme-color" content="#081A25">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Titration Simulator. Single file, no external scripts.
+   Same design system as the Method Validation Lab and the main site. */
+:root{
+  --navy:#081A25; --navy-2:#0B2231;
+  --blue:#0084BD; --blue-dk:#006A97; --blue-lt:#3FA9DA; --blue-wash:#E6F2F8;
+  --cream:#F3F1EA; --paper:#FBFAF6; --sand:#E3E0D2;
+  --ink:#0E1D27; --ink-soft:#2A3A45; --muted:#5D6E78; --line:#E1DDCF;
+  --brass:#B4975A; --brass-lt:#D8C59B;
+  --ok:#1F7A4D; --ok-wash:#E4F3EA; --bad:#B3261E; --bad-wash:#FBE8E6; --warn:#8A5A00; --warn-wash:#FBF1DC;
+  --body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  --display:"Amiri","IBM Plex Sans Arabic",serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+  --shadow:0 1px 2px rgba(14,29,39,.04),0 14px 36px -20px rgba(14,29,39,.22);
+  --radius:18px;
+}
+html[lang="en"]{--body:"Inter","Segoe UI",Arial,sans-serif;--display:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.8}
+html[lang="en"] body{font-size:16px;line-height:1.7}
+a{color:var(--blue-dk)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+bdi.n,.num{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+h1,h2,h3{margin:0;line-height:1.25}
+
+/* hero */
+.hero{position:relative;color:#EEEBE1;background:radial-gradient(1200px 520px at 85% -10%,rgba(63,169,218,.22),transparent 60%),radial-gradient(900px 480px at 0% 120%,rgba(180,151,90,.16),transparent 60%),linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);overflow:hidden;padding-bottom:92px}
+.hero__lattice{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.hero__lattice path{fill:none;stroke:rgba(255,255,255,.055);stroke-width:1}
+.topbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px;font-size:14px}
+.topbar a{color:#C9D6DD;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.topbar a:hover{color:#fff}
+.lang{font:inherit;font-size:14px;font-weight:600;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 18px;cursor:pointer}
+.lang:hover{background:rgba(255,255,255,.12);border-color:var(--brass-lt)}
+.lang [lang="ar"]{font-family:"IBM Plex Sans Arabic",sans-serif}
+.lang [lang="en"]{font-family:"Inter",sans-serif}
+.hero__in{position:relative;display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center;padding-top:34px}
+.me{position:relative;width:184px;height:184px;margin:0}
+.me__orbit{position:absolute;inset:-7%;width:114%;height:114%;overflow:visible;animation:spin 120s linear infinite}
+.me__orbit>circle{fill:none;stroke:rgba(255,255,255,.2);stroke-width:1.6}
+.me__orbit polygon{fill:none;stroke:var(--blue-lt);stroke-width:2;opacity:.7}
+.me__atoms circle{fill:var(--navy);stroke:var(--blue-lt);stroke-width:3.2}
+@keyframes spin{to{transform:rotate(360deg)}}
+.me__frame{position:absolute;inset:9%;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 24px 60px -20px rgba(0,0,0,.6)}
+.me__frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.04)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-lt);margin:0 0 14px}
+html[lang="ar"] .eyebrow{letter-spacing:0;font-size:14px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--brass)}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(36px,5.4vw,64px);line-height:1.15;color:#fff}
+html[lang="en"] .hero h1{font-weight:600}
+.lead{font-family:var(--display);font-size:clamp(19px,2.3vw,26px);color:var(--blue-lt);margin:12px 0 0;line-height:1.45}
+html[lang="en"] .lead{font-style:italic}
+.by{margin:18px 0 0;font-size:15px;color:#B7C5CD}
+.by a{color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid var(--brass)}
+.by a:hover{color:var(--brass-lt)}
+.facts{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin-top:54px;border-top:1px solid rgba(255,255,255,.12)}
+.facts div{padding:20px 22px 0;border-inline-start:1px solid rgba(255,255,255,.1)}
+.facts div:first-child{border-inline-start:0;padding-inline-start:0}
+.facts b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(26px,3vw,36px);font-weight:600;color:#fff;line-height:1.1;direction:ltr;unicode-bidi:isolate;text-align:start;font-variant-numeric:lining-nums}
+.facts span{font-size:13.5px;color:#A3B4BE}
+
+/* brief */
+.brief{position:relative;margin-top:-58px;z-index:2}
+.brief__card{display:grid;grid-template-columns:1.35fr 1fr;background:#fff;border-radius:22px;box-shadow:0 30px 70px -30px rgba(8,26,37,.45),0 0 0 1px rgba(14,29,39,.05);overflow:hidden}
+.brief__case{padding:26px 30px;display:flex;gap:20px;align-items:flex-start}
+.brief__icon{flex:none;width:58px;height:58px;border-radius:16px;background:var(--blue-wash);display:grid;place-items:center}
+.brief__icon svg{width:34px;height:34px}
+.label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+html[lang="ar"] .label{letter-spacing:0;font-size:13.5px}
+.brief__case h2{font-family:var(--display);font-size:clamp(21px,2.3vw,27px);font-weight:700;margin:2px 0 6px}
+html[lang="en"] .brief__case h2{font-weight:600}
+.brief__case p{margin:0;color:var(--muted);font-size:14.5px}
+.pill{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--warn-wash);color:var(--warn);border-radius:999px;padding:2px 12px;font-size:12.5px;font-weight:600}
+.brief__group{background:var(--paper);border-inline-start:1px solid var(--line);padding:26px 30px}
+.brief__group label{display:block;font-weight:600;margin-bottom:8px}
+.grp{display:flex;gap:10px}
+.grp input{flex:1;min-width:0;font:inherit;font-family:var(--mono);font-size:20px;text-align:center;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff;direction:ltr}
+.grp input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 4px rgba(0,132,189,.12)}
+.brief__group small{display:block;color:var(--muted);font-size:13px;margin-top:8px;line-height:1.6}
+
+/* buttons */
+.btn{font:inherit;font-size:15px;font-weight:600;border-radius:12px;padding:10px 20px;cursor:pointer;border:0;background:linear-gradient(180deg,#0A8FCB,var(--blue-dk));color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 8px 18px -10px rgba(0,106,151,.8);transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--ink-soft)}
+
+/* stepper */
+.steps{position:sticky;top:0;z-index:20;background:rgba(243,241,234,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);margin-top:34px}
+.steps__in{display:flex;align-items:center;gap:18px}
+.steps ol{flex:1;list-style:none;margin:0;padding:12px 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.steps ol::-webkit-scrollbar{display:none}
+.steps li{flex:1 0 auto}
+.steps button{width:100%;font:inherit;font-size:14px;display:flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--muted);padding:6px 12px;border-radius:12px;cursor:pointer;white-space:nowrap}
+.steps button:hover{background:rgba(14,29,39,.04);color:var(--ink)}
+.steps .k{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--sand);font-family:var(--mono);font-size:12px;background:#fff;color:var(--muted);transition:all .2s}
+.steps button[aria-selected="true"]{color:var(--ink);font-weight:600}
+.steps button[aria-selected="true"] .k{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 0 0 4px rgba(8,26,37,.1)}
+.steps button.done .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.prog{flex:none;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.prog__bar{width:110px;height:6px;border-radius:999px;background:var(--sand);overflow:hidden}
+.prog__bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--blue-lt));border-radius:inherit;transition:width .4s}
+
+/* stations */
+main.wrap{padding-top:44px;padding-bottom:56px}
+.station[hidden]{display:none}
+.station{animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.st-head{display:grid;grid-template-columns:auto 1fr;gap:6px 26px;align-items:end;margin-bottom:26px}
+.st-num{grid-row:span 2;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(60px,7vw,92px);line-height:.8;color:transparent;-webkit-text-stroke:1.2px var(--brass);font-weight:600;direction:ltr;font-variant-numeric:lining-nums}
+.st-head h2{font-family:var(--display);font-size:clamp(28px,3.4vw,40px);font-weight:700}
+html[lang="en"] .st-head h2{font-weight:600}
+.st-head h2 em{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;color:var(--blue-dk);font-size:.72em;margin-inline-start:12px;display:inline-block;unicode-bidi:isolate}
+.goal{color:var(--muted);margin:0;max-width:74ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:22px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.col{display:grid;gap:22px;min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);min-width:0}
+.card h3{display:flex;align-items:center;gap:10px;font-size:16.5px;font-weight:600;margin-bottom:12px}
+.card h3::before{content:"";width:18px;height:2px;background:var(--brass);border-radius:2px;flex:none}
+.card p{margin:0 0 10px}
+.small{font-size:14.5px;color:var(--ink-soft)}
+.note{background:var(--blue-wash);border-radius:12px;padding:12px 16px;font-size:14.5px;margin:14px 0 0;border-inline-start:3px solid var(--blue)}
+.note.warn{background:var(--warn-wash);border-color:var(--brass)}
+
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 12px;text-align:center}
+thead th{font-weight:600;color:var(--muted);font-size:12.5px;letter-spacing:.04em;border-bottom:1.5px solid var(--ink)}
+html[lang="en"] thead th{text-transform:uppercase}
+tbody td,tbody th{border-bottom:1px solid var(--line)}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+td.num{font-size:14.5px}
+.kv th{text-align:start;font-weight:500;color:var(--ink-soft)}
+.kv td{text-align:end}
+.scroll{overflow-x:auto}
+.eq{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;display:block;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:13.5px;overflow-x:auto;white-space:nowrap;color:var(--ink-soft)}
+
+/* charts */
+.chart{width:100%;height:auto;display:block;direction:ltr}
+.chart text{font-family:var(--mono);font-size:10.5px;fill:#6B7B84}
+.chart .lab{font-family:var(--body);font-size:12px;fill:var(--muted)}
+.chart .axis{stroke:#B9C2C7;stroke-width:1}
+.chart .gridl{stroke:#F0EDE4;stroke-width:1}
+.chart .fit{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linejoin:round}
+.chart .fit2{fill:none;stroke:var(--brass);stroke-width:2;stroke-linejoin:round}
+.chart .eqv{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:5 4}
+.chart .half{stroke:var(--brass);stroke-width:1.2;stroke-dasharray:2 3}
+.chart circle{stroke:#fff;stroke-width:1.6}
+.chart circle.p{fill:var(--blue)}
+.chart circle.hl{fill:var(--brass)}
+.chart .tag{font-family:var(--body);font-size:11px;fill:var(--ink-soft)}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:3px;margin-inline-end:6px;vertical-align:middle}
+
+/* bench */
+.bench{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:26px;align-items:start}
+.rig{background:radial-gradient(120% 80% at 50% 100%,#EEF4F7,#fff 70%);border-radius:16px;border:1px solid var(--line);padding:10px}
+.rig svg{display:block;width:100%;height:auto}
+.rig .glass{fill:rgba(255,255,255,.55);stroke:#6F8793;stroke-width:1.8}
+.rig .tick{stroke:#5D6E78;stroke-width:.8}
+.rig .tickl{font-family:var(--mono);font-size:8px;fill:#5D6E78}
+.rig .metal{fill:#A9B5BC}
+.rig .dark{fill:#22343F}
+.rig #bLiq{fill:#A9D3EC}
+.rig #fWater{fill:#C9E1EE}
+.rig #fInd{transition:fill .5s,fill-opacity .5s}
+.rig #drop{fill:#BFDDEE;opacity:0}
+.rig.drip #drop{animation:drip .55s ease-in}
+@keyframes drip{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(46px)}}
+.rig #bar{animation:stir 1.2s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes stir{50%{transform:scaleX(.35)}}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.meter{background:linear-gradient(180deg,var(--navy),var(--navy-2));color:#EEEBE1;border-radius:16px;padding:14px 18px;box-shadow:var(--shadow)}
+.meter span{display:block;font-size:12.5px;color:#A3B4BE}
+.meter b{display:block;font-family:var(--mono);font-size:clamp(28px,3.4vw,40px);font-weight:500;line-height:1.2;direction:ltr;text-align:start;color:#fff}
+.meter b small{font-size:.45em;color:#A3B4BE;margin-inline-start:6px}
+.ctl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.ctl .btn{padding:10px 8px;font-family:var(--mono);font-size:14px;direction:ltr;unicode-bidi:isolate}
+.ctl .btn[data-add="0.05"]{font-family:var(--body)}
+.ctl2{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.sel{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.sel label{font-weight:600;font-size:14px}
+select{font:inherit;font-size:14.5px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);max-width:100%}
+.endp{margin-top:12px;font-size:14.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15);vertical-align:-2px}
+.log{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.log thead th{position:sticky;top:0;background:#fff}
+.log td{padding:6px 10px}
+
+/* answers */
+.ask{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.field label .u{font-weight:400;color:var(--muted);font-size:12.5px}
+.field input,.field select{width:100%;font:inherit;font-family:var(--mono);font-size:15.5px;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;direction:ltr;text-align:left;background:var(--paper)}
+.field select{font-family:var(--body);direction:inherit;text-align:start}
+.field input:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(0,132,189,.12)}
+.field.ok input,.field.ok select{border-color:var(--ok);background:var(--ok-wash)}
+.field.bad input,.field.bad select{border-color:var(--bad);background:var(--bad-wash)}
+.field .msg{font-size:12.5px;min-height:1.4em;margin-top:4px}
+.field.ok .msg{color:var(--ok)}
+.field.bad .msg{color:var(--bad)}
+.field.ok .msg::before{content:"✓ "}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;align-items:center}
+.score{font-size:14px;color:var(--muted)}
+details.sol{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+details.sol summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--blue-dk);list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.sol summary::-webkit-details-marker{display:none}
+details.sol summary::after{content:"+";font-family:var(--mono);font-size:18px;color:var(--brass)}
+details.sol[open] summary::after{content:"−"}
+details.sol .body{padding:0 18px 14px;font-size:14.5px}
+.result{margin-top:14px;border-radius:14px;padding:12px 16px;border-inline-start:4px solid;font-size:14.5px}
+.result.ok{background:var(--ok-wash);border-color:var(--ok)}
+.result.bad{background:var(--bad-wash);border-color:var(--bad)}
+
+/* indicator list */
+.inds{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.ind{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--paper);font-size:14px}
+.ind .bar{flex:none;width:54px;height:12px;border-radius:999px;border:1px solid rgba(0,0,0,.08)}
+.ind b{display:block;font-weight:600}
+.case h4{font-family:var(--display);font-size:21px;margin:0;font-weight:700}
+html[lang="en"] .case h4{font-weight:600}
+.case .sub{font-size:13.5px;color:var(--muted);margin:0 0 6px}
+
+/* sandbox */
+.ctrl{display:grid;gap:16px}
+.ctrl .lbl{display:flex;justify-content:space-between;font-size:14.5px;font-weight:600;margin-bottom:4px;gap:10px}
+.ctrl input[type=range]{width:100%;accent-color:var(--blue)}
+.ctrl label.chk{display:flex;gap:10px;align-items:center;font-weight:600;font-size:14.5px;cursor:pointer}
+.ctrl label.chk input{accent-color:var(--blue);width:17px;height:17px;flex:none}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stat span{display:block;font-size:12px;color:var(--muted)}
+.stat b{font-family:var(--mono);font-size:17px;font-weight:500;direction:ltr;unicode-bidi:isolate;display:block;text-align:start}
+
+/* reference */
+.more{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.more details{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.more summary{cursor:pointer;padding:16px 20px;font-family:var(--display);font-size:20px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
+html[lang="en"] .more summary{font-weight:600}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+";font-family:var(--mono);font-size:18px;color:var(--brass)}
+.more details[open] summary::after{content:"−"}
+.more .body{padding:0 20px 16px;font-size:14.5px}
+.more ol,.more ul{padding-inline-start:20px;margin:0}
+.more li+li{margin-top:6px}
+footer{background:var(--navy);color:#A3B4BE;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;align-items:center;padding-top:26px;padding-bottom:28px}
+footer a{color:#fff;text-decoration:none;border-bottom:1px solid var(--brass)}
+
+@media (prefers-reduced-motion:reduce){.me__orbit,.station,.rig #bar{animation:none}.rig.drip #drop{animation:none}}
+@media (max-width:1120px){.prog{display:none}}
+@media (max-width:980px){
+  .grid,.bench{grid-template-columns:minmax(0,1fr)}
+  .grid3{grid-template-columns:minmax(0,1fr)}
+  .more{grid-template-columns:1fr}
+  .rig{max-width:320px;margin:0 auto;width:100%}
+}
+@media (max-width:760px){
+  .wrap{padding:0 18px}
+  .hero{padding-bottom:84px}
+  .hero__in{grid-template-columns:1fr;gap:26px;padding-top:14px;text-align:center;justify-items:center}
+  .eyebrow{justify-content:center}
+  .me{width:132px;height:132px}
+  .facts{grid-template-columns:repeat(2,1fr);margin-top:36px}
+  .facts div{padding:16px 14px 0;border-inline-start:0}
+  .facts div:first-child{padding-inline-start:14px}
+  .facts div:nth-child(even){border-inline-start:1px solid rgba(255,255,255,.1)}
+  .facts div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.08);margin-top:16px}
+  .facts div:nth-child(3){grid-column:1/-1}
+  .brief__card{grid-template-columns:minmax(0,1fr)}
+  .brief__group{border-inline-start:0;border-top:1px solid var(--line)}
+  .brief__case,.brief__group{padding:20px}
+  .card{padding:18px}
+  .st-head{grid-template-columns:1fr}
+  .st-num{grid-row:auto;font-size:52px}
+  .ctl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  th,td{padding:8px 8px}
+}
+@media print{.steps,.brief__group,.actions,.lang,.me,.ctl,.ctl2{display:none}.station[hidden]{display:block}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="hero__lattice" aria-hidden="true"><defs><pattern id="hex" width="84" height="48.5" patternUnits="userSpaceOnUse"><path d="M14 0h28l14 24.25-14 24.25H14L0 24.25z"/><path d="M56 24.25h28l14 24.25-14 24.25H56L42 48.5z"/><path d="M56 -24.25h28l14 24.25-14 24.25H56L42 0z"/></pattern></defs><rect width="100%" height="100%" fill="url(#hex)"/></svg>
+  <div class="wrap topbar">
+    <a id="backTop" href="../../?lang=ar"><span aria-hidden="true" id="backArrow">→</span><span data-t="back"></span></a>
+    <button class="lang" id="langBtn" type="button"></button>
+  </div>
+  <div class="wrap hero__in">
+    <figure class="me" aria-hidden="true"><svg class="me__orbit" viewBox="0 0 400 400"><circle cx="200" cy="200" r="192"/><polygon points="200,8 366.3,104 366.3,296 200,392 33.7,296 33.7,104"/><g class="me__atoms"><circle cx="200" cy="8" r="9"/><circle cx="366.3" cy="104" r="9"/><circle cx="366.3" cy="296" r="9"/><circle cx="200" cy="392" r="9"/><circle cx="33.7" cy="296" r="9"/><circle cx="33.7" cy="104" r="9"/></g></svg><span class="me__frame"><img src="../../assets/img/profile.jpg" width="476" height="476" alt=""></span></figure>
+    <div>
+      <p class="eyebrow" data-t="eyebrow"></p>
+      <h1 data-t="h1"></h1>
+      <p class="lead" data-t="lead"></p>
+      <p class="by" data-t="by"></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="facts">
+      <div><b>05</b><span data-t="f1"></span></div>
+      <div><b>07</b><span data-t="f2"></span></div>
+      <div><b>EDTA</b><span data-t="f3"></span></div>
+    </div>
+  </div>
+</header>
+
+<section class="wrap brief" aria-labelledby="caseTitle">
+  <div class="brief__card">
+    <div class="brief__case">
+      <div class="brief__icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke-linejoin="round"><path d="M15 4h10M17 4v11L7 33c-1 2 0 3 2 3h22c2 0 3-1 2-3L23 15V4" stroke="#0E1D27" stroke-width="1.6"/><path d="M10.5 27h19l2.6 5c.6 1.3 0 2-1.4 2H9.3c-1.4 0-2-.7-1.4-2z" fill="#E0218A" fill-opacity=".55"/></svg></div>
+      <div>
+        <div class="label" data-t="caseLbl"></div>
+        <h2 id="caseTitle" data-t="caseTitle"></h2>
+        <p data-t="caseTxt"></p>
+        <span class="pill" data-t="sim"></span>
+      </div>
+    </div>
+    <div class="brief__group">
+      <label for="grp" data-t="grpLbl"></label>
+      <div class="grp"><input id="grp" inputmode="numeric" maxlength="4" autocomplete="off"><button class="btn" id="grpGo" type="button" data-t="grpBtn"></button></div>
+      <small data-t="grpHelp"></small>
+    </div>
+  </div>
+</section>
+
+<nav class="steps" id="steps">
+  <div class="wrap steps__in">
+    <ol role="tablist">
+      <li><button role="tab" data-s="bench"><span class="k">01</span><span data-t="tab_bench"></span></button></li>
+      <li><button role="tab" data-s="calc"><span class="k">02</span><span data-t="tab_calc"></span></button></li>
+      <li><button role="tab" data-s="ind"><span class="k">03</span><span data-t="tab_ind"></span></button></li>
+      <li><button role="tab" data-s="exp"><span class="k">04</span><span data-t="tab_exp"></span></button></li>
+      <li><button role="tab" data-s="edta"><span class="k">05</span><span data-t="tab_edta"></span></button></li>
+    </ol>
+    <div class="prog" aria-live="polite"><span class="prog__bar"><i id="progBar"></i></span><span id="progTxt"></span></div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 01 bench -->
+<section class="station" id="s-bench" role="tabpanel">
+  <div class="st-head"><span class="st-num" aria-hidden="true">01</span><h2><span data-t="bench_h"></span><em data-t="bench_term"></em></h2><p class="goal" data-t="bench_goal"></p></div>
+  <div class="card">
+    <div class="bench">
+      <div class="rig" id="rig">
+        <svg viewBox="0 0 260 450" role="img" id="rigSvg">
+          <defs><clipPath id="flaskClip"><path d="M113 336v16L63 410q-5 8 5 9h124q10-1 5-9l-50-58v-16z"/></clipPath>
+            <linearGradient id="sheen" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".25" stop-color="#fff" stop-opacity=".55"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+          <rect class="dark" x="18" y="432" width="224" height="10" rx="3"/>
+          <rect class="metal" x="36" y="14" width="6" height="420" rx="3"/>
+          <rect class="metal" x="38" y="112" width="92" height="5" rx="2"/>
+          <rect class="dark" x="116" y="106" width="28" height="16" rx="4"/>
+          <rect class="dark" x="48" y="419" width="164" height="14" rx="5"/>
+          <circle cx="198" cy="426" r="2.6" fill="#3FA9DA"/>
+          <!-- burette -->
+          <rect x="121" y="18" width="18" height="268" rx="4" class="glass"/>
+          <rect id="bLiq" x="123" y="30" width="14" height="254"/>
+          <g id="ticks"></g>
+          <rect x="118" y="286" width="24" height="12" rx="3" class="dark"/>
+          <rect id="cock" x="104" y="289" width="52" height="6" rx="3" class="metal"/>
+          <path d="M126 298h8l-2 30h-4z" class="glass"/>
+          <circle id="drop" cx="130" cy="334" r="2.8"/>
+          <rect x="125" y="20" width="4" height="262" fill="url(#sheen)"/>
+          <!-- flask -->
+          <g clip-path="url(#flaskClip)">
+            <rect id="fWater" x="55" y="380" width="150" height="45" fill="#DCEBF3"/>
+            <rect id="fInd" x="55" y="380" width="150" height="45" fill="#fff" fill-opacity="0"/>
+            <rect id="bar" x="120" y="412" width="20" height="4" rx="2" fill="#F3F1EA"/>
+          </g>
+          <path d="M113 336v16L63 410q-5 8 5 9h124q10-1 5-9l-50-58v-16z" class="glass" fill="none"/>
+          <path d="M110 336h40" stroke="#8FA3AE" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M120 360l-34 40" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div style="min-width:0">
+        <div class="meters">
+          <div class="meter"><span data-t="m_ph"></span><b id="mPH">0.00</b></div>
+          <div class="meter"><span data-t="m_v"></span><b><bdi id="mV">0.00</bdi><small>mL</small></b></div>
+        </div>
+        <div class="ctl" role="group" id="ctl">
+          <button class="btn" type="button" data-add="5">+5.00 mL</button>
+          <button class="btn" type="button" data-add="1">+1.00 mL</button>
+          <button class="btn" type="button" data-add="0.1">+0.10 mL</button>
+          <button class="btn" type="button" data-add="0.05" data-t="drop"></button>
+        </div>
+        <div class="ctl2">
+          <button class="btn ghost" type="button" id="undo" data-t="undo"></button>
+          <button class="btn ghost" type="button" id="restart" data-t="restart"></button>
+        </div>
+        <div class="sel"><label for="bInd" data-t="b_ind"></label><select id="bInd"></select></div>
+        <div class="endp" id="endp"></div>
+        <p class="note" data-t="bench_tip"></p>
+      </div>
+    </div>
+  </div>
+  <div class="grid" style="margin-top:22px">
+    <div class="col">
+      <div class="card"><h3 data-t="live_h"></h3><div id="cBench"></div></div>
+      <div class="card"><h3 data-t="deriv_h"></h3><div id="cDeriv"></div><p class="note" data-t="deriv_note"></p></div>
+    </div>
+    <div class="card"><h3 data-t="log_h"></h3><div class="log"><table id="tLog"></table></div></div>
+  </div>
+</section>
+
+<!-- 02 calc -->
+<section class="station" id="s-calc" role="tabpanel" hidden>
+  <div class="st-head"><span class="st-num" aria-hidden="true">02</span><h2><span data-t="calc_h"></span><em data-t="calc_term"></em></h2><p class="goal" data-t="calc_goal"></p></div>
+  <div class="grid">
+    <div class="card"><h3 data-t="given_h"></h3><table class="kv" id="tGiven"></table>
+      <span class="eq">C(CH3COOH) = C(NaOH) × V_eq / V_sample</span>
+      <span class="eq">% (w/v) = C(CH3COOH) × (100.0 / 10.00) × 60.05 / 10</span>
+      <span class="eq">pH (at V_eq / 2) ≈ pKa</span>
+      <p class="note" data-t="calc_note"></p></div>
+    <div class="card"><h3 data-t="calc_q"></h3><div class="ask" id="aCalc"></div>
+      <div class="actions"><button class="btn" data-check="calc" type="button" data-t="check"></button><span class="score" id="scCalc"></span></div>
+      <details class="sol" id="solCalc"><summary data-t="sol"></summary><div class="body"></div></details></div>
+  </div>
+</section>
+
+<!-- 03 indicators -->
+<section class="station" id="s-ind" role="tabpanel" hidden>
+  <div class="st-head"><span class="st-num" aria-hidden="true">03</span><h2><span data-t="ind_h"></span><em data-t="ind_term"></em></h2><p class="goal" data-t="ind_goal"></p></div>
+  <div class="card" style="margin-bottom:22px"><h3 data-t="ind_list_h"></h3><div class="inds" id="indList"></div></div>
+  <div class="grid3" id="cases"></div>
+  <div class="actions"><button class="btn" data-check="ind" type="button" data-t="ind_btn"></button><span class="score" id="scInd"></span></div>
+  <p class="note" data-t="ind_note"></p>
+</section>
+
+<!-- 04 explorer -->
+<section class="station" id="s-exp" role="tabpanel" hidden>
+  <div class="st-head"><span class="st-num" aria-hidden="true">04</span><h2><span data-t="exp_h"></span><em data-t="exp_term"></em></h2><p class="goal" data-t="exp_goal"></p></div>
+  <div class="grid">
+    <div class="card">
+      <div class="ctrl">
+        <div><div class="lbl"><label for="xSys" data-t="x_sys"></label></div><select id="xSys" style="width:100%"></select></div>
+        <div id="xPkaBox"><div class="lbl"><label for="xPka" data-t="x_pka"></label><bdi class="num" id="vPka"></bdi></div><input type="range" id="xPka" min="2" max="10" step="0.1" value="4.8"></div>
+        <div><div class="lbl"><label for="xCa" data-t="x_ca"></label><bdi class="num" id="vCa"></bdi></div><input type="range" id="xCa" min="0.001" max="0.2" step="0.001" value="0.1"></div>
+        <div><div class="lbl"><label for="xCt" data-t="x_ct"></label><bdi class="num" id="vCt"></bdi></div><input type="range" id="xCt" min="0.05" max="0.2" step="0.01" value="0.1"></div>
+        <div><div class="lbl"><label for="xInd" data-t="x_ind"></label></div><select id="xInd" style="width:100%"></select></div>
+        <label class="chk"><input type="checkbox" id="xDer"><span data-t="x_der"></span></label>
+      </div>
+      <div class="stats" id="xStats"></div>
+      <p class="note" id="xNote"></p>
+    </div>
+    <div class="col">
+      <div class="card"><h3 data-t="curve_h"></h3><div id="cExp"></div>
+        <div class="legend"><span><i style="background:var(--ink);height:1px;border-top:1px dashed var(--ink)"></i><span data-t="leg_eq"></span></span><span><i style="background:var(--brass)"></i><span data-t="leg_half"></span></span></div></div>
+      <div class="card" id="xDerCard" hidden><h3 data-t="deriv_h"></h3><div id="cExpD"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 EDTA -->
+<section class="station" id="s-edta" role="tabpanel" hidden>
+  <div class="st-head"><span class="st-num" aria-hidden="true">05</span><h2><span data-t="edta_h"></span><em data-t="edta_term"></em></h2><p class="goal" data-t="edta_goal"></p></div>
+  <div class="grid">
+    <div class="col">
+      <div class="card"><h3 data-t="edta_data_h"></h3><p class="small" data-t="edta_data_p"></p><table id="tHard"></table>
+        <span class="eq">Hardness = C × V × 100.09 × 1000 / V_s</span><p class="small" style="margin:6px 0 0;color:var(--muted)" data-t="hard_units"></p></div>
+      <div class="card"><h3 data-t="calc_q"></h3><div class="ask" id="aEdta"></div>
+        <div class="actions"><button class="btn" data-check="edta" type="button" data-t="check"></button><span class="score" id="scEdta"></span></div>
+        <details class="sol" id="solEdta"><summary data-t="sol"></summary><div class="body"></div></details>
+        <div class="scroll" style="margin-top:14px"><table id="tClass"></table></div></div>
+    </div>
+    <div class="col">
+      <div class="card"><h3 data-t="pm_h"></h3>
+        <div class="ctrl">
+          <div><div class="lbl"><label for="ePH" data-t="e_ph"></label><bdi class="num" id="vEPH"></bdi></div><input type="range" id="ePH" min="6" max="12" step="0.5" value="10"></div>
+          <div><div class="lbl"><label for="eM" data-t="e_m"></label></div><select id="eM" style="width:100%"><option value="ca">Ca²⁺</option><option value="mg">Mg²⁺</option></select></div>
+        </div>
+        <div id="cEdta" style="margin-top:12px"></div>
+        <div class="stats" id="eStats"></div>
+        <p class="note" id="eNote"></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="more">
+  <details><summary data-t="m_formulas"></summary><div class="body">
+    <span class="eq">pH = −log[H3O+]     Kw = [H3O+][OH−] = 1.0×10⁻¹⁴</span>
+    <span class="eq">pH = pKa + log([A−]/[HA])</span>
+    <span class="eq">V_eq = C_analyte × V_analyte / C_titrant</span>
+    <span class="eq">α(Y4−) = K1…K6 / ([H+]⁶ + [H+]⁵K1 + … + K1…K6)</span>
+    <span class="eq">K′f = α(Y4−) × Kf</span>
+    <span class="eq">Titration error % = (V_end − V_eq) / V_eq × 100</span>
+  </div></details>
+  <details><summary data-t="m_scope"></summary><div class="body" data-t="m_scope_body"></div></details>
+  <details><summary data-t="m_refs"></summary><div class="body"><ol>
+    <li>D. C. Harris, C. A. Lucy. Quantitative Chemical Analysis, 10th ed. W. H. Freeman, 2020.</li>
+    <li>D. A. Skoog, D. M. West, F. J. Holler, S. R. Crouch. Fundamentals of Analytical Chemistry, 9th ed. Cengage, 2014.</li>
+    <li>U.S. Geological Survey. Hardness of Water. <a href="https://www.usgs.gov/special-topics/water-science-school/science/hardness-water" target="_blank" rel="noopener noreferrer">usgs.gov</a></li>
+  </ol></div></details>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-t="foot"></span>
+    <a id="backFoot" href="../../?lang=ar" data-t="foot_back"></a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* ================= language ================= */
+  var T = {
+    ar: {
+      title: "محاكي المعايرة",
+      back: "الموقع الشخصي لـ د. محمد رافع بن هتشان",
+      eyebrow: "أداة تعليمية تفاعلية · الكيمياء التحليلية",
+      h1: "محاكي المعايرة",
+      lead: "قطرة بعد قطرة: راقب اللون وقراءة pH، وابنِ منحنى المعايرة بنفسك.",
+      by: 'إعداد وتطوير <a href="../../?lang=ar">د. محمد رافع بن هتشان</a>',
+      f1: "مراحل تفاعلية", f2: "كواشف حمض وقاعدة", f3: "معايرة المعقدات",
+      caseLbl: "الحالة الدراسية",
+      caseTitle: "تقدير حمض الأسيتيك في الخل",
+      caseTxt: 'خُفف <bdi class="n">10.00 mL</bdi> من الخل إلى <bdi class="n">100.0 mL</bdi>، ثم عويرت <bdi class="n">25.00 mL</bdi> من المحلول المخفف بمحلول قياسي من هيدروكسيد الصوديوم تركيزه <bdi class="n">0.1000 mol/L</bdi>.',
+      sim: "بيانات تعليمية محاكاة",
+      grpLbl: "رقم مجموعتك", grpBtn: "ابدأ",
+      grpHelp: "لكل رقم مجموعة عينة بتركيز مختلف، فلا تتطابق النتائج بين المجموعات.",
+      tab_bench: "المعايرة", tab_calc: "الحسابات", tab_ind: "اختيار الكاشف", tab_exp: "مستكشف المنحنيات", tab_edta: "معايرة EDTA",
+      check: "تحقق من إجاباتي", sol: "الحل خطوة بخطوة", calc_q: "احسب",
+      bench_h: "المعايرة على المنضدة", bench_term: "Acid–base titration",
+      bench_goal: "أضف محلول هيدروكسيد الصوديوم من السحاحة إلى عينة الخل المخففة، وراقب قراءة جهاز pH ولون الكاشف، وسجّل منحنى المعايرة بنفسك.",
+      m_ph: "قراءة جهاز pH", m_v: "حجم NaOH المضاف",
+      drop: "قطرة", undo: "تراجع عن آخر إضافة", restart: "ابدأ من جديد",
+      b_ind: "الكاشف في الدورق",
+      bench_tip: 'أضف كميات كبيرة في البداية، ثم قلّل إلى <bdi class="n">0.10 mL</bdi> وقطرات عندما يبدأ pH بالارتفاع بسرعة. القراءات الكثيرة قرب القفزة تجعل تحديد حجم التكافؤ أدق.',
+      live_h: "منحنى المعايرة من قراءاتك", deriv_h: "المشتقة الأولى ΔpH/ΔV",
+      deriv_note: "أعلى قمة في المشتقة الأولى تقع عند حجم التكافؤ. كلما صغرت الإضافات قرب القفزة صارت القمة أوضح وأدق.",
+      log_h: "سجل القراءات",
+      calc_h: "الحسابات", calc_term: "Calculations",
+      calc_goal: "استخدم قراءاتك من المنضدة لتحديد حجم التكافؤ، ثم احسب تركيز حمض الأسيتيك وحموضة الخل، وقدّر pKa من منحنى المعايرة.",
+      given_h: "المعطيات",
+      calc_note: "اقرأ pH عند نصف حجم التكافؤ من قراءاتك (بالاستيفاء بين أقرب قراءتين). عند هذه النقطة يتساوى تركيز الحمض وقاعدته المرافقة فيكون pH مساويًا تقريبًا لـ pKa.",
+      ind_h: "اختيار الكاشف", ind_term: "Indicator choice",
+      ind_goal: "لكل معايرة كاشف مناسب. اختر لكل حالة الكاشف الذي يتغير لونه داخل القفزة الحادة قرب نقطة التكافؤ.",
+      ind_list_h: "الكواشف المتاحة ومدى تغيّر لونها",
+      ind_btn: "تحقق من اختياراتي",
+      ind_note: "خطأ المعايرة = (حجم نقطة النهاية − حجم التكافؤ) ÷ حجم التكافؤ × 100. نعدّ الكاشف مناسبًا في هذا التمرين إذا كان الخطأ أقل من 0.2%.",
+      exp_h: "مستكشف المنحنيات", exp_term: "Curve explorer",
+      exp_goal: "اختر نوع المعايرة، وغيّر التراكيز وثابت التفكك، ولاحظ شكل المنحنى ونقاط التكافؤ ومنطقة المحلول المنظم.",
+      x_sys: "نوع المعايرة", x_pka: "pKa للحمض", x_ca: "تركيز المادة المعايرة", x_ct: "تركيز المحلول القياسي", x_ind: "أظهر مدى كاشف", x_der: "أظهر المشتقة الأولى",
+      curve_h: "منحنى المعايرة", leg_eq: "نقطة التكافؤ", leg_half: "نصف التكافؤ",
+      edta_h: "معايرة EDTA", edta_term: "Complexometric titration",
+      edta_goal: "قدّر عسر الماء بمعايرة الكالسيوم والمغنيسيوم بمحلول EDTA عند pH 10 بكاشف إريوكروم الأسود T، ثم استكشف أثر pH في منحنى المعايرة.",
+      edta_data_h: "بيانات عسر الماء",
+      edta_data_p: 'عويرت عينة ماء حجمها <bdi class="n">50.00 mL</bdi> بمحلول EDTA تركيزه <bdi class="n">0.01000 mol/L</bdi> عند <bdi class="n">pH 10</bdi>، فتغيّر لون الكاشف من الأحمر النبيذي إلى الأزرق عند الأحجام التالية:',
+      hard_units: 'العسر بوحدة mg/L مكافئ CaCO3، و C تركيز EDTA (mol/L)، و V حجمه (mL)، و V<sub>s</sub> حجم العينة (mL).',
+      pm_h: "منحنى المعايرة pM", e_ph: "pH المحلول", e_m: "الفلز",
+      m_formulas: "ورقة القوانين", m_scope: "ما لا يغطيه التمرين", m_refs: "المراجع",
+      m_scope_body: "<ul><li>الحسابات تهمل معاملات النشاط، وتفترض درجة حرارة <bdi class='n'>25 °C</bdi>.</li><li>لا يحاكي التمرين امتصاص NaOH لثاني أكسيد الكربون من الهواء، ولا خطأ الكاشف الناتج عن كميته.</li><li>يُفترض أن محلول NaOH عويرت مسبقًا بمادة قياسية أولية مثل فثالات البوتاسيوم الهيدروجينية.</li><li>في معايرة EDTA يُفترض أن المحلول منظم عند pH ثابت، ولا يُحاكى تعقيد الفلز بمحلول المنظم.</li></ul>",
+      foot: "مادة تعليمية غير ربحية. البيانات محاكاة لأغراض التدريب.",
+      foot_back: "العودة إلى الموقع الشخصي"
+    },
+    en: {
+      title: "Titration Simulator",
+      back: "Dr. Mohammad Rafe Hatshan · personal site",
+      eyebrow: "Interactive teaching tool · Analytical chemistry",
+      h1: "Titration Simulator",
+      lead: "Drop by drop: watch the colour and the pH, and build the titration curve yourself.",
+      by: 'Developed by <a href="../../">Dr. Mohammad Rafe Hatshan</a>',
+      f1: "Interactive stages", f2: "Acid–base indicators", f3: "Complexometric titration",
+      caseLbl: "Case study",
+      caseTitle: "Acetic acid in vinegar",
+      caseTxt: '<bdi class="n">10.00 mL</bdi> of vinegar was diluted to <bdi class="n">100.0 mL</bdi>, and <bdi class="n">25.00 mL</bdi> of the diluted solution was titrated with standard sodium hydroxide, <bdi class="n">0.1000 mol/L</bdi>.',
+      sim: "Simulated teaching data",
+      grpLbl: "Your group number", grpBtn: "Start",
+      grpHelp: "Each group number gives a sample of different concentration, so results differ between groups.",
+      tab_bench: "Titrate", tab_calc: "Calculations", tab_ind: "Indicators", tab_exp: "Curve explorer", tab_edta: "EDTA titration",
+      check: "Check my answers", sol: "Step-by-step solution", calc_q: "Calculate",
+      bench_h: "At the bench", bench_term: "",
+      bench_goal: "Add sodium hydroxide from the burette to the diluted vinegar, watch the pH meter and the indicator colour, and record the titration curve yourself.",
+      m_ph: "pH meter", m_v: "NaOH added",
+      drop: "1 drop", undo: "Undo last addition", restart: "Start again",
+      b_ind: "Indicator in the flask",
+      bench_tip: 'Add large portions at first, then drop to <bdi class="n">0.10 mL</bdi> and single drops once the pH starts to rise quickly. Many readings around the jump give a more precise equivalence volume.',
+      live_h: "Your titration curve", deriv_h: "First derivative ΔpH/ΔV",
+      deriv_note: "The highest peak of the first derivative marks the equivalence volume. Smaller additions near the jump give a sharper, more accurate peak.",
+      log_h: "Readings",
+      calc_h: "Calculations", calc_term: "",
+      calc_goal: "Use your bench readings to find the equivalence volume, then calculate the acetic acid concentration and the acidity of the vinegar, and estimate pKa from the curve.",
+      given_h: "Data",
+      calc_note: "Read the pH at half the equivalence volume from your readings (interpolate between the two nearest). There the acid and its conjugate base are equal, so pH ≈ pKa.",
+      ind_h: "Choosing an indicator", ind_term: "",
+      ind_goal: "Each titration needs a suitable indicator. For each case, choose the indicator that changes colour within the steep jump around the equivalence point.",
+      ind_list_h: "Available indicators and their transition ranges",
+      ind_btn: "Check my choices",
+      ind_note: "Titration error = (end-point volume − equivalence volume) ÷ equivalence volume × 100. In this exercise an indicator is suitable if the error is below 0.2%.",
+      exp_h: "Curve explorer", exp_term: "",
+      exp_goal: "Choose a titration, change the concentrations and the dissociation constant, and watch the curve shape, the equivalence points and the buffer region.",
+      x_sys: "Titration", x_pka: "Acid pKa", x_ca: "Analyte concentration", x_ct: "Titrant concentration", x_ind: "Show indicator range", x_der: "Show first derivative",
+      curve_h: "Titration curve", leg_eq: "Equivalence point", leg_half: "Half-equivalence",
+      edta_h: "EDTA titration", edta_term: "Complexometric",
+      edta_goal: "Determine water hardness by titrating calcium and magnesium with EDTA at pH 10 using Eriochrome Black T, then explore how pH shapes the curve.",
+      edta_data_h: "Water-hardness data",
+      edta_data_p: 'A <bdi class="n">50.00 mL</bdi> water sample was titrated with <bdi class="n">0.01000 mol/L</bdi> EDTA at <bdi class="n">pH 10</bdi>. The indicator turned from wine red to blue at these volumes:',
+      hard_units: "Hardness in mg/L as CaCO3; C is the EDTA concentration (mol/L), V its volume (mL) and V<sub>s</sub> the sample volume (mL).",
+      pm_h: "pM titration curve", e_ph: "Solution pH", e_m: "Metal ion",
+      m_formulas: "Formula sheet", m_scope: "Beyond this exercise", m_refs: "References",
+      m_scope_body: "<ul><li>Calculations ignore activity coefficients and assume <bdi class='n'>25 °C</bdi>.</li><li>The exercise does not simulate CO2 uptake by NaOH from air, nor the indicator blank.</li><li>The NaOH is assumed to have been standardised against a primary standard such as potassium hydrogen phthalate.</li><li>For EDTA, the solution is assumed buffered at constant pH, and complexation of the metal by the buffer is not simulated.</li></ul>",
+      foot: "Non-profit teaching material. All data are simulated for training.",
+      foot_back: "Back to the personal site"
+    }
+  };
+  var LANG = "ar";
+  function tx(a, e) { return LANG === "ar" ? a : e; }
+  function initLang() {
+    var q = (location.search.match(/[?&]lang=(ar|en)/) || [])[1];
+    if (q) return q;
+    try { var s = localStorage.getItem("tt-lang"); if (s === "ar" || s === "en") return s; } catch (e) { }
+    return /^ar/i.test(navigator.language || "") ? "ar" : "en";
+  }
+  function applyStatic() {
+    var d = T[LANG], h = document.documentElement;
+    h.lang = LANG; h.dir = LANG === "ar" ? "rtl" : "ltr";
+    $$("[data-t]").forEach(function (el) { var v = d[el.getAttribute("data-t")]; el.innerHTML = v == null ? "" : v; });
+    document.title = d.title;
+    var home = LANG === "ar" ? "../../?lang=ar" : "../../";
+    $("#backTop").href = home; $("#backFoot").href = home;
+    $("#backArrow").textContent = LANG === "ar" ? "→" : "←";
+    $("#langBtn").innerHTML = LANG === "ar" ? '<span lang="en">English</span>' : '<span lang="ar">العربية</span>';
+    $("#langBtn").setAttribute("aria-label", LANG === "ar" ? "Switch to English" : "التبديل إلى العربية");
+    $("#steps").setAttribute("aria-label", tx("مراحل المحاكي", "Simulator stages"));
+    $("#rigSvg").setAttribute("aria-label", tx("سحاحة فوق دورق مخروطي على محرّك مغناطيسي", "Burette above a conical flask on a magnetic stirrer"));
+  }
+
+  /* ================= chemistry ================= */
+  var KW = 1e-14;
+  function f(v, d) { return Number(v).toFixed(d); }
+  function N(v, d) { return '<bdi class="n">' + f(v, d) + "</bdi>"; }
+  function mean(a) { return a.reduce(function (s, x) { return s + x; }, 0) / a.length; }
+  function alphas(h, Ks) {
+    var n = Ks.length, t = [], p = 1;
+    for (var j = 0; j <= n; j++) { if (j > 0) p *= Ks[j - 1]; t.push(p * Math.pow(h, n - j)); }
+    var s = t.reduce(function (a, b) { return a + b; }, 0);
+    return t.map(function (x) { return x / s; });
+  }
+  /* sys: pKa list of the fully protonated form, ztop = its charge, jadd = protons already removed in the form added,
+     tit = "base" (NaOH titrant) or "acid" (HCl titrant). Solves the full charge balance by bisection on log[H+]. */
+  function pHat(sys, Ca, Va, Ct, Vt) {
+    var Vtot = Va + Vt, C = Ca * Va / Vtot, Tn = Ct * Vt / Vtot, counter = -(sys.ztop - sys.jadd) * C;
+    var Ks = sys.pKa.map(function (p) { return Math.pow(10, -p); });
+    function g(lh) {
+      var h = Math.pow(10, lh), al = alphas(h, Ks), s = 0;
+      for (var j = 0; j < al.length; j++) s += al[j] * (sys.ztop - j);
+      return h - KW / h + (sys.tit === "base" ? Tn : -Tn) + counter + C * s;
+    }
+    var lo = -16, hi = 2;
+    for (var i = 0; i < 70; i++) { var mid = (lo + hi) / 2; if (g(mid) > 0) hi = mid; else lo = mid; }
+    return -(lo + hi) / 2;
+  }
+  function eqVols(sys, Ca, Va, Ct) {
+    var m = sys.tit === "base" ? sys.pKa.length - sys.jadd : sys.jadd, out = [];
+    for (var k = 1; k <= m; k++) out.push(k * Ca * Va / Ct);
+    return out;
+  }
+  var SYS = {
+    hcl: { pKa: [-8], ztop: 0, jadd: 0, tit: "base", ar: "حمض قوي (HCl) مع NaOH", en: "Strong acid (HCl) with NaOH" },
+    hac: { pKa: [4.756], ztop: 0, jadd: 0, tit: "base", ar: "حمض الأسيتيك مع NaOH", en: "Acetic acid with NaOH" },
+    weak: { pKa: [4.8], ztop: 0, jadd: 0, tit: "base", ar: "حمض ضعيف (اختر pKa) مع NaOH", en: "Weak acid (set pKa) with NaOH" },
+    nh3: { pKa: [9.245], ztop: 1, jadd: 1, tit: "acid", ar: "الأمونيا مع HCl", en: "Ammonia with HCl" },
+    naoh: { pKa: [20], ztop: 1, jadd: 1, tit: "acid", ar: "قاعدة قوية (NaOH) مع HCl", en: "Strong base (NaOH) with HCl" },
+    co3: { pKa: [6.351, 10.329], ztop: 0, jadd: 2, tit: "acid", ar: "كربونات الصوديوم مع HCl", en: "Sodium carbonate with HCl" },
+    h3po4: { pKa: [2.148, 7.198, 12.375], ztop: 0, jadd: 0, tit: "base", ar: "حمض الفوسفوريك مع NaOH", en: "Phosphoric acid with NaOH" }
+  };
+  var IND = [
+    { id: "mo", ar: "الميثيل البرتقالي", en: "Methyl orange", lo: 3.1, hi: 4.4, ca: [215, 48, 39], cb: [244, 166, 0] },
+    { id: "bcg", ar: "أخضر البروموكريزول", en: "Bromocresol green", lo: 3.8, hi: 5.4, ca: [232, 194, 26], cb: [47, 95, 179] },
+    { id: "mr", ar: "الميثيل الأحمر", en: "Methyl red", lo: 4.8, hi: 6.0, ca: [214, 39, 40], cb: [242, 193, 46] },
+    { id: "btb", ar: "أزرق البروموثيمول", en: "Bromothymol blue", lo: 6.0, hi: 7.6, ca: [228, 200, 27], cb: [31, 95, 191] },
+    { id: "pr", ar: "الفينول الأحمر", en: "Phenol red", lo: 6.4, hi: 8.0, ca: [242, 193, 46], cb: [214, 51, 108] },
+    { id: "pp", ar: "الفينولفثالين", en: "Phenolphthalein", lo: 8.0, hi: 9.6, ca: null, cb: [224, 33, 138] },
+    { id: "tp", ar: "الثيمولفثالين", en: "Thymolphthalein", lo: 8.3, hi: 10.5, ca: null, cb: [42, 93, 176] }
+  ];
+  function indById(id) { for (var i = 0; i < IND.length; i++) if (IND[i].id === id) return IND[i]; return null; }
+  function indT(ind, pH) { var t = (pH - ind.lo) / (ind.hi - ind.lo); t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+  function rgba(c, a) { return "rgba(" + c.map(Math.round).join(",") + "," + a + ")"; }
+  function indColor(ind, pH) {
+    var t = indT(ind, pH);
+    if (!ind.ca) return { c: ind.cb, a: 0.85 * t };
+    return { c: ind.ca.map(function (v, i) { return v + (ind.cb[i] - v) * t; }), a: 0.82 };
+  }
+  function indSwatch(ind, which) {
+    if (which === "a" && !ind.ca) return "background:repeating-linear-gradient(45deg,#fff 0 3px,#eee 3px 6px)";
+    return "background:" + rgba(which === "a" ? ind.ca : ind.cb, 1);
+  }
+  /* volume at which the indicator reaches its mid colour; returns titration error % */
+  function titError(sys, Ca, Va, Ct, ind) {
+    var veq = eqVols(sys, Ca, Va, Ct)[0], mid = (ind.lo + ind.hi) / 2, up = sys.tit === "base";
+    var p0 = pHat(sys, Ca, Va, Ct, 0), p2 = pHat(sys, Ca, Va, Ct, 2 * veq);
+    if (up ? p0 >= mid : p0 <= mid) return -100;
+    if (up ? p2 < mid : p2 > mid) return 100;
+    var lo = 0, hi = 2 * veq;
+    for (var i = 0; i < 60; i++) { var m = (lo + hi) / 2, p = pHat(sys, Ca, Va, Ct, m); if (up ? p < mid : p > mid) lo = m; else hi = m; }
+    return ((lo + hi) / 2 - veq) / veq * 100;
+  }
+  /* EDTA */
+  var EDTA_PKA = [0.0, 1.5, 2.00, 2.69, 6.13, 10.37], LOGKF = { ca: 10.65, mg: 8.79 };
+  function alphaY(pH) { return alphas(Math.pow(10, -pH), EDTA_PKA.map(function (p) { return Math.pow(10, -p); }))[6]; }
+  function pM(CM0, V0, CY0, V, Kp) {
+    var Vt = V0 + V, CM = CM0 * V0 / Vt, CY = CY0 * V / Vt;
+    if (CY <= 0) return -Math.log10(CM);
+    var b = Kp * (CM + CY) + 1, disc = Math.max(0, b * b - 4 * Kp * Kp * CM * CY);
+    var x = 2 * Kp * CM * CY / (b + Math.sqrt(disc));
+    var M = CY > CM ? x / (Kp * Math.max(CY - x, 1e-30)) : CM - x;
+    return -Math.log10(M);
+  }
+
+  /* ================= group data ================= */
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function gauss(r) { var u = 0, v = 0; while (!u) u = r(); while (!v) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  var VA = 25.00, CT = 0.1000, CEDTA = 0.01000, VS = 50.00, MW_HAC = 60.05, MW_CACO3 = 100.09;
+  var HAC = SYS.hac;
+  function classOf(hd) { return hd <= 60 ? 0 : hd <= 120 ? 1 : hd <= 180 ? 2 : 3; }
+  function makeData(g) {
+    var r = mulberry32(g * 7919 + 17), Ca = +(0.0700 + r() * 0.0280).toFixed(4), hard;
+    for (var k = 0; k < 100; k++) {
+      var vt = 5.5 + r() * 10, reps = [0, 1, 2].map(function () { return +(vt + gauss(r) * 0.03).toFixed(2); });
+      var vm = mean(reps), hd = CEDTA * vm * MW_CACO3 * 1000 / VS;
+      if ([60, 120, 180].every(function (b) { return Math.abs(hd - b) > 4; })) { hard = { reps: reps, vm: vm, hd: hd, cls: classOf(hd), CM: CEDTA * vm / VS }; break; }
+    }
+    var veq = Ca * VA / CT;
+    return { g: g, Ca: Ca, veq: veq, pHhalf: pHat(HAC, Ca, VA, CT, veq / 2), acid: Ca * MW_HAC, hard: hard };
+  }
+
+  /* ================= charts ================= */
+  var CLIP = 0;
+  function ticks(lo, hi, n) {
+    var span = hi - lo || 1, step = Math.pow(10, Math.floor(Math.log10(span / n))), err = span / n / step;
+    step *= err >= 7.5 ? 10 : err >= 3.5 ? 5 : err >= 1.5 ? 2 : 1;
+    var t = [], v = Math.ceil(lo / step) * step;
+    for (; v <= hi + step * 1e-9; v += step) t.push(+v.toFixed(10));
+    return t;
+  }
+  function plot(o) {
+    var W = 560, H = o.h || 300, L = 50, R = 14, Tp = 12, B = 42, id = "cp" + (++CLIP);
+    var X = function (v) { return L + (v - o.xr[0]) / (o.xr[1] - o.xr[0]) * (W - L - R); };
+    var Y = function (v) { return H - B - (v - o.yr[0]) / (o.yr[1] - o.yr[0]) * (H - Tp - B); };
+    var s = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + (o.label || "") + '"><defs><clipPath id="' + id + '"><rect x="' + L + '" y="' + Tp + '" width="' + (W - L - R) + '" height="' + (H - Tp - B) + '"/></clipPath></defs>';
+    ticks(o.yr[0], o.yr[1], 6).forEach(function (t) { s += '<line class="gridl" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(t) + '" y2="' + Y(t) + '"/><text x="' + (L - 8) + '" y="' + (Y(t) + 4) + '" text-anchor="end">' + (o.yfmt ? o.yfmt(t) : t) + "</text>"; });
+    ticks(o.xr[0], o.xr[1], 7).forEach(function (t) { s += '<text x="' + X(t) + '" y="' + (H - B + 17) + '" text-anchor="middle">' + t + "</text>"; });
+    s += '<g clip-path="url(#' + id + ')">';
+    (o.bands || []).forEach(function (b) { s += '<rect x="' + L + '" y="' + Y(b.hi) + '" width="' + (W - L - R) + '" height="' + (Y(b.lo) - Y(b.hi)) + '" fill="' + b.fill + '"/>'; });
+    (o.lines || []).forEach(function (l) { s += '<line class="' + l.cls + '" x1="' + X(l.x1) + '" x2="' + X(l.x2) + '" y1="' + Y(l.y1) + '" y2="' + Y(l.y2) + '"/>'; });
+    (o.paths || []).forEach(function (p) { s += '<polyline class="' + (p.cls || "fit") + '" points="' + p.pts.map(function (q) { return X(q[0]).toFixed(1) + "," + Y(q[1]).toFixed(1); }).join(" ") + '"/>'; });
+    (o.pts || []).forEach(function (p) { s += '<circle class="' + (p.cls || "p") + '" cx="' + X(p.x) + '" cy="' + Y(p.y) + '" r="' + (p.r || 3.6) + '"><title>' + (p.t || "") + "</title></circle>"; });
+    s += "</g>";
+    (o.tags || []).forEach(function (g) { s += '<text class="tag" x="' + (X(g.x) + 4) + '" y="' + (Tp + 12) + '">' + g.t + "</text>"; });
+    s += '<line class="axis" x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '"/><line class="axis" x1="' + L + '" x2="' + L + '" y1="' + Tp + '" y2="' + (H - B) + '"/>';
+    s += '<text class="lab" x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + o.xlab + "</text>";
+    s += '<text class="lab" transform="translate(13 ' + ((Tp + H - B) / 2) + ') rotate(-90)" text-anchor="middle">' + o.ylab + "</text>";
+    return s + "</svg>";
+  }
+  function curve(sys, Ca, Va, Ct, Vmax, n) {
+    var pts = [];
+    for (var i = 0; i <= n; i++) { var v = Vmax * i / n; pts.push([v, pHat(sys, Ca, Va, Ct, v)]); }
+    return pts;
+  }
+  function derivOf(pts) {
+    var d = [];
+    for (var i = 1; i < pts.length; i++) { var dv = pts[i][0] - pts[i - 1][0]; if (dv > 0) d.push([(pts[i][0] + pts[i - 1][0]) / 2, (pts[i][1] - pts[i - 1][1]) / dv]); }
+    return d;
+  }
+
+  /* ================= state ================= */
+  var D = null, DONE = {}, CUR = "bench", GRADED = ["bench", "calc", "ind", "edta"];
+  var BENCH = { log: [] };
+
+  /* ---------- bench ---------- */
+  function buildRig() {
+    var s = "";
+    for (var v = 0; v <= 50; v++) {
+      var y = 30 + v * 5, big = v % 5 === 0;
+      s += '<line class="tick" x1="' + (big ? 121 : 127) + '" x2="139" y1="' + y + '" y2="' + y + '"/>';
+      if (big && v % 10 === 0) s += '<text class="tickl" x="144" y="' + (y + 3) + '">' + v + "</text>";
+    }
+    $("#ticks").innerHTML = s;
+  }
+  function benchV() { return BENCH.log[BENCH.log.length - 1].v; }
+  function benchReset() { BENCH.log = [{ v: 0, ph: pHat(HAC, D.Ca, VA, CT, 0) }]; renderBench(); }
+  function benchAdd(dv) {
+    var v = Math.min(50, +(benchV() + dv).toFixed(2));
+    if (v <= benchV()) return;
+    BENCH.log.push({ v: v, ph: pHat(HAC, D.Ca, VA, CT, v) });
+    var rig = $("#rig"); rig.classList.remove("drip"); void rig.offsetWidth; rig.classList.add("drip");
+    renderBench();
+  }
+  function renderBench() {
+    var last = BENCH.log[BENCH.log.length - 1], v = last.v, ph = last.ph;
+    $("#mPH").textContent = f(ph, 2); $("#mV").textContent = f(v, 2);
+    var y = 30 + v * 5; $("#bLiq").setAttribute("y", y); $("#bLiq").setAttribute("height", Math.max(0, 284 - y));
+    var lvl = 392 - (VA + v) / 80 * 26;
+    ["#fWater", "#fInd"].forEach(function (s) { $(s).setAttribute("y", lvl); $(s).setAttribute("height", 430 - lvl); });
+    var ind = indById($("#bInd").value);
+    if (ind) { var c = indColor(ind, ph); $("#fInd").setAttribute("fill", rgba(c.c, 1)); $("#fInd").setAttribute("fill-opacity", c.a); }
+    else $("#fInd").setAttribute("fill-opacity", 0);
+    $$("[data-add]").forEach(function (b) { b.disabled = v >= 50; });
+    $("#undo").disabled = BENCH.log.length < 2;
+    /* end point = first reading where the indicator reaches its mid colour */
+    var ep = null;
+    if (ind) for (var i = 0; i < BENCH.log.length; i++) if (indT(ind, BENCH.log[i].ph) >= 0.5) { ep = BENCH.log[i].v; break; }
+    $("#endp").innerHTML = !ind ? tx("بدون كاشف: اعتمد على جهاز pH فقط.", "No indicator: rely on the pH meter only.") :
+      '<span class="sw" style="' + indSwatch(ind, "a") + '"></span><span class="sw" style="' + indSwatch(ind, "b") + '"></span>' +
+      (ep == null ? tx("لم يتغير لون الكاشف بعد.", "The indicator has not changed colour yet.") : tx("تغيّر لون الكاشف عند ", "The indicator changed colour at ") + '<bdi class="n">' + f(ep, 2) + " mL</bdi>");
+    var pts = BENCH.log.map(function (r) { return [r.v, r.ph]; }), xmax = Math.max(30, Math.ceil((v + 2) / 5) * 5);
+    $("#cBench").innerHTML = plot({ xr: [0, xmax], yr: [0, 14], xlab: tx("حجم NaOH (mL)", "NaOH volume (mL)"), ylab: "pH", label: tx("منحنى المعايرة", "Titration curve"),
+      paths: pts.length > 1 ? [{ pts: pts }] : [], pts: pts.map(function (p) { return { x: p[0], y: p[1], t: f(p[0], 2) + " mL · pH " + f(p[1], 2) }; }) });
+    var d = derivOf(pts), dmax = d.length ? Math.max.apply(null, d.map(function (q) { return q[1]; })) : 1, peak = null;
+    d.forEach(function (q) { if (q[1] === dmax) peak = q; });
+    $("#cDeriv").innerHTML = plot({ h: 220, xr: [0, xmax], yr: [0, Math.max(1, dmax * 1.15)], xlab: tx("حجم NaOH (mL)", "NaOH volume (mL)"), ylab: "ΔpH/ΔV", label: tx("المشتقة الأولى", "First derivative"), yfmt: function (t) { return +t.toFixed(1); },
+      paths: d.length > 1 ? [{ pts: d, cls: "fit2" }] : [], pts: d.map(function (q) { return { x: q[0], y: q[1], cls: q === peak ? "hl" : "p", r: q === peak ? 5 : 3, t: f(q[0], 3) + " mL" }; }) });
+    $("#tLog").innerHTML = "<thead><tr><th>#</th><th>V (mL)</th><th>pH</th></tr></thead><tbody>" +
+      BENCH.log.map(function (r, i) { return '<tr><td class="num">' + i + '</td><td class="num">' + f(r.v, 2) + '</td><td class="num">' + f(r.ph, 2) + "</td></tr>"; }).reverse().join("") + "</tbody>";
+    if (v >= D.veq + 2 && BENCH.log.length >= 8) markDone("bench");
+  }
+
+  /* ---------- answer fields ---------- */
+  var FIELDS = {};
+  function field(st, id, label, unit, expect, tol) {
+    FIELDS[st] = FIELDS[st] || []; FIELDS[st].push({ id: id, expect: expect, tol: tol });
+    return '<div class="field" id="f-' + id + '"><label for="i-' + id + '">' + label + (unit ? ' <span class="u">(' + unit + ")</span>" : "") + '</label><input id="i-' + id + '" inputmode="decimal" autocomplete="off" dir="ltr"><div class="msg" aria-live="polite"></div></div>';
+  }
+  function parseNum(s) {
+    s = String(s || "").trim().replace(/[٠-٩]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩".indexOf(c); }).replace(/[٫,]/g, ".").replace(/[%\s]/g, "").replace(/[−–]/g, "-");
+    if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s)) return NaN;
+    return parseFloat(s);
+  }
+  function check(st, extra) {
+    var list = FIELDS[st] || [], good = 0, tried = 0, total = list.length + (extra ? 1 : 0);
+    list.forEach(function (F) {
+      var box = $("#f-" + F.id), raw = $("#i-" + F.id).value, v = parseNum(raw), e = F.expect(), msg = box.querySelector(".msg");
+      box.classList.remove("ok", "bad");
+      if (raw.trim() === "") { msg.textContent = ""; return; }
+      tried++;
+      if (isNaN(v)) { box.classList.add("bad"); msg.textContent = tx("اكتب رقمًا صحيحًا.", "Enter a valid number."); return; }
+      var tol = typeof F.tol === "function" ? F.tol(e) : F.tol;
+      if (Math.abs(v - e) <= tol) { box.classList.add("ok"); msg.textContent = tx("صحيح", "Correct"); good++; }
+      else { box.classList.add("bad"); msg.textContent = Math.abs(v - e) <= tol * 5 ? tx("قريبة، راجع التقريب أو القراءة.", "Close: check rounding or your reading.") : tx("غير صحيحة، راجع الحساب.", "Not correct: recheck the calculation."); }
+    });
+    if (extra) { var r = extra(); if (r !== null) { tried++; if (r) good++; } }
+    $("#sc" + st.charAt(0).toUpperCase() + st.slice(1)).textContent = tried ? tx(good + " من " + total + " صحيحة", good + " of " + total + " correct") : tx("اكتب إجاباتك أولًا.", "Enter your answers first.");
+    if (good === total) markDone(st);
+  }
+  var rel = function (p) { return function (e) { return Math.abs(e) * p; }; };
+
+  /* ---------- calc ---------- */
+  function renderCalc() {
+    $("#tGiven").innerHTML = "<tbody>" + [
+      [tx("حجم العينة المعايرة", "Aliquot titrated"), "25.00 mL"],
+      [tx("التخفيف", "Dilution"), "10.00 → 100.0 mL"],
+      [tx("تركيز NaOH", "NaOH concentration"), "0.1000 mol/L"],
+      [tx("الكتلة المولية لحمض الأسيتيك", "Molar mass of acetic acid"), "60.05 g/mol"]
+    ].map(function (r) { return "<tr><th>" + r[0] + '</th><td class="num">' + r[1] + "</td></tr>"; }).join("") + "</tbody>";
+    $("#aCalc").innerHTML =
+      field("calc", "veq", tx("حجم التكافؤ", "Equivalence volume"), "mL", function () { return D.veq; }, 0.10) +
+      field("calc", "chac", tx("تركيز حمض الأسيتيك في المحلول المخفف", "Acetic acid in the diluted solution"), "mol/L", function () { return D.Ca; }, rel(0.006)) +
+      field("calc", "acid", tx("حموضة الخل الأصلي", "Acidity of the original vinegar"), "% w/v", function () { return D.acid; }, rel(0.006)) +
+      field("calc", "pka", "pKa", "", function () { return D.pHhalf; }, 0.06);
+    $("#solCalc .body").innerHTML =
+      "<p>" + tx("حجم التكافؤ هو موضع أعلى قمة في المشتقة الأولى، وقيمته الحقيقية لهذه العينة ", "The equivalence volume is the position of the highest first-derivative peak; for this sample it is ") + '<bdi class="n">' + f(D.veq, 2) + " mL</bdi>.</p>" +
+      '<span class="eq">C = 0.1000 × ' + f(D.veq, 2) + " / 25.00 = " + f(D.Ca, 4) + " mol/L</span>" +
+      '<span class="eq">% (w/v) = ' + f(D.Ca, 4) + " × 10.00 × 60.05 / 10 = " + f(D.acid, 2) + " %</span>" +
+      '<span class="eq">V_eq / 2 = ' + f(D.veq / 2, 2) + " mL  →  pH = " + f(D.pHhalf, 2) + "  ≈ pKa</span>" +
+      "<p>" + tx("القيمة المرجعية لـ pKa لحمض الأسيتيك عند 25 °C هي ", "The reference pKa of acetic acid at 25 °C is ") + N(4.756, 3) + tx("، والفرق الصغير سببه التخفيف وتفكك الحمض نفسه.", "; the small difference comes from dilution and the acid's own dissociation.") + "</p>";
+  }
+
+  /* ---------- indicators ---------- */
+  var CASES = [
+    { sys: "hcl", ar: "حمض قوي مع قاعدة قوية", en: "Strong acid with strong base", sar: "HCl 0.100 M مع NaOH 0.100 M", sen: "HCl 0.100 M with NaOH 0.100 M" },
+    { sys: "hac", ar: "حمض ضعيف مع قاعدة قوية", en: "Weak acid with strong base", sar: "حمض الأسيتيك 0.100 M مع NaOH 0.100 M", sen: "Acetic acid 0.100 M with NaOH 0.100 M" },
+    { sys: "nh3", ar: "قاعدة ضعيفة مع حمض قوي", en: "Weak base with strong acid", sar: "الأمونيا 0.100 M مع HCl 0.100 M", sen: "Ammonia 0.100 M with HCl 0.100 M" }
+  ];
+  var CASE_CURVES = null;
+  function indOptions(withNone) {
+    return (withNone ? '<option value="">' + tx("بدون", "None") + "</option>" : '<option value="">' + tx("اختر الكاشف", "Choose an indicator") + "</option>") +
+      IND.map(function (i) { return '<option value="' + i.id + '">' + tx(i.ar, i.en) + " (" + i.lo.toFixed(1) + "–" + i.hi.toFixed(1) + ")</option>"; }).join("");
+  }
+  function indBand(ind) { var c = indColor(ind, (ind.lo + ind.hi) / 2); return { lo: ind.lo, hi: ind.hi, fill: rgba(ind.cb, 0.16) }; }
+  function renderIndList() {
+    $("#indList").innerHTML = IND.map(function (i) {
+      var grad = i.ca ? "linear-gradient(90deg," + rgba(i.ca, 1) + "," + rgba(i.cb, 1) + ")" : "linear-gradient(90deg,#fff," + rgba(i.cb, 1) + ")";
+      return '<div class="ind"><span class="bar" style="background:' + grad + '"></span><span><b>' + tx(i.ar, i.en) + '</b><bdi class="n">pH ' + i.lo.toFixed(1) + "–" + i.hi.toFixed(1) + "</bdi></span></div>";
+    }).join("");
+  }
+  function renderCases(keep) {
+    if (!CASE_CURVES) CASE_CURVES = CASES.map(function (c) { return curve(SYS[c.sys], 0.1, 25, 0.1, 50, 400); });
+    $("#cases").innerHTML = CASES.map(function (c, k) {
+      return '<div class="card case"><h4>' + tx(c.ar, c.en) + '</h4><p class="sub"><bdi>' + tx(c.sar, c.sen) + '</bdi></p><div id="cc' + k + '"></div>' +
+        '<div class="field" id="f-ic' + k + '" style="margin-top:8px"><label for="i-ic' + k + '">' + tx("الكاشف", "Indicator") + '</label><select id="i-ic' + k + '">' + indOptions(false) + '</select><div class="msg"></div></div><div id="ir' + k + '"></div></div>';
+    }).join("");
+    CASES.forEach(function (c, k) {
+      var sel = $("#i-ic" + k);
+      if (keep && keep[k]) sel.value = keep[k];
+      sel.addEventListener("change", function () { drawCase(k); });
+      drawCase(k);
+    });
+  }
+  function drawCase(k) {
+    var ind = indById($("#i-ic" + k).value);
+    $("#cc" + k).innerHTML = plot({ h: 250, xr: [0, 50], yr: [0, 14], xlab: tx("الحجم المضاف (mL)", "Volume added (mL)"), ylab: "pH", label: tx(CASES[k].ar, CASES[k].en),
+      bands: ind ? [indBand(ind)] : [], lines: [{ cls: "eqv", x1: 25, x2: 25, y1: 0, y2: 14 }], paths: [{ pts: CASE_CURVES[k] }] });
+  }
+  function checkInd() {
+    var good = 0, tried = 0;
+    CASES.forEach(function (c, k) {
+      var box = $("#f-ic" + k), id = $("#i-ic" + k).value, msg = box.querySelector(".msg");
+      box.classList.remove("ok", "bad"); $("#ir" + k).innerHTML = ""; msg.textContent = "";
+      if (!id) return;
+      tried++;
+      var sys = SYS[c.sys], errs = IND.map(function (i) { return { i: i, e: titError(sys, 0.1, 25, 0.1, i) }; });
+      var mine = errs.filter(function (x) { return x.i.id === id; })[0], ok = Math.abs(mine.e) < 0.2;
+      box.classList.add(ok ? "ok" : "bad"); if (ok) good++;
+      msg.textContent = ok ? tx("مناسب", "Suitable") : tx("غير مناسب", "Not suitable");
+      var fmtE = function (e) { return Math.abs(e) >= 100 ? (e > 0 ? "> +100" : "< −100") : (e > 0 ? "+" : "") + f(e, 2); };
+      $("#ir" + k).innerHTML = '<div class="result ' + (ok ? "ok" : "bad") + '">' + tx("خطأ المعايرة بهذا الكاشف: ", "Titration error with this indicator: ") + '<bdi class="n">' + fmtE(mine.e) + " %</bdi></div>" +
+        '<details class="sol"><summary>' + tx("أخطاء كل الكواشف", "Errors for every indicator") + '</summary><div class="body"><table><tbody>' +
+        errs.map(function (x) { return "<tr><th style='text-align:start;font-weight:500'>" + tx(x.i.ar, x.i.en) + '</th><td class="num" style="color:' + (Math.abs(x.e) < 0.2 ? "var(--ok)" : "var(--bad)") + '">' + fmtE(x.e) + " %</td></tr>"; }).join("") + "</tbody></table></div></details>";
+    });
+    $("#scInd").textContent = tried ? tx(good + " من 3 صحيحة", good + " of 3 correct") : tx("اختر كاشفًا لكل حالة أولًا.", "Choose an indicator for each case first.");
+    if (good === 3) markDone("ind");
+  }
+
+  /* ---------- explorer ---------- */
+  function renderExp() {
+    var key = $("#xSys").value, sys = SYS[key], pka = +$("#xPka").value, Ca = +$("#xCa").value, Ct = +$("#xCt").value;
+    if (key === "weak") sys = { pKa: [pka], ztop: 0, jadd: 0, tit: "base" };
+    $("#xPkaBox").hidden = key !== "weak";
+    $("#vPka").textContent = pka.toFixed(1); $("#vCa").textContent = Ca.toFixed(3) + " M"; $("#vCt").textContent = Ct.toFixed(2) + " M";
+    var veqs = eqVols(sys, Ca, 25, Ct), vmax = Math.min(100, veqs[veqs.length - 1] * 1.35), pts = curve(sys, Ca, 25, Ct, vmax, 500);
+    var ind = indById($("#xInd").value), weak = key !== "hcl" && key !== "naoh";
+    var lines = veqs.map(function (v) { return { cls: "eqv", x1: v, x2: v, y1: 0, y2: 14 }; });
+    if (weak) lines.push({ cls: "half", x1: veqs[0] / 2, x2: veqs[0] / 2, y1: 0, y2: 14 });
+    $("#cExp").innerHTML = plot({ xr: [0, vmax], yr: [0, 14], xlab: tx("الحجم المضاف (mL)", "Volume added (mL)"), ylab: "pH", label: tx("منحنى المعايرة", "Titration curve"),
+      bands: ind ? [indBand(ind)] : [], lines: lines, paths: [{ pts: pts }], pts: weak ? [{ x: veqs[0] / 2, y: pHat(sys, Ca, 25, Ct, veqs[0] / 2), cls: "hl", r: 5 }] : [] });
+    $("#xDerCard").hidden = !$("#xDer").checked;
+    if ($("#xDer").checked) {
+      var d = derivOf(pts), dm = Math.max.apply(null, d.map(function (q) { return q[1]; }));
+      $("#cExpD").innerHTML = plot({ h: 210, xr: [0, vmax], yr: [0, dm * 1.1], xlab: tx("الحجم المضاف (mL)", "Volume added (mL)"), ylab: "ΔpH/ΔV", yfmt: function (t) { return +t.toFixed(1); }, paths: [{ pts: d, cls: "fit2" }] });
+    }
+    var st = [[tx("حجم التكافؤ", "Equivalence volume"), veqs.map(function (v) { return f(v, 2); }).join(" · ") + " mL"], [tx("pH الابتدائي", "Initial pH"), f(pHat(sys, Ca, 25, Ct, 0), 2)],
+      [tx("pH عند التكافؤ", "pH at equivalence"), veqs.map(function (v) { return f(pHat(sys, Ca, 25, Ct, v), 2); }).join(" · ")]];
+    if (weak) st.push([tx("pH عند نصف التكافؤ", "pH at half-equivalence"), f(pHat(sys, Ca, 25, Ct, veqs[0] / 2), 2)]);
+    $("#xStats").innerHTML = st.map(function (s) { return '<div class="stat"><span>' + s[0] + "</span><b>" + s[1] + "</b></div>"; }).join("");
+    var notes = [];
+    if (key === "hcl" || key === "naoh") notes.push(tx("في معايرة حمض قوي مع قاعدة قوية يكون pH عند التكافؤ 7، والقفزة واسعة فتصلح كواشف كثيرة.", "For a strong acid–strong base titration the equivalence pH is 7 and the jump is wide, so many indicators work."));
+    if (key === "hac" || key === "weak") notes.push(tx("المنطقة المسطحة قبل التكافؤ هي المحلول المنظم، وعند نصف التكافؤ pH = pKa. pH عند التكافؤ أعلى من 7 لأن القاعدة المرافقة تتحلل مائيًا.", "The flat region before equivalence is the buffer; at half-equivalence pH = pKa. The equivalence pH is above 7 because the conjugate base hydrolyses."));
+    if (key === "weak" && pka >= 8) notes.push(tx("الحمض ضعيف جدًا: القفزة تكاد تختفي، فلا تصلح المعايرة بالكاشف.", "The acid is very weak: the jump almost disappears, so an indicator titration is not practical."));
+    if (key === "nh3") notes.push(tx("في معايرة قاعدة ضعيفة بحمض قوي يكون pH عند التكافؤ أقل من 7، فتصلح كواشف مثل الميثيل الأحمر.", "Titrating a weak base with a strong acid gives an equivalence pH below 7, so indicators such as methyl red are suitable."));
+    if (key === "co3") notes.push(tx("للكربونات نقطتا تكافؤ: الأولى تُكشف بالفينولفثالين والثانية بالميثيل البرتقالي أو أخضر البروموكريزول.", "Carbonate shows two equivalence points: the first is detected with phenolphthalein, the second with methyl orange or bromocresol green."));
+    if (key === "h3po4") notes.push(tx("لحمض الفوسفوريك ثلاث نقاط تكافؤ، لكن الثالثة لا تظهر لأن pKa3 قريب من 12.4.", "Phosphoric acid has three equivalence points, but the third is not seen because pKa3 is about 12.4."));
+    if (Ca <= 0.01) notes.push(tx("مع التخفيف تصغر القفزة، فيصعب تحديد نقطة النهاية بالكاشف.", "On dilution the jump shrinks, making the end point harder to see with an indicator."));
+    $("#xNote").innerHTML = notes.join("<br><br>");
+  }
+
+  /* ---------- EDTA ---------- */
+  var CLASSES = [["ماء يسر", "Soft", "0–60"], ["متوسط العسر", "Moderately hard", "61–120"], ["عسر", "Hard", "121–180"], ["عسر جدًا", "Very hard", "> 180"]];
+  function renderEdta() {
+    var H = D.hard;
+    $("#tHard").innerHTML = "<thead><tr><th>" + tx("المعايرة", "Titration") + "</th><th>V(EDTA) mL</th></tr></thead><tbody>" +
+      H.reps.map(function (v, i) { return '<tr><td class="num">' + (i + 1) + '</td><td class="num">' + f(v, 2) + "</td></tr>"; }).join("") + "</tbody>";
+    $("#aEdta").innerHTML =
+      field("edta", "vm", tx("متوسط حجم EDTA", "Mean EDTA volume"), "mL", function () { return H.vm; }, 0.011) +
+      field("edta", "hd", tx("العسر الكلي", "Total hardness"), "mg/L CaCO3", function () { return H.hd; }, rel(0.005)) +
+      '<div class="field" id="f-cls"><label for="i-cls">' + tx("تصنيف الماء", "Water class") + '</label><select id="i-cls"><option value="">' + tx("اختر", "Choose") + "</option>" +
+      CLASSES.map(function (c, i) { return '<option value="' + i + '">' + tx(c[0], c[1]) + "</option>"; }).join("") + '</select><div class="msg"></div></div>';
+    $("#solEdta .body").innerHTML =
+      '<span class="eq">V = (' + H.reps.map(function (v) { return f(v, 2); }).join(" + ") + ") / 3 = " + f(H.vm, 2) + " mL</span>" +
+      '<span class="eq">n(EDTA) = 0.01000 × ' + f(H.vm, 2) + " = " + f(0.01 * H.vm, 4) + " mmol = n(Ca + Mg)</span>" +
+      '<span class="eq">Hardness = ' + f(0.01 * H.vm, 4) + " × 100.09 × 1000 / 50.00 = " + f(H.hd, 1) + " mg/L CaCO3</span>" +
+      "<p>" + tx("التصنيف: ", "Class: ") + "<b>" + tx(CLASSES[H.cls][0], CLASSES[H.cls][1]) + "</b></p>";
+    $("#tClass").innerHTML = "<thead><tr><th>" + tx("التصنيف", "Class") + "</th><th>mg/L CaCO3</th></tr></thead><tbody>" +
+      CLASSES.map(function (c) { return "<tr><td>" + tx(c[0], c[1]) + '</td><td class="num">' + c[2] + "</td></tr>"; }).join("") + "</tbody>";
+    renderEdtaCurve();
+  }
+  function checkCls() {
+    var box = $("#f-cls"), v = $("#i-cls").value, msg = box.querySelector(".msg");
+    box.classList.remove("ok", "bad"); msg.textContent = "";
+    if (v === "") return null;
+    var ok = +v === D.hard.cls; box.classList.add(ok ? "ok" : "bad"); msg.textContent = ok ? tx("صحيح", "Correct") : tx("راجع جدول التصنيف.", "Check the classification table.");
+    return ok;
+  }
+  function renderEdtaCurve() {
+    var pH = +$("#ePH").value, met = $("#eM").value, aY = alphaY(pH), Kp = aY * Math.pow(10, LOGKF[met]), CM0 = D.hard.CM, veq = CM0 * VS / CEDTA, vmax = veq * 2;
+    $("#vEPH").textContent = pH.toFixed(1);
+    var pts = []; for (var i = 0; i <= 400; i++) { var v = vmax * i / 400; pts.push([v, pM(CM0, VS, CEDTA, v, Kp)]); }
+    var ymax = Math.ceil(Math.max.apply(null, pts.map(function (p) { return p[1]; })) + 1);
+    $("#cEdta").innerHTML = plot({ h: 280, xr: [0, vmax], yr: [0, Math.max(10, ymax)], xlab: tx("حجم EDTA (mL)", "EDTA volume (mL)"), ylab: met === "ca" ? "pCa" : "pMg", label: tx("منحنى معايرة EDTA", "EDTA titration curve"),
+      lines: [{ cls: "eqv", x1: veq, x2: veq, y1: 0, y2: 30 }], paths: [{ pts: pts }] });
+    var jump = pM(CM0, VS, CEDTA, veq * 1.1, Kp) - pM(CM0, VS, CEDTA, veq * 0.9, Kp);
+    $("#eStats").innerHTML = [["α(Y⁴⁻)", aY < 0.001 ? aY.toExponential(2) : f(aY, 3)], ["log K′f", f(Math.log10(Kp), 2)], [tx("pM عند التكافؤ", "pM at equivalence"), f(pM(CM0, VS, CEDTA, veq, Kp), 2)], [tx("القفزة بين 90% و110%", "Jump from 90% to 110%"), f(jump, 2)]]
+      .map(function (s) { return '<div class="stat"><span>' + s[0] + "</span><b>" + s[1] + "</b></div>"; }).join("");
+    var n = [];
+    n.push(tx("كلما انخفض pH قلّ الجزء الحر من EDTA (α) فصغر ثابت التكوين المشروط K′f وصغرت القفزة.", "As pH falls, less EDTA is in the fully deprotonated form (α), so the conditional constant K′f and the jump both shrink."));
+    if (met === "mg") n.push(tx("معقد المغنيسيوم أضعف من معقد الكالسيوم، فيحتاج pH أعلى لقفزة واضحة.", "The magnesium complex is weaker than the calcium one, so it needs a higher pH for a clear jump."));
+    if (met === "mg" && pH >= 11) n.push(tx("تنبيه: فوق pH 11 تقريبًا يترسب هيدروكسيد المغنيسيوم، ولذلك يُعاير الكالسيوم وحده عند pH 12 تقريبًا.", "Caution: above about pH 11 magnesium hydroxide precipitates, which is why calcium alone is titrated at about pH 12."));
+    $("#eNote").innerHTML = n.join("<br><br>");
+  }
+
+  /* ================= navigation ================= */
+  function show(s) {
+    CUR = s;
+    $$(".steps button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.s === s ? "true" : "false"); });
+    $$(".station").forEach(function (x) { x.hidden = x.id !== "s-" + s; });
+    if (s === "exp") renderExp();
+    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search + "#" + s);
+  }
+  function markDone(st) { DONE[st] = true; paintDone(); }
+  function paintDone() {
+    $$(".steps button").forEach(function (b) { b.classList.toggle("done", !!DONE[b.dataset.s]); });
+    var n = GRADED.filter(function (s) { return DONE[s]; }).length;
+    $("#progBar").style.width = (n / GRADED.length * 100) + "%";
+    $("#progTxt").textContent = tx("أنجزت " + n + " من " + GRADED.length, n + " of " + GRADED.length + " done");
+  }
+  function fillSelects() {
+    var b = $("#bInd").value || "pp", x = $("#xInd").value, s = $("#xSys").value || "hac";
+    $("#bInd").innerHTML = indOptions(true); $("#bInd").value = b;
+    $("#xInd").innerHTML = indOptions(true); $("#xInd").value = x;
+    $("#xSys").innerHTML = Object.keys(SYS).map(function (k) { return '<option value="' + k + '">' + tx(SYS[k].ar, SYS[k].en) + "</option>"; }).join(""); $("#xSys").value = s;
+    var em = $("#eM").value; $("#eM").innerHTML = '<option value="ca">' + tx("الكالسيوم Ca²⁺", "Calcium Ca²⁺") + '</option><option value="mg">' + tx("المغنيسيوم Mg²⁺", "Magnesium Mg²⁺") + "</option>"; $("#eM").value = em || "ca";
+  }
+  function renderAll(keep) {
+    FIELDS = {};
+    fillSelects(); renderIndList(); renderBench(); renderCalc(); renderCases(keep && keep.cases); renderEdta();
+    if (CUR === "exp") renderExp();
+    $$(".field input").forEach(function (i) { i.addEventListener("keydown", function (e) { if (e.key === "Enter") { var st = i.closest(".station").id.slice(2); if (st === "edta") check("edta", checkCls); else check(st); } }); });
+    paintDone();
+  }
+  function load(g) {
+    g = Math.max(1, Math.min(9999, Math.round(g) || 1));
+    $("#grp").value = g;
+    try { localStorage.setItem("tt-group", String(g)); } catch (e) { }
+    D = makeData(g); DONE = {};
+    BENCH.log = [{ v: 0, ph: pHat(HAC, D.Ca, VA, CT, 0) }];
+    renderAll();
+  }
+  function setLang(l) {
+    var keep = {}; $$(".field input").forEach(function (i) { keep[i.id] = i.value; });
+    var cases = CASES.map(function (c, k) { var s = $("#i-ic" + k); return s ? s.value : ""; }), cls = $("#i-cls") ? $("#i-cls").value : "";
+    var shown = ["Calc", "Ind", "Edta"].filter(function (k) { return $("#sc" + k).textContent.trim() !== ""; });
+    LANG = l;
+    try { localStorage.setItem("tt-lang", l); } catch (e) { }
+    applyStatic(); renderAll({ cases: cases });
+    Object.keys(keep).forEach(function (id) { var i = document.getElementById(id); if (i) i.value = keep[id]; });
+    if ($("#i-cls")) $("#i-cls").value = cls;
+    /* re-run any feedback already shown, so it appears in the new language */
+    shown.forEach(function (k) { if (k === "Calc") check("calc"); else if (k === "Ind") checkInd(); else check("edta", checkCls); });
+  }
+
+  buildRig();
+  $$(".steps button").forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.s); var top = $("#steps").getBoundingClientRect().top + window.scrollY; if (window.scrollY > top) window.scrollTo({ top: top, behavior: "smooth" }); }); });
+  $$("[data-add]").forEach(function (b) { b.addEventListener("click", function () { benchAdd(+b.dataset.add); }); });
+  $("#undo").addEventListener("click", function () { if (BENCH.log.length > 1) { BENCH.log.pop(); renderBench(); } });
+  $("#restart").addEventListener("click", benchReset);
+  $("#bInd").addEventListener("change", renderBench);
+  $$("[data-check]").forEach(function (b) { b.addEventListener("click", function () { var s = b.dataset.check; if (s === "ind") checkInd(); else if (s === "edta") check("edta", checkCls); else check(s); }); });
+  ["xSys", "xPka", "xCa", "xCt", "xInd", "xDer"].forEach(function (id) { $("#" + id).addEventListener("input", renderExp); });
+  ["ePH", "eM"].forEach(function (id) { $("#" + id).addEventListener("input", renderEdtaCurve); });
+  $("#grpGo").addEventListener("click", function () { load(parseNum($("#grp").value)); });
+  $("#grp").addEventListener("keydown", function (e) { if (e.key === "Enter") load(parseNum($("#grp").value)); });
+  $("#langBtn").addEventListener("click", function () { setLang(LANG === "ar" ? "en" : "ar"); });
+
+  LANG = initLang(); applyStatic();
+  var saved = 0; try { saved = parseInt(localStorage.getItem("tt-group"), 10) || 0; } catch (e) { }
+  load(saved || (1 + Math.floor(Math.random() * 99)));
+  var h = (location.hash || "").slice(1);
+  show(["bench", "calc", "ind", "exp", "edta"].indexOf(h) >= 0 ? h : "bench");
+  window.__tt = { data: function () { return D; }, load: load, pHat: pHat, SYS: SYS, titError: titError, IND: IND, alphaY: alphaY, pM: pM, setLang: setLang, bench: BENCH, add: benchAdd };
+})();
+</script>
+</body>
+</html>
