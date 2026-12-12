@@ -326,6 +326,18 @@ window.SITE = {
         now:    { en: "Secondary-school chemistry teacher, public education", ar: "معلمة كيمياء للمرحلة الثانوية في التعليم العام" },
         photo:  "",
         url:    "https://www.linkedin.com/in/fatimah-aldhuwayhi-msc-987986172"
+      },
+      {
+        /* provided by Dr. Hatshan (2026-12-12); graduated 2024 */
+        name:   { en: "Amal Mohammed Alshehri", ar: "أمل محمد الشهري" },
+        gender: "f",
+        degree: "msc",
+        status: "graduated",
+        year:   "2024",
+        thesis: "Spectroscopic Techniques for the Study of the Degradation of some Personal Care Products by Mixed Metal Oxides",
+        now:    { en: "Faculty member", ar: "عضو هيئة تدريس" },
+        photo:  "",
+        url:    "https://scholar.google.com/citations?user=CWV515wAAAAJ"
       }
     ]
   },
