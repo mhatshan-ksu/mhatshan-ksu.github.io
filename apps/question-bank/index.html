@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بنك أسئلة الكيمياء التحليلية</title>
+<meta name="description" content="Interactive bilingual question bank: 1000 analytical-chemistry questions in eight topics, 20 fresh questions each round, with worked solutions.">
+<meta name="theme-color" content="#081A25">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Question Bank. Single file, no external scripts.
+   Same design system as the other teaching tools and the main site. */
+:root{
+  --navy:#081A25; --navy-2:#0B2231;
+  --blue:#0084BD; --blue-dk:#006A97; --blue-lt:#3FA9DA; --blue-wash:#E6F2F8;
+  --cream:#F3F1EA; --paper:#FBFAF6; --sand:#E3E0D2;
+  --ink:#0E1D27; --ink-soft:#2A3A45; --muted:#5D6E78; --line:#E1DDCF;
+  --brass:#B4975A; --brass-lt:#D8C59B;
+  --ok:#1F7A4D; --ok-wash:#E4F3EA; --bad:#B3261E; --bad-wash:#FBE8E6; --warn:#8A5A00; --warn-wash:#FBF1DC;
+  --body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  --display:"Amiri","IBM Plex Sans Arabic",serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+  --shadow:0 1px 2px rgba(14,29,39,.04),0 14px 36px -20px rgba(14,29,39,.22);
+  --radius:18px;
+}
+html[lang="en"]{--body:"Inter","Segoe UI",Arial,sans-serif;--display:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.8}
+html[lang="en"] body{font-size:16px;line-height:1.7}
+a{color:var(--blue-dk)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+bdi.n,.num{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+bdi.f{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+sub,sup{font-size:.72em;line-height:0}
+h1,h2,h3{margin:0;line-height:1.25}
+
+/* hero */
+.hero{position:relative;color:#EEEBE1;background:radial-gradient(1200px 520px at 85% -10%,rgba(63,169,218,.22),transparent 60%),radial-gradient(900px 480px at 0% 120%,rgba(180,151,90,.16),transparent 60%),linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);overflow:hidden;padding-bottom:92px}
+.hero__lattice{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.hero__lattice path{fill:none;stroke:rgba(255,255,255,.055);stroke-width:1}
+.topbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px;font-size:14px}
+.topbar a{color:#C9D6DD;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.topbar a:hover{color:#fff}
+.lang{font:inherit;font-size:14px;font-weight:600;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 18px;cursor:pointer}
+.lang:hover{background:rgba(255,255,255,.12);border-color:var(--brass-lt)}
+.lang [lang="ar"]{font-family:"IBM Plex Sans Arabic",sans-serif}
+.lang [lang="en"]{font-family:"Inter",sans-serif}
+.hero__in{position:relative;display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center;padding-top:34px}
+.me{position:relative;width:184px;height:184px;margin:0}
+.me__orbit{position:absolute;inset:-7%;width:114%;height:114%;overflow:visible;animation:spin 120s linear infinite}
+.me__orbit>circle{fill:none;stroke:rgba(255,255,255,.2);stroke-width:1.6}
+.me__orbit polygon{fill:none;stroke:var(--blue-lt);stroke-width:2;opacity:.7}
+.me__atoms circle{fill:var(--navy);stroke:var(--blue-lt);stroke-width:3.2}
+@keyframes spin{to{transform:rotate(360deg)}}
+.me__frame{position:absolute;inset:9%;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 24px 60px -20px rgba(0,0,0,.6)}
+.me__frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.04)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-lt);margin:0 0 14px}
+html[lang="ar"] .eyebrow{letter-spacing:0;font-size:14px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--brass)}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(36px,5.4vw,64px);line-height:1.15;color:#fff}
+html[lang="en"] .hero h1{font-weight:600}
+.lead{font-family:var(--display);font-size:clamp(19px,2.3vw,26px);color:var(--blue-lt);margin:12px 0 0;line-height:1.45}
+html[lang="en"] .lead{font-style:italic}
+.by{margin:18px 0 0;font-size:15px;color:#B7C5CD}
+.by a{color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid var(--brass)}
+.by a:hover{color:var(--brass-lt)}
+.facts{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin-top:54px;border-top:1px solid rgba(255,255,255,.12)}
+.facts div{padding:20px 22px 0;border-inline-start:1px solid rgba(255,255,255,.1)}
+.facts div:first-child{border-inline-start:0;padding-inline-start:0}
+.facts b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(26px,3vw,36px);font-weight:600;color:#fff;line-height:1.1;direction:ltr;unicode-bidi:isolate;text-align:start;font-variant-numeric:lining-nums}
+.facts span{font-size:13.5px;color:#A3B4BE}
+
+/* brief */
+.brief{position:relative;margin-top:-58px;z-index:2}
+.brief__card{display:grid;grid-template-columns:1.35fr 1fr;background:#fff;border-radius:22px;box-shadow:0 30px 70px -30px rgba(8,26,37,.45),0 0 0 1px rgba(14,29,39,.05);overflow:hidden}
+.brief__case{padding:26px 30px;display:flex;gap:20px;align-items:flex-start}
+.brief__icon{flex:none;width:58px;height:58px;border-radius:16px;background:var(--blue-wash);display:grid;place-items:center}
+.brief__icon svg{width:34px;height:34px}
+.label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+html[lang="ar"] .label{letter-spacing:0;font-size:13.5px}
+.brief__case h2{font-family:var(--display);font-size:clamp(21px,2.3vw,27px);font-weight:700;margin:2px 0 6px}
+html[lang="en"] .brief__case h2{font-weight:600}
+.brief__case p{margin:0;color:var(--muted);font-size:14.5px}
+.pill{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--warn-wash);color:var(--warn);border-radius:999px;padding:2px 12px;font-size:12.5px;font-weight:600}
+.brief__group{background:var(--paper);border-inline-start:1px solid var(--line);padding:22px 28px}
+.mine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.mine div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.mine b{display:block;font-family:var(--mono);font-size:20px;font-weight:500;direction:ltr;text-align:start;line-height:1.3}
+.mine span{font-size:12px;color:var(--muted);line-height:1.4;display:block}
+.cover{height:6px;border-radius:99px;background:var(--sand);overflow:hidden;margin-top:12px}
+.cover i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brass),var(--brass-lt));border-radius:inherit;transition:width .8s}
+.linkbtn{font:inherit;font-size:12.5px;background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer;margin-top:8px}
+.linkbtn.warn{color:var(--bad)}
+
+/* buttons */
+.btn{font:inherit;font-size:15px;font-weight:600;border-radius:12px;padding:10px 20px;cursor:pointer;border:0;background:linear-gradient(180deg,#0A8FCB,var(--blue-dk));color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 8px 18px -10px rgba(0,106,151,.8);transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--ink-soft)}
+.btn.big{font-size:17px;padding:14px 30px;border-radius:14px}
+.btn.navy{background:linear-gradient(180deg,#123247,var(--navy))}
+
+main.wrap{padding-top:46px;padding-bottom:56px}
+.panel[hidden]{display:none}
+.panel{animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;box-shadow:var(--shadow);min-width:0}
+.card h3{display:flex;align-items:center;gap:10px;font-size:16.5px;font-weight:600;margin-bottom:12px}
+.card h3::before{content:"";width:18px;height:2px;background:var(--brass);border-radius:2px;flex:none}
+.sec-h{font-family:var(--display);font-size:clamp(28px,3.4vw,40px);font-weight:700;margin:0 0 6px}
+html[lang="en"] .sec-h{font-weight:600}
+.goal{color:var(--muted);margin:0 0 22px;max-width:74ch}
+
+/* setup */
+.tchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:10px}
+.tchip,.mode{display:flex;align-items:center;gap:12px;width:100%;font:inherit;font-size:14.5px;text-align:start;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);cursor:pointer;color:var(--ink);transition:border-color .18s,background .18s,transform .18s}
+.tchip:hover,.mode:hover{border-color:var(--blue-lt);transform:translateY(-1px)}
+.tchip .ix,.mode .ix{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:var(--mono);font-size:12.5px;background:#fff;border:1.5px solid var(--sand);color:var(--muted);transition:all .18s}
+.tchip b,.mode b{font-weight:600;display:block;line-height:1.45}
+.tchip small,.mode small{color:var(--muted);font-size:12.5px;line-height:1.5;display:block}
+.tchip[aria-pressed="true"],.mode[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-wash)}
+.tchip[aria-pressed="true"] .ix,.mode[aria-pressed="true"] .ix{background:var(--blue);border-color:var(--blue);color:#fff}
+.setgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+.modes{display:grid;gap:10px}
+.chiptools{display:flex;gap:16px;margin-top:12px;font-size:13px}
+.startrow{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.hint{font-size:13.5px;color:var(--bad);min-height:1.4em}
+
+/* quiz */
+.qwrap{max-width:880px;margin:0 auto}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px 18px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.qtop .l,.qtop .r{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.tag{background:var(--blue-wash);color:var(--blue-dk);border-radius:999px;padding:2px 12px;font-weight:600;font-size:13px}
+.idn{font-family:var(--mono);font-size:12.5px;color:var(--brass);direction:ltr;unicode-bidi:isolate}
+.clock{font-family:var(--mono);direction:ltr;unicode-bidi:isolate}
+.segs{display:grid;grid-template-columns:repeat(var(--n,20),1fr);gap:4px;margin:14px 0 0}
+.segs i{height:6px;border-radius:99px;background:var(--sand);transition:background .3s,transform .3s}
+.segs i.ans{background:var(--blue-lt)}
+.segs i.ok{background:var(--ok)}
+.segs i.bad{background:var(--bad)}
+.segs i.cur{background:var(--navy);transform:scaleY(1.5)}
+.qcard{margin-top:18px;padding:28px 32px;position:relative;overflow:hidden}
+.qcard::after{content:"";position:absolute;inset-inline-end:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(180,151,90,.10),transparent 70%);pointer-events:none}
+.qhead{display:flex;align-items:baseline;gap:16px}
+.qnum{font-family:"Cormorant Garamond",Georgia,serif;font-size:58px;line-height:.8;color:transparent;-webkit-text-stroke:1.1px var(--brass);direction:ltr;font-weight:600;font-variant-numeric:lining-nums}
+.qkind{font-size:12.5px;color:var(--muted)}
+.rx{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:var(--mono);font-size:.82em;font-weight:400;color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:4px 10px;margin:8px 0}
+.stem{font-size:19px;line-height:1.95;margin:14px 0 22px;font-weight:500}
+html[lang="en"] .stem{font-size:18px;line-height:1.75}
+.slide{animation:slide .38s ease both}
+@keyframes slide{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.opts{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:start;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+.opt .L{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1.5px solid var(--sand);font-weight:600;font-size:14px;transition:all .18s}
+.opt .tx{min-width:0;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:var(--blue-lt);transform:translateY(-1px)}
+.opt:disabled{cursor:default}
+.opt.sel{border-color:var(--blue);background:var(--blue-wash)}
+.opt.sel .L{background:var(--blue);border-color:var(--blue);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--ok-wash);animation:pop .4s ease}
+.opt.ok .L{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-wash);animation:shake .4s ease}
+.opt.bad .L{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.dim{opacity:.55}
+@keyframes pop{40%{transform:scale(1.015)}}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.fb{margin-top:18px;border-radius:14px;padding:14px 18px;border-inline-start:4px solid;font-size:15px;animation:rise .35s ease both}
+.fb.ok{background:var(--ok-wash);border-color:var(--ok)}
+.fb.bad{background:var(--bad-wash);border-color:var(--bad)}
+.fb h4{margin:0 0 6px;font-size:15.5px}
+.fb.ok h4{color:var(--ok)}
+.fb.bad h4{color:var(--bad)}
+.fb p{margin:0 0 6px}
+.eq{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;display:block;text-align:left;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:10px;padding:7px 12px;margin:6px 0;font-size:13.5px;overflow-x:auto;white-space:nowrap;color:var(--ink-soft)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.qnav .g{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.pal button{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-family:var(--mono);font-size:12.5px;cursor:pointer;color:var(--muted)}
+.pal button.ans{background:var(--blue-wash);border-color:var(--blue-lt);color:var(--blue-dk)}
+.pal button.cur{border-color:var(--navy);color:var(--ink);box-shadow:0 0 0 3px rgba(8,26,37,.1)}
+.warnline{font-size:14px;color:var(--warn);background:var(--warn-wash);border-radius:10px;padding:8px 14px;margin-top:14px}
+.keys{font-size:12.5px;color:var(--muted);margin-top:14px}
+.keys kbd{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:#fff}
+
+/* result */
+.res{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:22px;align-items:start}
+.scorecard{text-align:center;position:relative;overflow:hidden;background:linear-gradient(180deg,var(--navy),var(--navy-2));color:#EEEBE1;border:0}
+.ring{position:relative;width:200px;height:200px;margin:4px auto 0}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11}
+.ring .bg{stroke:rgba(255,255,255,.1)}
+.ring .fg{stroke:url(#rg);stroke-linecap:round;transition:stroke-dashoffset 1.5s cubic-bezier(.2,.8,.2,1)}
+.ring .in{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .in b{font-family:"Cormorant Garamond",Georgia,serif;font-size:62px;line-height:1;font-weight:600;direction:ltr;color:#fff}
+.ring .in span{font-family:var(--mono);font-size:14px;color:#A3B4BE;direction:ltr}
+.grade{font-family:var(--display);font-size:26px;font-weight:700;margin:12px 0 2px;color:var(--brass-lt)}
+html[lang="en"] .grade{font-weight:600}
+.scorecard p{margin:0;color:#B7C5CD;font-size:14px}
+.scorecard .meta{display:flex;justify-content:center;gap:22px;margin-top:14px;font-size:13px;color:#A3B4BE}
+.scorecard .meta b{display:block;font-family:var(--mono);font-size:17px;color:#fff;font-weight:500;direction:ltr}
+.spark{position:absolute;width:7px;height:7px;border-radius:50%;left:50%;top:38%;opacity:0;pointer-events:none;animation:spark 1.6s ease-out forwards}
+@keyframes spark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.4)}}
+.tbars .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,140px) 52px;gap:12px;align-items:center;font-size:14px;padding:7px 0;border-bottom:1px solid var(--line)}
+.tbars .row:last-child{border-bottom:0}
+.tbars .bar{height:8px;border-radius:99px;background:var(--sand);overflow:hidden}
+.tbars .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--blue-lt));border-radius:inherit;transition:width 1.1s .3s}
+.tbars .v{font-family:var(--mono);font-size:13px;text-align:end;direction:ltr}
+.resbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.rvhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:30px 0 4px}
+.rvhead h3{margin:0}
+.rv{border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:10px;box-shadow:var(--shadow)}
+.rv summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:12px 16px;font-size:14.5px}
+.rv summary::-webkit-details-marker{display:none}
+.rv summary .mk{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700}
+.rv.ok .mk{background:var(--ok)}
+.rv.bad .mk{background:var(--bad)}
+.rv.skip .mk{background:var(--muted)}
+.rv summary .s{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-soft)}
+.rv summary::after{content:"+";font-family:var(--mono);font-size:18px;color:var(--brass);flex:none}
+.rv[open] summary::after{content:"−"}
+.rv .body{padding:0 18px 16px;font-size:15px}
+.rv .body .st{margin:0 0 10px;font-weight:500}
+.rv .ans{display:grid;gap:6px;margin-bottom:10px}
+.rv .ans div{border-radius:10px;padding:6px 12px;font-size:14.5px}
+.rv .ans .you{background:var(--bad-wash)}
+.rv .ans .you.ok{background:var(--ok-wash)}
+.rv .ans .key{background:var(--ok-wash)}
+.rv .ans b{font-weight:600;margin-inline-end:6px}
+
+/* reference */
+.more{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.more details{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.more summary{cursor:pointer;padding:16px 20px;font-family:var(--display);font-size:20px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
+html[lang="en"] .more summary{font-weight:600}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+";font-family:var(--mono);font-size:18px;color:var(--brass)}
+.more details[open] summary::after{content:"−"}
+.more .body{padding:0 20px 16px;font-size:14.5px}
+.more ol,.more ul{padding-inline-start:20px;margin:0}
+.more li+li{margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;text-align:start;border-bottom:1px solid var(--line)}
+td.c{text-align:center;font-family:var(--mono)}
+footer{background:var(--navy);color:#A3B4BE;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;align-items:center;padding-top:26px;padding-bottom:28px}
+footer a{color:#fff;text-decoration:none;border-bottom:1px solid var(--brass)}
+
+@media (prefers-reduced-motion:reduce){.me__orbit,.panel,.slide,.opt.ok,.opt.bad,.fb,.spark{animation:none}.ring .fg,.tbars .bar i{transition:none}}
+@media (max-width:980px){.more{grid-template-columns:1fr}.setgrid,.res{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+  .wrap{padding:0 18px}
+  .hero{padding-bottom:84px}
+  .hero__in{grid-template-columns:1fr;gap:26px;padding-top:14px;text-align:center;justify-items:center}
+  .eyebrow{justify-content:center}
+  .me{width:132px;height:132px}
+  .facts{grid-template-columns:repeat(2,1fr);margin-top:36px}
+  .facts div{padding:16px 14px 0;border-inline-start:0}
+  .facts div:first-child{padding-inline-start:14px}
+  .facts div:nth-child(even){border-inline-start:1px solid rgba(255,255,255,.1)}
+  .facts div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.08);margin-top:16px}
+  .facts div:nth-child(3){grid-column:1/-1}
+  .brief__card{grid-template-columns:minmax(0,1fr)}
+  .brief__group{border-inline-start:0;border-top:1px solid var(--line)}
+  .brief__case,.brief__group{padding:20px}
+  .card{padding:18px}
+  .qcard{padding:20px 18px}
+  .qnum{font-size:46px}
+  .stem{font-size:17.5px}
+  .opt{font-size:15px;padding:10px 12px;gap:10px}
+  .tbars .row{grid-template-columns:minmax(0,1fr) 70px 46px}
+  .keys{display:none}
+  .stem bdi.n,.rv .body bdi.n,.fb p bdi.n,.stem bdi.f,.rv .body bdi.f{white-space:normal}
+}
+@media print{.brief__group,.lang,.me,.qnav,.pal,.resbtns{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="hero__lattice" aria-hidden="true"><defs><pattern id="hex" width="84" height="48.5" patternUnits="userSpaceOnUse"><path d="M14 0h28l14 24.25-14 24.25H14L0 24.25z"/><path d="M56 24.25h28l14 24.25-14 24.25H56L42 48.5z"/><path d="M56 -24.25h28l14 24.25-14 24.25H56L42 0z"/></pattern></defs><rect width="100%" height="100%" fill="url(#hex)"/></svg>
+  <div class="wrap topbar">
+    <a id="backTop" href="../../?lang=ar"><span aria-hidden="true" id="backArrow">→</span><span data-t="back"></span></a>
+    <button class="lang" id="langBtn" type="button"></button>
+  </div>
+  <div class="wrap hero__in">
+    <figure class="me" aria-hidden="true"><svg class="me__orbit" viewBox="0 0 400 400"><circle cx="200" cy="200" r="192"/><polygon points="200,8 366.3,104 366.3,296 200,392 33.7,296 33.7,104"/><g class="me__atoms"><circle cx="200" cy="8" r="9"/><circle cx="366.3" cy="104" r="9"/><circle cx="366.3" cy="296" r="9"/><circle cx="200" cy="392" r="9"/><circle cx="33.7" cy="296" r="9"/><circle cx="33.7" cy="104" r="9"/></g></svg><span class="me__frame"><img src="../../assets/img/profile.jpg" width="476" height="476" alt=""></span></figure>
+    <div>
+      <p class="eyebrow" data-t="eyebrow"></p>
+      <h1 data-t="h1"></h1>
+      <p class="lead" data-t="lead"></p>
+      <p class="by" data-t="by"></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="facts">
+      <div><b id="fCount">1000</b><span data-t="f1"></span></div>
+      <div><b>08</b><span data-t="f2"></span></div>
+      <div><b>20</b><span data-t="f3"></span></div>
+    </div>
+  </div>
+</header>
+
+<section class="wrap brief" aria-labelledby="caseTitle">
+  <div class="brief__card">
+    <div class="brief__case">
+      <div class="brief__icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="5" width="26" height="31" rx="3" stroke="#0E1D27" stroke-width="1.6"/><path d="M13 13h14M13 19h14M13 25h9" stroke="#0E1D27" stroke-width="1.6"/><circle cx="29" cy="29" r="6.5" fill="#0084BD"/><path d="m26.3 29 1.9 1.9 3.3-3.6" stroke="#fff" stroke-width="1.7"/></svg></div>
+      <div>
+        <div class="label" data-t="caseLbl"></div>
+        <h2 id="caseTitle" data-t="caseTitle"></h2>
+        <p data-t="caseTxt"></p>
+        <span class="pill" data-t="pill"></span>
+      </div>
+    </div>
+    <div class="brief__group">
+      <div class="label" data-t="myLbl"></div>
+      <div class="mine">
+        <div><b id="mSeen">0</b><span data-t="mSeen"></span></div>
+        <div><b id="mBest">–</b><span data-t="mBest"></span></div>
+        <div><b id="mRounds">0</b><span data-t="mRounds"></span></div>
+      </div>
+      <div class="cover" aria-hidden="true"><i id="mCover"></i></div>
+      <button class="linkbtn" id="resetBtn" type="button"></button>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+<section class="panel" id="pSetup" aria-labelledby="setupH">
+  <h2 class="sec-h" id="setupH" data-t="setupH"></h2>
+  <p class="goal" data-t="setupGoal"></p>
+  <div class="setgrid">
+    <div class="card">
+      <h3 data-t="topicsH"></h3>
+      <div class="tchips" id="tchips"></div>
+      <div class="chiptools"><button class="linkbtn" type="button" id="allOn" data-t="allOn"></button><button class="linkbtn" type="button" id="allOff" data-t="allOff"></button></div>
+    </div>
+    <div class="card">
+      <h3 data-t="modeH"></h3>
+      <div class="modes">
+        <button class="mode" type="button" data-mode="practice" aria-pressed="true"><span class="ix" aria-hidden="true">✓</span><span><b data-t="mPractice"></b><small data-t="mPracticeD"></small></span></button>
+        <button class="mode" type="button" data-mode="exam" aria-pressed="false"><span class="ix" aria-hidden="true">⏱</span><span><b data-t="mExam"></b><small data-t="mExamD"></small></span></button>
+      </div>
+      <div class="startrow">
+        <button class="btn big" id="startBtn" type="button" data-t="start"></button>
+      </div>
+      <div class="hint" id="setupHint" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="pQuiz" hidden aria-live="polite">
+  <div class="qwrap">
+    <div class="qtop">
+      <div class="l"><span id="qPos"></span><span class="tag" id="qTopic"></span></div>
+      <div class="r"><span class="idn" id="qId"></span><span>⏱ <span class="clock" id="qClock">00:00</span></span><span id="qLive"></span></div>
+    </div>
+    <div class="segs" id="segs"></div>
+    <article class="card qcard" id="qCard"></article>
+    <div class="pal" id="pal" hidden></div>
+    <div id="submitWarn"></div>
+    <div class="qnav">
+      <div class="g"><button class="btn ghost" type="button" id="quitBtn" data-t="quit"></button></div>
+      <div class="g"><button class="btn ghost" type="button" id="prevBtn" data-t="prev"></button><button class="btn" type="button" id="nextBtn"></button></div>
+    </div>
+    <p class="keys" data-t="keys"></p>
+  </div>
+</section>
+
+<section class="panel" id="pResult" hidden>
+  <h2 class="sec-h" data-t="resH"></h2>
+  <div class="res">
+    <div class="card scorecard" id="scoreCard">
+      <div class="ring">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3FA9DA"/><stop offset="1" stop-color="#D8C59B"/></linearGradient></defs><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="ringFg" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73"/></svg>
+        <div class="in"><b id="rPct">0</b><span id="rFrac"></span></div>
+      </div>
+      <div class="grade" id="rGrade"></div>
+      <p id="rMsg"></p>
+      <div class="meta"><div><b id="rTime"></b><span data-t="rTime"></span></div><div><b id="rMode"></b><span data-t="rModeL"></span></div></div>
+    </div>
+    <div class="card">
+      <h3 data-t="byTopic"></h3>
+      <div class="tbars" id="tbars"></div>
+      <div class="resbtns">
+        <button class="btn" type="button" id="againBtn" data-t="again"></button>
+        <button class="btn ghost" type="button" id="wrongBtn"></button>
+        <button class="btn ghost" type="button" id="setBtn" data-t="settings"></button>
+      </div>
+    </div>
+  </div>
+  <div class="rvhead"><h3 class="sec-h" style="font-size:26px" data-t="review"></h3><button class="linkbtn" type="button" id="openAll" data-t="openAll"></button></div>
+  <div id="rvList"></div>
+</section>
+
+<div class="more">
+  <details><summary data-t="m_how"></summary><div class="body" id="howBody"></div></details>
+  <details><summary data-t="m_cov"></summary><div class="body" id="covBody"></div></details>
+  <details><summary data-t="m_refs"></summary><div class="body"><ol>
+    <li>D. C. Harris, C. A. Lucy. Quantitative Chemical Analysis, 10th ed. W. H. Freeman, 2020.</li>
+    <li>D. A. Skoog, D. M. West, F. J. Holler, S. R. Crouch. Fundamentals of Analytical Chemistry, 9th ed. Cengage, 2014.</li>
+    <li>L. R. Snyder, J. J. Kirkland, J. W. Dolan. Introduction to Modern Liquid Chromatography, 3rd ed. Wiley, 2010.</li>
+    <li>A. J. Bard, L. R. Faulkner, H. S. White. Electrochemical Methods, 3rd ed. Wiley, 2022.</li>
+    <li>ICH Q2(R2). Validation of Analytical Procedures, 2023.</li>
+    <li>P. T. Anastas, J. C. Warner. Green Chemistry: Theory and Practice. Oxford University Press, 1998.</li>
+    <li>B. M. Trost. The atom economy. Science 1991, 254, 1471–1477.</li>
+    <li>R. A. Sheldon. The E factor 25 years on. Green Chem. 2017, 19, 18–43.</li>
+  </ol></div></details>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-t="foot"></span>
+    <a id="backFoot" href="../../?lang=ar" data-t="foot_back"></a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var LANG = "ar";
+  function tx(a, e) { return LANG === "ar" ? a : e; }
+
+  /* ================= language ================= */
+  var T = {
+    ar: {
+      title: "بنك أسئلة الكيمياء التحليلية",
+      back: "الموقع الشخصي لـ د. محمد رافع بن هتشان",
+      eyebrow: "أداة تعليمية تفاعلية · بنك الأسئلة",
+      h1: "بنك الأسئلة",
+      lead: "ألف سؤال في ثمانية محاور، وعشرون سؤالًا جديدة في كل جولة.",
+      by: 'إعداد وتطوير <a href="../../?lang=ar">د. محمد رافع بن هتشان</a>',
+      f1: "سؤال في البنك", f2: "محاور", f3: "سؤالًا في كل جولة",
+      caseLbl: "كيف يعمل",
+      caseTitle: "عشرون سؤالًا مختلفة في كل مرة",
+      caseTxt: "يختار البنك لكل جولة عشرين سؤالًا عشوائيًا من المحاور التي تحددها، ويقدّم الأسئلة التي لم تظهر لك من قبل، ويغيّر ترتيب الخيارات في كل مرة. ولكل سؤال حل مفصل.",
+      pill: "تقدّمك يُحفظ في متصفحك فقط",
+      myLbl: "تقدّمك", mSeen: "سؤالًا رأيتها من البنك", mBest: "أفضل نتيجة", mRounds: "جولة أنهيتها",
+      setupH: "جهّز جولتك", setupGoal: "اختر المحاور التي تريد التدرب عليها وطريقة الحل، ثم ابدأ. توزَّع الأسئلة العشرون على المحاور المختارة بالتساوي تقريبًا.",
+      topicsH: "المحاور", allOn: "اختر الكل", allOff: "ألغِ الكل",
+      modeH: "طريقة الحل",
+      mPractice: "تدريب", mPracticeD: "تعرف الإجابة الصحيحة وحلها بعد كل سؤال.",
+      mExam: "اختبار", mExamD: "تنتقل بين الأسئلة بحرية، وتظهر النتيجة والحلول بعد التسليم.",
+      start: "ابدأ جولة من 20 سؤالًا",
+      quit: "إنهاء الجولة", prev: "السابق",
+      keys: "اختصارات: <kbd>1</kbd>–<kbd>4</kbd> لاختيار الإجابة، و<kbd>Enter</kbd> للانتقال.",
+      resH: "نتيجتك", rTime: "الوقت", rModeL: "الطريقة", byTopic: "حسب المحور",
+      again: "جولة جديدة بأسئلة مختلفة", settings: "غيّر المحاور",
+      review: "راجع إجاباتك", openAll: "افتح الكل",
+      m_how: "كيف بُني البنك", m_cov: "توزيع الأسئلة", m_refs: "المراجع",
+      foot: "مادة تعليمية غير ربحية.",
+      foot_back: "العودة إلى الموقع الشخصي"
+    },
+    en: {
+      title: "Analytical Chemistry Question Bank",
+      back: "Personal website of Dr. Mohammad Rafe Hatshan",
+      eyebrow: "Interactive teaching tool · Question bank",
+      h1: "Question Bank",
+      lead: "A thousand questions in eight topics, and twenty fresh ones every round.",
+      by: 'Developed by <a href="../../">Dr. Mohammad Rafe Hatshan</a>',
+      f1: "questions in the bank", f2: "topics", f3: "questions per round",
+      caseLbl: "How it works",
+      caseTitle: "Twenty different questions every time",
+      caseTxt: "Each round draws twenty random questions from the topics you choose, puts questions you have not seen first, and reshuffles the answer options every time. Every question has a worked solution.",
+      pill: "Your progress is stored in your browser only",
+      myLbl: "Your progress", mSeen: "questions seen so far", mBest: "best score", mRounds: "rounds completed",
+      setupH: "Set up your round", setupGoal: "Choose the topics you want to practise and how you want to answer, then start. The twenty questions are spread roughly evenly across the chosen topics.",
+      topicsH: "Topics", allOn: "Select all", allOff: "Clear all",
+      modeH: "Mode",
+      mPractice: "Practice", mPracticeD: "See the right answer and its solution after every question.",
+      mExam: "Exam", mExamD: "Move freely between questions; the score and solutions appear after you submit.",
+      start: "Start a 20-question round",
+      quit: "End round", prev: "Previous",
+      keys: "Shortcuts: <kbd>1</kbd>–<kbd>4</kbd> to choose an answer, <kbd>Enter</kbd> to move on.",
+      resH: "Your result", rTime: "Time", rModeL: "Mode", byTopic: "By topic",
+      again: "New round, different questions", settings: "Change topics",
+      review: "Review your answers", openAll: "Open all",
+      m_how: "How the bank was built", m_cov: "Question distribution", m_refs: "References",
+      foot: "Non-profit teaching material.",
+      foot_back: "Back to the personal website"
+    }
+  };
+  function initLang() {
+    var q = (location.search.match(/[?&]lang=(ar|en)/) || [])[1];
+    if (q) return q;
+    try { var s = localStorage.getItem("qb-lang"); if (s === "ar" || s === "en") return s; } catch (e) { }
+    return /^ar/i.test(navigator.language || "") ? "ar" : "en";
+  }
+  function applyStatic() {
+    var d = T[LANG], h = document.documentElement;
+    h.lang = LANG; h.dir = LANG === "ar" ? "rtl" : "ltr";
+    $$("[data-t]").forEach(function (el) { var v = d[el.getAttribute("data-t")]; el.innerHTML = v == null ? "" : v; });
+    document.title = d.title;
+    var home = LANG === "ar" ? "../../?lang=ar" : "../../";
+    $("#backTop").href = home; $("#backFoot").href = home;
+    $("#backArrow").textContent = LANG === "ar" ? "→" : "←";
+    $("#langBtn").innerHTML = LANG === "ar" ? '<span lang="en">English</span>' : '<span lang="ar">العربية</span>';
+    $("#langBtn").setAttribute("aria-label", LANG === "ar" ? "Switch to English" : "التبديل إلى العربية");
+  }
+
+  /* ================= formatting helpers ================= */
+  function n(s) { return '<bdi class="n">' + s + "</bdi>"; }
+  function chem(s) {
+    return s.replace(/([A-Za-z\)])(\d+)/g, "$1<sub>$2</sub>").replace(/\^(\d*[+\-−])/g, "<sup>$1</sup>");
+  }
+  function f(s) { return '<bdi class="f">' + chem(s) + "</bdi>"; }
+  function rx(s) { return ' <span class="rx">' + chem(s) + '</span> '; }
+  function fm(s) { return s.replace(/\{\{(.+?)\}\}/g, function (m, a) { return f(a); }); }
+  function sig(x, s) {
+    if (!isFinite(x)) return String(x);
+    if (x === 0) return "0";
+    var neg = x < 0, ax = Math.abs(x), e = Math.floor(Math.log10(ax)), out;
+    if (ax >= 1e-3 && ax < 1e5) {
+      var d = s - 1 - e;
+      if (d > 0) out = ax.toFixed(d);
+      else { var p = Math.pow(10, -d); out = String(Math.round(ax / p) * p); }
+    } else {
+      var m = ax / Math.pow(10, e), ms = m.toFixed(s - 1);
+      if (parseFloat(ms) >= 10) { e += 1; ms = (m / 10).toFixed(s - 1); }
+      out = ms + " × 10<sup>" + (e < 0 ? "−" + (-e) : e) + "</sup>";
+    }
+    return (neg ? "−" : "") + out;
+  }
+  function fx(x, d) { var s = Math.abs(x).toFixed(d); return (x < 0 && +s !== 0 ? "−" : "") + s; }
+  function rd(x, d) { return +x.toFixed(d); }
+  function eq(s) { return '<span class="eq">' + s + "</span>"; }
+  function EX(ar, en, lines) { var fl = (lines || []).map(eq).join(""); return { ar: "<p>" + ar + "</p>" + fl, en: "<p>" + en + "</p>" + fl }; }
+  function L(ar, en) { return { ar: fm(ar), en: fm(en) }; }
+  var lg = Math.log10;
+
+  /* seeded random */
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+  /* ================= topics ================= */
+  var TOPICS = [
+    { k: "sol", ar: "المحاليل والحسابات الكمية", en: "Solutions & stoichiometry" },
+    { k: "ab", ar: "الاتزان الحمضي القاعدي", en: "Acid–base equilibria" },
+    { k: "ti", ar: "المعايرات", en: "Titrations" },
+    { k: "sp", ar: "المطيافية", en: "Spectroscopy" },
+    { k: "ch", ar: "الكروماتوغرافيا", en: "Chromatography" },
+    { k: "el", ar: "الكيمياء الكهربائية", en: "Electrochemistry" },
+    { k: "st", ar: "الإحصاء والتحقق من الطرق", en: "Statistics & method validation" },
+    { k: "gn", ar: "الكيمياء الخضراء والنانو", en: "Green chemistry & nanomaterials" }
+  ];
+  var TBY = {}; TOPICS.forEach(function (t, i) { t.i = i; TBY[t.k] = t; });
+
+  /* ================= conceptual questions (correct option first) ================= */
+  var CONCEPTS = [];
+  function C(t, qa, qe, opts, ea, ee) {
+    CONCEPTS.push({ t: t, q: L(qa, qe), o: opts.map(function (o) { return typeof o === "string" ? L(o, o) : L(o[0], o[1]); }), ex: { ar: "<p>" + fm(ea) + "</p>", en: "<p>" + fm(ee) + "</p>" } });
+  }
+
+  /* --- solutions --- */
+  C("sol", "أي وحدات التركيز التالية لا تتغير بتغير درجة الحرارة؟", "Which concentration unit does not change with temperature?",
+    [["المولالية (mol لكل kg من المذيب)", "Molality (mol per kg of solvent)"], ["المولارية (mol/L)", "Molarity (mol/L)"], ["التركيز بوحدة mg/L", "Concentration in mg/L"], ["العيارية (N)", "Normality (N)"]],
+    "المولالية مبنية على كتلة المذيب، والكتلة لا تتغير بالحرارة. أما الوحدات المبنية على حجم المحلول فتتغير لأن المحلول يتمدد بالتسخين.",
+    "Molality is based on the mass of solvent, which does not change with temperature. Units based on solution volume change because the solution expands on heating.");
+  C("sol", "أي مما يلي صفة مرغوبة في المادة القياسية الأولية؟", "Which is a desirable property of a primary standard?",
+    [["نقاوة عالية وثبات وكتلة مولية كبيرة", "High purity, stability and a large molar mass"], ["أن تمتص الرطوبة بشدة", "Being strongly hygroscopic"], ["أن تتفاعل مع CO2 في الهواء", "Reacting with CO2 in air"], ["كتلة مولية صغيرة", "A small molar mass"]],
+    "الكتلة المولية الكبيرة تقلل الخطأ النسبي في الوزن، والنقاوة والثبات وعدم امتصاص الرطوبة ضرورية لمعرفة الكمية بدقة.",
+    "A large molar mass reduces the relative weighing error; purity, stability and low hygroscopicity are needed to know the amount exactly.");
+  C("sol", "أي المواد التالية تُستخدم عادةً مادةً قياسية أولية لمعايرة محلول {{NaOH}}؟", "Which substance is commonly used as a primary standard to standardise {{NaOH}}?",
+    [["فثالات البوتاسيوم الهيدروجينية (KHP)", "Potassium hydrogen phthalate (KHP)"], ["حمض الهيدروكلوريك المركز", "Concentrated hydrochloric acid"], ["حبيبات هيدروكسيد الصوديوم", "Sodium hydroxide pellets"], ["برمنجنات البوتاسيوم", "Potassium permanganate"]],
+    "KHP صلب نقي ثابت غير ماص للرطوبة وكتلته المولية كبيرة (204.22 g/mol)، ويتفاعل مع NaOH بنسبة 1:1.",
+    "KHP is a pure, stable, non-hygroscopic solid with a large molar mass (204.22 g/mol) that reacts 1:1 with NaOH.");
+  C("sol", "أي المواد التالية مادة قياسية أولية مناسبة لمعايرة محلول {{HCl}}؟", "Which is a suitable primary standard for standardising {{HCl}}?",
+    [["كربونات الصوديوم اللامائية {{Na2CO3}}", "Anhydrous sodium carbonate {{Na2CO3}}"], ["هيدروكسيد الصوديوم {{NaOH}}", "Sodium hydroxide {{NaOH}}"], ["برمنجنات البوتاسيوم {{KMnO4}}", "Potassium permanganate {{KMnO4}}"], ["حمض الكبريتيك المركز", "Concentrated sulfuric acid"]],
+    "كربونات الصوديوم اللامائية تُجفف وتوزن بدقة، وتتفاعل مع حمض الهيدروكلوريك تفاعلًا معروف النسبة.",
+    "Anhydrous sodium carbonate can be dried and weighed accurately and reacts with HCl with known stoichiometry.");
+  C("sol", "في المحاليل المائية المخففة، يساوي جزء واحد في المليون (1 ppm) تقريبًا:", "In dilute aqueous solutions, 1 ppm is approximately equal to:",
+    ["1 mg/L", "1 g/L", "1 µg/L", "1 mg/mL"],
+    "كثافة المحلول المخفف قريبة من 1 kg/L، فيكون 1 mg في كل 1 kg (أي لتر تقريبًا) جزءًا في المليون. أما 1 µg/L فيساوي جزءًا في البليون.",
+    "A dilute solution has a density close to 1 kg/L, so 1 mg per kg (about a litre) is one part per million. 1 µg/L is one part per billion.");
+  C("sol", "أي الأدوات التالية أدق في نقل حجم ثابت مقداره 25.00 mL؟", "Which glassware delivers a fixed volume of 25.00 mL most accurately?",
+    [["الماصة الحجمية", "A volumetric (transfer) pipette"], ["المخبار المدرج", "A graduated cylinder"], ["الكأس", "A beaker"], ["الدورق المخروطي", "An Erlenmeyer flask"]],
+    "الماصة الحجمية معايرة لنقل حجم واحد بدقة عالية (نحو ±0.03 mL لماصة 25 mL من الفئة A).",
+    "A volumetric pipette is calibrated to deliver one volume with high accuracy (about ±0.03 mL for a 25 mL class A pipette).");
+  C("sol", "ما عيارية محلول {{H2SO4}} تركيزه 0.10 mol/L في تفاعل تعادل كامل؟", "What is the normality of 0.10 mol/L {{H2SO4}} in a complete neutralisation?",
+    ["0.20 N", "0.10 N", "0.050 N", "0.40 N"],
+    "كل مول من حمض الكبريتيك يعطي مولين من أيونات الهيدروجين، فالعيارية = 2 × 0.10 = 0.20 N.",
+    "Each mole of sulfuric acid supplies two moles of H⁺, so N = 2 × 0.10 = 0.20 N.");
+  C("sol", "كم عدد الأرقام المعنوية في العدد 0.004020؟", "How many significant figures are in 0.004020?",
+    ["4", "3", "6", "7"],
+    "الأصفار في البداية لا تُعد، والصفر بين 4 و2 يُعد، والصفر الأخير بعد الفاصلة يُعد: 4، 0، 2، 0.",
+    "Leading zeros do not count; the zero between 4 and 2 counts, and the trailing zero after the decimal point counts: 4, 0, 2, 0.");
+  C("sol", "لماذا لا يُوزن جسم ساخن مباشرة على الميزان التحليلي؟", "Why should a hot object not be weighed directly on an analytical balance?",
+    [["لأن تيارات الهواء الساخن حوله تجعل القراءة غير صحيحة", "Convection currents of warm air make the reading wrong"], ["لأن الأجسام الساخنة تكتسب كتلة", "Hot objects gain mass"], ["لأن الميزان معاير عند 0 °C فقط", "The balance is calibrated only at 0 °C"], ["لأن الحرارة تغير الكتلة المولية للمادة", "Heat changes the molar mass of the substance"]],
+    "الهواء الساخن الصاعد حول الجسم يدفع كفة الميزان إلى أعلى فتظهر الكتلة أقل من حقيقتها، لذا يُبرَّد الجسم في المجفف أولًا.",
+    "Warm air rising around the object pushes the pan up so the mass reads low; the object is first cooled in a desiccator.");
+  C("sol", "ماذا يعني الرمز TD على أداة زجاجية حجمية؟", "What does the marking TD on volumetric glassware mean?",
+    [["معايرة لتنقل الحجم المكتوب (To Deliver)", "Calibrated to deliver the stated volume"], ["معايرة لتحتوي الحجم المكتوب (To Contain)", "Calibrated to contain the stated volume"], ["تعتمد على درجة الحرارة", "Temperature dependent"], ["تصلح للتخفيف الكلي", "Suitable for total dilution"]],
+    "TD تعني أن الأداة تنقل الحجم المكتوب عند تفريغها، أما TC فتعني أنها تحتوي ذلك الحجم.",
+    "TD means the glassware delivers the stated volume when emptied; TC means it contains that volume.");
+  C("sol", "ما الطريقة الصحيحة لقراءة السحاحة لمحلول شفاف؟", "How should a burette be read for a clear solution?",
+    [["عند أسفل التقعر والعين في مستوى السطح نفسه", "At the bottom of the meniscus with the eye level with it"], ["عند أعلى التقعر والعين فوقه", "At the top of the meniscus, viewed from above"], ["عند أسفل التقعر والعين تحته", "At the bottom of the meniscus, viewed from below"], ["عند أي نقطة لأن الفرق مهمل", "Anywhere, since the difference is negligible"]],
+    "النظر من أعلى أو من أسفل يسبب خطأ اختلاف المنظر (parallax)، لذا تكون العين في مستوى أسفل التقعر.",
+    "Viewing from above or below causes parallax error, so the eye is kept level with the bottom of the meniscus.");
+  C("sol", "محلول مكتوب عليه 5.0% (w/v) {{NaCl}}. ماذا يعني ذلك؟", "A solution is labelled 5.0% (w/v) {{NaCl}}. What does this mean?",
+    [["5.0 g من NaCl في كل 100 mL من المحلول", "5.0 g NaCl per 100 mL of solution"], ["5.0 g من NaCl في كل 100 g من المحلول", "5.0 g NaCl per 100 g of solution"], ["5.0 g من NaCl في كل لتر", "5.0 g NaCl per litre"], ["5.0 mol من NaCl في كل 100 mL", "5.0 mol NaCl per 100 mL"]],
+    "النسبة الوزنية الحجمية (w/v) تعني غرامات المذاب في كل 100 mL من المحلول.",
+    "Weight/volume percent means grams of solute per 100 mL of solution.");
+
+  /* --- acid–base --- */
+  C("ab", "ما القاعدة المرافقة للأيون {{H2PO4^−}}؟", "What is the conjugate base of {{H2PO4^−}}?",
+    ["{{HPO4^2−}}", "{{H3PO4}}", "{{PO4^3−}}", "{{OH^−}}"],
+    "القاعدة المرافقة تنتج بفقد بروتون واحد: H2PO4⁻ ← HPO4²⁻ + H⁺. أما H3PO4 فهو الحمض المرافق.",
+    "The conjugate base forms by losing one proton: H2PO4⁻ → HPO4²⁻ + H⁺. H3PO4 is the conjugate acid.");
+  C("ab", "متى تكون سعة المحلول المنظم أكبر ما يمكن؟", "When is the buffer capacity at its maximum?",
+    [["عندما pH = pKa، أي [HA] = [A⁻]", "When pH = pKa, i.e. [HA] = [A⁻]"], ["عندما pH = 7 دائمًا", "Always at pH = 7"], ["عندما [A⁻] = 10[HA]", "When [A⁻] = 10[HA]"], ["عندما pH = pKa + 2", "When pH = pKa + 2"]],
+    "تبلغ السعة أقصاها عندما يتساوى تركيز الحمض وقاعدته المرافقة، ويكون المنظم فعالًا تقريبًا في المدى pKa ± 1.",
+    "Capacity peaks when acid and conjugate base are equal; a buffer is useful roughly over pKa ± 1.");
+  C("ab", "أي الأحماض التالية هو الأقوى؟", "Which of these acids is the strongest?",
+    ["{{HF}} (pKa 3.17)", "{{CH3COOH}} (pKa 4.76)", "{{HOCl}} (pKa 7.53)", "{{NH4^+}} (pKa 9.24)"],
+    "كلما صغرت قيمة pKa كبرت Ka وزادت قوة الحمض.",
+    "The smaller the pKa, the larger Ka and the stronger the acid.");
+  C("ab", "ما قيمة ثابت تأين الماء Kw عند 25 °C؟", "What is the ion product of water, Kw, at 25 °C?",
+    ["1.0 × 10<sup>−14</sup>", "1.0 × 10<sup>−7</sup>", "1.0 × 10<sup>14</sup>", "14"],
+    "Kw = [H⁺][OH⁻] = 1.0 × 10⁻¹⁴ عند 25 °C، لذا pH + pOH = 14.",
+    "Kw = [H⁺][OH⁻] = 1.0 × 10⁻¹⁴ at 25 °C, so pH + pOH = 14.");
+  C("ab", "أي الأنواع التالية مذبذب (يسلك حمضًا وقاعدة)؟", "Which species is amphiprotic (can act as acid and base)?",
+    ["{{HCO3^−}}", "{{CO3^2−}}", "{{Na^+}}", "{{Cl^−}}"],
+    "البيكربونات تستطيع أن تفقد بروتونًا فتصير CO3²⁻، أو تكتسب بروتونًا فتصير H2CO3.",
+    "Bicarbonate can lose a proton (→ CO3²⁻) or gain one (→ H2CO3).");
+  C("ab", "أي مما يلي حمض لويس؟", "Which of the following is a Lewis acid?",
+    ["{{BF3}}", "{{NH3}}", "{{OH^−}}", "{{Cl^−}}"],
+    "حمض لويس يستقبل زوجًا من الإلكترونات، وذرة البورون في BF3 ينقصها زوج لإكمال الثمانية.",
+    "A Lewis acid accepts an electron pair; boron in BF3 lacks a pair to complete its octet.");
+  C("ab", "ما pH محلول كلوريد الصوديوم في ماء نقي عند 25 °C؟", "What is the pH of sodium chloride dissolved in pure water at 25 °C?",
+    [["7 تقريبًا", "About 7"], ["أقل من 7", "Below 7"], ["أكبر من 7", "Above 7"], ["يعتمد على كتلة الملح", "It depends on the mass of salt"]],
+    "NaCl ملح لحمض قوي وقاعدة قوية، وأيوناته لا تتفاعل مع الماء، فيبقى المحلول متعادلًا.",
+    "NaCl is the salt of a strong acid and a strong base; its ions do not react with water, so the solution stays neutral.");
+  C("ab", "محلول كلوريد الأمونيوم {{NH4Cl}} في الماء:", "An aqueous solution of ammonium chloride {{NH4Cl}} is:",
+    [["حمضي", "Acidic"], ["قاعدي", "Basic"], ["متعادل", "Neutral"], ["لا يمكن الحكم عليه", "Impossible to predict"]],
+    "أيون الأمونيوم حمض ضعيف (pKa 9.24) يعطي بروتونًا للماء، أما Cl⁻ فلا يتفاعل.",
+    "Ammonium is a weak acid (pKa 9.24) that donates a proton to water; Cl⁻ does not react.");
+  C("ab", "محلول أسيتات الصوديوم في الماء:", "An aqueous solution of sodium acetate is:",
+    [["قاعدي", "Basic"], ["حمضي", "Acidic"], ["متعادل", "Neutral"], ["حمضي ثم يصير قاعديًا مع الوقت", "Acidic, then basic over time"]],
+    "أيون الأسيتات قاعدة مرافقة لحمض ضعيف، فيستقبل بروتونًا من الماء وينتج OH⁻.",
+    "Acetate is the conjugate base of a weak acid; it takes a proton from water and produces OH⁻.");
+  C("ab", "ما أقوى حمض يمكن أن يوجد بتركيز ملحوظ في الماء؟", "What is the strongest acid that can exist in appreciable amount in water?",
+    ["{{H3O^+}}", "{{HClO4}}", "{{HCl}}", "{{H2SO4}}"],
+    "الأحماض القوية تتأين كليًا في الماء فتتحول إلى H3O⁺، وهذا ما يسمى أثر التسوية (leveling effect).",
+    "Strong acids ionise completely in water to give H3O⁺; this is the levelling effect.");
+  C("ab", "ماء نقي عند 50 °C. أي العبارات صحيحة؟", "Pure water at 50 °C. Which statement is correct?",
+    [["pH أقل من 7 لكن الماء متعادل", "pH is below 7 but the water is neutral"], ["pH = 7 والماء متعادل", "pH = 7 and the water is neutral"], ["pH أقل من 7 والماء حمضي", "pH is below 7 and the water is acidic"], ["pH أكبر من 7 والماء قاعدي", "pH is above 7 and the water is basic"]],
+    "تزداد Kw بارتفاع الحرارة فيقل pH، لكن [H⁺] = [OH⁻] دائمًا في الماء النقي، فهو متعادل.",
+    "Kw increases with temperature so pH falls, but [H⁺] = [OH⁻] in pure water, so it remains neutral.");
+  C("ab", "لزوج حمض وقاعدة مرافقة في الماء، ما العلاقة الصحيحة؟", "For a conjugate acid–base pair in water, which relation holds?",
+    ["Ka × Kb = Kw", "Ka + Kb = 14", "Ka / Kb = Kw", "Ka × Kb = 1"],
+    "بجمع معادلتي التأين نحصل على تأين الماء، فيكون حاصل ضرب الثابتين Kw، أي pKa + pKb = 14 عند 25 °C.",
+    "Adding the two ionisation equations gives water autoionisation, so Ka·Kb = Kw, i.e. pKa + pKb = 14 at 25 °C.");
+  C("ab", "من منحنى معايرة حمض ضعيف بقاعدة قوية، أين يُقرأ pKa؟", "On the titration curve of a weak acid with a strong base, where is pKa read?",
+    [["عند نصف حجم التكافؤ", "At half the equivalence volume"], ["عند نقطة التكافؤ", "At the equivalence point"], ["عند بداية المعايرة", "At the start of the titration"], ["عند ضعف حجم التكافؤ", "At twice the equivalence volume"]],
+    "عند نصف التكافؤ يتحول نصف الحمض إلى قاعدته المرافقة، فيكون [HA] = [A⁻] و pH = pKa.",
+    "At half-equivalence half the acid is converted to its conjugate base, so [HA] = [A⁻] and pH = pKa.");
+
+  /* --- titrations --- */
+  C("ti", "ماذا يسمى الفرق بين نقطة النهاية ونقطة التكافؤ؟", "What is the difference between the end point and the equivalence point called?",
+    [["خطأ المعايرة", "The titration error"], ["المعايرة الفارغة", "The blank"], ["خطأ السحاحة", "The burette error"], ["منطقة التنظيم", "The buffer region"]],
+    "نقطة التكافؤ نظرية تتفاعل عندها كميات متكافئة، ونقطة النهاية هي ما نراه من تغير اللون أو الإشارة، والفرق بينهما خطأ المعايرة.",
+    "The equivalence point is theoretical; the end point is the observed signal. Their difference is the titration error.");
+  C("ti", "ما الكاشف المناسب لمعايرة حمض الأسيتيك بهيدروكسيد الصوديوم؟", "Which indicator suits the titration of acetic acid with sodium hydroxide?",
+    [["الفينولفثالين (8.0–9.6)", "Phenolphthalein (8.0–9.6)"], ["الميثيل البرتقالي (3.1–4.4)", "Methyl orange (3.1–4.4)"], ["أخضر بروموكريزول (3.8–5.4)", "Bromocresol green (3.8–5.4)"], ["الميثيل الأحمر (4.2–6.3)", "Methyl red (4.2–6.3)"]],
+    "نقطة التكافؤ قاعدية (pH نحو 8.7) لأن الأسيتات قاعدة ضعيفة، فيلزم كاشف يتغير لونه في المدى القاعدي.",
+    "The equivalence point is basic (pH ≈ 8.7) because acetate is a weak base, so the indicator must change in the basic range.");
+  C("ti", "ما الكاشف المناسب لمعايرة الأمونيا بحمض الهيدروكلوريك؟", "Which indicator suits the titration of ammonia with hydrochloric acid?",
+    [["الميثيل الأحمر (4.2–6.3)", "Methyl red (4.2–6.3)"], ["الفينولفثالين (8.0–9.6)", "Phenolphthalein (8.0–9.6)"], ["الثيمولفثالين (9.4–10.6)", "Thymolphthalein (9.4–10.6)"], ["أصفر الأليزارين (10.1–12.0)", "Alizarin yellow (10.1–12.0)"]],
+    "عند التكافؤ يوجد NH4⁺ وهو حمض ضعيف، فيكون pH نحو 5، ويناسبه كاشف يتغير في المدى الحمضي.",
+    "At equivalence NH4⁺ (a weak acid) is present and pH is near 5, so an acidic-range indicator is needed.");
+  C("ti", "عند نقطة التكافؤ في معايرة حمض الأسيتيك بهيدروكسيد الصوديوم يكون pH:", "At the equivalence point of acetic acid titrated with NaOH, the pH is:",
+    [["أكبر من 7", "Greater than 7"], ["يساوي 7", "Equal to 7"], ["أقل من 7", "Less than 7"], ["يساوي pKa", "Equal to pKa"]],
+    "يتحول الحمض كله إلى أسيتات، والأسيتات قاعدة ضعيفة تجعل المحلول قاعديًا.",
+    "All the acid becomes acetate, a weak base, so the solution is basic.");
+  C("ti", "يُقدَّر العسر الكلي للماء بالـ EDTA عادةً عند pH 10 باستخدام:", "Total water hardness by EDTA is usually determined at pH 10 using:",
+    [["منظم NH3/NH4Cl وكاشف إريوكروم الأسود T", "NH3/NH4Cl buffer and Eriochrome Black T"], ["منظم أسيتات وكاشف الفينولفثالين", "Acetate buffer and phenolphthalein"], ["حمض HCl وكاشف الميثيل البرتقالي", "HCl and methyl orange"], ["منظم فوسفات وكاشف النشا", "Phosphate buffer and starch"]],
+    "عند pH 10 يتكوّن معقدا Ca وMg مع EDTA تكوّنًا كاملًا، ويتغير لون الكاشف من الأحمر النبيذي إلى الأزرق عند نقطة النهاية.",
+    "At pH 10 both Ca and Mg complexes with EDTA form completely, and the indicator turns from wine red to blue at the end point.");
+  C("ti", "بأي نسبة مولية يرتبط EDTA بمعظم أيونات الفلزات؟", "In what mole ratio does EDTA bind most metal ions?",
+    ["1 : 1", "1 : 2", "2 : 1", [ "تعتمد على شحنة الأيون", "It depends on the ion charge"]],
+    "EDTA ربيطة سداسية المخلب تحيط بالأيون الفلزي، فتكوّن معقدًا 1:1 مهما كانت شحنة الأيون.",
+    "EDTA is a hexadentate ligand that wraps the metal ion, forming a 1:1 complex regardless of charge.");
+  C("ti", "لماذا لا تحتاج معايرات البرمنجنات إلى كاشف مضاف؟", "Why do permanganate titrations need no added indicator?",
+    [["لأن أول زيادة من MnO4⁻ تعطي لونًا ورديًا واضحًا", "The first excess of MnO4⁻ gives a clear pink colour"], ["لأن Mn²⁺ لونه بنفسجي داكن", "Mn²⁺ is deep purple"], ["لأن التفاعل يحدث في وسط قاعدي", "The reaction occurs in basic medium"], ["لأن البرمنجنات مادة قياسية أولية", "Permanganate is a primary standard"]],
+    "أيون البرمنجنات بنفسجي شديد، أما Mn²⁺ فشبه عديم اللون، فتظهر أول قطرة زائدة لونًا ورديًا.",
+    "MnO4⁻ is intensely purple while Mn²⁺ is almost colourless, so the first excess drop shows pink.");
+  C("ti", "متى نلجأ إلى المعايرة الرجعية (العكسية)؟", "When is a back titration used?",
+    [["عندما يكون تفاعل المادة بطيئًا أو نقطة النهاية المباشرة غير واضحة", "When the analyte reacts slowly or the direct end point is unclear"], ["عندما يكون المحلول القياسي مادة أولية", "When the titrant is a primary standard"], ["عندما تكون المادة حمضًا قويًا", "When the analyte is a strong acid"], ["لتوفير الوقت في كل معايرة", "To save time in every titration"]],
+    "تُضاف زيادة معلومة من الكاشف، ثم يُعاير ما بقي منها بمحلول قياسي ثانٍ.",
+    "A known excess of reagent is added and the unreacted remainder is titrated with a second standard.");
+  C("ti", "ما الكاشف في طريقة مور لتقدير الكلوريد؟", "What is the indicator in the Mohr method for chloride?",
+    [["كرومات البوتاسيوم {{K2CrO4}}", "Potassium chromate {{K2CrO4}}"], ["أيون الحديد(III)", "Iron(III) ion"], ["النشا", "Starch"], ["الفينولفثالين", "Phenolphthalein"]],
+    "بعد ترسيب الكلوريد كله تتفاعل أول زيادة من Ag⁺ مع الكرومات فيتكون راسب Ag2CrO4 الأحمر الطوبي.",
+    "After all chloride precipitates, the first excess Ag⁺ forms red-brown Ag2CrO4 with chromate.");
+  C("ti", "ما الكاشف في طريقة فولهارد؟", "What is the indicator in the Volhard method?",
+    [["أيون الحديد(III) الذي يكوّن FeSCN²⁺ الأحمر", "Iron(III), forming red FeSCN²⁺"], ["كرومات البوتاسيوم", "Potassium chromate"], ["النشا", "Starch"], ["إريوكروم الأسود T", "Eriochrome Black T"]],
+    "في طريقة فولهارد يُعاير Ag⁺ الزائد بالثيوسيانات، وأول زيادة من SCN⁻ تكوّن مع Fe³⁺ معقدًا أحمر.",
+    "In the Volhard method excess Ag⁺ is titrated with thiocyanate; the first excess SCN⁻ forms a red complex with Fe³⁺.");
+  C("ti", "لماذا لا يُعد هيدروكسيد الصوديوم مادة قياسية أولية؟", "Why is sodium hydroxide not a primary standard?",
+    [["لأنه يمتص الماء وثاني أكسيد الكربون من الهواء", "It absorbs water and CO2 from the air"], ["لأنه قاعدة ضعيفة", "It is a weak base"], ["لأنه لا يذوب في الماء", "It is insoluble in water"], ["لأن كتلته المولية كبيرة جدًا", "Its molar mass is too large"]],
+    "حبيبات NaOH ماصة للرطوبة وتتفاعل مع CO2 مكونة كربونات، فلا تُعرف كميته بدقة من الوزن، لذا يُعاير بمادة أولية مثل KHP.",
+    "NaOH pellets absorb moisture and react with CO2 to form carbonate, so its amount cannot be known by weighing; it is standardised against KHP.");
+  C("ti", "متى يُضاف النشا في معايرات اليود (iodometry)؟", "When is starch added in an iodometric titration?",
+    [["قرب نقطة النهاية عندما يصبح لون اليود أصفر باهتًا", "Near the end point, when the iodine colour is pale yellow"], ["في بداية المعايرة", "At the start of the titration"], ["بعد نقطة النهاية", "After the end point"], ["لا يُضاف أبدًا", "It is never added"]],
+    "إضافته مبكرًا والتركيز عالٍ من اليود تكوّن معقدًا يتفكك ببطء فيُصعّب تحديد نقطة النهاية.",
+    "Added early, at high iodine concentration, the starch–iodine complex dissociates slowly and blurs the end point.");
+  C("ti", "أين تقع القمة في منحنى المشتقة الأولى (ΔpH/ΔV) للمعايرة؟", "Where is the maximum of the first-derivative curve (ΔpH/ΔV) of a titration?",
+    [["عند نقطة التكافؤ", "At the equivalence point"], ["عند نصف التكافؤ", "At half-equivalence"], ["عند بداية المعايرة", "At the start"], ["في منطقة التنظيم", "In the buffer region"]],
+    "أكبر تغير في pH لكل وحدة حجم يحدث عند القفزة، أي عند نقطة التكافؤ.",
+    "The largest change in pH per unit volume occurs at the jump, i.e. at the equivalence point.");
+
+  /* --- spectroscopy --- */
+  C("sp", "حسب قانون بير-لامبرت، تتناسب الامتصاصية طرديًا مع:", "According to the Beer–Lambert law, absorbance is directly proportional to:",
+    [["التركيز وطول المسار", "Concentration and path length"], ["النفاذية", "Transmittance"], ["مقلوب التركيز", "The reciprocal of concentration"], ["مربع التركيز", "The square of concentration"]],
+    "A = εbc، فالامتصاصية تتناسب طرديًا مع التركيز c وطول المسار b.",
+    "A = εbc, so absorbance is proportional to concentration c and path length b.");
+  C("sp", "ما وحدة الامتصاصية A؟", "What is the unit of absorbance A?",
+    [["بلا وحدة", "It is dimensionless"], ["L mol⁻¹ cm⁻¹", "L mol⁻¹ cm⁻¹"], ["cm", "cm"], ["%", "%"]],
+    "A = −log T، واللوغاريتم ليس له وحدة. أما L mol⁻¹ cm⁻¹ فهي وحدة الامتصاصية المولارية ε.",
+    "A = −log T and a logarithm has no unit. L mol⁻¹ cm⁻¹ is the unit of molar absorptivity ε.");
+  C("sp", "يُتوقع أن يتحقق قانون بير على أفضل وجه في:", "Beer's law is expected to hold best for:",
+    [["المحاليل المخففة مع إشعاع أحادي الطول الموجي", "Dilute solutions with monochromatic radiation"], ["المحاليل المركزة", "Concentrated solutions"], ["الإشعاع متعدد الأطوال الموجية", "Polychromatic radiation"], ["العينات العكرة", "Turbid samples"]],
+    "قانون بير قانون حدّي يصح للمحاليل المخففة (عادة أقل من 0.01 mol/L) ومع ضوء أحادي الطول الموجي.",
+    "Beer's law is a limiting law that holds for dilute solutions (typically below 0.01 mol/L) and monochromatic light.");
+  C("sp", "محلول يمتص بقوة عند نحو 450 nm (ضوء أزرق). ما لونه الظاهر؟", "A solution absorbs strongly near 450 nm (blue light). What colour does it appear?",
+    [["أصفر", "Yellow"], ["أزرق", "Blue"], ["بنفسجي", "Violet"], ["أخضر مزرق", "Blue-green"]],
+    "اللون الذي نراه هو اللون المتمم للون الممتص، ومتمم الأزرق هو الأصفر.",
+    "We see the complementary colour of the absorbed light; the complement of blue is yellow.");
+  C("sp", "ما مصدر الإشعاع المستخدم عادةً في منطقة الأشعة فوق البنفسجية؟", "Which source is normally used for the ultraviolet region?",
+    [["مصباح الديوتيريوم", "Deuterium lamp"], ["مصباح التنجستن", "Tungsten lamp"], ["مصباح الكاثود المجوف", "Hollow-cathode lamp"], ["قضيب نيرنست", "Nernst glower"]],
+    "مصباح الديوتيريوم يعطي طيفًا متصلًا في المنطقة نحو 190–400 nm، أما التنجستن فللمنطقة المرئية.",
+    "The deuterium lamp gives a continuum around 190–400 nm; tungsten is used for the visible region.");
+  C("sp", "ما مادة الخلية (الكيوفيت) المناسبة للقياس عند أطوال موجية أقل من 300 nm؟", "Which cuvette material is suitable below 300 nm?",
+    [["الكوارتز (السيليكا المصهورة)", "Quartz (fused silica)"], ["الزجاج العادي", "Ordinary glass"], ["البوليستيرين", "Polystyrene"], ["أقراص NaCl", "NaCl plates"]],
+    "الزجاج والبلاستيك يمتصان الأشعة فوق البنفسجية، أما الكوارتز فينفذها حتى نحو 190 nm.",
+    "Glass and plastic absorb UV; quartz transmits down to about 190 nm.");
+  C("sp", "ما مصدر الإشعاع في مطيافية الامتصاص الذري (AAS)؟", "What is the radiation source in atomic absorption spectroscopy (AAS)?",
+    [["مصباح الكاثود المجوف", "Hollow-cathode lamp"], ["مصباح الديوتيريوم", "Deuterium lamp"], ["مصباح التنجستن", "Tungsten lamp"], ["قضيب الجلوبار", "Globar"]],
+    "مصباح الكاثود المجوف مصنوع من العنصر نفسه، فيبعث خطوطًا ضيقة يمتصها هذا العنصر تحديدًا.",
+    "The hollow-cathode lamp is made of the element itself and emits narrow lines absorbed specifically by that element.");
+  C("sp", "ما الغرض من المحلول الفارغ (blank) في القياس الطيفي؟", "What is the purpose of the blank in spectrophotometry?",
+    [["ضبط الصفر وتصحيح امتصاص المذيب والكواشف والخلية", "To zero the instrument and correct for solvent, reagents and cuvette"], ["زيادة امتصاصية العينة", "To increase the sample absorbance"], ["تحديد الطول الموجي الأعظم", "To find the wavelength of maximum absorbance"], ["تنظيف الخلية", "To clean the cuvette"]],
+    "الفارغ يحتوي كل شيء عدا المادة المحللة، فيُطرح امتصاصه لتبقى امتصاصية المادة وحدها.",
+    "The blank contains everything except the analyte, so subtracting it leaves the analyte's absorbance alone.");
+  C("sp", "مقارنة بطول موجة الإثارة، يكون الضوء المنبعث في الفلورة:", "Compared with the excitation wavelength, fluorescence is emitted at:",
+    [["طول موجي أطول (طاقة أقل)", "A longer wavelength (lower energy)"], ["طول موجي أقصر", "A shorter wavelength"], ["الطول الموجي نفسه دائمًا", "Always the same wavelength"], ["طول موجي لا علاقة له بالإثارة", "An unrelated wavelength"]],
+    "يفقد الجزيء جزءًا من الطاقة بالاسترخاء الاهتزازي قبل الانبعاث، فيكون الضوء المنبعث أقل طاقة (إزاحة ستوكس).",
+    "The molecule loses some energy by vibrational relaxation before emitting, so emission has lower energy (Stokes shift).");
+  C("sp", "ماذا تقيس مطيافية الأشعة تحت الحمراء (IR)؟", "What does infrared (IR) spectroscopy probe?",
+    [["اهتزازات الروابط في الجزيئات", "Molecular vibrations"], ["انتقالات اللف النووي", "Nuclear spin transitions"], ["انتقالات إلكترونات المستويات الداخلية", "Inner-shell electron transitions"], ["تأين الذرات في اللهب", "Ionisation of atoms in a flame"]],
+    "طاقة الأشعة تحت الحمراء تناسب الانتقالات بين مستويات الاهتزاز، أما اللف النووي فمجاله NMR.",
+    "IR energies match transitions between vibrational levels; nuclear spin transitions belong to NMR.");
+  C("sp", "في أي مدى تُفضَّل قراءات الامتصاصية عادةً للحصول على أقل خطأ نسبي؟", "In which range are absorbance readings usually kept for the smallest relative error?",
+    [["نحو 0.2 إلى 0.8", "About 0.2 to 0.8"], ["0.001 إلى 0.01", "0.001 to 0.01"], ["2 إلى 4", "2 to 4"], ["أي قيمة دون فرق", "Any value, it makes no difference"]],
+    "عند الامتصاصية المنخفضة جدًا أو العالية جدًا يكبر الخطأ النسبي في التركيز بسبب ضجيج الجهاز والضوء الشارد.",
+    "At very low or very high absorbance the relative concentration error grows because of instrument noise and stray light.");
+  C("sp", "لماذا يُختار الطول الموجي الذي تكون عنده الامتصاصية أعظم (λmax)؟", "Why is the wavelength of maximum absorbance (λmax) chosen?",
+    [["لأعلى حساسية وأقل تأثر بالانزياحات الصغيرة في الطول الموجي", "Highest sensitivity and least effect of small wavelength shifts"], ["لأن قانون بير لا يصح عند غيره", "Beer's law fails elsewhere"], ["لأن الفارغ لا يمتص عنده", "The blank does not absorb there"], ["لأنه أقصر طول موجي ممكن", "It is the shortest possible wavelength"]],
+    "عند القمة يكون الميل dA/dλ صفرًا تقريبًا، فلا تتأثر القراءة كثيرًا بخطأ صغير في ضبط الطول الموجي، وتكون الحساسية أكبر.",
+    "At the peak dA/dλ is near zero, so small wavelength errors barely change the reading, and sensitivity is greatest.");
+  C("sp", "مقارنة بالامتصاص الذري باللهب، فإن الامتصاص الذري بالفرن الجرافيتي:", "Compared with flame AAS, graphite-furnace AAS:",
+    [["أكثر حساسية وحدود كشفه أقل", "Is more sensitive, with lower detection limits"], ["أقل حساسية", "Is less sensitive"], ["لا يحتاج إلى مصباح", "Needs no lamp"], ["لا يحتاج إلى تذرية", "Needs no atomisation"]],
+    "في الفرن تبقى الذرات في مسار الضوء مدة أطول وتُذرّى العينة كلها، فتتحسن حدود الكشف كثيرًا.",
+    "In the furnace the whole sample is atomised and atoms stay longer in the light path, so detection limits improve greatly.");
+
+  /* --- chromatography --- */
+  C("ch", "في كروماتوغرافيا السائل عالية الأداء ذات الطور المعكوس، يكون:", "In reversed-phase HPLC:",
+    [["الطور الثابت غير قطبي (مثل C18) والطور المتحرك قطبي", "The stationary phase is non-polar (e.g. C18) and the mobile phase polar"], ["الطور الثابت قطبي والطور المتحرك غير قطبي", "The stationary phase is polar and the mobile phase non-polar"], ["الطوران قطبيان", "Both phases are polar"], ["الطوران غير قطبيين", "Both phases are non-polar"]],
+    "يُعكس الترتيب مقارنة بالطور العادي: سلاسل C18 غير قطبية، والطور المتحرك ماء مع مذيب عضوي.",
+    "The order is reversed from normal phase: non-polar C18 chains with a water–organic mobile phase.");
+  C("ch", "في الطور المعكوس، ماذا يحدث لأزمنة الاحتجاز عند زيادة نسبة المذيب العضوي؟", "In reversed phase, what happens to retention times when the organic modifier fraction increases?",
+    [["تقل", "They decrease"], ["تزداد", "They increase"], ["لا تتغير", "They do not change"], ["تزداد للمركبات القطبية فقط", "They increase only for polar compounds"]],
+    "زيادة المذيب العضوي تجعل الطور المتحرك أقوى في الشطف، فتخرج المركبات أسرع.",
+    "More organic solvent makes the mobile phase a stronger eluent, so compounds elute sooner.");
+  C("ch", "ما الكاشف الأكثر استخدامًا في كروماتوغرافيا الغاز للمركبات العضوية، ويستجيب لذرات الكربون المحترقة في لهب؟", "Which GC detector is most widely used for organic compounds, responding to carbon burned in a flame?",
+    [["كاشف التأين باللهب (FID)", "Flame-ionisation detector (FID)"], ["كاشف التوصيل الحراري (TCD)", "Thermal-conductivity detector (TCD)"], ["كاشف أسر الإلكترون (ECD)", "Electron-capture detector (ECD)"], ["كاشف الأشعة فوق البنفسجية", "UV detector"]],
+    "FID حساس لمعظم المركبات العضوية ومداه الخطي واسع. أما ECD فيناسب المركبات الهالوجينية.",
+    "FID is sensitive to most organic compounds with a wide linear range; ECD suits halogenated compounds.");
+  C("ch", "في معادلة فان ديمتر H = A + B/u + Cu، ماذا يمثل الحد B/u؟", "In the van Deemter equation H = A + B/u + Cu, what does the B/u term represent?",
+    [["الانتشار الطولي", "Longitudinal diffusion"], ["الانتشار الدوامي (تعدد المسارات)", "Eddy diffusion (multiple paths)"], ["مقاومة انتقال الكتلة", "Resistance to mass transfer"], ["حجم الحقن", "Injection volume"]],
+    "الانتشار الطولي يزداد كلما بقي المركب في العمود مدة أطول، لذا يقل أثره بزيادة سرعة التدفق u.",
+    "Longitudinal diffusion grows the longer the solute stays in the column, so its effect falls as flow velocity u increases.");
+  C("ch", "الشطف المتدرج في HPLC يقابله في كروماتوغرافيا الغاز:", "Gradient elution in HPLC is analogous in GC to:",
+    [["برمجة درجة الحرارة", "Temperature programming"], ["زيادة طول العمود", "Increasing the column length"], ["تغيير الكاشف", "Changing the detector"], ["الحقن المنقسم", "Split injection"]],
+    "كلاهما يزيد قوة الشطف تدريجيًا أثناء الفصل ليخرج المركبات المحتجزة بقوة في وقت معقول.",
+    "Both increase elution strength during the run so strongly retained compounds elute in reasonable time.");
+  C("ch", "كيف يُقاس الزمن الميت tM؟", "How is the dead time tM measured?",
+    [["بحقن مركب لا يحتجزه الطور الثابت", "By injecting a compound not retained by the stationary phase"], ["من زمن أكثر المركبات احتجازًا", "From the most retained compound"], ["من زمن المعيار الداخلي", "From the internal standard"], ["من طول العمود فقط", "From the column length alone"]],
+    "المركب غير المحتجز يتحرك بسرعة الطور المتحرك، فزمن خروجه هو الزمن الميت.",
+    "An unretained compound moves at the mobile-phase velocity, so its elution time is the dead time.");
+  C("ch", "ما قيمة التحليل Rs اللازمة تقريبًا لفصل قمتين متساويتين فصلًا تامًا حتى خط الأساس؟", "About what resolution Rs is needed for baseline separation of two equal peaks?",
+    ["1.5", "0.5", "0.75", "1.0"],
+    "عند Rs = 1.5 يكون التداخل نحو 0.3% فقط، أما عند Rs = 1.0 فيبقى تداخل يقارب 2%.",
+    "At Rs = 1.5 overlap is only about 0.3%; at Rs = 1.0 roughly 2% overlap remains.");
+  C("ch", "ما أثر تصغير حجم حبيبات الطور الثابت في عمود HPLC؟", "What is the effect of smaller stationary-phase particles in an HPLC column?",
+    [["كفاءة أعلى (أطباق أكثر) وضغط أعلى", "Higher efficiency (more plates) and higher back-pressure"], ["كفاءة أقل وضغط أقل", "Lower efficiency and lower pressure"], ["لا أثر في الكفاءة", "No effect on efficiency"], ["زمن ميت أطول بكثير", "A much longer dead time"]],
+    "الحبيبات الأصغر تقصّر مسافات الانتشار فيقل ارتفاع الطبق، لكنها تزيد مقاومة التدفق.",
+    "Smaller particles shorten diffusion distances and reduce plate height, but increase flow resistance.");
+  C("ch", "أي الغازات التالية لا يُستخدم غازًا حاملًا في كروماتوغرافيا الغاز؟", "Which gas is not used as a GC carrier gas?",
+    [["الأكسجين", "Oxygen"], ["الهيليوم", "Helium"], ["النيتروجين", "Nitrogen"], ["الهيدروجين", "Hydrogen"]],
+    "الغاز الحامل يجب أن يكون خاملًا تجاه العينة والطور الثابت، والأكسجين يؤكسدهما خاصة عند الحرارة العالية.",
+    "The carrier must be inert towards sample and stationary phase; oxygen oxidises them, especially when hot.");
+  C("ch", "ما السبب الشائع لذيل القمم (tailing) للمركبات القاعدية على أعمدة C18 المبنية على السيليكا؟", "What commonly causes peak tailing of basic compounds on silica-based C18 columns?",
+    [["تفاعلها مع مجموعات السيلانول المتبقية", "Interaction with residual silanol groups"], ["ارتفاع نسبة المذيب العضوي", "A high organic fraction"], ["قصر العمود", "A short column"], ["انخفاض حجم الحقن", "A small injection volume"]],
+    "مجموعات Si–OH غير المغطاة تتأين وتتفاعل أيونيًا مع القواعد المبروتنة فتتأخر جزيئاتها بشكل غير متساوٍ.",
+    "Uncapped Si–OH groups ionise and interact ionically with protonated bases, retaining them unevenly.");
+  C("ch", "في كروماتوغرافيا الطور العادي (سيليكا مع مذيب غير قطبي)، أي المركبات يخرج أخيرًا؟", "In normal-phase chromatography (silica with a non-polar eluent), which compound elutes last?",
+    [["الأكثر قطبية", "The most polar"], ["الأقل قطبية", "The least polar"], ["الأخف كتلة", "The lightest"], ["الأعلى درجة غليان", "The highest boiling"]],
+    "السيليكا قطبية، فتحتجز المركبات القطبية بقوة أكبر.",
+    "Silica is polar, so it holds polar compounds most strongly.");
+  C("ch", "في كروماتوغرافيا الاستبعاد الحجمي، أي الجزيئات يخرج أولًا؟", "In size-exclusion chromatography, which molecules elute first?",
+    [["الأكبر حجمًا", "The largest"], ["الأصغر حجمًا", "The smallest"], ["الأكثر قطبية", "The most polar"], ["الأكثر شحنة", "The most highly charged"]],
+    "الجزيئات الكبيرة لا تدخل مسام الحبيبات فتقطع مسارًا أقصر وتخرج أولًا.",
+    "Large molecules cannot enter the pores, travel a shorter path and elute first.");
+  C("ch", "أي تغيير يغيّر الانتقائية α بين قمتين بأكبر فاعلية؟", "Which change alters the selectivity α between two peaks most effectively?",
+    [["تغيير تركيب الطور المتحرك أو نوع الطور الثابت", "Changing the mobile-phase composition or stationary-phase type"], ["زيادة طول العمود", "Increasing column length"], ["تغيير سرعة التدفق", "Changing the flow rate"], ["تصغير حجم الحبيبات", "Using smaller particles"]],
+    "α تعتمد على كيمياء التفاعل بين المركبات والطورين، أما الطول وسرعة التدفق وحجم الحبيبات فتؤثر في الكفاءة N.",
+    "α depends on the chemistry between solutes and phases; length, flow rate and particle size affect efficiency N.");
+
+  /* --- electrochemistry --- */
+  C("el", "عند أي قطب تحدث الأكسدة في الخلية الكهروكيميائية؟", "At which electrode does oxidation occur in an electrochemical cell?",
+    [["المصعد (الأنود)", "The anode"], ["المهبط (الكاثود)", "The cathode"], ["القطب المرجعي", "The reference electrode"], ["القنطرة الملحية", "The salt bridge"]],
+    "الأكسدة دائمًا عند الأنود والاختزال عند الكاثود، في الخلايا الجلفانية والإلكتروليتية.",
+    "Oxidation is always at the anode and reduction at the cathode, in galvanic and electrolytic cells alike.");
+  C("el", "في الخلية الجلفانية، كيف تتحرك الإلكترونات في الدائرة الخارجية؟", "In a galvanic cell, how do electrons move through the external circuit?",
+    [["من المصعد إلى المهبط", "From anode to cathode"], ["من المهبط إلى المصعد", "From cathode to anode"], ["عبر القنطرة الملحية", "Through the salt bridge"], ["لا تتحرك", "They do not move"]],
+    "الإلكترونات تنتج من الأكسدة عند المصعد وتُستهلك في الاختزال عند المهبط.",
+    "Electrons are produced by oxidation at the anode and consumed by reduction at the cathode.");
+  C("el", "ما وظيفة القنطرة الملحية؟", "What is the function of the salt bridge?",
+    [["حفظ التعادل الكهربائي بهجرة الأيونات وإكمال الدائرة", "To keep electrical neutrality by ion migration and complete the circuit"], ["نقل الإلكترونات بين المحلولين", "To carry electrons between the solutions"], ["زيادة جهد الخلية", "To increase the cell potential"], ["منع حدوث التفاعل", "To prevent the reaction"]],
+    "الإلكترونات تنتقل في السلك، أما في المحلول فتنتقل الشحنة بالأيونات عبر القنطرة.",
+    "Electrons travel through the wire; in solution charge is carried by ions through the bridge.");
+  C("el", "ما جهد قطب الهيدروجين القياسي (SHE)؟", "What is the potential of the standard hydrogen electrode (SHE)?",
+    [["0.000 V بالتعريف", "0.000 V by definition"], ["+1.229 V", "+1.229 V"], ["+0.197 V", "+0.197 V"], ["−0.763 V", "−0.763 V"]],
+    "قطب الهيدروجين القياسي هو المرجع الذي تُقاس إليه جهود الاختزال القياسية، وجهده صفر بالاتفاق.",
+    "The SHE is the reference for standard reduction potentials; its potential is zero by convention.");
+  C("el", "أي الأنواع التالية أقوى عامل مؤكسد؟", "Which of the following is the strongest oxidising agent?",
+    ["{{F2}} (E° = +2.87 V)", "{{Cl2}} (E° = +1.36 V)", "{{Cu^2+}} (E° = +0.339 V)", "{{Zn^2+}} (E° = −0.762 V)"],
+    "كلما كان جهد الاختزال القياسي أكثر إيجابية كان النوع أسهل اختزالًا، أي أقوى عامل مؤكسد.",
+    "The more positive the standard reduction potential, the more easily the species is reduced, so the stronger the oxidant.");
+  C("el", "ما الميل النظري (نيرنستي) لقطب pH الزجاجي عند 25 °C؟", "What is the theoretical (Nernstian) slope of a glass pH electrode at 25 °C?",
+    ["59.16 mV/pH", "29.58 mV/pH", "1.000 V/pH", "0.0257 mV/pH"],
+    "الميل = 2.303RT/F = 59.16 mV لكل وحدة pH عند 25 °C.",
+    "Slope = 2.303RT/F = 59.16 mV per pH unit at 25 °C.");
+  C("el", "في الفولتامتري الحلقي لزوج عكوس بإلكترون واحد عند 25 °C، كم يبلغ تقريبًا الفرق بين جهدي القمتين ΔEp؟", "In cyclic voltammetry of a reversible one-electron couple at 25 °C, ΔEp is about:",
+    ["59 mV", "0 mV", "118 mV", "30 mV"],
+    "للزوج العكوس ΔEp ≈ 59/n mV، أي نحو 59 mV عندما n = 1 ونحو 30 mV عندما n = 2.",
+    "For a reversible couple ΔEp ≈ 59/n mV: about 59 mV for n = 1 and about 30 mV for n = 2.");
+  C("el", "في تفاعل يتحكم فيه الانتشار، كيف يتغير تيار القمة ip في الفولتامتري الحلقي مع سرعة المسح v؟", "For a diffusion-controlled process, how does the CV peak current ip vary with scan rate v?",
+    [["يتناسب مع الجذر التربيعي لسرعة المسح", "In proportion to the square root of v"], ["يتناسب مع v", "In proportion to v"], ["يتناسب مع v²", "In proportion to v²"], ["لا يعتمد على v", "Independently of v"]],
+    "حسب معادلة راندلز-سيفتشيك ip ∝ v^½، أما التناسب مع v فيدل على نوع ممتز على السطح.",
+    "By the Randles–Ševčík equation ip ∝ v^½; proportionality to v indicates a surface-adsorbed species.");
+  C("el", "ما القيمة التقريبية لثابت فاراداي؟", "What is the approximate value of the Faraday constant?",
+    ["96485 C/mol", "8.314 C/mol", "6.022 × 10<sup>23</sup> C/mol", "1.602 × 10<sup>−19</sup> C/mol"],
+    "ثابت فاراداي هو شحنة مول واحد من الإلكترونات: 6.022 × 10²³ × 1.602 × 10⁻¹⁹ ≈ 96485 C/mol.",
+    "It is the charge of one mole of electrons: 6.022 × 10²³ × 1.602 × 10⁻¹⁹ ≈ 96485 C/mol.");
+  C("el", "في الخلية ثلاثية الأقطاب، بين أي قطبين يمر التيار؟", "In a three-electrode cell, between which electrodes does current flow?",
+    [["القطب العامل والقطب المساعد", "The working and counter electrodes"], ["القطب العامل والقطب المرجعي", "The working and reference electrodes"], ["القطب المرجعي والقطب المساعد", "The reference and counter electrodes"], ["الأقطاب الثلاثة بالتساوي", "All three equally"]],
+    "يُقاس الجهد بين القطب العامل والمرجعي دون مرور تيار يُذكر في المرجعي، فيبقى جهده ثابتًا.",
+    "Potential is measured against the reference, which carries negligible current so its potential stays fixed.");
+  C("el", "ما جهد قطب Ag/AgCl (KCl مشبع) مقارنة بقطب الهيدروجين القياسي عند 25 °C؟", "What is the potential of Ag/AgCl (saturated KCl) versus the SHE at 25 °C?",
+    ["+0.197 V", "0.000 V", "+0.241 V", "−0.197 V"],
+    "Ag/AgCl المشبع جهده نحو +0.197 V، أما +0.241 V فهو جهد قطب الكالوميل المشبع (SCE).",
+    "Saturated Ag/AgCl is about +0.197 V; +0.241 V is the saturated calomel electrode (SCE).");
+  C("el", "لماذا يحمي الخارصين الفولاذ حماية كاثودية (مصعد قرباني)؟", "Why does zinc protect steel as a sacrificial anode?",
+    [["لأن الخارصين أسهل تأكسدًا من الحديد", "Zinc is oxidised more easily than iron"], ["لأن الخارصين أصعب تأكسدًا", "Zinc is harder to oxidise"], ["لأن الخارصين يمنع وصول الماء فقط", "Zinc only keeps water away"], ["لأن الخارصين يختزل الأكسجين", "Zinc reduces oxygen"]],
+    "جهد الخارصين (−0.762 V) أقل من جهد الحديد (−0.44 V)، فيتأكسد الخارصين بدلًا من الحديد.",
+    "Zinc (−0.762 V) is below iron (−0.44 V), so zinc is oxidised instead of iron.");
+  C("el", "متى يكون تفاعل الخلية تلقائيًا في الظروف القياسية؟", "When is a cell reaction spontaneous under standard conditions?",
+    [["عندما E°cell > 0 و ΔG° < 0", "When E°cell > 0 and ΔG° < 0"], ["عندما E°cell < 0 و ΔG° > 0", "When E°cell < 0 and ΔG° > 0"], ["عندما E°cell = 0", "When E°cell = 0"], ["عندما ΔG° > 0", "When ΔG° > 0"]],
+    "ΔG° = −nFE°، فالجهد الموجب يقابله تغير سالب في الطاقة الحرة، أي تفاعل تلقائي.",
+    "ΔG° = −nFE°, so a positive potential corresponds to a negative free-energy change: a spontaneous reaction.");
+
+  /* --- statistics & validation --- */
+  C("st", "ماذا تصف الدقة التكرارية (precision)؟", "What does precision describe?",
+    [["مدى تقارب نتائج القياسات المكررة بعضها من بعض", "How closely replicate results agree with each other"], ["مدى قرب النتيجة من القيمة الحقيقية", "How close a result is to the true value"], ["غياب الخطأ المنتظم", "The absence of systematic error"], ["عدد المنازل العشرية في النتيجة", "The number of decimal places"]],
+    "الدقة التكرارية تتعلق بتشتت النتائج، أما قرب النتيجة من القيمة الحقيقية فهو الصحة (accuracy).",
+    "Precision concerns the scatter of results; closeness to the true value is accuracy.");
+  C("st", "ما نوع الخطأ في ماصة تنقل دائمًا 0.05 mL أقل من حجمها الاسمي؟", "A pipette always delivers 0.05 mL less than its nominal volume. What type of error is this?",
+    [["خطأ منتظم (محدد)", "Systematic (determinate) error"], ["خطأ عشوائي", "Random error"], ["خطأ جسيم", "Gross error"], ["لا يعد خطأ", "Not an error"]],
+    "الخطأ يتكرر بالاتجاه والمقدار نفسيهما في كل مرة، فهو منتظم ويمكن تصحيحه بالمعايرة.",
+    "The error repeats with the same sign and size each time, so it is systematic and can be corrected by calibration.");
+  C("st", "الأخطاء المنتظمة تؤثر أساسًا في:", "Systematic errors mainly affect:",
+    [["الصحة (accuracy)", "Accuracy"], ["الدقة التكرارية فقط", "Precision only"], ["عدد القياسات", "The number of measurements"], ["لا تؤثر في النتيجة", "Nothing in the result"]],
+    "الخطأ المنتظم يزيح كل النتائج في اتجاه واحد فيُحدث انحيازًا (bias)، وقد تبقى النتائج متقاربة.",
+    "A systematic error shifts all results the same way, creating bias, even if the results stay close together.");
+  C("st", "ما الدقة الوسيطة (intermediate precision)؟", "What is intermediate precision?",
+    [["التكرار داخل المختبر نفسه مع اختلاف الأيام أو المحللين أو الأجهزة", "Precision within one laboratory across different days, analysts or instruments"], ["التكرار في ظروف واحدة خلال مدة قصيرة", "Precision under the same conditions over a short time"], ["التكرار بين مختبرات مختلفة", "Precision between different laboratories"], ["الفرق بين المتوسط والقيمة الحقيقية", "The difference between the mean and true value"]],
+    "التكرارية (repeatability) ظروف واحدة ومدة قصيرة، والدقة الوسيطة داخل المختبر نفسه مع تغيّر بعض الظروف، والقابلية للاستنساخ (reproducibility) بين المختبرات.",
+    "Repeatability is the same conditions over a short time; intermediate precision varies conditions within one lab; reproducibility is between labs.");
+  C("st", "ما المقصود بخصوصية الطريقة أو انتقائيتها (specificity)؟", "What is meant by the specificity (selectivity) of a method?",
+    [["قدرتها على قياس المادة بوضوح بوجود مواد متداخلة", "Its ability to measure the analyte unequivocally in the presence of interferences"], ["أقل تركيز يمكن كشفه", "The lowest detectable concentration"], ["مدى ثبات النتائج مع الوقت", "How stable results are over time"], ["مدى الخطية", "The linear range"]],
+    "تُثبت الخصوصية بتحليل عينات تحتوي الشوائب ونواتج التحلل والمكونات الأخرى، والتأكد من عدم تداخلها.",
+    "Specificity is shown by analysing samples containing impurities, degradants and matrix components and confirming no interference.");
+  C("st", "ماذا تقيس متانة الطريقة (robustness)؟", "What does the robustness of a method measure?",
+    [["قدرتها على عدم التأثر بتغييرات صغيرة متعمدة في ظروفها", "Its capacity to remain unaffected by small deliberate changes in its parameters"], ["قدرتها على تحليل عدد كبير من العينات", "Its capacity to handle many samples"], ["مقاومة الجهاز للكسر", "The instrument's resistance to damage"], ["حدود الكشف", "Detection limits"]],
+    "مثال: تغيير pH الطور المتحرك بمقدار 0.1 أو درجة حرارة العمود بمقدار 2 °C ومراقبة أثر ذلك في النتائج.",
+    "For example, changing mobile-phase pH by 0.1 or column temperature by 2 °C and watching the effect on results.");
+  C("st", "ماذا يقارن اختبار F؟", "What does the F-test compare?",
+    [["تباينَي مجموعتين من البيانات", "The variances of two data sets"], ["متوسطي مجموعتين", "The means of two sets"], ["وسيطي مجموعتين", "The medians of two sets"], ["ميلي منحنيين", "The slopes of two lines"]],
+    "F = s1²/s2² يقارن الدقة التكرارية، أما مقارنة المتوسطات فتكون باختبار t.",
+    "F = s1²/s2² compares precision; means are compared with the t-test.");
+  C("st", "ما الانحراف المعياري للمتوسط (الخطأ المعياري)؟", "What is the standard deviation of the mean (standard error)?",
+    ["s / √n", "s × √n", "s / n", "s²"],
+    "متوسط n قياسات أقل تشتتًا من القياس الواحد بمعامل √n.",
+    "The mean of n measurements scatters less than a single one by a factor √n.");
+  C("st", "في التوزيع الطبيعي، ما نسبة القياسات الواقعة تقريبًا ضمن ±1σ من المتوسط؟", "In a normal distribution, about what fraction of results lies within ±1σ of the mean?",
+    ["68.3%", "50.0%", "95.4%", "99.7%"],
+    "±1σ تشمل 68.3%، و±2σ تشمل 95.4%، و±3σ تشمل 99.7%.",
+    "±1σ covers 68.3%, ±2σ covers 95.4% and ±3σ covers 99.7%.");
+  C("st", "ما فرضية العدم في اختبار t لمقارنة متوسطين؟", "What is the null hypothesis in a t-test comparing two means?",
+    [["لا يوجد فرق معنوي بين المتوسطين", "There is no significant difference between the means"], ["المتوسطان مختلفان", "The means are different"], ["التباينان مختلفان", "The variances differ"], ["البيانات لا تتبع التوزيع الطبيعي", "The data are not normal"]],
+    "نفترض أن الفرق ناتج عن الخطأ العشوائي فقط، ونرفض هذه الفرضية إذا تجاوزت t المحسوبة القيمة الجدولية.",
+    "We assume the difference comes from random error only and reject this if t calculated exceeds t table.");
+  C("st", "ما الاستخدام الرئيس للمادة المرجعية المعتمدة (CRM) في التحقق من الطريقة؟", "What is a certified reference material (CRM) mainly used for in method validation?",
+    [["تقييم صحة الطريقة (الانحياز)", "Assessing trueness (bias)"], ["تحديد الطول الموجي", "Choosing the wavelength"], ["تقدير الدقة الوسيطة فقط", "Estimating intermediate precision only"], ["تنظيف الأجهزة", "Cleaning instruments"]],
+    "قيمة المادة المعتمدة معروفة بعدم يقين محدد، فمقارنة نتيجتنا بها تكشف الانحياز.",
+    "Its value is known with stated uncertainty, so comparing our result with it reveals bias.");
+  C("st", "وفق إرشادات ICH، كيف يُقدَّر حد الكشف من منحنى المعايرة؟", "Following ICH guidance, how can the detection limit be estimated from a calibration curve?",
+    ["3.3 σ / S", "10 σ / S", "σ / S", "S / σ"],
+    "σ الانحراف المعياري للاستجابة (مثل الفارغ أو المقطع) و S الميل. أما 10σ/S فهو حد التقدير الكمي.",
+    "σ is the standard deviation of the response (e.g. blank or intercept) and S the slope; 10σ/S is the quantitation limit.");
+  C("st", "إلى جانب معامل الارتباط، ما أفضل دليل على خطية منحنى المعايرة؟", "Besides the correlation coefficient, what is the best evidence of calibration linearity?",
+    [["توزع البواقي عشوائيًا حول الصفر", "Residuals scattered randomly around zero"], ["مقطع كبير", "A large intercept"], ["معامل ارتباط 0.9", "A correlation coefficient of 0.9"], ["استخدام نقطتين فقط", "Using only two standards"]],
+    "قد يكون r قريبًا من 1 مع وجود انحناء واضح، أما نمط البواقي فيكشف الانحناء بسهولة.",
+    "r can be close to 1 despite clear curvature; the residual pattern reveals curvature easily.");
+
+  /* --- green & nano --- */
+  C("gn", "من وضع المبادئ الاثني عشر للكيمياء الخضراء؟", "Who proposed the twelve principles of green chemistry?",
+    [["أناستاس ووارنر (1998)", "Anastas and Warner (1998)"], ["تروست (1991)", "Trost (1991)"], ["شيلدون (1992)", "Sheldon (1992)"], ["لافوازييه (1789)", "Lavoisier (1789)"]],
+    "نُشرت المبادئ في كتاب Green Chemistry: Theory and Practice عام 1998. أما تروست فقدّم مفهوم الاقتصاد الذري، وشيلدون معامل E.",
+    "They appeared in Green Chemistry: Theory and Practice (1998). Trost introduced atom economy and Sheldon the E factor.");
+  C("gn", "ما المبدأ الأول من مبادئ الكيمياء الخضراء؟", "What is the first principle of green chemistry?",
+    [["منع تكوّن النفايات أفضل من معالجتها بعد تكوّنها", "Preventing waste is better than treating it after it forms"], ["استخدام المحفزات", "Use catalysts"], ["استخدام مواد أولية متجددة", "Use renewable feedstocks"], ["تصميم مواد قابلة للتحلل", "Design for degradation"]],
+    "المبدأ الأول هو الوقاية (Prevention)، وبقية المبادئ وسائل لتحقيقه.",
+    "The first principle is prevention; the others are ways to achieve it.");
+  C("gn", "من قدّم مفهوم الاقتصاد الذري (atom economy)؟", "Who introduced the concept of atom economy?",
+    [["باري تروست", "Barry Trost"], ["روجر شيلدون", "Roger Sheldon"], ["بول أناستاس", "Paul Anastas"], ["فريتز هابر", "Fritz Haber"]],
+    "نشره تروست في مجلة Science عام 1991، وهو نسبة كتلة المنتج المطلوب إلى مجموع كتل المتفاعلات.",
+    "Trost published it in Science in 1991: the mass of the desired product over the total mass of reactants.");
+  C("gn", "ما القيمة المثالية لمعامل E (E-factor)؟", "What is the ideal value of the E factor?",
+    ["0", "1", "100", "∞"],
+    "E = كتلة النفايات ÷ كتلة المنتج، فالعملية المثالية بلا نفايات يكون معاملها صفرًا.",
+    "E = mass of waste ÷ mass of product, so an ideal waste-free process has E = 0.");
+  C("gn", "أي القطاعات الصناعية له عادةً أعلى قيم معامل E؟", "Which industry sector typically has the highest E factors?",
+    [["الصناعات الدوائية", "Pharmaceuticals"], ["تكرير النفط", "Oil refining"], ["الكيميائيات السائبة", "Bulk chemicals"], ["الكيميائيات الدقيقة", "Fine chemicals"]],
+    "بحسب شيلدون: التكرير أقل من 0.1، والسائبة حتى نحو 5، والدقيقة 5 إلى أكثر من 50، والدوائية 25 إلى أكثر من 100.",
+    "After Sheldon: refining below 0.1, bulk chemicals up to about 5, fine chemicals 5 to over 50, pharmaceuticals 25 to over 100.");
+  C("gn", "أي المذيبات التالية هو الأكثر توافقًا مع الكيمياء الخضراء؟", "Which solvent is the greenest choice?",
+    [["الماء", "Water"], ["ثنائي كلوروميثان", "Dichloromethane"], ["البنزين", "Benzene"], ["الكلوروفورم", "Chloroform"]],
+    "الماء غير سام وغير قابل للاشتعال ومتوفر، أما المذيبات الأخرى فسامة أو مسرطنة أو مهلجنة.",
+    "Water is non-toxic, non-flammable and abundant; the others are toxic, carcinogenic or halogenated.");
+  C("gn", "ما سبب اللون الأصفر البني لمعلق جسيمات الفضة النانوية؟", "What causes the yellow-brown colour of silver nanoparticle colloids?",
+    [["رنين البلازمون السطحي قرب 400 nm", "Surface plasmon resonance near 400 nm"], ["انتقالات d–d", "d–d transitions"], ["الفلورة", "Fluorescence"], ["تكوّن أكسيد الفضة", "Formation of silver oxide"]],
+    "إلكترونات التوصيل على سطح الجسيم تتذبذب جماعيًا مع الضوء، فيظهر نطاق امتصاص قوي قرب 400 nm.",
+    "Conduction electrons at the particle surface oscillate collectively with light, giving a strong band near 400 nm.");
+  C("gn", "ما دور مركبات البوليفينول في مستخلصات النباتات عند تحضير الجسيمات النانوية؟", "What do polyphenols in plant extracts do in nanoparticle synthesis?",
+    [["تعمل عوامل مختزلة ومثبتة (مغلّفة)", "They act as reducing and capping (stabilising) agents"], ["تعمل عوامل مؤكسدة", "They act as oxidising agents"], ["ترفع pH فقط", "They only raise the pH"], ["لا دور لها", "They play no role"]],
+    "تختزل البوليفينولات أيونات الفلز إلى ذرات، ثم تمتز على سطح الجسيمات فتمنع تكتلها.",
+    "Polyphenols reduce metal ions to atoms and then adsorb on the particles, preventing aggregation.");
+  C("gn", "ماذا يحدث لنطاق البلازمون لجسيمات الفضة عندما يكبر حجمها؟", "What happens to the plasmon band of silver nanoparticles as they grow larger?",
+    [["ينزاح إلى أطوال موجية أطول ويتسع", "It shifts to longer wavelengths and broadens"], ["ينزاح إلى أطوال موجية أقصر ويضيق", "It shifts to shorter wavelengths and narrows"], ["لا يتغير", "It does not change"], ["يختفي تمامًا", "It disappears completely"]],
+    "الجسيمات الأكبر تُظهر انزياحًا أحمر واتساعًا في النطاق، وكذلك التكتل.",
+    "Larger particles show a red shift and broadening; so does aggregation.");
+  C("gn", "لماذا يكون الحجم المقيس بالتشتت الضوئي الديناميكي (DLS) أكبر عادةً من الحجم المقيس بالمجهر الإلكتروني النافذ (TEM)؟", "Why is the size from dynamic light scattering (DLS) usually larger than from TEM?",
+    [["لأن DLS يقيس الحجم الهيدروديناميكي الذي يشمل طبقة التغليف والمذيب", "DLS measures the hydrodynamic size, including the capping and solvation layer"], ["لأن TEM يكبّر الصورة", "TEM magnifies the image"], ["لأن DLS يقيس الجسيمات الجافة", "DLS measures dry particles"], ["لأن TEM لا يرى الجسيمات الصغيرة", "TEM cannot see small particles"]],
+    "TEM يرى اللب الفلزي الكثيف إلكترونيًا فقط، أما DLS فيقيس سرعة انتشار الجسيم مع ما يحيط به في المحلول.",
+    "TEM sees only the electron-dense metal core; DLS measures how the particle and its shell diffuse in solution.");
+  C("gn", "ما المدى الشائع لتعريف المواد النانوية؟", "What size range commonly defines nanomaterials?",
+    [["1–100 nm في بعد واحد على الأقل", "1–100 nm in at least one dimension"], ["100–1000 nm", "100–1000 nm"], ["0.1–1 nm", "0.1–1 nm"], ["1–100 µm", "1–100 µm"]],
+    "في هذا المدى تظهر خصائص تعتمد على الحجم مثل رنين البلازمون وزيادة نسبة الذرات السطحية.",
+    "In this range size-dependent properties such as plasmon resonance and a high fraction of surface atoms appear.");
+  C("gn", "حسب مبادئ الكيمياء الخضراء، أيهما أفضل؟", "According to green chemistry principles, which is preferred?",
+    [["الكواشف المحفزة على الكواشف بكميات متكافئة", "Catalytic reagents over stoichiometric reagents"], ["الكواشف بكميات متكافئة على المحفزات", "Stoichiometric reagents over catalysts"], ["زيادة كمية الكواشف دائمًا", "Always an excess of reagent"], ["لا فرق بينهما", "There is no difference"]],
+    "المحفز يُستخدم بكميات صغيرة ولا يُستهلك، فيقل الهدر والنفايات (المبدأ التاسع).",
+    "A catalyst is used in small amounts and not consumed, reducing waste (principle 9).");
+  C("gn", "ماذا تعني قيمة جهد زيتا تزيد على نحو 30 mV (بالقيمة المطلقة) لمعلق نانوي؟", "What does a zeta potential above about 30 mV (in magnitude) indicate for a nanoparticle colloid?",
+    [["ثباتًا جيدًا بسبب التنافر الكهربائي بين الجسيمات", "Good stability from electrostatic repulsion"], ["تكتلًا سريعًا", "Rapid aggregation"], ["جسيمات أكبر من 1 µm", "Particles larger than 1 µm"], ["غياب أي شحنة سطحية", "No surface charge"]],
+    "الشحنة السطحية الكبيرة تجعل الجسيمات تتنافر فلا تقترب لتتكتل.",
+    "A large surface charge makes particles repel each other so they do not come together and aggregate.");
+
+  /* ================= calculation templates ================= */
+  var CMP = [
+    { f: "NaCl", M: 58.44, ar: "كلوريد الصوديوم", en: "sodium chloride" },
+    { f: "NaOH", M: 40.00, ar: "هيدروكسيد الصوديوم", en: "sodium hydroxide" },
+    { f: "Na2CO3", M: 105.99, ar: "كربونات الصوديوم", en: "sodium carbonate" },
+    { f: "KMnO4", M: 158.03, ar: "برمنجنات البوتاسيوم", en: "potassium permanganate" },
+    { f: "K2Cr2O7", M: 294.18, ar: "ثنائي كرومات البوتاسيوم", en: "potassium dichromate" },
+    { f: "CuSO4·5H2O", M: 249.69, ar: "كبريتات النحاس(II) خماسية الماء", en: "copper(II) sulfate pentahydrate" },
+    { f: "AgNO3", M: 169.87, ar: "نترات الفضة", en: "silver nitrate" },
+    { f: "KCl", M: 74.55, ar: "كلوريد البوتاسيوم", en: "potassium chloride" },
+    { f: "KHC8H4O4", M: 204.22, ar: "فثالات البوتاسيوم الهيدروجينية", en: "potassium hydrogen phthalate" }
+  ];
+  var pH2 = function (x) { return n(x.toFixed(2)); };
+  var pHok = function (x) { return x > 0 && x < 14; };
+
+  var GENS = {
+    sol: [
+      function (R, U, P) {
+        var c = P(CMP), m = rd(U(0.4, 9), 4), V = P([100, 250, 500, 1000]), mol = m / c.M, M = mol / (V / 1000);
+        return {
+          q: { ar: "أُذيب " + n(m.toFixed(4) + " g") + " من " + c.ar + " " + f(c.f) + " في الماء، ثم أُكمل الحجم إلى " + n(V + " mL") + " في دورق حجمي. ما التركيز المولاري للمحلول؟ " + n("(M = " + c.M.toFixed(2) + " g/mol)"),
+            en: "A " + n(m.toFixed(4) + " g") + " portion of " + c.en + " " + f(c.f) + " is dissolved in water and made up to " + n(V + " mL") + " in a volumetric flask. What is the molar concentration? " + n("(M = " + c.M.toFixed(2) + " g/mol)") },
+          v: M, ds: [M / 1000, m / (V / 1000), c.M / m / (V / 1000)], unit: "mol/L", s: 4,
+          ex: EX("احسب عدد المولات من الكتلة، ثم اقسم على الحجم باللتر.", "Convert mass to moles, then divide by the volume in litres.",
+            ["n = m / M = " + m.toFixed(4) + " / " + c.M.toFixed(2) + " = " + sig(mol, 4) + " mol", "c = n / V = " + sig(mol, 4) + " / " + (V / 1000).toFixed(3) + " L = " + sig(M, 4) + " mol/L"])
+        };
+      },
+      function (R, U, P) {
+        var sp = P([{ f: "HCl", ar: "حمض الهيدروكلوريك", en: "hydrochloric acid" }, { f: "NaOH", ar: "هيدروكسيد الصوديوم", en: "sodium hydroxide" }, { f: "HNO3", ar: "حمض النيتريك", en: "nitric acid" }, { f: "CH3COOH", ar: "حمض الأسيتيك", en: "acetic acid" }, { f: "NH3", ar: "الأمونيا", en: "ammonia" }]);
+        var C1 = P([2.000, 1.000, 0.5000, 0.2500, 0.1000]), C2 = C1 * P([0.01, 0.02, 0.04, 0.05, 0.08, 0.1, 0.12, 0.15, 0.2, 0.25, 0.3, 0.4]), V2 = P([50, 100, 250, 500, 1000]), V1 = C2 * V2 / C1;
+        return {
+          q: { ar: "كم mL من محلول " + sp.ar + " " + f(sp.f) + " تركيزه " + n(sig(C1, 4) + " mol/L") + " يلزم لتحضير " + n(V2 + " mL") + " من محلول تركيزه " + n(sig(C2, 4) + " mol/L") + "؟",
+            en: "What volume of " + n(sig(C1, 4) + " mol/L") + " " + sp.en + " " + f(sp.f) + " is needed to prepare " + n(V2 + " mL") + " of a " + n(sig(C2, 4) + " mol/L") + " solution?" },
+          v: V1, ds: [C1 * V2 / C2, V2 - V1, C2 * V2], unit: "mL", s: 4,
+          ex: EX("عدد المولات لا يتغير بالتخفيف، فـ C₁V₁ = C₂V₂.", "Dilution does not change the number of moles, so C₁V₁ = C₂V₂.",
+            ["V1 = C2 × V2 / C1 = " + sig(C2, 4) + " × " + V2 + " / " + sig(C1, 4) + " = " + sig(V1, 4) + " mL"])
+        };
+      },
+      function (R, U, P) {
+        var io = P([{ f: "Pb^2+", M: 207.2, ar: "الرصاص", en: "lead" }, { f: "Cd^2+", M: 112.41, ar: "الكادميوم", en: "cadmium" }, { f: "Cu^2+", M: 63.55, ar: "النحاس", en: "copper" }, { f: "Fe^3+", M: 55.85, ar: "الحديد", en: "iron" }, { f: "Ca^2+", M: 40.08, ar: "الكالسيوم", en: "calcium" }, { f: "Hg^2+", M: 200.59, ar: "الزئبق", en: "mercury" }, { f: "Zn^2+", M: 65.38, ar: "الخارصين", en: "zinc" }, { f: "Mn^2+", M: 54.94, ar: "المنجنيز", en: "manganese" }]);
+        var mant = rd(U(1, 9.99), 2), k = P([3, 4, 5]), c = mant * Math.pow(10, -k), ppm = c * io.M * 1000;
+        return {
+          q: { ar: "تحتوي عينة ماء على أيون " + io.ar + " " + f(io.f) + " بتركيز " + n(sig(c, 3) + " mol/L") + ". ما تركيزه بوحدة mg/L (ppm)؟ " + n("(M = " + io.M + " g/mol)"),
+            en: "A water sample contains " + io.en + " " + f(io.f) + " at " + n(sig(c, 3) + " mol/L") + ". What is its concentration in mg/L (ppm)? " + n("(M = " + io.M + " g/mol)") },
+          v: ppm, ds: [c * io.M, c * io.M * 1e6, c * 1000], unit: "mg/L", s: 3,
+          ex: EX("اضرب التركيز المولاري في الكتلة المولية لتحصل على g/L، ثم في 1000 لتحويله إلى mg/L.", "Multiply molarity by molar mass to get g/L, then by 1000 to get mg/L.",
+            ["mg/L = " + sig(c, 3) + " mol/L × " + io.M + " g/mol × 1000 mg/g = " + sig(ppm, 3) + " mg/L"])
+        };
+      },
+      function (R, U, P) {
+        var c = P(CMP), cc = P([0.01000, 0.02000, 0.05000, 0.1000, 0.2500, 0.5000]), V = P([50, 100, 250, 500, 1000]), m = cc * V / 1000 * c.M;
+        return {
+          q: { ar: "ما كتلة " + c.ar + " " + f(c.f) + " اللازمة لتحضير " + n(V + " mL") + " من محلول تركيزه " + n(sig(cc, 4) + " mol/L") + "؟ " + n("(M = " + c.M.toFixed(2) + " g/mol)"),
+            en: "What mass of " + c.en + " " + f(c.f) + " is needed to prepare " + n(V + " mL") + " of a " + n(sig(cc, 4) + " mol/L") + " solution? " + n("(M = " + c.M.toFixed(2) + " g/mol)") },
+          v: m, ds: [cc * V * c.M, cc * V / 1000, cc * c.M], unit: "g", s: 4,
+          ex: EX("احسب عدد المولات المطلوبة من التركيز والحجم باللتر، ثم حوّلها إلى كتلة.", "Find the moles needed from concentration and volume in litres, then convert to mass.",
+            ["n = c × V = " + sig(cc, 4) + " × " + (V / 1000).toFixed(3) + " = " + sig(cc * V / 1000, 4) + " mol", "m = n × M = " + sig(cc * V / 1000, 4) + " × " + c.M.toFixed(2) + " = " + sig(m, 4) + " g"])
+        };
+      },
+      function (R, U, P) {
+        var an = P([{ f: "SO4^2−", M: 96.06, ar: "الكبريتات", en: "sulfate", o: 32.06, lo: 0.08, hi: 0.35 }, { f: "S", M: 32.06, ar: "الكبريت", en: "sulfur", o: 96.06, lo: 0.03, hi: 0.12 }]);
+        var ms = rd(U(0.3, 0.9), 4), mp = rd(ms * U(an.lo, an.hi) * 233.39 / an.M, 4), gf = an.M / 233.39, pct = mp * gf / ms * 100;
+        return {
+          q: { ar: "حُللت عينة كتلتها " + n(ms.toFixed(4) + " g") + "، فرُسّبت الكبريتات على هيئة " + f("BaSO4") + " وكانت كتلة الراسب بعد الحرق " + n(mp.toFixed(4) + " g") + ". ما النسبة المئوية الكتلية لـ" + an.ar + " " + f(an.f) + " في العينة؟ " + n("(BaSO₄ = 233.39, " + an.f.replace("^2−", "²⁻") + " = " + an.M + " g/mol)"),
+            en: "A " + n(ms.toFixed(4) + " g") + " sample is analysed by precipitating sulfate as " + f("BaSO4") + "; the ignited precipitate weighs " + n(mp.toFixed(4) + " g") + ". What is the mass percent of " + an.en + " " + f(an.f) + " in the sample? " + n("(BaSO₄ = 233.39, " + an.f.replace("^2−", "²⁻") + " = " + an.M + " g/mol)") },
+          v: pct, ds: [mp / ms * 100, mp * (233.39 / an.M) / ms * 100, mp * an.o / 233.39 / ms * 100], unit: "%", s: 4,
+          ex: EX("اضرب كتلة الراسب في المعامل الوزني لتحويلها إلى كتلة المادة المطلوبة، ثم اقسم على كتلة العينة.", "Multiply the precipitate mass by the gravimetric factor to get the analyte mass, then divide by the sample mass.",
+            ["GF = " + an.M + " / 233.39 = " + gf.toFixed(5), "% = " + mp.toFixed(4) + " × " + gf.toFixed(5) + " / " + ms.toFixed(4) + " × 100 = " + sig(pct, 4) + " %"])
+        };
+      }
+    ],
+    ab: [
+      function (R, U, P) {
+        var a = P([{ f: "HCl", ar: "حمض الهيدروكلوريك", en: "hydrochloric acid" }, { f: "HNO3", ar: "حمض النيتريك", en: "nitric acid" }, { f: "HClO4", ar: "حمض البيركلوريك", en: "perchloric acid" }]);
+        var mant = rd(U(1, 9.9), 1), k = P([1, 2, 3, 4]), c = mant * Math.pow(10, -k), pH = -lg(c);
+        return {
+          q: { ar: "ما pH محلول " + a.ar + " " + f(a.f) + " تركيزه " + n(sig(c, 2) + " mol/L") + "؟", en: "What is the pH of " + n(sig(c, 2) + " mol/L") + " " + a.en + " " + f(a.f) + "?" },
+          v: pH, ds: [14 + lg(c), -Math.log(c), -lg(2 * c)], fmt: pH2, abs: 0.04, step: 1, valid: pHok,
+          ex: EX("الحمض القوي يتأين كليًا، فتركيز H⁺ يساوي تركيز الحمض.", "A strong acid ionises completely, so [H⁺] equals the acid concentration.",
+            ["pH = −log[H+] = −log(" + sig(c, 2) + ") = " + pH.toFixed(2)])
+        };
+      },
+      function (R, U, P) {
+        var b = P([{ f: "NaOH", k: 1, ar: "هيدروكسيد الصوديوم", en: "sodium hydroxide" }, { f: "KOH", k: 1, ar: "هيدروكسيد البوتاسيوم", en: "potassium hydroxide" }, { f: "Ba(OH)2", k: 2, ar: "هيدروكسيد الباريوم", en: "barium hydroxide" }]);
+        var mant = rd(U(1, 9.9), 1), k = P(b.k === 2 ? [2, 3, 4] : [1, 2, 3, 4]), c = mant * Math.pow(10, -k), oh = b.k * c, pOH = -lg(oh), pH = 14 - pOH;
+        return {
+          q: { ar: "ما pH محلول " + b.ar + " " + f(b.f) + " تركيزه " + n(sig(c, 2) + " mol/L") + " عند 25 °C؟", en: "What is the pH of " + n(sig(c, 2) + " mol/L") + " " + b.en + " " + f(b.f) + " at 25 °C?" },
+          v: pH, ds: [pOH, b.k === 2 ? 14 + lg(c) : 14 + lg(2 * c), 14 + Math.log(oh)], fmt: pH2, abs: 0.04, step: 1, valid: pHok,
+          ex: EX("القاعدة القوية تتأين كليًا" + (b.k === 2 ? "، وكل مول منها يعطي مولين من OH⁻" : "") + "، فنحسب pOH ثم pH = 14 − pOH.", "The strong base dissociates completely" + (b.k === 2 ? " and each mole gives two moles of OH⁻" : "") + "; find pOH, then pH = 14 − pOH.",
+            ["[OH−] = " + (b.k === 2 ? "2 × " : "") + sig(c, 2) + " = " + sig(oh, 2) + " mol/L", "pOH = " + pOH.toFixed(2) + " → pH = 14 − " + pOH.toFixed(2) + " = " + pH.toFixed(2)])
+        };
+      },
+      function (R, U, P) {
+        var a = P([{ f: "CH3COOH", pKa: 4.76, ar: "حمض الأسيتيك", en: "acetic acid" }, { f: "HCOOH", pKa: 3.75, ar: "حمض الفورميك", en: "formic acid" }, { f: "C6H5COOH", pKa: 4.20, ar: "حمض البنزويك", en: "benzoic acid" }, { f: "HF", pKa: 3.17, ar: "حمض الهيدروفلوريك", en: "hydrofluoric acid" }, { f: "CH3CH(OH)COOH", pKa: 3.86, ar: "حمض اللاكتيك", en: "lactic acid" }, { f: "HNO2", pKa: 3.15, ar: "حمض النيتروز", en: "nitrous acid" }, { f: "HOCl", pKa: 7.53, ar: "حمض الهيبوكلوروز", en: "hypochlorous acid" }]);
+        var list = [0.200, 0.100, 0.0500, 0.0250, 0.0100, 0.00500, 0.00200, 0.00100]; if (a.f === "HOCl") list = list.slice(0, 5);
+        var c = P(list), Ka = Math.pow(10, -a.pKa), x = (-Ka + Math.sqrt(Ka * Ka + 4 * Ka * c)) / 2, pH = -lg(x);
+        return {
+          q: { ar: "احسب pH محلول " + a.ar + " " + f(a.f) + " تركيزه " + n(sig(c, 3) + " mol/L") + " " + n("(pKa = " + a.pKa.toFixed(2) + ")") + ".", en: "Calculate the pH of " + n(sig(c, 3) + " mol/L") + " " + a.en + " " + f(a.f) + " " + n("(pKa = " + a.pKa.toFixed(2) + ")") + "." },
+          v: pH, ds: [-lg(c), a.pKa, 0.5 * a.pKa], fmt: pH2, abs: 0.05, step: 1, valid: pHok,
+          ex: EX("الحمض ضعيف، فنحل معادلة الاتزان Ka = x²/(c − x) بالصيغة التربيعية.", "The acid is weak, so solve Ka = x²/(c − x) with the quadratic formula.",
+            ["Ka = 10^−" + a.pKa.toFixed(2) + " = " + sig(Ka, 3), "x = [−Ka + √(Ka² + 4Ka·c)] / 2 = " + sig(x, 3) + " mol/L", "pH = −log x = " + pH.toFixed(2)])
+        };
+      },
+      function (R, U, P) {
+        var b = P([{ ha: "CH3COOH", a: "CH3COONa", har: "حمض الأسيتيك", aar: "أسيتات الصوديوم", hen: "acetic acid", aen: "sodium acetate", pKa: 4.76 },
+          { ha: "NH4Cl", a: "NH3", har: "كلوريد الأمونيوم", aar: "الأمونيا", hen: "ammonium chloride", aen: "ammonia", pKa: 9.24 },
+          { ha: "NaH2PO4", a: "Na2HPO4", har: "فوسفات الصوديوم ثنائية الهيدروجين", aar: "فوسفات الصوديوم أحادية الهيدروجين", hen: "sodium dihydrogen phosphate", aen: "disodium hydrogen phosphate", pKa: 7.20 },
+          { ha: "HCOOH", a: "HCOONa", har: "حمض الفورميك", aar: "فورمات الصوديوم", hen: "formic acid", aen: "sodium formate", pKa: 3.75 },
+          { ha: "NaHCO3", a: "Na2CO3", har: "بيكربونات الصوديوم", aar: "كربونات الصوديوم", hen: "sodium hydrogen carbonate", aen: "sodium carbonate", pKa: 10.33 }]);
+        var cl = [0.050, 0.080, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40], ca = P(cl), cb = P(cl); if (ca === cb) return null;
+        var r = cb / ca, pH = b.pKa + lg(r);
+        return {
+          q: { ar: "محلول منظم يحتوي على " + n(ca.toFixed(3) + " mol/L") + " من " + b.har + " " + f(b.ha) + " و" + n(cb.toFixed(3) + " mol/L") + " من " + b.aar + " " + f(b.a) + ". ما pH المحلول؟ " + n("(pKa = " + b.pKa.toFixed(2) + ")"),
+            en: "A buffer contains " + n(ca.toFixed(3) + " mol/L") + " " + b.hen + " " + f(b.ha) + " and " + n(cb.toFixed(3) + " mol/L") + " " + b.aen + " " + f(b.a) + ". What is its pH? " + n("(pKa = " + b.pKa.toFixed(2) + ")") },
+          v: pH, ds: [b.pKa - lg(r), b.pKa, b.pKa + Math.log(r)], fmt: pH2, abs: 0.04, step: 1, valid: pHok,
+          ex: EX("استخدم معادلة هندرسون-هاسلبالخ: القاعدة المرافقة في البسط والحمض في المقام.", "Use the Henderson–Hasselbalch equation: conjugate base on top, acid below.",
+            ["pH = pKa + log([A−]/[HA]) = " + b.pKa.toFixed(2) + " + log(" + cb.toFixed(3) + " / " + ca.toFixed(3) + ") = " + pH.toFixed(2)])
+        };
+      },
+      function (R, U, P) {
+        var b = P([{ f: "NH3", pKb: 4.76, ar: "الأمونيا", en: "ammonia", lo: 0 }, { f: "CH3NH2", pKb: 3.36, ar: "ميثيل أمين", en: "methylamine", lo: 0 }, { f: "C5H5N", pKb: 8.77, ar: "البيريدين", en: "pyridine", lo: 1 }]);
+        var list = [0.300, 0.200, 0.150, 0.100, 0.0750, 0.0500, 0.0250, 0.0100, 0.00500, 0.00250, 0.00200, 0.00100]; if (b.lo) list = list.slice(0, 8);
+        var c = P(list), Kb = Math.pow(10, -b.pKb), x = (-Kb + Math.sqrt(Kb * Kb + 4 * Kb * c)) / 2, pOH = -lg(x), pH = 14 - pOH;
+        return {
+          q: { ar: "احسب pH محلول " + b.ar + " " + f(b.f) + " تركيزه " + n(sig(c, 3) + " mol/L") + " عند 25 °C " + n("(pKb = " + b.pKb.toFixed(2) + ")") + ".", en: "Calculate the pH of " + n(sig(c, 3) + " mol/L") + " " + b.en + " " + f(b.f) + " at 25 °C " + n("(pKb = " + b.pKb.toFixed(2) + ")") + "." },
+          v: pH, ds: [pOH, 14 + lg(c), 14 - b.pKb], fmt: pH2, abs: 0.05, step: 1, valid: pHok,
+          ex: EX("القاعدة ضعيفة: احسب [OH⁻] من Kb = x²/(c − x)، ثم pOH، ثم pH = 14 − pOH.", "Weak base: find [OH⁻] from Kb = x²/(c − x), then pOH, then pH = 14 − pOH.",
+            ["Kb = 10^−" + b.pKb.toFixed(2) + " = " + sig(Kb, 3), "x = [OH−] = " + sig(x, 3) + " mol/L → pOH = " + pOH.toFixed(2), "pH = 14 − " + pOH.toFixed(2) + " = " + pH.toFixed(2)])
+        };
+      },
+      function (R, U, P) {
+        var Va = P([10.00, 20.00, 25.00, 50.00]), ca = P([0.1000, 0.05000, 0.2000]), cb = P([0.1000, 0.05000, 0.2000]);
+        var Vb = rd(U(0.3, 1.8) * Va * ca / cb, 2), na = Va * ca, nb = Vb * cb, ex = Math.abs(na - nb);
+        if (ex < 0.1 * na || Vb < 2 || Vb > 60) return null;
+        var Vt = Va + Vb, acid = na > nb, conc = ex / Vt, pH = acid ? -lg(conc) : 14 + lg(conc);
+        var pHn = acid ? -lg(ex / Va) : 14 + lg(ex / Vb), pHraw = acid ? -lg(na / Vt) : 14 + lg(nb / Vt);
+        return {
+          q: { ar: "خُلط " + n(Va.toFixed(2) + " mL") + " من " + f("HCl") + " تركيزه " + n(sig(ca, 4) + " mol/L") + " مع " + n(Vb.toFixed(2) + " mL") + " من " + f("NaOH") + " تركيزه " + n(sig(cb, 4) + " mol/L") + ". ما pH المحلول الناتج عند 25 °C؟",
+            en: n(Va.toFixed(2) + " mL") + " of " + n(sig(ca, 4) + " mol/L") + " " + f("HCl") + " is mixed with " + n(Vb.toFixed(2) + " mL") + " of " + n(sig(cb, 4) + " mol/L") + " " + f("NaOH") + ". What is the pH of the mixture at 25 °C?" },
+          v: pH, ds: [pHn, 14 - pH, pHraw], fmt: pH2, abs: 0.04, step: 1, valid: pHok,
+          ex: EX("احسب المليمولات من كل منهما، واطرح الأقل من الأكثر، ثم اقسم الزيادة على الحجم الكلي.", "Find the millimoles of each, subtract, and divide the excess by the total volume.",
+            ["n(H+) = " + sig(na, 4) + " mmol ; n(OH−) = " + sig(nb, 4) + " mmol", "excess " + (acid ? "H+" : "OH−") + " = " + sig(ex, 4) + " mmol / " + Vt.toFixed(2) + " mL = " + sig(conc, 4) + " mol/L", "pH = " + pH.toFixed(2)])
+        };
+      }
+    ],
+    ti: [
+      function (R, U, P) {
+        var Va = P([10.00, 20.00, 25.00, 50.00]), cb = P([0.1000, 0.1025, 0.09870, 0.05000, 0.1050, 0.09980, 0.2000]), Ve = rd(U(8, 45), 2), ca = cb * Ve / Va;
+        return {
+          q: { ar: "عويرت " + n(Va.toFixed(2) + " mL") + " من محلول " + f("HCl") + " بمحلول " + f("NaOH") + " تركيزه " + n(sig(cb, 4) + " mol/L") + "، فكان حجم نقطة النهاية " + n(Ve.toFixed(2) + " mL") + ". ما تركيز " + f("HCl") + "؟",
+            en: "A " + n(Va.toFixed(2) + " mL") + " aliquot of " + f("HCl") + " is titrated with " + n(sig(cb, 4) + " mol/L") + " " + f("NaOH") + "; the end point is at " + n(Ve.toFixed(2) + " mL") + ". What is the concentration of " + f("HCl") + "?" },
+          v: ca, ds: [cb * Va / Ve, ca / 2, 2 * ca], unit: "mol/L", s: 4,
+          ex: EX("التفاعل بنسبة 1:1، فعدد مولات الحمض يساوي عدد مولات القاعدة عند التكافؤ.", "The reaction is 1:1, so moles of acid equal moles of base at equivalence.",
+            ["c(HCl) = c(NaOH) × V(NaOH) / V(HCl) = " + sig(cb, 4) + " × " + Ve.toFixed(2) + " / " + Va.toFixed(2) + " = " + sig(ca, 4) + " mol/L"])
+        };
+      },
+      function (R, U, P) {
+        var t = P([{ an: "H2SO4", ti: "NaOH", ar: "حمض الكبريتيك", en: "sulfuric acid", tar: "هيدروكسيد الصوديوم", ten: "sodium hydroxide", eq: "H2SO4 + 2NaOH → Na2SO4 + 2H2O" },
+          { an: "Na2CO3", ti: "HCl", ar: "كربونات الصوديوم", en: "sodium carbonate", tar: "حمض الهيدروكلوريك", ten: "hydrochloric acid", eq: "Na2CO3 + 2HCl → 2NaCl + H2O + CO2" }]);
+        var V = P([10.00, 20.00, 25.00]), ct = P([0.1000, 0.1012, 0.09950, 0.2000, 0.05000]), Ve = rd(U(10, 45), 2), c = ct * Ve / (2 * V);
+        return {
+          q: { ar: "عويرت " + n(V.toFixed(2) + " mL") + " من محلول " + t.ar + " " + f(t.an) + " بمحلول " + t.tar + " " + f(t.ti) + " تركيزه " + n(sig(ct, 4) + " mol/L") + " حتى نقطة التكافؤ الكاملة، فاستُهلك " + n(Ve.toFixed(2) + " mL") + "." + rx(t.eq) + "ما تركيز " + f(t.an) + "؟",
+            en: "A " + n(V.toFixed(2) + " mL") + " portion of " + t.en + " " + f(t.an) + " is titrated to the complete equivalence point with " + n(sig(ct, 4) + " mol/L") + " " + t.ten + " " + f(t.ti) + ", using " + n(Ve.toFixed(2) + " mL") + "." + rx(t.eq) + "What is the concentration of " + f(t.an) + "?" },
+          v: c, ds: [ct * Ve / V, 2 * ct * Ve / V, ct * V / (2 * Ve)], unit: "mol/L", s: 4,
+          ex: EX("المول الواحد من " + t.an + " يتفاعل مع مولين من " + t.ti + "، فنقسم مولات المحلول القياسي على 2.", "One mole of " + t.an + " reacts with two moles of " + t.ti + ", so divide the titrant moles by 2.",
+            ["n(" + t.ti + ") = " + sig(ct, 4) + " × " + Ve.toFixed(2) + " = " + sig(ct * Ve, 4) + " mmol", "c = " + sig(ct * Ve, 4) + " / (2 × " + V.toFixed(2) + ") = " + sig(c, 4) + " mol/L"])
+        };
+      },
+      function (R, U, P) {
+        var m = rd(U(0.40, 0.95), 4), cT = U(0.085, 0.12), Ve = rd(m / 204.22 / cT * 1000, 2), c = m / 204.22 / (Ve / 1000);
+        return {
+          q: { ar: "لمعايرة محلول " + f("NaOH") + "، أُذيب " + n(m.toFixed(4) + " g") + " من فثالات البوتاسيوم الهيدروجينية (KHP، " + n("204.22 g/mol") + ") وعويرت فاستُهلك " + n(Ve.toFixed(2) + " mL") + " من المحلول. ما تركيز " + f("NaOH") + "؟",
+            en: "To standardise " + f("NaOH") + ", " + n(m.toFixed(4) + " g") + " of potassium hydrogen phthalate (KHP, " + n("204.22 g/mol") + ") was dissolved and titrated, requiring " + n(Ve.toFixed(2) + " mL") + ". What is the " + f("NaOH") + " concentration?" },
+          v: c, ds: [c / 1000, 2 * c, m / 40.00 / (Ve / 1000)], unit: "mol/L", s: 4,
+          ex: EX("KHP حمض أحادي البروتون يتفاعل مع NaOH بنسبة 1:1.", "KHP is monoprotic and reacts 1:1 with NaOH.",
+            ["n(KHP) = " + m.toFixed(4) + " / 204.22 = " + sig(m / 204.22, 4) + " mol", "c(NaOH) = " + sig(m / 204.22, 4) + " / " + (Ve / 1000).toFixed(5) + " L = " + sig(c, 4) + " mol/L"])
+        };
+      },
+      function (R, U, P) {
+        var Vs = P([50.00, 100.0, 25.00]), cE = P([0.01000, 0.01020, 0.009850, 0.02000]), H = U(40, 450), Ve = rd(H * Vs / (cE * 100.09 * 1000), 2);
+        if (Ve < 2 || Ve > 48) return null;
+        var hard = cE * Ve * 100.09 / Vs * 1000;
+        return {
+          q: { ar: "عويرت عينة ماء حجمها " + n(Vs.toFixed(2) + " mL") + " بمحلول EDTA تركيزه " + n(sig(cE, 4) + " mol/L") + " عند pH 10، فاستُهلك " + n(Ve.toFixed(2) + " mL") + ". ما العسر الكلي بوحدة mg/L مكافئ " + f("CaCO3") + "؟ " + n("(CaCO₃ = 100.09 g/mol)"),
+            en: "A " + n(Vs.toFixed(2) + " mL") + " water sample is titrated at pH 10 with " + n(sig(cE, 4) + " mol/L") + " EDTA, using " + n(Ve.toFixed(2) + " mL") + ". What is the total hardness in mg/L as " + f("CaCO3") + "? " + n("(CaCO₃ = 100.09 g/mol)") },
+          v: hard, ds: [cE * Ve * 40.08 / Vs * 1000, cE * Ve * 100.09 / Vs, hard / 2], unit: "mg/L", s: 3,
+          ex: EX("مولات EDTA تساوي مولات Ca²⁺ + Mg²⁺ (نسبة 1:1)، وتُعبَّر كلها كأنها CaCO3.", "Moles of EDTA equal moles of Ca²⁺ + Mg²⁺ (1:1), all expressed as CaCO3.",
+            ["n = " + sig(cE, 4) + " × " + Ve.toFixed(2) + " = " + sig(cE * Ve, 4) + " mmol", "hardness = " + sig(cE * Ve, 4) + " mmol × 100.09 mg/mmol / " + (Vs / 1000).toFixed(4) + " L = " + sig(hard, 3) + " mg/L"])
+        };
+      },
+      function (R, U, P) {
+        var t = P([{ an: "Fe^2+", ar: "أيونات الحديد(II)", en: "iron(II)", r: 5, w: 2.5, eq: "MnO4^− + 5Fe^2+ + 8H^+ → Mn^2+ + 5Fe^3+ + 4H2O" },
+          { an: "H2C2O4", ar: "حمض الأكساليك", en: "oxalic acid", r: 2.5, w: 5, eq: "2MnO4^− + 5H2C2O4 + 6H^+ → 2Mn^2+ + 10CO2 + 8H2O" }]);
+        var Vs = P([10.00, 20.00, 25.00]), cK = P([0.02000, 0.01985, 0.02012, 0.01000]), Ve = rd(U(10, 42), 2), c = t.r * cK * Ve / Vs;
+        return {
+          q: { ar: "عويرت " + n(Vs.toFixed(2) + " mL") + " من محلول " + t.ar + " " + f(t.an) + " بمحلول " + f("KMnO4") + " تركيزه " + n(sig(cK, 4) + " mol/L") + " في وسط حمضي، فاستُهلك " + n(Ve.toFixed(2) + " mL") + "." + rx(t.eq) + "ما تركيز " + f(t.an) + "؟",
+            en: "A " + n(Vs.toFixed(2) + " mL") + " solution of " + t.en + " " + f(t.an) + " is titrated in acid with " + n(sig(cK, 4) + " mol/L") + " " + f("KMnO4") + ", using " + n(Ve.toFixed(2) + " mL") + "." + rx(t.eq) + "What is the concentration of " + f(t.an) + "?" },
+          v: c, ds: [cK * Ve / Vs, t.w * cK * Ve / Vs, cK * Ve / (t.r * Vs)], unit: "mol/L", s: 4,
+          ex: EX("من المعادلة الموزونة: كل مول من MnO4⁻ يكافئ " + t.r + " مول من المادة.", "From the balanced equation each mole of MnO4⁻ corresponds to " + t.r + " mol of analyte.",
+            ["n(MnO4−) = " + sig(cK, 4) + " × " + Ve.toFixed(2) + " = " + sig(cK * Ve, 4) + " mmol", "c = " + t.r + " × " + sig(cK * Ve, 4) + " / " + Vs.toFixed(2) + " = " + sig(c, 4) + " mol/L"])
+        };
+      },
+      function (R, U, P) {
+        var ms = rd(U(0.10, 0.50), 4), cA = P([0.1000, 0.05000, 0.1021, 0.09885]), pc = U(10, 58), Ve = rd(pc / 100 * ms / 35.45 / cA * 1000, 2);
+        if (Ve < 5 || Ve > 48) return null;
+        var p = cA * Ve / 1000 * 35.45 / ms * 100;
+        return {
+          q: { ar: "أُذيبت عينة كتلتها " + n(ms.toFixed(4) + " g") + " وعويرت بطريقة مور بمحلول " + f("AgNO3") + " تركيزه " + n(sig(cA, 4) + " mol/L") + "، فاستُهلك " + n(Ve.toFixed(2) + " mL") + ". ما النسبة المئوية الكتلية للكلوريد في العينة؟ " + n("(Cl = 35.45 g/mol)"),
+            en: "A " + n(ms.toFixed(4) + " g") + " sample is dissolved and titrated by the Mohr method with " + n(sig(cA, 4) + " mol/L") + " " + f("AgNO3") + ", using " + n(Ve.toFixed(2) + " mL") + ". What is the mass percent of chloride? " + n("(Cl = 35.45 g/mol)") },
+          v: p, ds: [cA * Ve / 1000 * 58.44 / ms * 100, cA * Ve * 35.45 / ms * 100, p / 2], unit: "%", s: 4,
+          ex: EX("Ag⁺ يتفاعل مع Cl⁻ بنسبة 1:1. حوّل المولات إلى كتلة كلوريد ثم إلى نسبة مئوية.", "Ag⁺ reacts 1:1 with Cl⁻. Convert moles to mass of chloride, then to percent.",
+            ["n(Cl−) = " + sig(cA, 4) + " × " + (Ve / 1000).toFixed(5) + " = " + sig(cA * Ve / 1000, 4) + " mol", "% Cl = " + sig(cA * Ve / 1000, 4) + " × 35.45 / " + ms.toFixed(4) + " × 100 = " + sig(p, 4) + " %"])
+        };
+      }
+    ],
+    sp: [
+      function (R, U, P) {
+        var e = Math.round(U(800, 25000) / 10) * 10, b = P([0.500, 1.00, 2.00, 5.00]), A = rd(U(0.15, 0.95), 3), c = A / (e * b);
+        return {
+          q: { ar: "قيست امتصاصية محلول في خلية طول مسارها " + n(b.toFixed(2) + " cm") + " فكانت " + n(A.toFixed(3)) + ". إذا كانت الامتصاصية المولارية " + n("ε = " + e + " L mol⁻¹ cm⁻¹") + "، فما تركيز المحلول؟",
+            en: "A solution in a " + n(b.toFixed(2) + " cm") + " cell has an absorbance of " + n(A.toFixed(3)) + ". If " + n("ε = " + e + " L mol⁻¹ cm⁻¹") + ", what is the concentration?" },
+          v: c, ds: [A * b / e, Math.pow(10, -A) / (e * b), e * b / A], unit: "mol/L", s: 3,
+          ex: EX("من قانون بير-لامبرت A = εbc نحصل على c = A/(εb).", "From the Beer–Lambert law A = εbc, so c = A/(εb).",
+            ["c = " + A.toFixed(3) + " / (" + e + " × " + b.toFixed(2) + ") = " + sig(c, 3) + " mol/L"])
+        };
+      },
+      function (R, U, P) {
+        var T = rd(U(5, 95), 1), A = 2 - lg(T);
+        return {
+          q: { ar: "نفاذية محلول عند طول موجي معين " + n(T.toFixed(1) + " %T") + ". ما امتصاصيته؟", en: "A solution has a transmittance of " + n(T.toFixed(1) + " %T") + " at a given wavelength. What is its absorbance?" },
+          v: A, ds: [-lg(T), -Math.log(T / 100), 1 - T / 100], fmt: function (x) { return n(x.toFixed(3)); }, abs: 0.01, step: 0.2, valid: function (x) { return x > 0; },
+          ex: EX("A = −log T، و T هنا كسر عشري وليس نسبة مئوية.", "A = −log T, where T is a fraction, not a percentage.",
+            ["T = " + T.toFixed(1) + " / 100 = " + (T / 100).toFixed(3), "A = −log(" + (T / 100).toFixed(3) + ") = 2 − log(" + T.toFixed(1) + ") = " + A.toFixed(3)])
+        };
+      },
+      function (R, U, P) {
+        var m = rd(U(0.02, 0.2), 4), b = rd(U(0.002, 0.015), 4), A = rd(U(0.15, 0.9), 3), dil = P([[5, 50], [10, 100], [2, 50], [1, 25], [10, 250], [5, 100], [25, 100], [2, 100]]);
+        var DF = dil[1] / dil[0], cd = (A - b) / m, c0 = cd * DF;
+        return {
+          q: { ar: "معادلة منحنى المعايرة " + n("A = " + m.toFixed(4) + "·C + " + b.toFixed(4)) + " حيث C بوحدة mg/L. خُفف " + n(dil[0] + " mL") + " من العينة إلى " + n(dil[1] + " mL") + "، فكانت امتصاصية المحلول المخفف " + n(A.toFixed(3)) + ". ما تركيز المادة في العينة الأصلية؟",
+            en: "The calibration line is " + n("A = " + m.toFixed(4) + "·C + " + b.toFixed(4)) + " with C in mg/L. " + n(dil[0] + " mL") + " of sample was diluted to " + n(dil[1] + " mL") + " and the diluted solution gave A = " + n(A.toFixed(3)) + ". What is the concentration in the original sample?" },
+          v: c0, ds: [cd, A / m * DF, (A + b) / m * DF], unit: "mg/L", s: 3,
+          ex: EX("احسب التركيز في المحلول المخفف من معادلة المنحنى، ثم اضربه في معامل التخفيف.", "Find the diluted concentration from the line, then multiply by the dilution factor.",
+            ["C(diluted) = (A − b) / m = (" + A.toFixed(3) + " − " + b.toFixed(4) + ") / " + m.toFixed(4) + " = " + sig(cd, 4) + " mg/L", "DF = " + dil[1] + " / " + dil[0] + " = " + DF, "C(sample) = " + sig(cd, 4) + " × " + DF + " = " + sig(c0, 3) + " mg/L"])
+        };
+      },
+      function (R, U, P) {
+        var mant = rd(U(1, 9.99), 2), c = mant * 1e-5, b = P([1.00, 0.500, 2.00]), et = U(2000, 30000), A = rd(et * b * c, 3);
+        if (A < 0.08 || A > 1.2) return null;
+        var e = A / (b * c);
+        return {
+          q: { ar: "محلول قياسي تركيزه " + n(sig(c, 3) + " mol/L") + " أعطى امتصاصية " + n(A.toFixed(3)) + " في خلية طولها " + n(b.toFixed(2) + " cm") + ". ما الامتصاصية المولارية ε؟",
+            en: "A " + n(sig(c, 3) + " mol/L") + " standard gives an absorbance of " + n(A.toFixed(3)) + " in a " + n(b.toFixed(2) + " cm") + " cell. What is the molar absorptivity ε?" },
+          v: e, ds: [A * b / c, A / c, b * c / A], unit: "L mol⁻¹ cm⁻¹", s: 3,
+          ex: EX("أعد ترتيب قانون بير: ε = A/(bc).", "Rearrange Beer's law: ε = A/(bc).",
+            ["ε = " + A.toFixed(3) + " / (" + b.toFixed(2) + " × " + sig(c, 3) + ") = " + sig(e, 3) + " L mol−1 cm−1"])
+        };
+      },
+      function (R, U, P) {
+        var lam = Math.round(U(200, 800)), h = 6.626e-34, cc = 2.998e8, E = h * cc / (lam * 1e-9);
+        return {
+          q: { ar: "ما طاقة فوتون واحد طوله الموجي " + n(lam + " nm") + "؟ " + n("(h = 6.626 × 10⁻³⁴ J s, c = 2.998 × 10⁸ m/s)"), en: "What is the energy of one photon of wavelength " + n(lam + " nm") + "? " + n("(h = 6.626 × 10⁻³⁴ J s, c = 2.998 × 10⁸ m/s)") },
+          v: E, ds: [E * 1e-9, h * cc * lam * 1e-9, h / (lam * 1e-9)], unit: "J", s: 3,
+          ex: EX("E = hc/λ مع تحويل الطول الموجي إلى متر.", "E = hc/λ with the wavelength converted to metres.",
+            ["λ = " + lam + " × 10^−9 m", "E = 6.626e−34 × 2.998e8 / " + lam + "e−9 = " + sig(E, 3) + " J"])
+        };
+      },
+      function (R, U, P) {
+        var Ax = rd(U(0.12, 0.45), 3), cs = P([0.500, 1.00, 2.00, 5.00, 10.0]), cxT = U(0.5, 3) * cs, A2 = rd(Ax * (1 + cs / cxT), 3);
+        if (A2 > 1.2 || A2 - Ax < 0.03) return null;
+        var cx = cs * Ax / (A2 - Ax);
+        return {
+          q: { ar: "أعطت عينة إشارة امتصاص " + n(Ax.toFixed(3)) + ". أُضيف إليها معيار رفع تركيز المادة بمقدار " + n(sig(cs, 3) + " mg/L") + " (تغيّر الحجم مهمل)، فصارت الإشارة " + n(A2.toFixed(3)) + ". ما تركيز المادة في العينة؟",
+            en: "A sample gives an absorbance of " + n(Ax.toFixed(3)) + ". A standard addition raises the analyte concentration by " + n(sig(cs, 3) + " mg/L") + " (volume change negligible) and the signal becomes " + n(A2.toFixed(3)) + ". What is the analyte concentration in the sample?" },
+          v: cx, ds: [cs * A2 / (A2 - Ax), cs * Ax / A2, cs * (A2 - Ax) / Ax], unit: "mg/L", s: 3,
+          ex: EX("الإشارة تتناسب مع التركيز: Ax/A2 = Cx/(Cx + ΔC)، فنحل لـ Cx.", "Signal is proportional to concentration: Ax/A2 = Cx/(Cx + ΔC); solve for Cx.",
+            ["Cx = ΔC × Ax / (A2 − Ax) = " + sig(cs, 3) + " × " + Ax.toFixed(3) + " / (" + A2.toFixed(3) + " − " + Ax.toFixed(3) + ") = " + sig(cx, 3) + " mg/L"])
+        };
+      }
+    ],
+    ch: [
+      function (R, U, P) {
+        var tM = rd(U(0.8, 2.5), 2), tR = rd(tM * (1 + U(1, 12)), 2), k = (tR - tM) / tM;
+        return {
+          q: { ar: "خرج مركب عند " + n("tR = " + tR.toFixed(2) + " min") + "، وكان الزمن الميت " + n("tM = " + tM.toFixed(2) + " min") + ". ما معامل الاحتجاز k؟", en: "A compound elutes at " + n("tR = " + tR.toFixed(2) + " min") + " and the dead time is " + n("tM = " + tM.toFixed(2) + " min") + ". What is the retention factor k?" },
+          v: k, ds: [tR / tM, tM / (tR - tM), tR - tM], unit: "", s: 3, rel: 0.04,
+          ex: EX("معامل الاحتجاز نسبة الزمن الذي يقضيه المركب في الطور الثابت إلى زمنه في الطور المتحرك.", "k is the time spent in the stationary phase relative to the mobile phase.",
+            ["k = (tR − tM) / tM = (" + tR.toFixed(2) + " − " + tM.toFixed(2) + ") / " + tM.toFixed(2) + " = " + sig(k, 3)])
+        };
+      },
+      function (R, U, P) {
+        var tM = rd(U(0.9, 2), 2), k1 = U(2, 8), a = U(1.05, 1.6), t1 = rd(tM * (1 + k1), 2), t2 = rd(tM * (1 + a * k1), 2);
+        if (t2 - t1 < 0.1) return null;
+        var al = (t2 - tM) / (t1 - tM);
+        return {
+          q: { ar: "خرج مركبان عند " + n(t1.toFixed(2) + " min") + " و" + n(t2.toFixed(2) + " min") + "، والزمن الميت " + n(tM.toFixed(2) + " min") + ". ما معامل الانتقائية α؟", en: "Two compounds elute at " + n(t1.toFixed(2) + " min") + " and " + n(t2.toFixed(2) + " min") + "; the dead time is " + n(tM.toFixed(2) + " min") + ". What is the selectivity factor α?" },
+          v: al, ds: [t2 / t1, (t1 - tM) / (t2 - tM), (t2 - t1) / tM], fmt: function (x) { return n(x.toFixed(3)); }, abs: 0.02, step: 0.1,
+          ex: EX("α نسبة معاملي الاحتجاز، ولا بد من طرح الزمن الميت أولًا.", "α is the ratio of retention factors; subtract the dead time first.",
+            ["k1 = (" + t1.toFixed(2) + " − " + tM.toFixed(2) + ") / " + tM.toFixed(2) + " = " + ((t1 - tM) / tM).toFixed(3), "k2 = (" + t2.toFixed(2) + " − " + tM.toFixed(2) + ") / " + tM.toFixed(2) + " = " + ((t2 - tM) / tM).toFixed(3), "α = k2 / k1 = " + al.toFixed(3)])
+        };
+      },
+      function (R, U, P) {
+        var t1 = rd(U(3, 15), 2), gap = rd(U(0.15, 1.2), 2), t2 = rd(t1 + gap, 2), w1 = rd(U(0.15, 0.6), 2), w2 = rd(w1 * U(1, 1.3), 2), Rs = 2 * (t2 - t1) / (w1 + w2);
+        return {
+          q: { ar: "قمتان متجاورتان: " + n("tR1 = " + t1.toFixed(2) + " min, w1 = " + w1.toFixed(2) + " min") + " و " + n("tR2 = " + t2.toFixed(2) + " min, w2 = " + w2.toFixed(2) + " min") + " (العرض عند خط الأساس). ما التحليل Rs؟",
+            en: "Two adjacent peaks: " + n("tR1 = " + t1.toFixed(2) + " min, w1 = " + w1.toFixed(2) + " min") + " and " + n("tR2 = " + t2.toFixed(2) + " min, w2 = " + w2.toFixed(2) + " min") + " (baseline widths). What is the resolution Rs?" },
+          v: Rs, ds: [(t2 - t1) / (w1 + w2), (t2 - t1) / w2, 4 * (t2 - t1) / (w1 + w2)], unit: "", s: 3, rel: 0.04,
+          ex: EX("Rs = فرق زمني الاحتجاز مقسومًا على متوسط عرضي القمتين عند خط الأساس.", "Rs = difference in retention time divided by the mean baseline width.",
+            ["Rs = 2(tR2 − tR1) / (w1 + w2) = 2 × " + (t2 - t1).toFixed(2) + " / " + (w1 + w2).toFixed(2) + " = " + sig(Rs, 3)])
+        };
+      },
+      function (R, U, P) {
+        var tR = rd(U(3, 20), 2), half = R() < 0.5, w, N, coef;
+        if (half) { w = rd(tR / U(25, 80), 3); coef = 5.54; } else { w = rd(tR / U(15, 45), 3); coef = 16; }
+        if (w < 0.03) return null;
+        N = coef * Math.pow(tR / w, 2); var oc = half ? 16 : 5.54;
+        return {
+          q: { ar: "قمة زمن احتجازها " + n(tR.toFixed(2) + " min") + " وعرضها " + (half ? "عند منتصف الارتفاع " + n("w½ = ") : "عند خط الأساس " + n("w = ")) + n(w.toFixed(3) + " min") + ". ما عدد الأطباق النظرية N؟",
+            en: "A peak has a retention time of " + n(tR.toFixed(2) + " min") + " and a " + (half ? "width at half height " + n("w½ = ") : "baseline width " + n("w = ")) + n(w.toFixed(3) + " min") + ". What is the plate number N?" },
+          v: N, ds: [oc * Math.pow(tR / w, 2), coef * tR / w, Math.pow(tR / w, 2)], unit: "", s: 3,
+          ex: EX(half ? "مع العرض عند منتصف الارتفاع يكون المعامل 5.54." : "مع العرض عند خط الأساس يكون المعامل 16.", half ? "With the width at half height the coefficient is 5.54." : "With the baseline width the coefficient is 16.",
+            ["N = " + coef + " (tR / w)² = " + coef + " × (" + tR.toFixed(2) + " / " + w.toFixed(3) + ")² = " + sig(N, 3)])
+        };
+      },
+      function (R, U, P) {
+        var Lm = P([50, 100, 150, 250]), N = Math.round(U(4000, 25000) / 10) * 10, H = Lm * 1000 / N;
+        return {
+          q: { ar: "عمود طوله " + n(Lm + " mm") + " عدد أطباقه " + n(N) + ". ما ارتفاع الطبق المكافئ H بوحدة µm؟", en: "A " + n(Lm + " mm") + " column has " + n(N) + " plates. What is the plate height H in µm?" },
+          v: H, ds: [Lm / N, Lm * 100 / N, N / Lm], unit: "µm", s: 3,
+          ex: EX("H = L/N مع تحويل الطول من mm إلى µm.", "H = L/N, converting the length from mm to µm.",
+            ["H = " + Lm + " × 1000 µm / " + N + " = " + sig(H, 3) + " µm"])
+        };
+      },
+      function (R, U, P) {
+        var cs = P([5.00, 10.0, 20.0, 25.0, 50.0]), As = Math.round(U(800, 5000)), Ais = Math.round(U(1000, 5000)), Ax = Math.round(U(500, 6000)), Aix = Math.round(Ais * U(0.85, 1.15));
+        var cx = cs * (Ax / Aix) / (As / Ais);
+        return {
+          q: { ar: "في تحليل بالمعيار الداخلي، أُضيف المعيار الداخلي بالتركيز نفسه إلى محلول قياسي وإلى العينة. المحلول القياسي (" + n(sig(cs, 3) + " mg/L") + "): مساحة قمة المادة " + n(As) + " ومساحة قمة المعيار الداخلي " + n(Ais) + ". العينة: " + n(Ax) + " و " + n(Aix) + ". ما تركيز المادة في العينة؟",
+            en: "In an internal-standard analysis the same amount of internal standard is added to a standard and to the sample. Standard (" + n(sig(cs, 3) + " mg/L") + "): analyte area " + n(As) + ", internal-standard area " + n(Ais) + ". Sample: " + n(Ax) + " and " + n(Aix) + ". What is the analyte concentration in the sample?" },
+          v: cx, ds: [cs * Ax / As, cs * Ax / Aix, cs * (As / Ais) / (Ax / Aix)], unit: "mg/L", s: 3,
+          ex: EX("قارن نسبة مساحة المادة إلى المعيار الداخلي في العينة بنسبتها في المحلول القياسي.", "Compare the analyte/internal-standard area ratio in the sample with that in the standard.",
+            ["ratio(std) = " + As + " / " + Ais + " = " + (As / Ais).toFixed(4), "ratio(sample) = " + Ax + " / " + Aix + " = " + (Ax / Aix).toFixed(4), "Cx = " + sig(cs, 3) + " × " + (Ax / Aix).toFixed(4) + " / " + (As / Ais).toFixed(4) + " = " + sig(cx, 3) + " mg/L"])
+        };
+      }
+    ],
+    el: [
+      function (R, U, P) {
+        var m = P([{ ion: "Cu^2+", M: "Cu", n: 2, E: 0.339 }, { ion: "Ag^+", M: "Ag", n: 1, E: 0.799 }, { ion: "Zn^2+", M: "Zn", n: 2, E: -0.762 }, { ion: "Ni^2+", M: "Ni", n: 2, E: -0.236 }, { ion: "Pb^2+", M: "Pb", n: 2, E: -0.126 }, { ion: "Cd^2+", M: "Cd", n: 2, E: -0.402 }]);
+        var mant = rd(U(1, 9.9), 1), k = P([2, 3, 4, 5]), c = mant * Math.pow(10, -k), E = m.E + 0.05916 / m.n * lg(c);
+        return {
+          q: { ar: "احسب جهد القطب " + f(m.M + "|" + m.ion) + " عند 25 °C إذا كان تركيز " + f(m.ion) + " يساوي " + n(sig(c, 2) + " mol/L") + ". " + n("(E° = " + fx(m.E, 3) + " V)"), en: "Calculate the potential of the " + f(m.M + "|" + m.ion) + " electrode at 25 °C when " + f("[" + m.ion + "]") + " = " + n(sig(c, 2) + " mol/L") + ". " + n("(E° = " + fx(m.E, 3) + " V)") },
+          v: E, ds: [m.E - 0.05916 / m.n * lg(c), m.E + 0.05916 * lg(c), m.E], fmt: function (x) { return n(fx(x, 3) + " V"); }, abs: 0.004, step: 0.05,
+          ex: EX("معادلة نيرنست لنصف التفاعل " + m.ion + " + " + m.n + "e⁻ ⇌ " + m.M + ".", "Nernst equation for " + m.ion + " + " + m.n + "e⁻ ⇌ " + m.M + ".",
+            ["E = E° − (0.05916/n) log(1/[M]) = " + fx(m.E, 3) + " + (0.05916/" + m.n + ") log(" + sig(c, 2) + ") = " + fx(E, 3) + " V"])
+        };
+      },
+      function (R, U, P) {
+        var L = [{ c: "Ag^+/Ag", E: 0.799 }, { c: "Cu^2+/Cu", E: 0.339 }, { c: "Pb^2+/Pb", E: -0.126 }, { c: "Ni^2+/Ni", E: -0.236 }, { c: "Cd^2+/Cd", E: -0.402 }, { c: "Fe^2+/Fe", E: -0.44 }, { c: "Zn^2+/Zn", E: -0.762 }, { c: "Al^3+/Al", E: -1.677 }, { c: "Mg^2+/Mg", E: -2.360 }];
+        var a = P(L), b = P(L); if (a === b) return null;
+        var hi = a.E > b.E ? a : b, lo = a.E > b.E ? b : a, E = hi.E - lo.E;
+        return {
+          q: { ar: "خلية جلفانية مكونة من القطبين " + f(a.c) + " " + n("(E° = " + fx(a.E, 3) + " V)") + " و " + f(b.c) + " " + n("(E° = " + fx(b.E, 3) + " V)") + " في الظروف القياسية. ما جهد الخلية القياسي E°cell؟",
+            en: "A galvanic cell is built from " + f(a.c) + " " + n("(E° = " + fx(a.E, 3) + " V)") + " and " + f(b.c) + " " + n("(E° = " + fx(b.E, 3) + " V)") + " under standard conditions. What is E°cell?" },
+          v: E, ds: [hi.E + lo.E, lo.E - hi.E, Math.abs(hi.E) + Math.abs(lo.E)], fmt: function (x) { return n(fx(x, 3) + " V"); }, abs: 0.005, step: 0.1,
+          ex: EX("القطب ذو الجهد الأعلى هو المهبط (اختزال)، والأدنى هو المصعد (أكسدة)، ولا تُضرب الجهود في المعاملات.", "The higher potential is the cathode (reduction), the lower the anode (oxidation); potentials are not multiplied by coefficients.",
+            ["E°cell = E°cathode − E°anode = " + fx(hi.E, 3) + " − (" + fx(lo.E, 3) + ") = " + fx(E, 3) + " V"])
+        };
+      },
+      function (R, U, P) {
+        var nn = P([1, 2, 3, 4, 6]), E = rd(U(0.15, 2.1), 3), G = -nn * 96485 * E / 1000;
+        return {
+          q: { ar: "تفاعل خلية ينتقل فيه " + n("n = " + nn) + " من الإلكترونات وجهده القياسي " + n("E° = " + E.toFixed(3) + " V") + ". ما التغير في الطاقة الحرة القياسية ΔG°؟ " + n("(F = 96485 C/mol)"), en: "A cell reaction transfers " + n("n = " + nn) + " electrons and has " + n("E° = " + E.toFixed(3) + " V") + ". What is ΔG°? " + n("(F = 96485 C/mol)") },
+          v: G, ds: [-G, -96485 * E / 1000, -nn * 96485 * E], unit: "kJ/mol", s: 3,
+          ex: EX("ΔG° = −nFE°، ثم حوّل J إلى kJ. الإشارة السالبة تعني أن التفاعل تلقائي.", "ΔG° = −nFE°, then convert J to kJ. The negative sign means the reaction is spontaneous.",
+            ["ΔG° = −" + nn + " × 96485 × " + E.toFixed(3) + " = " + sig(G * 1000, 4) + " J/mol = " + sig(G, 3) + " kJ/mol"])
+        };
+      },
+      function (R, U, P) {
+        var m = P([{ M: "Cu", A: 63.55, n: 2, ion: "Cu^2+" }, { M: "Ag", A: 107.87, n: 1, ion: "Ag^+" }, { M: "Ni", A: 58.69, n: 2, ion: "Ni^2+" }, { M: "Zn", A: 65.38, n: 2, ion: "Zn^2+" }, { M: "Cr", A: 52.00, n: 3, ion: "Cr^3+" }]);
+        var I = rd(U(0.5, 5), 2), t = Math.round(U(10, 120)), mass = I * t * 60 * m.A / (m.n * 96485);
+        return {
+          q: { ar: "مُرّر تيار شدته " + n(I.toFixed(2) + " A") + " مدة " + n(t + " min") + " في محلول يحتوي " + f(m.ion) + ". ما كتلة " + f(m.M) + " المترسبة على المهبط بافتراض كفاءة 100%؟ " + n("(" + m.M + " = " + m.A + " g/mol, F = 96485 C/mol)"),
+            en: "A current of " + n(I.toFixed(2) + " A") + " is passed for " + n(t + " min") + " through a solution of " + f(m.ion) + ". What mass of " + f(m.M) + " deposits at the cathode, assuming 100% efficiency? " + n("(" + m.M + " = " + m.A + " g/mol, F = 96485 C/mol)") },
+          v: mass, ds: [mass * m.n, mass / 60, mass / m.n], unit: "g", s: 3,
+          ex: EX("الشحنة Q = I·t بالثواني، ومولات الفلز = Q/(nF).", "Charge Q = I·t in seconds; moles of metal = Q/(nF).",
+            ["Q = " + I.toFixed(2) + " × " + t + " × 60 = " + sig(I * t * 60, 4) + " C", "m = Q × M / (nF) = " + sig(I * t * 60, 4) + " × " + m.A + " / (" + m.n + " × 96485) = " + sig(mass, 3) + " g"])
+        };
+      },
+      function (R, U, P) {
+        var nn = P([1, 2, 3]), E = rd(U(0.05, 0.45), 3), K = Math.pow(10, nn * E / 0.05916);
+        return {
+          q: { ar: "تفاعل ينتقل فيه " + n("n = " + nn) + " من الإلكترونات وجهده القياسي " + n("E° = " + E.toFixed(3) + " V") + " عند 25 °C. ما ثابت الاتزان K؟", en: "A reaction transfers " + n("n = " + nn) + " electrons with " + n("E° = " + E.toFixed(3) + " V") + " at 25 °C. What is the equilibrium constant K?" },
+          v: K, ds: [Math.pow(10, E / 0.05916), Math.exp(nn * E / 0.05916), Math.pow(10, -nn * E / 0.05916)], unit: "", s: 3, rel: 0.05,
+          ex: EX("عند الاتزان E = 0، فيكون log K = nE°/0.05916 عند 25 °C.", "At equilibrium E = 0, so log K = nE°/0.05916 at 25 °C.",
+            ["log K = " + nn + " × " + E.toFixed(3) + " / 0.05916 = " + (nn * E / 0.05916).toFixed(3), "K = " + sig(K, 3)])
+        };
+      },
+      function (R, U, P) {
+        var T = Math.round(U(0, 60)); if (T > 20 && T < 30) return null;
+        var s = 0.198416 * (T + 273.15);
+        return {
+          q: { ar: "ما الميل النظري لقطب pH الزجاجي (mV لكل وحدة pH) عند " + n(T + " °C") + "؟", en: "What is the theoretical slope of a glass pH electrode (mV per pH unit) at " + n(T + " °C") + "?" },
+          v: s, ds: [59.16, 0.198416 * T, 0.0861733 * (T + 273.15)], fmt: function (x) { return n(x.toFixed(2) + " mV/pH"); }, abs: 0.3, step: 2,
+          ex: EX("الميل = 2.303RT/F، ويتغير مع درجة الحرارة المطلقة.", "Slope = 2.303RT/F and depends on absolute temperature.",
+            ["slope = 2.303 × 8.314 × " + (T + 273.15).toFixed(2) + " / 96485 = " + s.toFixed(2) + " mV/pH"])
+        };
+      }
+    ],
+    st: [
+      function (R, U, P) {
+        var mu = rd(U(10, 100), 1), sd = mu * U(0.006, 0.03), xs = [];
+        for (var i = 0; i < 5; i++) { var g = Math.sqrt(-2 * Math.log(R() + 1e-9)) * Math.cos(2 * Math.PI * R()); xs.push(rd(mu + sd * g, 2)); }
+        var mean = xs.reduce(function (a, b) { return a + b; }, 0) / 5, ss = xs.reduce(function (a, b) { return a + (b - mean) * (b - mean); }, 0);
+        if (ss === 0) return null;
+        var s = Math.sqrt(ss / 4), sp = Math.sqrt(ss / 5);
+        return {
+          q: { ar: "نتائج خمسة قياسات مكررة (mg/L): " + n(xs.map(function (x) { return x.toFixed(2); }).join(", ")) + ". ما الانحراف المعياري للعينة s؟", en: "Five replicate results (mg/L): " + n(xs.map(function (x) { return x.toFixed(2); }).join(", ")) + ". What is the sample standard deviation s?" },
+          v: s, ds: [sp, s * s, s / Math.sqrt(5)], unit: "mg/L", s: 3, rel: 0.04,
+          ex: EX("انحراف العينة يقسم مجموع مربعات الانحرافات على n − 1.", "The sample standard deviation divides the sum of squared deviations by n − 1.",
+            ["x̄ = " + mean.toFixed(3), "Σ(x − x̄)² = " + sig(ss, 4), "s = √(" + sig(ss, 4) + " / 4) = " + sig(s, 3) + " mg/L"])
+        };
+      },
+      function (R, U, P) {
+        var mean = rd(U(5, 250), 2), s = rd(mean * U(0.004, 0.06), 3); if (s <= 0) return null;
+        var rsd = s / mean * 100;
+        return {
+          q: { ar: "متوسط نتائج تحليل " + n(mean.toFixed(2) + " mg/L") + " والانحراف المعياري " + n(s.toFixed(3) + " mg/L") + ". ما الانحراف المعياري النسبي %RSD؟", en: "The mean of a set of results is " + n(mean.toFixed(2) + " mg/L") + " and the standard deviation is " + n(s.toFixed(3) + " mg/L") + ". What is the %RSD?" },
+          v: rsd, ds: [s / mean, mean / s, s * 100], unit: "%", s: 3,
+          ex: EX("%RSD = (s / x̄) × 100.", "%RSD = (s / x̄) × 100.", ["%RSD = " + s.toFixed(3) + " / " + mean.toFixed(2) + " × 100 = " + sig(rsd, 3) + " %"])
+        };
+      },
+      function (R, U, P) {
+        var sg = rd(U(0.0005, 0.005), 4), S = rd(U(0.01, 0.25), 4), lod = R() < 0.5, k = lod ? 3.3 : 10, v = k * sg / S;
+        var nm = lod ? { ar: "حد الكشف LOD", en: "limit of detection (LOD)" } : { ar: "حد التقدير الكمي LOQ", en: "limit of quantitation (LOQ)" };
+        return {
+          q: { ar: "ميل منحنى المعايرة " + n("S = " + S.toFixed(4) + " L/mg") + " والانحراف المعياري للاستجابة " + n("σ = " + sg.toFixed(4)) + ". احسب " + nm.ar + " وفق إرشادات ICH.", en: "The calibration slope is " + n("S = " + S.toFixed(4) + " L/mg") + " and the standard deviation of the response is " + n("σ = " + sg.toFixed(4)) + ". Calculate the " + nm.en + " following ICH." },
+          v: v, ds: [(lod ? 10 : 3.3) * sg / S, sg / S, k * S / sg], unit: "mg/L", s: 3,
+          ex: EX(lod ? "LOD = 3.3σ/S." : "LOQ = 10σ/S.", lod ? "LOD = 3.3σ/S." : "LOQ = 10σ/S.", [(lod ? "LOD" : "LOQ") + " = " + k + " × " + sg.toFixed(4) + " / " + S.toFixed(4) + " = " + sig(v, 3) + " mg/L"])
+        };
+      },
+      function (R, U, P) {
+        var nn = P([3, 4, 5, 6]), tt = { 3: 4.303, 4: 3.182, 5: 2.776, 6: 2.571 }[nn], mean = rd(U(5, 150), 2), s = rd(mean * U(0.005, 0.04), 3), h = tt * s / Math.sqrt(nn);
+        var fmtCI = function (x) { return n(mean.toFixed(2) + " ± " + sig(x, 3) + " mg/L"); };
+        return {
+          q: { ar: "متوسط " + n(nn) + " قياسات " + n(mean.toFixed(2) + " mg/L") + " والانحراف المعياري " + n(s.toFixed(3) + " mg/L") + ". ما فترة الثقة 95% للمتوسط؟ " + n("(t = " + tt + ", " + (nn - 1) + " df)"), en: "The mean of " + n(nn) + " results is " + n(mean.toFixed(2) + " mg/L") + " with s = " + n(s.toFixed(3) + " mg/L") + ". What is the 95% confidence interval of the mean? " + n("(t = " + tt + ", " + (nn - 1) + " df)") },
+          v: h, ds: [tt * s, 1.96 * s / Math.sqrt(nn), tt * s / nn], fmt: fmtCI, rel: 0.05,
+          ex: EX("فترة الثقة = x̄ ± t·s/√n.", "Confidence interval = x̄ ± t·s/√n.", ["t·s/√n = " + tt + " × " + s.toFixed(3) + " / √" + nn + " = " + sig(h, 3), "CI = " + mean.toFixed(2) + " ± " + sig(h, 3) + " mg/L"])
+        };
+      },
+      function (R, U, P) {
+        var nn = P([5, 6]), mu = U(20, 80), sp = U(0.15, 0.6), xs = [];
+        for (var i = 0; i < nn - 1; i++) xs.push(rd(mu + sp * (R() - 0.5) * 2, 2));
+        var mn = Math.min.apply(null, xs), mx = Math.max.apply(null, xs), r0 = mx - mn; if (r0 < 0.05) return null;
+        var hiSide = R() < 0.5, gap = rd(r0 * U(0.3, 1.6), 2), out = rd(hiSide ? mx + gap : mn - gap, 2);
+        var all = xs.concat([out]); for (var j = all.length - 1; j > 0; j--) { var k = Math.floor(R() * (j + 1)); var tmp = all[j]; all[j] = all[k]; all[k] = tmp; }
+        var srt = all.slice().sort(function (a, b) { return a - b; }), range = srt[srt.length - 1] - srt[0];
+        var g = hiSide ? srt[srt.length - 1] - srt[srt.length - 2] : srt[1] - srt[0]; if (g <= 0) return null;
+        var Q = g / range, qc = nn === 5 ? 0.710 : 0.625, rej = Q > qc;
+        return {
+          q: { ar: "النتائج: " + n(all.map(function (x) { return x.toFixed(2); }).join(", ")) + ". احسب قيمة Q في اختبار ديكسون للقيمة " + n(out.toFixed(2)) + ".", en: "Results: " + n(all.map(function (x) { return x.toFixed(2); }).join(", ")) + ". Calculate Dixon's Q for the value " + n(out.toFixed(2)) + "." },
+          v: Q, ds: [g / (range - g), (range - g) / range, range / g], fmt: function (x) { return n(x.toFixed(3)); }, abs: 0.03, step: 0.1, valid: function (x) { return x > 0; },
+          ex: EX("Q = الفجوة بين القيمة المشكوك فيها وأقرب قيمة لها ÷ المدى الكلي. Q الحرجة (95%، n = " + nn + ") = " + qc + "، لذا " + (rej ? "تُرفض القيمة." : "تُبقى القيمة."), "Q = gap to the nearest value ÷ total range. Q critical (95%, n = " + nn + ") = " + qc + ", so the value is " + (rej ? "rejected." : "retained."),
+            ["gap = " + g.toFixed(2) + " ; range = " + range.toFixed(2), "Q = " + g.toFixed(2) + " / " + range.toFixed(2) + " = " + Q.toFixed(3)])
+        };
+      },
+      function (R, U, P) {
+        var cu = rd(U(2, 40), 2), a = P([2.00, 5.00, 10.0, 20.0]), Rt = U(85, 110), cs = rd(cu + a * Rt / 100, 2), Rc = (cs - cu) / a * 100;
+        return {
+          q: { ar: "حُللت عينة فكان تركيز المادة " + n(cu.toFixed(2) + " mg/L") + "، ثم أُضيف إليها " + n(sig(a, 3) + " mg/L") + " من المادة القياسية فصارت النتيجة " + n(cs.toFixed(2) + " mg/L") + ". ما نسبة الاسترجاع؟", en: "A sample gives " + n(cu.toFixed(2) + " mg/L") + ". After spiking with " + n(sig(a, 3) + " mg/L") + " of standard the result is " + n(cs.toFixed(2) + " mg/L") + ". What is the recovery?" },
+          v: Rc, ds: [cs / a * 100, (cs - cu) / cs * 100, cs / (cu + a) * 100], unit: "%", s: 3, rel: 0.015,
+          ex: EX("الاسترجاع = (النتيجة بعد الإضافة − النتيجة قبلها) ÷ الكمية المضافة × 100.", "Recovery = (spiked result − unspiked result) ÷ amount added × 100.",
+            ["R = (" + cs.toFixed(2) + " − " + cu.toFixed(2) + ") / " + sig(a, 3) + " × 100 = " + sig(Rc, 3) + " %"])
+        };
+      }
+    ],
+    gn: [
+      function (R, U, P) {
+        var Rg = rd(U(5, 120), 1), Sv = rd(U(10, 600), 1), Pd = rd(U(1, Rg * 0.9), 1), E = (Rg + Sv - Pd) / Pd;
+        return {
+          q: { ar: "في عملية تحضير استُخدم " + n(Rg.toFixed(1) + " kg") + " من المواد المتفاعلة و" + n(Sv.toFixed(1) + " kg") + " من مذيبات لم تُسترجع (دون الماء)، ونتج " + n(Pd.toFixed(1) + " kg") + " من المنتج. ما معامل E للعملية؟",
+            en: "A process uses " + n(Rg.toFixed(1) + " kg") + " of reactants and " + n(Sv.toFixed(1) + " kg") + " of solvents that are not recovered (water excluded) and gives " + n(Pd.toFixed(1) + " kg") + " of product. What is the E factor?" },
+          v: E, ds: [(Rg - Pd) / Pd, (Rg + Sv) / Pd, Pd / (Rg + Sv)], unit: "kg/kg", s: 3,
+          ex: EX("معامل E = كتلة النفايات ÷ كتلة المنتج، والنفايات = كل ما دخل − المنتج.", "E factor = mass of waste ÷ mass of product, where waste = everything in − product.",
+            ["waste = " + Rg.toFixed(1) + " + " + Sv.toFixed(1) + " − " + Pd.toFixed(1) + " = " + (Rg + Sv - Pd).toFixed(1) + " kg", "E = " + (Rg + Sv - Pd).toFixed(1) + " / " + Pd.toFixed(1) + " = " + sig(E, 3)])
+        };
+      },
+      function (R, U, P) {
+        var V = P([25.0, 50.0, 100, 200, 250]), c = P([0.500, 1.00, 2.00, 3.00, 5.00]), th = c * V / 1000 * 107.87, mAg = rd(th * U(55, 98) / 100, 2), Y = mAg / th * 100;
+        if (mAg < 0.5) return null;
+        return {
+          q: { ar: "حُضّرت جسيمات فضة نانوية باختزال " + n(sig(V, 3) + " mL") + " من محلول " + f("AgNO3") + " تركيزه " + n(sig(c, 3) + " mM") + " بمستخلص نباتي، واستُرجع " + n(mAg.toFixed(2) + " mg") + " من الفضة. ما المردود المئوي؟ " + n("(Ag = 107.87, AgNO₃ = 169.87 g/mol)"),
+            en: "Silver nanoparticles were made by reducing " + n(sig(V, 3) + " mL") + " of " + n(sig(c, 3) + " mM") + " " + f("AgNO3") + " with a plant extract, and " + n(mAg.toFixed(2) + " mg") + " of silver was recovered. What is the percent yield? " + n("(Ag = 107.87, AgNO₃ = 169.87 g/mol)") },
+          v: Y, ds: [mAg / (c * V / 1000 * 169.87) * 100, mAg / (th * 1000) * 100, th / mAg * 100], unit: "%", s: 3,
+          ex: EX("كل مول من AgNO3 يعطي مولًا من Ag، فالكتلة النظرية تُحسب بالكتلة المولية للفضة.", "Each mole of AgNO3 gives one mole of Ag, so the theoretical mass uses the molar mass of silver.",
+            ["n(Ag) = " + sig(c, 3) + " mmol/L × " + (V / 1000).toFixed(4) + " L = " + sig(c * V / 1000, 4) + " mmol", "m(theory) = " + sig(c * V / 1000, 4) + " × 107.87 = " + sig(th, 4) + " mg", "yield = " + mAg.toFixed(2) + " / " + sig(th, 4) + " × 100 = " + sig(Y, 3) + " %"])
+        };
+      },
+      function (R, U, P) {
+        var d = rd(U(2, 100), 1), v = 6 / d;
+        return {
+          q: { ar: "ما نسبة مساحة السطح إلى الحجم لجسيم نانوي كروي قطره " + n(d.toFixed(1) + " nm") + "؟", en: "What is the surface-area-to-volume ratio of a spherical nanoparticle of diameter " + n(d.toFixed(1) + " nm") + "?" },
+          v: v, ds: [3 / d, 12 / d, d / 6], unit: "nm⁻¹", s: 3,
+          ex: EX("للكرة: المساحة/الحجم = 4πr² ÷ (4/3)πr³ = 3/r = 6/d.", "For a sphere: area/volume = 4πr² ÷ (4/3)πr³ = 3/r = 6/d.", ["SA/V = 6 / " + d.toFixed(1) + " = " + sig(v, 3) + " nm−1"])
+        };
+      },
+      function (R, U, P) {
+        var d1 = P([100, 80, 60, 50, 40, 30]), d2 = P([2, 3, 4, 5, 8, 10, 15, 20]); if (d2 >= d1) return null;
+        var r = d1 / d2;
+        return {
+          q: { ar: "بكم مرة تزداد نسبة مساحة السطح إلى الحجم عند تصغير جسيم كروي من قطر " + n(d1 + " nm") + " إلى " + n(d2 + " nm") + "؟", en: "By what factor does the surface-to-volume ratio increase when a spherical particle shrinks from " + n(d1 + " nm") + " to " + n(d2 + " nm") + " in diameter?" },
+          v: r, ds: [r * r, r * r * r, 1 / r], fmt: function (x) { return n("× " + sig(x, 3)); }, rel: 0.04,
+          ex: EX("النسبة تساوي 6/d، فهي تتناسب عكسيًا مع القطر.", "The ratio equals 6/d, so it is inversely proportional to diameter.", ["(6/" + d2 + ") / (6/" + d1 + ") = " + d1 + " / " + d2 + " = " + sig(r, 3)])
+        };
+      },
+      function (R, U, P) {
+        var m = P([{ M: "Ag", rho: 10.49, A: 107.87 }, { M: "Au", rho: 19.32, A: 196.97 }]), d = rd(U(2, 25), 1), V = Math.PI / 6 * Math.pow(d, 3) * 1e-21, N = V * m.rho / m.A * 6.022e23;
+        return {
+          q: { ar: "كم ذرة تقريبًا في جسيم نانوي كروي من " + f(m.M) + " قطره " + n(d.toFixed(1) + " nm") + "؟ " + n("(ρ = " + m.rho + " g/cm³, M = " + m.A + " g/mol, Nᴀ = 6.022 × 10²³)"), en: "About how many atoms are in a spherical " + f(m.M) + " nanoparticle " + n(d.toFixed(1) + " nm") + " in diameter? " + n("(ρ = " + m.rho + " g/cm³, M = " + m.A + " g/mol, Nᴀ = 6.022 × 10²³)") },
+          v: N, ds: [8 * N, 6 * N, N / 8], unit: "", s: 3,
+          ex: EX("احسب حجم الكرة (πd³/6) بوحدة cm³ (1 nm³ = 10⁻²¹ cm³)، ثم الكتلة، ثم المولات، ثم عدد الذرات.", "Find the sphere volume (πd³/6) in cm³ (1 nm³ = 10⁻²¹ cm³), then mass, moles and number of atoms.",
+            ["V = π × " + d.toFixed(1) + "³ / 6 × 1e−21 = " + sig(V, 3) + " cm3", "m = V × ρ = " + sig(V * m.rho, 3) + " g", "N = m / M × NA = " + sig(N, 3)])
+        };
+      },
+      function (R, U, P) {
+        var s = P([{ m: "Ag (111)", t: 38.1 }, { m: "Au (111)", t: 38.2 }, { m: "ZnO (101)", t: 36.3 }, { m: "TiO2 anatase (101)", t: 25.3 }, { m: "CeO2 (111)", t: 28.5 }, { m: "CuO (111)", t: 38.7 }]);
+        var beta = rd(U(0.2, 1.2), 2), th = s.t / 2 * Math.PI / 180, br = beta * Math.PI / 180, D = 0.9 * 0.15406 / (br * Math.cos(th));
+        return {
+          q: { ar: "في نمط حيود الأشعة السينية لعينة " + f(s.m) + " ظهرت قمة عند " + n("2θ = " + s.t + "°") + " عرضها عند منتصف الارتفاع " + n("β = " + beta.toFixed(2) + "°") + ". ما حجم البلورة بمعادلة شيرر؟ " + n("(K = 0.9, λ = 0.15406 nm)"),
+            en: "The XRD pattern of " + f(s.m) + " shows a peak at " + n("2θ = " + s.t + "°") + " with FWHM " + n("β = " + beta.toFixed(2) + "°") + ". What is the crystallite size by the Scherrer equation? " + n("(K = 0.9, λ = 0.15406 nm)") },
+          v: D, ds: [0.9 * 0.15406 / (beta * Math.cos(th)), 0.9 * 0.15406 / (br * Math.cos(2 * th)), 0.15406 / (br * Math.cos(th))], unit: "nm", s: 3,
+          ex: EX("D = Kλ/(β cos θ)، مع تحويل β إلى راديان واستخدام θ وهي نصف 2θ.", "D = Kλ/(β cos θ), with β in radians and θ equal to half of 2θ.",
+            ["β = " + beta.toFixed(2) + " × π/180 = " + br.toFixed(5) + " rad ; θ = " + (s.t / 2).toFixed(2) + "°", "D = 0.9 × 0.15406 / (" + br.toFixed(5) + " × cos " + (s.t / 2).toFixed(2) + "°) = " + sig(D, 3) + " nm"])
+        };
+      }
+    ]
+  };
+
+  /* ================= option builder ================= */
+  function mkOpts(o) {
+    var fmt = o.fmt || (function (u, s) { return function (x) { return n(sig(x, s) + (u ? " " + u : "")); }; })(o.unit || "", o.s || 3);
+    var vals = [o.v], htm = [fmt(o.v)];
+    function add(x) {
+      if (!isFinite(x)) return;
+      if (o.valid && !o.valid(x)) return;
+      var h = fmt(x); if (htm.indexOf(h) >= 0) return;
+      for (var i = 0; i < vals.length; i++) {
+        var y = vals[i];
+        if (o.abs != null) { if (Math.abs(x - y) < o.abs) return; }
+        else if (Math.abs(x - y) <= (o.rel || 0.03) * Math.max(Math.abs(x), Math.abs(y))) return;
+      }
+      vals.push(x); htm.push(h);
+    }
+    (o.ds || []).forEach(function (d) { if (vals.length < 4) add(d); });
+    var fb = o.abs != null ? [0.5, -0.5, 1, -1, 0.3, -0.3, 1.5, -1.5, 2, -2].map(function (k) { return o.v + k * (o.step || 1); })
+      : [10, 0.1, 2, 0.5, 3, 1 / 3, 1.5, 0.75, 5, 0.2].map(function (k) { return o.v * k; });
+    for (var i = 0; i < fb.length && vals.length < 4; i++) add(fb[i]);
+    return vals.length === 4 ? htm : null;
+  }
+
+  /* ================= build the bank ================= */
+  var BANK = [], STATS = {};
+  (function build() {
+    var id = 0;
+    TOPICS.forEach(function (tp, ti) {
+      var items = [], cs = CONCEPTS.filter(function (c) { return c.t === tp.k; }), gens = GENS[tp.k];
+      cs.forEach(function (c, ci) { items.push({ topic: tp.k, tpl: tp.k + "-c" + ci, kind: "c", q: c.q, o: c.o, ex: c.ex }); });
+      var need = 125 - cs.length;
+      STATS[tp.k] = { c: cs.length, g: gens.length, n: need };
+      gens.forEach(function (g, gi) {
+        var cnt = Math.floor(need / gens.length) + (gi < need % gens.length ? 1 : 0), seen = {}, made = 0, tries = 0;
+        while (made < cnt && tries < 4000) {
+          var R = mulberry32((ti + 1) * 1000003 + (gi + 1) * 7919 + tries * 104729); tries++;
+          var U = function (a, b) { return a + (b - a) * R(); }, P = function (arr) { return arr[Math.floor(R() * arr.length)]; };
+          var o = g(R, U, P); if (!o) continue;
+          if (seen[o.q.en]) continue;
+          var oh = mkOpts(o); if (!oh) continue;
+          seen[o.q.en] = 1; made++;
+          items.push({ topic: tp.k, tpl: tp.k + "-g" + gi, kind: "g", q: o.q, o: oh.map(function (h) { return { ar: h, en: h }; }), ex: o.ex });
+        }
+      });
+      items.forEach(function (q) { q.id = ++id; BANK.push(q); });
+    });
+  })();
+
+  /* ================= storage ================= */
+  var LS = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+  };
+  var SEEN_K = "qb-seen-v1", HIST_K = "qb-hist-v1";
+
+  /* ================= state ================= */
+  var S = { topics: TOPICS.map(function (t) { return t.k; }), mode: "practice", qs: [], ord: [], ans: [], cur: 0, t0: 0, t1: 0, phase: "setup", warn: false, timer: null, dir: 1 };
+  var LET = { ar: ["أ", "ب", "ج", "د"], en: ["A", "B", "C", "D"] };
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function pad(x) { return (x < 10 ? "0" : "") + x; }
+  function clock(ms) { var s = Math.max(0, Math.round(ms / 1000)); return pad(Math.floor(s / 60)) + ":" + pad(s % 60); }
+
+  function pick(topics, total) {
+    var seen = {}; LS.get(SEEN_K, []).forEach(function (i) { seen[i] = 1; });
+    var ks = shuffle(topics.slice()), base = Math.floor(total / ks.length), extra = total % ks.length, out = [];
+    ks.forEach(function (k, i) {
+      var quota = base + (i < extra ? 1 : 0); if (!quota) return;
+      var pool = shuffle(BANK.filter(function (q) { return q.topic === k; }));
+      pool.sort(function (a, b) { return (seen[a.id] ? 1 : 0) - (seen[b.id] ? 1 : 0); });
+      var used = {}, got = [];
+      pool.forEach(function (q) { if (got.length < quota && !used[q.tpl]) { used[q.tpl] = 1; got.push(q); } });
+      pool.forEach(function (q) { if (got.length < quota && got.indexOf(q) < 0) got.push(q); });
+      out = out.concat(got);
+    });
+    return shuffle(out);
+  }
+
+  /* ================= setup ================= */
+  function renderChips() {
+    $("#tchips").innerHTML = TOPICS.map(function (t, i) {
+      var on = S.topics.indexOf(t.k) >= 0, cnt = BANK.filter(function (q) { return q.topic === t.k; }).length;
+      return '<button class="tchip" type="button" data-k="' + t.k + '" aria-pressed="' + on + '"><span class="ix">' + pad(i + 1) + '</span><span><b>' + tx(t.ar, t.en) + "</b><small>" + n(cnt) + " " + tx("سؤالًا", "questions") + "</small></span></button>";
+    }).join("");
+    $$(".tchip").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var k = b.dataset.k, i = S.topics.indexOf(k);
+        if (i >= 0) S.topics.splice(i, 1); else S.topics.push(k);
+        b.setAttribute("aria-pressed", String(i < 0)); $("#setupHint").textContent = "";
+      });
+    });
+    $$(".mode").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.mode === S.mode)); });
+  }
+  function renderMine() {
+    var seen = LS.get(SEEN_K, []), hist = LS.get(HIST_K, []);
+    $("#mSeen").textContent = seen.length;
+    var best = hist.reduce(function (m, h) { return h.n >= 20 ? Math.max(m, Math.round(h.s / h.n * 100)) : m; }, -1);
+    $("#mBest").textContent = best >= 0 ? best + "%" : "–";
+    $("#mRounds").textContent = hist.length;
+    $("#mCover").style.width = (seen.length / BANK.length * 100) + "%";
+    $("#resetBtn").textContent = S.resetArm ? tx("اضغط مرة أخرى لمسح السجل نهائيًا", "Click again to erase your record") : tx("امسح سجل تقدّمي", "Erase my progress");
+    $("#resetBtn").classList.toggle("warn", !!S.resetArm);
+  }
+  function renderInfo() {
+    var nc = 0, ng = 0, nt = 0;
+    TOPICS.forEach(function (t) { nc += STATS[t.k].c; ng += STATS[t.k].n; nt += STATS[t.k].g; });
+    $("#howBody").innerHTML = tx(
+      "<ul><li>في البنك <b>" + BANK.length + "</b> سؤالًا موزعة على ثمانية محاور، في كل محور 125 سؤالًا، ولكل سؤال رقم ثابت يظهر أعلى السؤال.</li><li><b>" + nc + "</b> سؤالًا مفاهيميًا مكتوبة بخيارات وحلول.</li><li><b>" + ng + "</b> سؤالًا حسابيًا مولّدة من <b>" + nt + "</b> قالبًا بأرقام مختلفة، ولكل منها حل محسوب خطوة بخطوة. الخيارات الخاطئة مبنية على أخطاء شائعة مثل نسيان تحويل الوحدات أو نسبة التفاعل.</li><li>في الجولة الواحدة لا يتكرر القالب نفسه في المحور الواحد ما أمكن، والأسئلة التي رأيتها تأتي في آخر الترتيب.</li><li>الثوابت المستخدمة: Kw = 1.0 × 10⁻¹⁴ و F = 96485 C/mol و 2.303RT/F = 0.05916 V عند 25 °C.</li></ul>",
+      "<ul><li>The bank holds <b>" + BANK.length + "</b> questions in eight topics, 125 per topic. Each has a fixed number shown above it.</li><li><b>" + nc + "</b> conceptual questions are written with options and explanations.</li><li><b>" + ng + "</b> calculation questions are generated from <b>" + nt + "</b> templates with different numbers, each with a step-by-step worked solution. Wrong options are built from common mistakes such as a missed unit conversion or stoichiometric ratio.</li><li>Within one round the same template is not repeated in a topic where possible, and questions you have seen go to the back of the queue.</li><li>Constants: Kw = 1.0 × 10⁻¹⁴, F = 96485 C/mol and 2.303RT/F = 0.05916 V at 25 °C.</li></ul>");
+    $("#covBody").innerHTML = "<table><thead><tr><th>" + tx("المحور", "Topic") + "</th><th>" + tx("مفاهيمي", "Concept") + "</th><th>" + tx("حسابي", "Calc.") + "</th></tr></thead><tbody>" +
+      TOPICS.map(function (t) { return "<tr><td>" + tx(t.ar, t.en) + '</td><td class="c">' + STATS[t.k].c + '</td><td class="c">' + STATS[t.k].n + "</td></tr>"; }).join("") + "</tbody></table>";
+    $("#fCount").textContent = BANK.length;
+  }
+
+  /* ================= quiz ================= */
+  function showPanel(id) {
+    ["pSetup", "pQuiz", "pResult"].forEach(function (p) { $("#" + p).hidden = p !== id; });
+  }
+  function scrollToMain() { var y = $("main").getBoundingClientRect().top + window.scrollY - 12; if (Math.abs(window.scrollY - y) > 40) window.scrollTo({ top: y, behavior: "smooth" }); }
+  function start(list) {
+    if (!list) {
+      if (!S.topics.length) { $("#setupHint").textContent = tx("اختر محورًا واحدًا على الأقل.", "Choose at least one topic."); return; }
+      list = pick(S.topics, 20);
+    }
+    S.qs = list; S.ord = list.map(function () { return shuffle([0, 1, 2, 3]); }); S.ans = list.map(function () { return null; });
+    S.cur = 0; S.t0 = Date.now(); S.t1 = 0; S.phase = "quiz"; S.warn = false; S.dir = 1;
+    var seen = LS.get(SEEN_K, []), set = {}; seen.forEach(function (i) { set[i] = 1; });
+    list.forEach(function (q) { if (!set[q.id]) { seen.push(q.id); set[q.id] = 1; } });
+    LS.set(SEEN_K, seen);
+    clearInterval(S.timer); S.timer = setInterval(function () { if (S.phase === "quiz") $("#qClock").textContent = clock(Date.now() - S.t0); }, 1000);
+    showPanel("pQuiz"); renderQ(); renderMine(); scrollToMain();
+  }
+  function nCorrect() { return S.ans.filter(function (a) { return a === 0; }).length; }
+  function renderQ() {
+    var i = S.cur, q = S.qs[i], tp = TBY[q.topic], a = S.ans[i], prac = S.mode === "practice", done = prac && a !== null, N = S.qs.length;
+    $("#qPos").innerHTML = tx("السؤال ", "Question ") + n((i + 1) + " / " + N);
+    $("#qTopic").textContent = tx(tp.ar, tp.en);
+    $("#qId").textContent = "#" + pad3(q.id);
+    $("#qClock").textContent = clock(Date.now() - S.t0);
+    $("#qLive").innerHTML = prac ? tx("صحيحة: ", "Correct: ") + n(nCorrect()) : "";
+    var segs = $("#segs"); segs.style.setProperty("--n", N);
+    segs.innerHTML = S.qs.map(function (x, k) {
+      var c = "";
+      if (prac && S.ans[k] !== null) c = S.ans[k] === 0 ? "ok" : "bad"; else if (!prac && S.ans[k] !== null) c = "ans";
+      if (k === i) c += " cur"; return '<i class="' + c + '"></i>';
+    }).join("");
+    var o = S.ord[i], fresh = S.shown !== i + ":" + S.t0; S.shown = i + ":" + S.t0;
+    var html = '<div' + (fresh ? ' class="slide"' : "") + '><div class="qhead"><span class="qnum">' + pad(i + 1) + '</span><span class="qkind">' + tx(q.kind === "c" ? "سؤال مفاهيمي" : "سؤال حسابي", q.kind === "c" ? "Conceptual" : "Calculation") + "</span></div>" +
+      '<div class="stem">' + q.q[LANG] + '</div><ol class="opts">' +
+      o.map(function (orig, k) {
+        var cls = "opt";
+        if (done) { if (orig === 0) cls += " ok"; else if (orig === a) cls += " bad"; else cls += " dim"; }
+        else if (!prac && a === orig) cls += " sel";
+        return '<li><button class="' + cls + '" type="button" data-k="' + k + '"' + (done ? " disabled" : "") + '><span class="L">' + LET[LANG][k] + '</span><span class="tx">' + q.o[orig][LANG] + "</span></button></li>";
+      }).join("") + "</ol>";
+    if (done) {
+      var ok = a === 0, key = LET[LANG][o.indexOf(0)];
+      html += '<div class="fb ' + (ok ? "ok" : "bad") + '"><h4>' + (ok ? tx("✓ إجابة صحيحة", "✓ Correct") : tx("✗ إجابة غير صحيحة. الصحيحة: (" + key + ")", "✗ Not quite. The correct answer is (" + key + ")")) + "</h4>" + q.ex[LANG] + "</div>";
+    }
+    html += "</div>";
+    $("#qCard").innerHTML = html;
+    $$("#qCard .opt").forEach(function (b) { b.addEventListener("click", function () { choose(+b.dataset.k); }); });
+    var last = i === N - 1;
+    $("#prevBtn").hidden = prac || i === 0;
+    var nb = $("#nextBtn");
+    if (prac) { nb.textContent = last ? tx("أظهر النتيجة", "Show result") : tx("السؤال التالي", "Next question"); nb.disabled = !done; }
+    else { nb.textContent = last ? tx("سلّم الإجابات", "Submit answers") : tx("التالي", "Next"); nb.disabled = false; }
+    var pal = $("#pal"); pal.hidden = prac;
+    if (!prac) {
+      pal.innerHTML = S.qs.map(function (x, k) { return '<button type="button" data-k="' + k + '" class="' + (S.ans[k] !== null ? "ans" : "") + (k === i ? " cur" : "") + '" aria-label="' + tx("السؤال ", "Question ") + (k + 1) + '">' + (k + 1) + "</button>"; }).join("");
+      $$("#pal button").forEach(function (b) { b.addEventListener("click", function () { go(+b.dataset.k); }); });
+    }
+    var un = S.ans.filter(function (x) { return x === null; }).length;
+    $("#submitWarn").innerHTML = (!prac && S.warn && un) ? '<div class="warnline">' + tx("بقي " + un + " من الأسئلة بلا إجابة. اضغط «سلّم الإجابات» مرة أخرى للتسليم، أو أكمل الإجابة.", un + " question(s) unanswered. Press “Submit answers” again to submit, or keep answering.") + "</div>" : "";
+  }
+  function pad3(x) { return x < 10 ? "00" + x : x < 100 ? "0" + x : String(x); }
+  function choose(k) {
+    var i = S.cur, orig = S.ord[i][k];
+    if (S.mode === "practice") { if (S.ans[i] !== null) return; S.ans[i] = orig; renderQ(); var fb = $("#qCard .fb"); if (fb && fb.getBoundingClientRect().bottom > window.innerHeight) fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+    else { S.ans[i] = orig; S.warn = false; renderQ(); }
+  }
+  function go(k) { if (k < 0 || k >= S.qs.length) return; S.cur = k; renderQ(); var y = $("#pQuiz").getBoundingClientRect().top; if (y < 0) scrollToMain(); }
+  function next() {
+    var last = S.cur === S.qs.length - 1;
+    if (S.mode === "practice") { if (S.ans[S.cur] === null) return; if (last) finish(); else go(S.cur + 1); return; }
+    if (!last) { go(S.cur + 1); return; }
+    var un = S.ans.filter(function (x) { return x === null; }).length;
+    if (un && !S.warn) { S.warn = true; renderQ(); return; }
+    finish();
+  }
+  function finish() {
+    S.t1 = Date.now(); S.phase = "result"; clearInterval(S.timer);
+    var h = LS.get(HIST_K, []); h.push({ s: nCorrect(), n: S.qs.length, d: Date.now() }); if (h.length > 200) h = h.slice(-200); LS.set(HIST_K, h);
+    showPanel("pResult"); renderResult(true); renderMine(); scrollToMain();
+  }
+  function renderResult(anim) {
+    var N = S.qs.length, c = nCorrect(), pct = Math.round(c / N * 100), C = 326.73;
+    $("#rPct").textContent = (anim ? 0 : pct) + "%"; $("#rFrac").textContent = c + " / " + N;
+    var g = pct >= 90 ? tx("ممتاز", "Excellent") : pct >= 75 ? tx("جيد جدًا", "Very good") : pct >= 60 ? tx("جيد", "Good") : tx("تحتاج إلى مراجعة", "Needs review");
+    $("#rGrade").textContent = g;
+    $("#rMsg").textContent = pct >= 90 ? tx("أداء رائع. جرّب جولة جديدة بأسئلة مختلفة.", "Outstanding. Try a new round with different questions.") : pct >= 60 ? tx("راجع حلول الأسئلة التي أخطأت فيها، ثم أعدها.", "Read the solutions to the ones you missed, then retry them.") : tx("اقرأ الحلول أدناه بتأنٍّ، ثم أعد الأسئلة الخاطئة.", "Read the solutions below carefully, then retry the ones you missed.");
+    $("#rTime").textContent = clock(S.t1 - S.t0);
+    $("#rMode").textContent = S.mode === "practice" ? tx("تدريب", "Practice") : tx("اختبار", "Exam");
+    var fg = $("#ringFg");
+    if (anim) {
+      fg.style.transition = "none"; fg.setAttribute("stroke-dashoffset", C); fg.getBoundingClientRect(); fg.style.transition = "";
+      setTimeout(function () { fg.setAttribute("stroke-dashoffset", C * (1 - c / N)); }, 40);
+      var t0 = performance.now(); (function tick(t) { var p = Math.min(1, (t - t0) / 1400); $("#rPct").textContent = Math.round(pct * (1 - Math.pow(1 - p, 3))) + "%"; if (p < 1) requestAnimationFrame(tick); })(t0);
+      setTimeout(function () { $("#rPct").textContent = pct + "%"; }, 1600);
+      if (pct >= 85 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) burst();
+    } else fg.setAttribute("stroke-dashoffset", C * (1 - c / N));
+    var by = {}; S.qs.forEach(function (q, k) { by[q.topic] = by[q.topic] || { c: 0, n: 0 }; by[q.topic].n++; if (S.ans[k] === 0) by[q.topic].c++; });
+    $("#tbars").innerHTML = TOPICS.filter(function (t) { return by[t.k]; }).map(function (t) {
+      var b = by[t.k]; return '<div class="row"><span>' + tx(t.ar, t.en) + '</span><span class="bar"><i data-w="' + (b.c / b.n * 100) + '"></i></span><span class="v">' + b.c + "/" + b.n + "</span></div>";
+    }).join("");
+    setTimeout(function () { $$("#tbars .bar i").forEach(function (e) { e.style.width = e.dataset.w + "%"; }); }, 60);
+    var wrong = S.qs.filter(function (q, k) { return S.ans[k] !== 0; }).length;
+    $("#wrongBtn").hidden = !wrong;
+    $("#wrongBtn").textContent = tx("أعد الأسئلة التي أخطأت فيها (" + wrong + ")", "Retry the ones I missed (" + wrong + ")");
+    $("#rvList").innerHTML = S.qs.map(function (q, k) {
+      var a = S.ans[k], st = a === 0 ? "ok" : a === null ? "skip" : "bad", tp = TBY[q.topic];
+      var SUP = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "+": "⁺", "-": "⁻", "−": "⁻" }, SUB = { "0": "₀", "1": "₁", "2": "₂", "3": "₃", "4": "₄", "5": "₅", "6": "₆", "7": "₇", "8": "₈", "9": "₉" };
+      var plain = q.q[LANG].replace(/<sup>(.*?)<\/sup>/g, function (m, a) { return a.replace(/./g, function (ch) { return SUP[ch] || ch; }); })
+        .replace(/<sub>(.*?)<\/sub>/g, function (m, a) { return a.replace(/./g, function (ch) { return SUB[ch] || ch; }); }).replace(/<[^>]+>/g, "");
+      return '<details class="rv ' + st + '"><summary><span class="mk">' + (st === "ok" ? "✓" : st === "bad" ? "✗" : "–") + '</span><span class="s">' + (k + 1) + ". " + plain + '</span></summary><div class="body"><p class="st">' + q.q[LANG] + '</p><div class="ans">' +
+        (a === null ? '<div class="you">' + tx("لم تُجب عن هذا السؤال.", "You did not answer this question.") + "</div>" : '<div class="you' + (a === 0 ? " ok" : "") + '"><b>' + tx("إجابتك:", "Your answer:") + "</b>" + q.o[a][LANG] + "</div>") +
+        (a === 0 ? "" : '<div class="key"><b>' + tx("الإجابة الصحيحة:", "Correct answer:") + "</b>" + q.o[0][LANG] + "</div>") +
+        '</div><p class="idn">#' + pad3(q.id) + " · " + tx(tp.ar, tp.en) + "</p>" + q.ex[LANG] + "</div></details>";
+    }).join("");
+  }
+  function burst() {
+    var card = $("#scoreCard"), cols = ["#D8C59B", "#3FA9DA", "#fff", "#B4975A"];
+    for (var i = 0; i < 26; i++) {
+      var s = document.createElement("span"), a = Math.random() * Math.PI * 2, r = 80 + Math.random() * 110;
+      s.className = "spark"; s.style.background = cols[i % 4]; s.style.setProperty("--x", Math.cos(a) * r + "px"); s.style.setProperty("--y", Math.sin(a) * r + "px"); s.style.animationDelay = (0.9 + Math.random() * 0.4) + "s";
+      card.appendChild(s); (function (e) { setTimeout(function () { e.remove(); }, 3200); })(s);
+    }
+  }
+
+  /* ================= language ================= */
+  function setLang(l) {
+    LANG = l; try { localStorage.setItem("qb-lang", l); } catch (e) { }
+    applyStatic(); renderChips(); renderMine(); renderInfo();
+    if (S.phase === "quiz") renderQ(); else if (S.phase === "result") renderResult(false);
+  }
+
+  /* ================= events ================= */
+  $$(".mode").forEach(function (b) { b.addEventListener("click", function () { S.mode = b.dataset.mode; renderChips(); }); });
+  $("#allOn").addEventListener("click", function () { S.topics = TOPICS.map(function (t) { return t.k; }); renderChips(); });
+  $("#allOff").addEventListener("click", function () { S.topics = []; renderChips(); });
+  $("#startBtn").addEventListener("click", function () { start(); });
+  $("#nextBtn").addEventListener("click", next);
+  $("#prevBtn").addEventListener("click", function () { go(S.cur - 1); });
+  $("#quitBtn").addEventListener("click", function () { S.phase = "setup"; clearInterval(S.timer); showPanel("pSetup"); renderChips(); scrollToMain(); });
+  $("#againBtn").addEventListener("click", function () { start(); });
+  $("#wrongBtn").addEventListener("click", function () { start(shuffle(S.qs.filter(function (q, k) { return S.ans[k] !== 0; }))); });
+  $("#setBtn").addEventListener("click", function () { S.phase = "setup"; showPanel("pSetup"); renderChips(); scrollToMain(); });
+  $("#openAll").addEventListener("click", function () { var all = $$(".rv"), open = all.some(function (d) { return !d.open; }); all.forEach(function (d) { d.open = open; }); });
+  $("#resetBtn").addEventListener("click", function () {
+    if (!S.resetArm) { S.resetArm = true; renderMine(); setTimeout(function () { S.resetArm = false; renderMine(); }, 5000); return; }
+    S.resetArm = false; LS.set(SEEN_K, []); LS.set(HIST_K, []); renderMine();
+  });
+  $("#langBtn").addEventListener("click", function () { setLang(LANG === "ar" ? "en" : "ar"); });
+  document.addEventListener("keydown", function (e) {
+    if (S.phase !== "quiz" || e.altKey || e.ctrlKey || e.metaKey) return;
+    var t = e.target; if (t && /INPUT|TEXTAREA|SELECT/.test(t.tagName)) return;
+    var map = { "1": 0, "2": 1, "3": 2, "4": 3, "a": 0, "b": 1, "c": 2, "d": 3 }, k = map[(e.key || "").toLowerCase()];
+    if (k != null) { e.preventDefault(); choose(k); }
+    else if (e.key === "Enter" && !(t && t.tagName === "BUTTON")) { e.preventDefault(); next(); }
+  });
+
+  LANG = initLang(); applyStatic(); renderChips(); renderMine(); renderInfo();
+  window.__qb = { BANK: BANK, S: S, start: start, choose: choose, next: next, finish: finish, setLang: setLang, pick: pick, sig: sig, STATS: STATS };
+})();
+</script>
+</body>
+</html>
