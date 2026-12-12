@@ -239,7 +239,7 @@ window.SITE = {
         url:   { en: "https://faculty.ksu.edu.sa/en/nalmutairi3", ar: "https://faculty.ksu.edu.sa/ar/nalmutairi3" }
       },
       {   /* provided by Dr. Hatshan (2026-12-12) */
-        name:  { en: "Feras Khalid Alwetaid", ar: "فراس خالد الوتيد" },
+        name:  { en: "Feras Khalid Alwetaid", ar: "أ. فراس خالد الوتيد" },
         role:  { en: "Science Communicator", ar: "متخصص في التواصل العلمي" },
         focus: {
           en: "Energy science communication, with a research background in non-thermal plasma CO₂ conversion",
