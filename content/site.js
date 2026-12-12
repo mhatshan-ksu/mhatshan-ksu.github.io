@@ -245,7 +245,7 @@ window.SITE = {
           en: "Energy science communication, with a research background in non-thermal plasma CO₂ conversion",
           ar: "التواصل العلمي في علوم الطاقة، بخلفية بحثية في تحويل ثاني أكسيد الكربون بالبلازما غير الحرارية"
         },
-        photo: "",   /* no photo yet: initials are shown */
+        photo: "assets/img/team/feras-alwetaid.jpg",   /* provided by Dr. Hatshan (2026-12-12) */
         url:   "https://www.linkedin.com/in/falwetaid"
       }
     ]
