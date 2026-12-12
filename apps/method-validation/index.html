@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر التحقق من صلاحية الطرق التحليلية</title>
+<meta name="description" content="Interactive bilingual teaching tool for analytical method validation: linearity, LOD/LOQ, accuracy, precision and a fitness-for-purpose decision, with simulated teaching data.">
+<meta name="theme-color" content="#081A25">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Analytical Method Validation Lab. Single file, no external scripts.
+   Palette and type follow the main site: KSU blue on cream, deep navy, Cormorant Garamond / Amiri for display. */
+:root{
+  --navy:#081A25; --navy-2:#0B2231; --navy-3:#123246;
+  --blue:#0084BD; --blue-dk:#006A97; --blue-lt:#3FA9DA; --blue-wash:#E6F2F8;
+  --cream:#F3F1EA; --paper:#FBFAF6; --sand:#E3E0D2;
+  --ink:#0E1D27; --ink-soft:#2A3A45; --muted:#5D6E78; --line:#E1DDCF;
+  --brass:#B4975A; --brass-lt:#D8C59B;
+  --ok:#1F7A4D; --ok-wash:#E4F3EA; --bad:#B3261E; --bad-wash:#FBE8E6; --warn:#8A5A00; --warn-wash:#FBF1DC;
+  --day2:#C2581B;
+  --body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  --display:"Amiri","IBM Plex Sans Arabic",serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+  --shadow:0 1px 2px rgba(14,29,39,.04),0 14px 36px -20px rgba(14,29,39,.22);
+  --radius:18px;
+}
+html[lang="en"]{--body:"Inter","Segoe UI",Arial,sans-serif;--display:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.8}
+html[lang="en"] body{font-size:16px;line-height:1.7}
+a{color:var(--blue-dk)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+bdi.n,.num{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+h1,h2,h3{margin:0;line-height:1.25}
+
+/* ---------- hero ---------- */
+.hero{position:relative;color:#EEEBE1;background:radial-gradient(1200px 520px at 85% -10%,rgba(63,169,218,.22),transparent 60%),radial-gradient(900px 480px at 0% 120%,rgba(180,151,90,.16),transparent 60%),linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);overflow:hidden;padding-bottom:92px}
+.hero__lattice{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.hero__lattice path{fill:none;stroke:rgba(255,255,255,.055);stroke-width:1}
+.topbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px;font-size:14px}
+.topbar a{color:#C9D6DD;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.topbar a:hover{color:#fff}
+.lang{font:inherit;font-size:14px;font-weight:600;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 18px;cursor:pointer;letter-spacing:.02em}
+.lang:hover{background:rgba(255,255,255,.12);border-color:var(--brass-lt)}
+.lang [lang="ar"]{font-family:"IBM Plex Sans Arabic",sans-serif}
+.lang [lang="en"]{font-family:"Inter",sans-serif}
+.hero__in{position:relative;display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center;padding-top:34px}
+.me{position:relative;width:184px;height:184px;margin:0}
+.me__orbit{position:absolute;inset:-7%;width:114%;height:114%;overflow:visible;animation:spin 120s linear infinite}
+.me__orbit>circle{fill:none;stroke:rgba(255,255,255,.2);stroke-width:1.6}
+.me__orbit polygon{fill:none;stroke:var(--blue-lt);stroke-width:2;opacity:.7}
+.me__atoms circle{fill:var(--navy);stroke:var(--blue-lt);stroke-width:3.2}
+@keyframes spin{to{transform:rotate(360deg)}}
+.me__frame{position:absolute;inset:9%;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 24px 60px -20px rgba(0,0,0,.6)}
+.me__frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.04)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-lt);margin:0 0 14px}
+html[lang="ar"] .eyebrow{letter-spacing:0;font-size:14px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--brass)}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,5vw,60px);line-height:1.15;color:#fff;letter-spacing:-.01em}
+html[lang="en"] .hero h1{font-weight:600}
+.lead{font-family:var(--display);font-size:clamp(19px,2.3vw,26px);color:var(--blue-lt);margin:12px 0 0;line-height:1.45}
+html[lang="en"] .lead{font-style:italic}
+.by{margin:18px 0 0;font-size:15px;color:#B7C5CD}
+.by a{color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid var(--brass)}
+.by a:hover{color:var(--brass-lt)}
+.facts{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin-top:54px;border-top:1px solid rgba(255,255,255,.12)}
+.facts div{padding:20px 22px 0;border-inline-start:1px solid rgba(255,255,255,.1)}
+.facts div:first-child{border-inline-start:0;padding-inline-start:0}
+.facts b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(26px,3vw,36px);font-weight:600;color:#fff;line-height:1.1;direction:ltr;unicode-bidi:isolate;text-align:start;font-variant-numeric:lining-nums}
+.facts span{font-size:13.5px;color:#A3B4BE}
+
+/* ---------- brief (overlaps hero) ---------- */
+.brief{position:relative;margin-top:-58px;z-index:2}
+.brief__card{display:grid;grid-template-columns:1.35fr 1fr;background:#fff;border-radius:22px;box-shadow:0 30px 70px -30px rgba(8,26,37,.45),0 0 0 1px rgba(14,29,39,.05);overflow:hidden}
+.brief__case{padding:26px 30px;display:flex;gap:20px;align-items:flex-start}
+.brief__icon{flex:none;width:58px;height:58px;border-radius:16px;background:var(--blue-wash);display:grid;place-items:center}
+.brief__icon svg{width:34px;height:34px}
+.label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+html[lang="ar"] .label{letter-spacing:0;font-size:13.5px}
+.brief__case h2{font-family:var(--display);font-size:clamp(21px,2.3vw,27px);font-weight:700;margin:2px 0 6px}
+html[lang="en"] .brief__case h2{font-weight:600}
+.brief__case p{margin:0;color:var(--muted);font-size:14.5px}
+.pill{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--warn-wash);color:var(--warn);border-radius:999px;padding:2px 12px;font-size:12.5px;font-weight:600}
+.brief__group{background:var(--paper);border-inline-start:1px solid var(--line);padding:26px 30px}
+.brief__group label{display:block;font-weight:600;margin-bottom:8px}
+.grp{display:flex;gap:10px}
+.grp input{flex:1;min-width:0;font:inherit;font-family:var(--mono);font-size:20px;text-align:center;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff;direction:ltr}
+.grp input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 4px rgba(0,132,189,.12)}
+.brief__group small{display:block;color:var(--muted);font-size:13px;margin-top:8px;line-height:1.6}
+
+/* ---------- buttons ---------- */
+.btn{font:inherit;font-size:15px;font-weight:600;border-radius:12px;padding:10px 20px;cursor:pointer;border:0;background:linear-gradient(180deg,#0A8FCB,var(--blue-dk));color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 8px 18px -10px rgba(0,106,151,.8);transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 12px 22px -10px rgba(0,106,151,.9)}
+.btn:active{transform:none}
+
+/* ---------- stepper ---------- */
+.steps{position:sticky;top:0;z-index:20;background:rgba(243,241,234,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);margin-top:34px}
+.steps__in{display:flex;align-items:center;gap:18px}
+.steps ol{flex:1;list-style:none;margin:0;padding:12px 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.steps ol::-webkit-scrollbar{display:none}
+.steps li{flex:1 0 auto}
+.steps button{width:100%;font:inherit;font-size:14px;display:flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--muted);padding:6px 12px;border-radius:12px;cursor:pointer;white-space:nowrap}
+.steps button:hover{background:rgba(14,29,39,.04);color:var(--ink)}
+.steps .k{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--sand);font-family:var(--mono);font-size:12px;background:#fff;color:var(--muted);transition:all .2s}
+.steps button[aria-selected="true"]{color:var(--ink);font-weight:600}
+.steps button[aria-selected="true"] .k{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 0 0 4px rgba(8,26,37,.1)}
+.steps button.done .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.prog{flex:none;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.prog__bar{width:110px;height:6px;border-radius:999px;background:var(--sand);overflow:hidden}
+.prog__bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--blue-lt));border-radius:inherit;transition:width .4s}
+
+/* ---------- stations ---------- */
+main.wrap{padding-top:44px;padding-bottom:56px}
+.station[hidden]{display:none}
+.station{animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.st-head{display:grid;grid-template-columns:auto 1fr;gap:6px 26px;align-items:end;margin-bottom:26px}
+.st-num{grid-row:span 2;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(60px,7vw,92px);line-height:.8;color:transparent;-webkit-text-stroke:1.2px var(--brass);font-weight:600;direction:ltr;font-variant-numeric:lining-nums}
+.st-head h2{font-family:var(--display);font-size:clamp(28px,3.4vw,40px);font-weight:700}
+html[lang="en"] .st-head h2{font-weight:600}
+.st-head h2 em{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;color:var(--blue-dk);font-size:.72em;margin-inline-start:12px}
+.goal{color:var(--muted);margin:0;max-width:72ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:22px;align-items:start}
+.col{display:grid;gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.card h3{display:flex;align-items:center;gap:10px;font-size:16.5px;font-weight:600;margin-bottom:12px}
+.card h3::before{content:"";width:18px;height:2px;background:var(--brass);border-radius:2px;flex:none}
+.card p{margin:0 0 10px}
+.small{font-size:14.5px;color:var(--ink-soft)}
+.note{background:var(--blue-wash);border-radius:12px;padding:12px 16px;font-size:14.5px;margin:14px 0 0;border-inline-start:3px solid var(--blue)}
+.note.warn{background:var(--warn-wash);border-color:var(--brass)}
+
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 12px;text-align:center}
+thead th{font-weight:600;color:var(--muted);font-size:12.5px;letter-spacing:.04em;border-bottom:1.5px solid var(--ink)}
+html[lang="en"] thead th{text-transform:uppercase}
+tbody td,tbody th{border-bottom:1px solid var(--line)}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+tbody tr:hover{background:var(--paper)}
+td.num{font-size:14.5px}
+caption{caption-side:bottom;font-size:12.5px;color:var(--muted);padding-top:8px;text-align:start}
+.scroll{overflow-x:auto}
+.eq{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;display:block;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:13.5px;overflow-x:auto;white-space:nowrap;color:var(--ink-soft)}
+
+/* charts */
+.chart{width:100%;height:auto;display:block;direction:ltr}
+.chart text{font-family:var(--mono);font-size:10.5px;fill:#6B7B84}
+.chart .lab{font-family:var(--body);font-size:12px;fill:var(--muted)}
+.chart .axis{stroke:#B9C2C7;stroke-width:1}
+.chart .gridl{stroke:#F0EDE4;stroke-width:1}
+.chart .fit{stroke:var(--blue);stroke-width:2.2}
+.chart .zero{stroke:#9AA6AD;stroke-dasharray:4 4}
+.chart .band{fill:rgba(31,122,77,.09)}
+.chart .bandl{stroke:rgba(31,122,77,.45);stroke-dasharray:3 3}
+.chart .mean{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 3}
+.chart circle{stroke:#fff;stroke-width:2}
+.chart circle.p{fill:var(--blue)}
+.chart circle.p2{fill:var(--day2)}
+.chart circle.o{fill:var(--bad)}
+.chart .halo{fill:rgba(0,132,189,.12);stroke:none}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:0}
+
+/* answers */
+.ask{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.field label .u{font-weight:400;color:var(--muted);font-size:12.5px}
+.field input{width:100%;font:inherit;font-family:var(--mono);font-size:15.5px;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;direction:ltr;text-align:left;background:var(--paper);transition:border-color .15s,box-shadow .15s}
+.field input:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(0,132,189,.12)}
+.field.ok input{border-color:var(--ok);background:var(--ok-wash)}
+.field.bad input{border-color:var(--bad);background:var(--bad-wash)}
+.field .msg{font-size:12.5px;min-height:1.4em;margin-top:4px}
+.field.ok .msg{color:var(--ok)}
+.field.bad .msg{color:var(--bad)}
+.field.ok .msg::before{content:"✓ "}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;align-items:center}
+.score{font-size:14px;color:var(--muted)}
+details.sol{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+details.sol summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--blue-dk);list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.sol summary::-webkit-details-marker{display:none}
+details.sol summary::after{content:"+";font-family:var(--mono);font-size:18px;color:var(--brass)}
+details.sol[open] summary::after{content:"−"}
+details.sol .body{padding:0 18px 14px;font-size:14.5px}
+details.sol ol{padding-inline-start:20px;margin:6px 0}
+
+/* decision */
+.verdict td:first-child,.verdict th:first-child{text-align:start}
+.verdict select{font:inherit;font-size:14px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);min-width:150px}
+.verdict tr.ok select{border-color:var(--ok);background:var(--ok-wash)}
+.verdict tr.bad select{border-color:var(--bad);background:var(--bad-wash)}
+.final{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.final label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--paper);transition:border-color .15s,background .15s}
+.final label:has(input:checked){border-color:var(--navy);background:#fff;box-shadow:var(--shadow)}
+.final input{margin-top:6px;accent-color:var(--navy)}
+.result{margin-top:16px;border-radius:14px;padding:16px 18px;border-inline-start:4px solid}
+.result.ok{background:var(--ok-wash);border-color:var(--ok)}
+.result.bad{background:var(--bad-wash);border-color:var(--bad)}
+.result.warn{background:var(--warn-wash);border-color:var(--brass)}
+
+/* sandbox */
+.ctrl{display:grid;gap:18px}
+.ctrl .lbl{display:flex;justify-content:space-between;font-size:14.5px;font-weight:600;margin-bottom:4px}
+.ctrl input[type=range]{width:100%;accent-color:var(--blue)}
+.ctrl label.chk{display:flex;gap:10px;align-items:center;font-weight:600;font-size:14.5px;cursor:pointer}
+.ctrl label.chk input{accent-color:var(--blue);width:17px;height:17px;flex:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stat span{display:block;font-size:12px;color:var(--muted)}
+.stat b{font-family:var(--mono);font-size:18px;font-weight:500;direction:ltr;unicode-bidi:isolate;display:block;text-align:start}
+
+/* reference */
+.more{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.more details{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.more summary{cursor:pointer;padding:16px 20px;font-family:var(--display);font-size:20px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
+html[lang="en"] .more summary{font-weight:600}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+";font-family:var(--mono);font-size:18px;color:var(--brass)}
+.more details[open] summary::after{content:"−"}
+.more .body{padding:0 20px 16px;font-size:14.5px}
+.more ol,.more ul{padding-inline-start:20px;margin:0}
+.more li+li{margin-top:6px}
+
+footer{background:var(--navy);color:#A3B4BE;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;align-items:center;padding-top:26px;padding-bottom:28px}
+footer a{color:#fff;text-decoration:none;border-bottom:1px solid var(--brass)}
+
+@media (prefers-reduced-motion:reduce){.me__orbit,.station{animation:none}.btn{transition:none}}
+@media (max-width:1120px){.prog{display:none}}
+@media (max-width:980px){
+  .grid{grid-template-columns:1fr}
+  .more{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .wrap{padding:0 18px}
+  .hero{padding-bottom:84px}
+  .hero__in{grid-template-columns:1fr;gap:26px;padding-top:14px;text-align:center;justify-items:center}
+  .eyebrow{justify-content:center}
+  .me{width:132px;height:132px}
+  .facts{grid-template-columns:repeat(2,1fr);margin-top:36px}
+  .facts div{padding:16px 14px 0;border-inline-start:0}
+  .facts div:first-child{padding-inline-start:14px}
+  .facts div:nth-child(even){border-inline-start:1px solid rgba(255,255,255,.1)}
+  .facts div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.08);margin-top:16px}
+  .facts div:nth-child(3){grid-column:1/-1}
+  .brief__card{grid-template-columns:minmax(0,1fr)}
+  .brief__group{border-inline-start:0;border-top:1px solid var(--line)}
+  .brief__case,.brief__group{padding:20px}
+  .card{padding:18px}
+  .final{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .st-head{grid-template-columns:1fr}
+  .st-num{grid-row:auto;font-size:52px}
+  th,td{padding:8px 8px}
+}
+@media print{.hero{padding-bottom:20px}.steps,.brief__group,.actions,.lang,.me{display:none}.station[hidden]{display:block}.brief{margin-top:10px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="hero__lattice" aria-hidden="true"><defs><pattern id="hex" width="84" height="48.5" patternUnits="userSpaceOnUse"><path d="M14 0h28l14 24.25-14 24.25H14L0 24.25z"/><path d="M56 24.25h28l14 24.25-14 24.25H56L42 48.5z"/><path d="M56 -24.25h28l14 24.25-14 24.25H56L42 0z"/></pattern></defs><rect width="100%" height="100%" fill="url(#hex)"/></svg>
+  <div class="wrap topbar">
+    <a id="backTop" href="../../?lang=ar"><span aria-hidden="true" id="backArrow">→</span><span data-t="back"></span></a>
+    <button class="lang" id="langBtn" type="button"></button>
+  </div>
+  <div class="wrap hero__in">
+    <figure class="me" aria-hidden="true"><svg class="me__orbit" viewBox="0 0 400 400"><circle cx="200" cy="200" r="192"/><polygon points="200,8 366.3,104 366.3,296 200,392 33.7,296 33.7,104"/><g class="me__atoms"><circle cx="200" cy="8" r="9"/><circle cx="366.3" cy="104" r="9"/><circle cx="366.3" cy="296" r="9"/><circle cx="200" cy="392" r="9"/><circle cx="33.7" cy="296" r="9"/><circle cx="33.7" cy="104" r="9"/></g></svg><span class="me__frame"><img src="../../assets/img/profile.jpg" width="476" height="476" alt=""></span></figure>
+    <div>
+      <p class="eyebrow" data-t="eyebrow"></p>
+      <h1 data-t="h1"></h1>
+      <p class="lead" data-t="lead"></p>
+      <p class="by" data-t="by"></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="facts">
+      <div><b>06</b><span data-t="f1"></span></div>
+      <div><b>04</b><span data-t="f2"></span></div>
+      <div><b>Q2(R2)</b><span data-t="f3"></span></div>
+    </div>
+  </div>
+</header>
+
+<section class="wrap brief" aria-labelledby="caseTitle">
+  <div class="brief__card">
+    <div class="brief__case">
+      <div class="brief__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M3 34h34" stroke="#B4975A" stroke-width="1.6" fill="none"/><path d="M4 33c4 0 5-.5 7-.5s2.2-3 3.4-12 2-14 2.6-14 1.4 5 2.6 14 1.6 12 3.4 12 3 0 5-6 3-6.5 4 0 2 6 4.5 6.5" stroke="#0084BD" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div>
+        <div class="label" data-t="caseLbl"></div>
+        <h2 id="caseTitle" data-t="caseTitle"></h2>
+        <p data-t="caseTxt"></p>
+        <span class="pill" data-t="sim"></span>
+      </div>
+    </div>
+    <div class="brief__group">
+      <label for="grp" data-t="grpLbl"></label>
+      <div class="grp"><input id="grp" inputmode="numeric" maxlength="4" autocomplete="off"><button class="btn" id="grpGo" type="button" data-t="grpBtn"></button></div>
+      <small data-t="grpHelp"></small>
+    </div>
+  </div>
+</section>
+
+<nav class="steps" id="steps">
+  <div class="wrap steps__in">
+    <ol role="tablist">
+      <li><button role="tab" data-s="lin"><span class="k">01</span><span data-t="tab_lin"></span></button></li>
+      <li><button role="tab" data-s="lod"><span class="k">02</span><span data-t="tab_lod"></span></button></li>
+      <li><button role="tab" data-s="acc"><span class="k">03</span><span data-t="tab_acc"></span></button></li>
+      <li><button role="tab" data-s="pre"><span class="k">04</span><span data-t="tab_pre"></span></button></li>
+      <li><button role="tab" data-s="dec"><span class="k">05</span><span data-t="tab_dec"></span></button></li>
+      <li><button role="tab" data-s="wif"><span class="k">06</span><span data-t="tab_wif"></span></button></li>
+    </ol>
+    <div class="prog" aria-live="polite"><span class="prog__bar"><i id="progBar"></i></span><span id="progTxt"></span></div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section class="station" id="s-lin" role="tabpanel">
+  <div class="st-head"><span class="st-num" aria-hidden="true">01</span><h2><span data-t="lin_h"></span><em data-t="lin_term"></em></h2><p class="goal" data-t="lin_goal"></p></div>
+  <div class="grid">
+    <div class="col">
+      <div class="card"><h3 data-t="lin_data_h"></h3><p class="small" data-t="lin_data_p"></p><div class="scroll"><table id="tLin"></table></div></div>
+      <div class="card"><h3 data-t="calc_h"></h3><div class="ask" id="aLin"></div>
+        <div class="actions"><button class="btn" data-check="lin" type="button" data-t="check"></button><span class="score" id="scLin"></span></div>
+        <details class="sol" id="solLin"><summary data-t="sol"></summary><div class="body"></div></details></div>
+    </div>
+    <div class="col">
+      <div class="card"><h3 data-t="lin_plot_h"></h3><div id="cLin"></div></div>
+      <div class="card"><h3 data-t="res_h"></h3><div id="cRes"></div><p class="note" data-t="res_note"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="station" id="s-lod" role="tabpanel" hidden>
+  <div class="st-head"><span class="st-num" aria-hidden="true">02</span><h2><span data-t="lod_h"></span><em>LOD · LOQ</em></h2><p class="goal" data-t="lod_goal"></p></div>
+  <div class="grid">
+    <div class="card"><h3 data-t="method_h"></h3><p data-t="lod_method"></p>
+      <span class="eq">LOD = 3.3 × σ / S</span><span class="eq">LOQ = 10 × σ / S</span>
+      <div class="scroll" style="margin-top:14px"><table id="tLod"></table></div>
+      <p class="note warn" data-t="lod_warn"></p></div>
+    <div class="card"><h3 data-t="calc_h"></h3><div class="ask" id="aLod"></div>
+      <div class="actions"><button class="btn" data-check="lod" type="button" data-t="check"></button><span class="score" id="scLod"></span></div>
+      <details class="sol" id="solLod"><summary data-t="sol"></summary><div class="body"></div></details>
+      <p class="note" data-t="lod_think"></p></div>
+  </div>
+</section>
+
+<section class="station" id="s-acc" role="tabpanel" hidden>
+  <div class="st-head"><span class="st-num" aria-hidden="true">03</span><h2><span data-t="acc_h"></span><em data-t="acc_term"></em></h2><p class="goal" data-t="acc_goal"></p></div>
+  <div class="grid">
+    <div class="col">
+      <div class="card"><h3 data-t="acc_data_h"></h3><p class="small" data-t="acc_data_p"></p><div class="scroll"><table id="tAcc"></table></div>
+        <span class="eq">C = (A − a) / b</span><span class="eq">Recovery % = C_found / C_added × 100</span><p class="note" data-t="acc_note"></p></div>
+    </div>
+    <div class="col">
+      <div class="card"><h3 data-t="acc_calc_h"></h3><div class="ask" id="aAcc"></div>
+        <div class="actions"><button class="btn" data-check="acc" type="button" data-t="check"></button><span class="score" id="scAcc"></span></div>
+        <details class="sol" id="solAcc"><summary data-t="sol"></summary><div class="body"></div></details></div>
+      <div class="card"><h3 data-t="acc_plot_h"></h3><div id="cAcc"></div>
+        <div class="legend"><span><i style="background:var(--blue)"></i><span data-t="leg_reps"></span></span><span><i style="background:rgba(31,122,77,.18);border:1px solid var(--ok);border-radius:2px"></i><span data-t="leg_crit"></span></span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="station" id="s-pre" role="tabpanel" hidden>
+  <div class="st-head"><span class="st-num" aria-hidden="true">04</span><h2><span data-t="pre_h"></span><em data-t="pre_term"></em></h2><p class="goal" data-t="pre_goal"></p></div>
+  <div class="grid">
+    <div class="col">
+      <div class="card"><h3 data-t="pre_data_h"></h3><p class="small" data-t="pre_data_p"></p><div class="scroll"><table id="tPre"></table></div>
+        <span class="eq">s = √( Σ(x − x̄)² / (n − 1) )</span><span class="eq">RSD % = s / x̄ × 100</span></div>
+    </div>
+    <div class="col">
+      <div class="card"><h3 data-t="calc_h"></h3><div class="ask" id="aPre"></div>
+        <div class="actions"><button class="btn" data-check="pre" type="button" data-t="check"></button><span class="score" id="scPre"></span></div>
+        <details class="sol" id="solPre"><summary data-t="sol"></summary><div class="body"></div></details></div>
+      <div class="card"><h3 data-t="pre_plot_h"></h3><div id="cPre"></div>
+        <div class="legend"><span><i style="background:var(--blue)"></i><span data-t="leg_d1"></span></span><span><i style="background:var(--day2)"></i><span data-t="leg_d2"></span></span></div>
+        <p class="small" style="margin:8px 0 0;color:var(--muted)" data-t="pre_band"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="station" id="s-dec" role="tabpanel" hidden>
+  <div class="st-head"><span class="st-num" aria-hidden="true">05</span><h2><span data-t="dec_h"></span><em data-t="dec_term"></em></h2><p class="goal" data-t="dec_goal"></p></div>
+  <div class="card">
+    <div class="scroll"><table class="verdict" id="tDec"></table></div>
+    <h3 style="margin-top:24px" data-t="dec_final"></h3>
+    <div class="final">
+      <label><input type="radio" name="final" value="yes"><span data-t="dec_yes"></span></label>
+      <label><input type="radio" name="final" value="no"><span data-t="dec_no"></span></label>
+    </div>
+    <div class="actions"><button class="btn" data-check="dec" type="button" data-t="dec_btn"></button><span class="score" id="scDec"></span></div>
+    <div id="decOut"></div>
+    <p class="note warn" data-t="dec_warn"></p>
+  </div>
+</section>
+
+<section class="station" id="s-wif" role="tabpanel" hidden>
+  <div class="st-head"><span class="st-num" aria-hidden="true">06</span><h2><span data-t="wif_h"></span><em data-t="wif_term"></em></h2><p class="goal" data-t="wif_goal"></p></div>
+  <div class="grid">
+    <div class="card">
+      <div class="ctrl">
+        <div><div class="lbl"><label for="wNoise" data-t="w_noise"></label><bdi class="num" id="vNoise"></bdi></div><input type="range" id="wNoise" min="0.2" max="4" step="0.1" value="0.8"></div>
+        <div><div class="lbl"><label for="wN" data-t="w_n"></label><bdi class="num" id="vN"></bdi></div><input type="range" id="wN" min="4" max="10" step="1" value="6"></div>
+        <div><div class="lbl"><label for="wMax" data-t="w_max"></label><bdi class="num" id="vMax"></bdi></div><input type="range" id="wMax" min="10" max="200" step="10" value="50"></div>
+        <label class="chk"><input type="checkbox" id="wOut"><span data-t="w_out"></span></label>
+        <label class="chk"><input type="checkbox" id="wCurve"><span data-t="w_curve"></span></label>
+      </div>
+      <div class="stats" id="wStats"></div>
+      <p class="note" id="wNote"></p>
+    </div>
+    <div class="col">
+      <div class="card"><h3 data-t="lin_plot_h"></h3><div id="cWif"></div></div>
+      <div class="card"><h3 data-t="res_h"></h3><div id="cWifRes"></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="more">
+  <details><summary data-t="m_formulas"></summary><div class="body">
+    <span class="eq">b = Σ(xᵢ − x̄)(yᵢ − ȳ) / Σ(xᵢ − x̄)²</span>
+    <span class="eq">a = ȳ − b·x̄</span>
+    <span class="eq">r = Σ(xᵢ − x̄)(yᵢ − ȳ) / √[Σ(xᵢ − x̄)²·Σ(yᵢ − ȳ)²]</span>
+    <span class="eq">s_y/x = √[Σ(yᵢ − ŷᵢ)² / (n − 2)]</span>
+    <span class="eq">LOD = 3.3·s_y/x / b    LOQ = 10·s_y/x / b</span>
+    <span class="eq">C = (A − a) / b</span>
+    <span class="eq">Recovery % = 100·C_found / C_added</span>
+    <span class="eq">RSD % = 100·s / x̄</span>
+  </div></details>
+  <details><summary data-t="m_scope"></summary><div class="body" data-t="m_scope_body"></div></details>
+  <details><summary data-t="m_refs"></summary><div class="body"><ol>
+    <li>ICH Q2(R2): Validation of Analytical Procedures. International Council for Harmonisation, 2023. <a href="https://www.ich.org/page/quality-guidelines" target="_blank" rel="noopener noreferrer">ich.org</a></li>
+    <li>Eurachem Guide: The Fitness for Purpose of Analytical Methods, 2nd ed., 2014. <a href="https://www.eurachem.org/" target="_blank" rel="noopener noreferrer">eurachem.org</a></li>
+    <li>J. N. Miller, J. C. Miller, R. D. Miller. Statistics and Chemometrics for Analytical Chemistry, 7th ed. Pearson, 2018.</li>
+  </ol></div></details>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-t="foot"></span>
+    <a id="backFoot" href="../../?lang=ar" data-t="foot_back"></a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* ================= language ================= */
+  var T = {
+    ar: {
+      title: "مختبر التحقق من صلاحية الطرق التحليلية",
+      back: "الموقع الشخصي لـ د. محمد رافع بن هتشان",
+      eyebrow: "أداة تعليمية تفاعلية · الكيمياء التحليلية",
+      h1: "مختبر التحقق من صلاحية الطرق التحليلية",
+      lead: "هل الطريقة صالحة للغرض؟ احسب، وافحص، ثم قرّر بنفسك.",
+      by: 'إعداد وتطوير <a href="../../?lang=ar">د. محمد رافع بن هتشان</a>',
+      f1: "مراحل تفاعلية", f2: "خصائص للتحقق", f3: "وفق دليل ICH",
+      caseLbl: "الحالة الدراسية",
+      caseTitle: "تقدير الكافيين في مشروب طاقة",
+      caseTxt: 'بطريقة كروماتوغرافيا السائل عالية الأداء مع كاشف الأشعة فوق البنفسجية (<bdi>HPLC-UV</bdi>) عند <bdi class="n">273 nm</bdi>. التركيز المستهدف في المحلول المحضّر <bdi class="n">20 mg/L</bdi>.',
+      sim: "بيانات تعليمية محاكاة",
+      grpLbl: "رقم مجموعتك", grpBtn: "اعرض البيانات",
+      grpHelp: "لكل رقم مجموعة بيانات مختلفة، ونتيجة التحقق قد تختلف من مجموعة إلى أخرى.",
+      tab_lin: "الخطية", tab_lod: "حد الكشف والتقدير", tab_acc: "الضبط", tab_pre: "الدقة", tab_dec: "قرار الصلاحية", tab_wif: "ماذا لو؟",
+      check: "تحقق من إجاباتي", sol: "الحل خطوة بخطوة", calc_h: "احسب", method_h: "الطريقة",
+      lin_h: "الخطية", lin_term: "Linearity",
+      lin_goal: "هل تتناسب استجابة الجهاز (مساحة القمة) تناسبًا خطيًا مع تركيز الكافيين في مدى العمل؟",
+      lin_data_h: "بيانات منحنى المعايرة",
+      lin_data_p: 'حُضّرت ستة محاليل قياسية من الكافيين من <bdi class="n">5</bdi> إلى <bdi class="n">50 mg/L</bdi>، وحُقن كل محلول مرة واحدة.',
+      lin_plot_h: "منحنى المعايرة", res_h: "رسم البواقي",
+      res_note: "لا تعتمد على معامل الارتباط وحده. البواقي الجيدة تتوزع عشوائيًا حول الصفر دون نمط واضح، أما الانحناء أو الاتساع المنتظم فيعني أن النموذج الخطي لا يصف البيانات جيدًا.",
+      lod_h: "حد الكشف وحد التقدير الكمي",
+      lod_goal: "ما أقل تركيز يمكن كشفه بثقة، وما أقل تركيز يمكن تقديره كميًا بدقة وضبط مقبولين؟",
+      lod_method: 'نستخدم طريقة الانحراف المعياري للاستجابة والميل الواردة في دليل <bdi>ICH Q2(R2)</bdi>، ونأخذ σ على أنها الانحراف المعياري للبواقي <bdi class="n">s<sub>y/x</sub></bdi> من مرحلة الخطية، و S على أنها الميل.',
+      lod_warn: "القيم المحسوبة من منحنى المعايرة تقدير أولي، ويُستحسن تأكيدها عمليًا بتحليل محاليل عند هذين التركيزين.",
+      lod_think: 'فكّر: هل حد التقدير الكمي أقل من أدنى تركيز في منحنى المعايرة (<bdi class="n">5 mg/L</bdi>)؟ ستحتاج هذه الإجابة في مرحلة القرار.',
+      acc_h: "الضبط", acc_term: "Accuracy · Recovery",
+      acc_goal: "هل تعطي الطريقة القيمة الحقيقية؟ نختبر ذلك بإضافة كمية معروفة من الكافيين إلى العينة ثم قياس النسبة المستردة منها.",
+      acc_data_h: "بيانات الاسترداد",
+      acc_data_p: 'أُضيف الكافيين إلى مشروب طاقة خالٍ من الكافيين عند ثلاثة مستويات: <bdi class="n">80%</bdi> و<bdi class="n">100%</bdi> و<bdi class="n">120%</bdi> من التركيز المستهدف، وحُلّل كل مستوى ثلاث مرات.',
+      acc_note: "استخدم الميل b والمقطع a من مرحلة الخطية لتحويل مساحة القمة إلى تركيز.",
+      acc_calc_h: "احسب متوسط الاسترداد لكل مستوى", acc_plot_h: "الاسترداد عند كل مستوى",
+      leg_reps: "المكررات", leg_crit: 'معيار القبول في هذا التمرين <bdi class="n">98–102%</bdi>',
+      pre_h: "الدقة", pre_term: "Precision",
+      pre_goal: "هل تتقارب النتائج عند تكرار القياس؟ نقيس التكرارية في اليوم نفسه، ثم الدقة المتوسطة بين يومين ومحللين مختلفين.",
+      pre_data_h: "النتائج (mg/L)",
+      pre_data_p: "حلّل المحلل الأول العينة نفسها ست مرات في اليوم الأول (التكرارية)، ثم أعاد محلل ثانٍ التحليل ست مرات في يوم آخر. تُحسب الدقة المتوسطة من النتائج الاثنتي عشرة معًا.",
+      pre_plot_h: "توزيع النتائج", leg_d1: "اليوم الأول، المحلل الأول", leg_d2: "اليوم الثاني، المحلل الثاني",
+      pre_band: "الشريط الأخضر: ±2% حول المتوسط العام، والخط المتقطع: المتوسط العام.",
+      dec_h: "قرار الصلاحية", dec_term: "Fitness for purpose",
+      dec_goal: "قارن نتائجك بمعايير القبول، ثم قرّر: هل الطريقة صالحة لتقدير الكافيين في هذا المنتج؟",
+      dec_final: "قرارك النهائي",
+      dec_yes: "الطريقة صالحة للغرض",
+      dec_no: "الطريقة غير صالحة بعد، وتحتاج إلى تحقيق وتعديل",
+      dec_btn: "تحقق من قراري",
+      dec_warn: "معايير القبول في هذا التمرين شائعة الاستخدام لطرق تقدير المادة الفعالة، لكن الدليل الدولي لا يفرض أرقامًا ثابتة؛ فكل جهة تحدد معاييرها مسبقًا في بروتوكول التحقق بحسب الغرض من الطريقة.",
+      wif_h: "ماذا لو؟", wif_term: "Sandbox",
+      wif_goal: "غيّر ظروف منحنى المعايرة ولاحظ أثرها في معامل التحديد وحد الكشف وحد التقدير الكمي.",
+      w_noise: "تشتت القياس", w_n: "عدد المحاليل القياسية", w_max: "أعلى تركيز",
+      w_out: 'أضف قيمة شاذة (خطأ في تحضير أحد المحاليل بنسبة <bdi class="n">+8%</bdi>)',
+      w_curve: "اجعل الاستجابة تنحني عند التراكيز العالية (تشبّع الكاشف)",
+      m_formulas: "ورقة القوانين", m_scope: "ما لا يغطيه التمرين", m_refs: "المراجع",
+      m_scope_body: "<p style='margin-top:0'>يركز التمرين على أربع خصائص تُحسب من البيانات مباشرة. أما التحقق الكامل فيشمل أيضًا:</p><ul><li><b>النوعية:</b> إثبات أن قمة الكافيين لا تتداخل مع مكونات أخرى في المشروب.</li><li><b>المتانة:</b> أثر التغييرات الصغيرة المقصودة في ظروف الطريقة، مثل نسبة الطور المتحرك ودرجة حرارة العمود.</li><li><b>مدى العمل:</b> المدى الذي ثبتت فيه الخطية والضبط والدقة معًا.</li><li><b>ملاءمة النظام:</b> فحوص تُجرى قبل كل سلسلة تحاليل.</li></ul>",
+      foot: "مادة تعليمية غير ربحية. البيانات محاكاة لأغراض التدريب ولا تمثل منتجًا تجاريًا حقيقيًا.",
+      foot_back: "العودة إلى الموقع الشخصي"
+    },
+    en: {
+      title: "Analytical Method Validation Lab",
+      back: "Dr. Mohammad Rafe Hatshan · personal site",
+      eyebrow: "Interactive teaching tool · Analytical chemistry",
+      h1: "Analytical Method Validation Lab",
+      lead: "Is the method fit for purpose? Calculate, examine, then decide for yourself.",
+      by: 'Developed by <a href="../../">Dr. Mohammad Rafe Hatshan</a>',
+      f1: "Interactive stages", f2: "Validation parameters", f3: "Following ICH",
+      caseLbl: "Case study",
+      caseTitle: "Caffeine in an energy drink",
+      caseTxt: 'Determined by high-performance liquid chromatography with UV detection (HPLC-UV) at <bdi class="n">273 nm</bdi>. Target concentration in the prepared solution: <bdi class="n">20 mg/L</bdi>.',
+      sim: "Simulated teaching data",
+      grpLbl: "Your group number", grpBtn: "Show data",
+      grpHelp: "Each group number gives a different data set, and the validation outcome may differ between groups.",
+      tab_lin: "Linearity", tab_lod: "LOD & LOQ", tab_acc: "Accuracy", tab_pre: "Precision", tab_dec: "Decision", tab_wif: "What if?",
+      check: "Check my answers", sol: "Step-by-step solution", calc_h: "Calculate", method_h: "Approach",
+      lin_h: "Linearity", lin_term: "",
+      lin_goal: "Is the detector response (peak area) directly proportional to caffeine concentration across the working range?",
+      lin_data_h: "Calibration data",
+      lin_data_p: 'Six caffeine standards from <bdi class="n">5</bdi> to <bdi class="n">50 mg/L</bdi> were prepared, each injected once.',
+      lin_plot_h: "Calibration curve", res_h: "Residual plot",
+      res_note: "Do not rely on the correlation coefficient alone. Good residuals scatter randomly around zero with no pattern; a curve or a steadily widening spread means the straight-line model does not describe the data well.",
+      lod_h: "Limits of detection and quantitation",
+      lod_goal: "What is the lowest concentration that can be detected with confidence, and the lowest that can be quantified with acceptable precision and accuracy?",
+      lod_method: 'We use the standard-deviation-of-the-response-and-slope approach described in ICH Q2(R2), taking σ as the residual standard deviation <bdi class="n">s<sub>y/x</sub></bdi> from the linearity stage and S as the slope.',
+      lod_warn: "Limits calculated from the calibration curve are estimates; ideally they are confirmed by analysing solutions at these concentrations.",
+      lod_think: 'Think: is the LOQ below the lowest calibration standard (<bdi class="n">5 mg/L</bdi>)? You will need this in the decision stage.',
+      acc_h: "Accuracy", acc_term: "Recovery",
+      acc_goal: "Does the method give the true value? We test this by spiking a known amount of caffeine into the sample and measuring how much is recovered.",
+      acc_data_h: "Recovery data",
+      acc_data_p: 'Caffeine was spiked into a caffeine-free energy drink at three levels, <bdi class="n">80%</bdi>, <bdi class="n">100%</bdi> and <bdi class="n">120%</bdi> of the target concentration, each analysed in triplicate.',
+      acc_note: "Use the slope b and intercept a from the linearity stage to convert peak area to concentration.",
+      acc_calc_h: "Calculate the mean recovery at each level", acc_plot_h: "Recovery at each level",
+      leg_reps: "Replicates", leg_crit: 'Acceptance range in this exercise <bdi class="n">98–102%</bdi>',
+      pre_h: "Precision", pre_term: "",
+      pre_goal: "Do results agree when the measurement is repeated? We assess repeatability within one day, then intermediate precision across two days and two analysts.",
+      pre_data_h: "Results (mg/L)",
+      pre_data_p: "Analyst 1 analysed the same sample six times on day 1 (repeatability); analyst 2 repeated it six times on another day. Intermediate precision uses all twelve results together.",
+      pre_plot_h: "Spread of results", leg_d1: "Day 1, analyst 1", leg_d2: "Day 2, analyst 2",
+      pre_band: "Green band: ±2% around the overall mean; dashed line: overall mean.",
+      dec_h: "Validation decision", dec_term: "Fitness for purpose",
+      dec_goal: "Compare your results with the acceptance criteria, then decide: is the method fit for determining caffeine in this product?",
+      dec_final: "Your final decision",
+      dec_yes: "The method is fit for purpose",
+      dec_no: "The method is not yet fit for purpose and needs investigation",
+      dec_btn: "Check my decision",
+      dec_warn: "The criteria in this exercise are commonly used for assay methods, but the guideline does not impose fixed numbers: each laboratory sets its criteria in advance in the validation protocol, according to the method's purpose.",
+      wif_h: "What if?", wif_term: "Sandbox",
+      wif_goal: "Change the calibration conditions and watch how they affect R², the LOD and the LOQ.",
+      w_noise: "Measurement scatter", w_n: "Number of standards", w_max: "Highest concentration",
+      w_out: 'Add an outlier (one standard prepared <bdi class="n">+8%</bdi> too strong)',
+      w_curve: "Make the response curve at high concentration (detector saturation)",
+      m_formulas: "Formula sheet", m_scope: "Beyond this exercise", m_refs: "References",
+      m_scope_body: "<p style='margin-top:0'>This exercise covers four parameters calculated directly from data. A full validation also includes:</p><ul><li><b>Specificity:</b> showing the caffeine peak is free from interference by other components of the drink.</li><li><b>Robustness:</b> the effect of small deliberate changes in conditions, such as mobile-phase ratio and column temperature.</li><li><b>Range:</b> the interval over which linearity, accuracy and precision are all demonstrated.</li><li><b>System suitability:</b> checks run before every analytical sequence.</li></ul>",
+      foot: "Non-profit teaching material. All data are simulated for training and do not represent a real commercial product.",
+      foot_back: "Back to the personal site"
+    }
+  };
+  var LANG = "ar";
+  function tx(a, e) { return LANG === "ar" ? a : e; }
+  function initLang() {
+    var q = (location.search.match(/[?&]lang=(ar|en)/) || [])[1];
+    if (q) return q;
+    try { var s = localStorage.getItem("mv-lang"); if (s === "ar" || s === "en") return s; } catch (e) { }
+    return /^ar/i.test(navigator.language || "") ? "ar" : "en";
+  }
+  function applyStatic() {
+    var d = T[LANG], h = document.documentElement;
+    h.lang = LANG; h.dir = LANG === "ar" ? "rtl" : "ltr";
+    $$("[data-t]").forEach(function (el) { var v = d[el.getAttribute("data-t")]; el.innerHTML = v == null ? "" : v; });
+    document.title = d.title;
+    var home = LANG === "ar" ? "../../?lang=ar" : "../../";
+    $("#backTop").href = home; $("#backFoot").href = home;
+    $("#backArrow").textContent = LANG === "ar" ? "→" : "←";
+    $("#langBtn").innerHTML = LANG === "ar" ? '<span lang="en">English</span>' : '<span lang="ar">العربية</span>';
+    $("#langBtn").setAttribute("aria-label", LANG === "ar" ? "Switch to English" : "التبديل إلى العربية");
+    $("#steps").setAttribute("aria-label", tx("مراحل التحقق", "Validation stages"));
+  }
+
+  /* ================= maths ================= */
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function gauss(r) { var u = 0, v = 0; while (!u) u = r(); while (!v) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  function mean(a) { return a.reduce(function (s, x) { return s + x; }, 0) / a.length; }
+  function sdev(a) { var m = mean(a); return Math.sqrt(a.reduce(function (s, x) { return s + (x - m) * (x - m); }, 0) / (a.length - 1)); }
+  function linreg(x, y) {
+    var n = x.length, mx = mean(x), my = mean(y), sxx = 0, sxy = 0, syy = 0;
+    for (var i = 0; i < n; i++) { sxx += (x[i] - mx) * (x[i] - mx); sxy += (x[i] - mx) * (y[i] - my); syy += (y[i] - my) * (y[i] - my); }
+    var b = sxy / sxx, a = my - b * mx, r = sxy / Math.sqrt(sxx * syy);
+    var res = y.map(function (v, i) { return v - (a + b * x[i]); });
+    var sse = res.reduce(function (s, e) { return s + e * e; }, 0);
+    return { n: n, mx: mx, my: my, sxx: sxx, sxy: sxy, syy: syy, b: b, a: a, r: r, r2: r * r, res: res, sse: sse, syx: Math.sqrt(sse / (n - 2)) };
+  }
+  function f(v, d) { return Number(v).toFixed(d); }
+  function N(v, d) { return '<bdi class="n">' + f(v, d) + "</bdi>"; }
+  function parseNum(s) {
+    s = String(s || "").trim().replace(/[٠-٩]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩".indexOf(c); }).replace(/[٫,]/g, ".").replace(/[%\s]/g, "").replace(/[−–]/g, "-");
+    if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s)) return NaN;
+    return parseFloat(s);
+  }
+
+  /* ================= data ================= */
+  var LEVELS = [5, 10, 20, 30, 40, 50], TARGET = 20, SPIKES = [16, 20, 24], LVL = ["80%", "100%", "120%"];
+  var CRIT = { r: 0.999, recLo: 98, recHi: 102, rsd: 2.0, loqMax: 5 };
+
+  function compute(cal, acc, d1, d2) {
+    var reg = linreg(LEVELS, cal);
+    var accR = acc.map(function (areas, li) {
+      var found = areas.map(function (A) { return (A - reg.a) / reg.b; });
+      var rec = found.map(function (c) { return c / SPIKES[li] * 100; });
+      return { areas: areas, found: found, rec: rec, meanRec: mean(rec) };
+    });
+    var all = d1.concat(d2);
+    return {
+      cal: cal, reg: reg, lod: 3.3 * reg.syx / reg.b, loq: 10 * reg.syx / reg.b, acc: accR, d1: d1, d2: d2,
+      m1: mean(d1), s1: sdev(d1), rsd1: sdev(d1) / mean(d1) * 100,
+      m2: mean(d2), mAll: mean(all), sAll: sdev(all), rsdAll: sdev(all) / mean(all) * 100
+    };
+  }
+  function passes(D) {
+    return {
+      lin: D.reg.r >= CRIT.r, loq: D.loq <= CRIT.loqMax,
+      acc: D.acc.map(function (L) { var m = +f(L.meanRec, 1); return m >= CRIT.recLo && m <= CRIT.recHi; }),
+      rep: +f(D.rsd1, 2) <= CRIT.rsd, inter: +f(D.rsdAll, 2) <= CRIT.rsd
+    };
+  }
+  /* Scenario by group number: 0 = all criteria met; 1 = low recovery at the 80% level (matrix effect);
+     2 = intermediate precision fails (day/analyst bias). Data are regenerated until they show that pattern clearly. */
+  function makeData(group) {
+    var sc = group % 3;
+    for (var k = 0; k < 200; k++) {
+      var r = mulberry32(group * 7919 + k * 104729 + 13);
+      var b = 38 + r() * 8, a = 0.8 + r() * 2.4;
+      var cal = LEVELS.map(function (c) { var y = b * c + a; return +(y + gauss(r) * (0.6 + 0.003 * y)).toFixed(1); });
+      var acc = SPIKES.map(function (add, li) {
+        var R = (sc === 1 && li === 0) ? 0.955 : 1;
+        return [0, 1, 2].map(function () { var y = b * add * R * (1 + gauss(r) * 0.004) + a; return +(y + gauss(r) * 0.6).toFixed(1); });
+      });
+      var d1 = [0, 1, 2, 3, 4, 5].map(function () { return +(TARGET * (1.001 + gauss(r) * 0.006)).toFixed(2); });
+      var d2 = [0, 1, 2, 3, 4, 5].map(function () { return +(TARGET * ((sc === 2 ? 1.046 : 1.003) + gauss(r) * (sc === 2 ? 0.009 : 0.006))).toFixed(2); });
+      var D = compute(cal, acc, d1, d2), P = passes(D);
+      var want = { acc: [sc !== 1, true, true], inter: sc !== 2 };
+      var ok = P.lin && P.loq && P.rep && P.inter === want.inter && P.acc.every(function (v, i) { return v === want.acc[i]; });
+      if (ok) ok = D.reg.r > 0.9995 && D.rsd1 < 1.5 && (sc === 2 ? D.rsdAll > 2.3 : D.rsdAll < 1.6) &&
+        D.acc.every(function (L, i) { return (sc === 1 && i === 0) ? L.meanRec < 97 : (L.meanRec > 98.6 && L.meanRec < 101.4); });
+      if (ok) { D.group = group; D.sc = sc; return D; }
+    }
+    throw new Error("data");
+  }
+
+  /* ================= charts (inline SVG) ================= */
+  function ticks(lo, hi, n) {
+    var span = hi - lo || 1, step = Math.pow(10, Math.floor(Math.log10(span / n))), err = span / n / step;
+    step *= err >= 7.5 ? 10 : err >= 3.5 ? 5 : err >= 1.5 ? 2 : 1;
+    var t = [], v = Math.ceil(lo / step) * step;
+    for (; v <= hi + step * 1e-9; v += step) t.push(+v.toFixed(10));
+    return t;
+  }
+  function plot(o) {
+    var W = 560, H = o.h || 300, L = 62, R = 16, Tp = 14, B = 44;
+    var xs = o.xr, ys = o.yr;
+    var X = function (v) { return L + (v - xs[0]) / (xs[1] - xs[0]) * (W - L - R); };
+    var Y = function (v) { return H - B - (v - ys[0]) / (ys[1] - ys[0]) * (H - Tp - B); };
+    var s = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + (o.label || "") + '">';
+    if (o.band) s += '<rect class="band" x="' + L + '" y="' + Y(o.band[1]) + '" width="' + (W - L - R) + '" height="' + (Y(o.band[0]) - Y(o.band[1])) + '"/>' +
+      '<line class="bandl" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(o.band[1]) + '" y2="' + Y(o.band[1]) + '"/><line class="bandl" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(o.band[0]) + '" y2="' + Y(o.band[0]) + '"/>';
+    ticks(ys[0], ys[1], 5).forEach(function (t) { s += '<line class="gridl" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(t) + '" y2="' + Y(t) + '"/><text x="' + (L - 8) + '" y="' + (Y(t) + 4) + '" text-anchor="end">' + (o.yfmt ? o.yfmt(t) : t) + "</text>"; });
+    (o.xticks || ticks(xs[0], xs[1], 6)).forEach(function (t) { s += '<text x="' + X(t) + '" y="' + (H - B + 17) + '" text-anchor="middle">' + (o.xfmt ? o.xfmt(t) : t) + "</text>"; });
+    s += '<line class="axis" x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '"/><line class="axis" x1="' + L + '" x2="' + L + '" y1="' + Tp + '" y2="' + (H - B) + '"/>';
+    (o.lines || []).forEach(function (l) { s += '<line class="' + l.cls + '" x1="' + X(l.x1) + '" x2="' + X(l.x2) + '" y1="' + Y(l.y1) + '" y2="' + Y(l.y2) + '"/>'; });
+    if (o.path) s += '<polyline class="fit" fill="none" points="' + o.path.map(function (p) { return X(p[0]) + "," + Y(p[1]); }).join(" ") + '"/>';
+    (o.pts || []).forEach(function (p) { s += '<circle class="halo" cx="' + X(p.x) + '" cy="' + Y(p.y) + '" r="10"/><circle class="' + (p.cls || "p") + '" cx="' + X(p.x) + '" cy="' + Y(p.y) + '" r="5.2"><title>' + (p.t || "") + "</title></circle>"; });
+    s += '<text class="lab" x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + o.xlab + "</text>";
+    s += '<text class="lab" transform="translate(14 ' + ((Tp + H - B) / 2) + ') rotate(-90)" text-anchor="middle">' + o.ylab + "</text>";
+    return s + "</svg>";
+  }
+
+  /* ================= answer fields ================= */
+  var FIELDS = {}, D = null, DONE = {};
+  function field(st, id, label, unit, expect, tol) {
+    FIELDS[st] = FIELDS[st] || [];
+    FIELDS[st].push({ id: id, expect: expect, tol: tol });
+    return '<div class="field" id="f-' + id + '"><label for="i-' + id + '">' + label + (unit ? ' <span class="u">(' + unit + ")</span>" : "") + '</label><input id="i-' + id + '" inputmode="decimal" autocomplete="off" dir="ltr"><div class="msg" aria-live="polite"></div></div>';
+  }
+  function scoreTxt(g, n) { return tx(g + " من " + n + " صحيحة", g + " of " + n + " correct"); }
+  function check(st) {
+    var list = FIELDS[st], good = 0, tried = 0;
+    list.forEach(function (F) {
+      var box = $("#f-" + F.id), raw = $("#i-" + F.id).value, v = parseNum(raw), e = F.expect(), msg = box.querySelector(".msg");
+      box.classList.remove("ok", "bad");
+      if (raw.trim() === "") { msg.textContent = ""; return; }
+      tried++;
+      if (isNaN(v)) { box.classList.add("bad"); msg.textContent = tx("اكتب رقمًا صحيحًا.", "Enter a valid number."); return; }
+      var tol = typeof F.tol === "function" ? F.tol(e) : F.tol;
+      if (Math.abs(v - e) <= tol) { box.classList.add("ok"); msg.textContent = tx("صحيح", "Correct"); good++; }
+      else { box.classList.add("bad"); msg.textContent = Math.abs(v - e) <= tol * 5 ? tx("قريبة، راجع التقريب أو خطوة الحساب.", "Close: check rounding or a calculation step.") : tx("غير صحيحة، راجع الحساب.", "Not correct: recheck the calculation."); }
+    });
+    $("#sc" + st.charAt(0).toUpperCase() + st.slice(1)).textContent = tried ? scoreTxt(good, list.length) : tx("اكتب إجاباتك أولًا.", "Enter your answers first.");
+    if (good === list.length) markDone(st);
+  }
+  var rel = function (p) { return function (e) { return Math.abs(e) * p; }; };
+
+  /* ================= render ================= */
+  function render() {
+    FIELDS = {};
+    var R = D.reg, conc = tx("التركيز (mg/L)", "Concentration (mg/L)"), area = tx("مساحة القمة (mAU·s)", "Peak area (mAU·s)");
+
+    /* 1. linearity */
+    $("#tLin").innerHTML = "<thead><tr><th>" + tx("التركيز", "Concentration") + " x (mg/L)</th><th>" + tx("مساحة القمة", "Peak area") + " y (mAU·s)</th></tr></thead><tbody>" +
+      LEVELS.map(function (c, i) { return '<tr><td class="num">' + c + '</td><td class="num">' + f(D.cal[i], 1) + "</td></tr>"; }).join("") + "</tbody>";
+    var yMax = Math.max.apply(null, D.cal);
+    $("#cLin").innerHTML = plot({ xr: [0, 55], yr: [0, Math.ceil(yMax / 500) * 500], xlab: conc, ylab: area, label: tx("منحنى المعايرة", "Calibration curve"),
+      path: [[0, R.a], [55, R.a + R.b * 55]], pts: LEVELS.map(function (c, i) { return { x: c, y: D.cal[i], t: c + " mg/L: " + D.cal[i] }; }) });
+    var rm = Math.max.apply(null, R.res.map(Math.abs)) * 1.6 || 1;
+    $("#cRes").innerHTML = plot({ h: 220, xr: [0, 55], yr: [-rm, rm], xlab: conc, ylab: tx("الباقي (mAU·s)", "Residual (mAU·s)"), label: tx("رسم البواقي", "Residual plot"), yfmt: function (t) { return +t.toFixed(2); },
+      lines: [{ cls: "zero", x1: 0, x2: 55, y1: 0, y2: 0 }], pts: LEVELS.map(function (c, i) { return { x: c, y: R.res[i], t: f(R.res[i], 2) }; }) });
+    $("#aLin").innerHTML =
+      field("lin", "b", tx("الميل b", "Slope b"), "mAU·s per mg/L", function () { return R.b; }, rel(0.003)) +
+      field("lin", "a", tx("المقطع a", "Intercept a"), "mAU·s", function () { return R.a; }, function () { return Math.max(0.15, Math.abs(R.a) * 0.05); }) +
+      field("lin", "r", tx("معامل الارتباط r", "Correlation coefficient r"), "", function () { return R.r; }, 0.0001) +
+      field("lin", "syx", tx("الانحراف المعياري للبواقي", "Residual standard deviation") + " s<sub>y/x</sub>", "mAU·s", function () { return R.syx; }, rel(0.03));
+    $("#solLin .body").innerHTML = "<ol>" +
+      "<li>" + tx("المتوسطان", "Means") + ':<span class="eq">x̄ = ' + f(R.mx, 2) + "    ȳ = " + f(R.my, 2) + "</span></li>" +
+      "<li>" + tx("مجاميع المربعات", "Sums of squares") + ':<span class="eq">Σ(x − x̄)² = ' + f(R.sxx, 2) + "    Σ(x − x̄)(y − ȳ) = " + f(R.sxy, 2) + "    Σ(y − ȳ)² = " + f(R.syy, 2) + "</span></li>" +
+      "<li>" + tx("الميل", "Slope") + ':<span class="eq">b = ' + f(R.sxy, 2) + " / " + f(R.sxx, 2) + " = " + f(R.b, 3) + "</span></li>" +
+      "<li>" + tx("المقطع", "Intercept") + ':<span class="eq">a = ' + f(R.my, 2) + " − " + f(R.b, 3) + " × " + f(R.mx, 2) + " = " + f(R.a, 2) + "</span></li>" +
+      "<li>" + tx("معامل الارتباط ومعامل التحديد", "Correlation and determination coefficients") + ':<span class="eq">r = ' + f(R.sxy, 2) + " / √(" + f(R.sxx, 2) + " × " + f(R.syy, 2) + ") = " + f(R.r, 5) + "    R² = " + f(R.r2, 5) + "</span></li>" +
+      "<li>" + tx("البواقي (y − ŷ) لكل نقطة", "Residuals (y − ŷ) for each point") + ':<span class="eq">' + R.res.map(function (e) { return f(e, 2); }).join("   ") + '</span><span class="eq">s_y/x = √(Σe² / (n − 2)) = √(' + f(R.sse, 3) + " / 4) = " + f(R.syx, 3) + "</span></li>" +
+      "<li>" + tx("النتيجة: r ", "Result: r is ") + (R.r >= CRIT.r ? tx("أكبر من", "above") : tx("أقل من", "below")) + " " + N(CRIT.r, 3) + tx("، والبواقي تتوزع حول الصفر دون نمط واضح.", ", and the residuals scatter around zero with no clear pattern.") + "</li></ol>";
+
+    /* 2. LOD/LOQ */
+    $("#tLod").innerHTML = "<tbody><tr><th>" + tx("الميل", "Slope") + ' S = b</th><td class="num">' + f(R.b, 3) + '</td></tr><tr><th>σ = s<sub>y/x</sub></th><td class="num">' + f(R.syx, 3) + "</td></tr></tbody>";
+    $("#aLod").innerHTML =
+      field("lod", "lod", tx("حد الكشف", "Limit of detection") + " LOD", "mg/L", function () { return D.lod; }, rel(0.03)) +
+      field("lod", "loq", tx("حد التقدير الكمي", "Limit of quantitation") + " LOQ", "mg/L", function () { return D.loq; }, rel(0.03));
+    var loqOk = D.loq <= CRIT.loqMax;
+    $("#solLod .body").innerHTML = '<span class="eq">LOD = 3.3 × ' + f(R.syx, 3) + " / " + f(R.b, 3) + " = " + f(D.lod, 3) + ' mg/L</span><span class="eq">LOQ = 10 × ' + f(R.syx, 3) + " / " + f(R.b, 3) + " = " + f(D.loq, 3) + " mg/L</span><p>" +
+      tx("حد التقدير الكمي " + N(D.loq, 2) + " mg/L " + (loqOk ? "أقل من" : "أعلى من") + " أدنى تركيز في منحنى المعايرة (" + N(5, 0) + " mg/L)، " + (loqOk ? "فمدى العمل المختار مناسب من هذه الناحية." : "فلا يصح الاعتماد على النتائج عند أدنى التراكيز."),
+        "The LOQ of " + N(D.loq, 2) + " mg/L is " + (loqOk ? "below" : "above") + " the lowest standard (" + N(5, 0) + " mg/L), " + (loqOk ? "so the chosen working range is suitable in this respect." : "so results at the lowest concentrations cannot be relied on.")) + "</p>";
+
+    /* 3. accuracy */
+    $("#tAcc").innerHTML = "<thead><tr><th>" + tx("المستوى", "Level") + "</th><th>" + tx("المضاف", "Added") + " (mg/L)</th><th>" + tx("مكرر", "Rep.") + " 1</th><th>" + tx("مكرر", "Rep.") + " 2</th><th>" + tx("مكرر", "Rep.") + " 3</th></tr></thead><tbody>" +
+      D.acc.map(function (L, i) { return '<tr><td class="num">' + LVL[i] + '</td><td class="num">' + SPIKES[i] + "</td>" + L.areas.map(function (A) { return '<td class="num">' + f(A, 1) + "</td>"; }).join("") + "</tr>"; }).join("") +
+      "</tbody><caption>" + tx("القيم مساحات قمم (mAU·s)", "Values are peak areas (mAU·s)") + "</caption>";
+    $("#aAcc").innerHTML = D.acc.map(function (L, i) {
+      return field("acc", "rec" + i, tx("متوسط الاسترداد عند ", "Mean recovery at ") + '<bdi class="n">' + LVL[i] + "</bdi>", "%", function () { return L.meanRec; }, 0.3);
+    }).join("");
+    $("#solAcc .body").innerHTML = "<p>" + tx("نحوّل كل مساحة إلى تركيز ثم نقسم على التركيز المضاف:", "Convert each area to concentration, then divide by the amount added:") + "</p>" +
+      D.acc.map(function (L, i) {
+        return "<p><b>" + tx("المستوى ", "Level ") + '<bdi class="n">' + LVL[i] + " (" + SPIKES[i] + " mg/L)</bdi></b>" +
+          L.areas.map(function (A, j) { return '<span class="eq">C = (' + f(A, 1) + " − " + f(R.a, 2) + ") / " + f(R.b, 3) + " = " + f(L.found[j], 3) + " mg/L  →  " + f(L.rec[j], 2) + " %</span>"; }).join("") +
+          tx("المتوسط: ", "Mean: ") + N(L.meanRec, 2) + " %</p>";
+      }).join("");
+    var recs = []; D.acc.forEach(function (L) { recs = recs.concat(L.rec); });
+    var lo = Math.min(94, Math.min.apply(null, recs) - 1), hi = Math.max(104, Math.max.apply(null, recs) + 1);
+    var accPts = []; D.acc.forEach(function (L, i) { L.rec.forEach(function (v, j) { accPts.push({ x: i + 1 + (j - 1) * 0.09, y: v, t: f(v, 2) + " %" }); }); });
+    $("#cAcc").innerHTML = plot({ h: 250, xr: [0.5, 3.5], yr: [lo, hi], xticks: [1, 2, 3], xfmt: function (t) { return LVL[t - 1]; }, xlab: tx("مستوى الإضافة", "Spike level"), ylab: tx("الاسترداد (%)", "Recovery (%)"), label: tx("الاسترداد", "Recovery"),
+      band: [CRIT.recLo, CRIT.recHi], lines: D.acc.map(function (L, i) { return { cls: "mean", x1: i + 0.72, x2: i + 1.28, y1: L.meanRec, y2: L.meanRec }; }), pts: accPts });
+
+    /* 4. precision */
+    $("#tPre").innerHTML = "<thead><tr><th>#</th><th>" + tx("اليوم الأول", "Day 1") + "</th><th>" + tx("اليوم الثاني", "Day 2") + "</th></tr></thead><tbody>" +
+      D.d1.map(function (v, i) { return '<tr><td class="num">' + (i + 1) + '</td><td class="num">' + f(v, 2) + '</td><td class="num">' + f(D.d2[i], 2) + "</td></tr>"; }).join("") + "</tbody>";
+    $("#aPre").innerHTML =
+      field("pre", "m1", tx("متوسط اليوم الأول", "Day 1 mean"), "mg/L", function () { return D.m1; }, 0.006) +
+      field("pre", "rsd1", tx("RSD للتكرارية (اليوم الأول)", "Repeatability RSD (day 1)"), "%", function () { return D.rsd1; }, 0.03) +
+      field("pre", "rsdAll", tx("RSD للدقة المتوسطة (12 نتيجة)", "Intermediate precision RSD (all 12)"), "%", function () { return D.rsdAll; }, 0.03);
+    $("#solPre .body").innerHTML =
+      "<p><b>" + tx("التكرارية", "Repeatability") + '</b><span class="eq">x̄ = ' + f(D.m1, 3) + "   s = " + f(D.s1, 4) + "   RSD = " + f(D.s1, 4) + " / " + f(D.m1, 3) + " × 100 = " + f(D.rsd1, 2) + " %</span></p>" +
+      "<p><b>" + tx("الدقة المتوسطة (n = 12)", "Intermediate precision (n = 12)") + '</b><span class="eq">x̄ = ' + f(D.mAll, 3) + "   s = " + f(D.sAll, 4) + "   RSD = " + f(D.rsdAll, 2) + " %</span></p>" +
+      "<p>" + tx("متوسط اليوم الثاني " + N(D.m2, 3) + " mg/L مقابل " + N(D.m1, 3) + " mg/L في اليوم الأول.", "Day 2 mean " + N(D.m2, 3) + " mg/L against " + N(D.m1, 3) + " mg/L on day 1.") + "</p>";
+    var allv = D.d1.concat(D.d2), pm = mean(allv), pr = Math.max(Math.max.apply(null, allv) - pm, pm - Math.min.apply(null, allv), pm * 0.03) * 1.3;
+    $("#cPre").innerHTML = plot({ h: 250, xr: [0.5, 12.5], yr: [pm - pr, pm + pr], xticks: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], xlab: tx("رقم القياس", "Measurement"), ylab: conc, label: tx("توزيع نتائج الدقة", "Precision results"), yfmt: function (t) { return t.toFixed(1); },
+      band: [D.mAll * 0.98, D.mAll * 1.02], lines: [{ cls: "mean", x1: 0.5, x2: 12.5, y1: D.mAll, y2: D.mAll }],
+      pts: allv.map(function (v, i) { return { x: i + 1, y: v, cls: i < 6 ? "p" : "p2", t: f(v, 2) + " mg/L" }; }) });
+
+    /* 5. decision */
+    var P = passes(D);
+    D.rows = [
+      { k: "lin", name: tx("الخطية", "Linearity"), crit: "r ≥ 0.999", val: f(R.r, 5), pass: P.lin },
+      { k: "loq", name: tx("حد التقدير الكمي", "Limit of quantitation"), crit: "LOQ ≤ 5 mg/L", val: f(D.loq, 2) + " mg/L", pass: P.loq },
+      { k: "acc0", name: tx("الاسترداد عند 80%", "Recovery at 80%"), crit: "98–102 %", val: f(D.acc[0].meanRec, 1) + " %", pass: P.acc[0] },
+      { k: "acc1", name: tx("الاسترداد عند 100%", "Recovery at 100%"), crit: "98–102 %", val: f(D.acc[1].meanRec, 1) + " %", pass: P.acc[1] },
+      { k: "acc2", name: tx("الاسترداد عند 120%", "Recovery at 120%"), crit: "98–102 %", val: f(D.acc[2].meanRec, 1) + " %", pass: P.acc[2] },
+      { k: "rep", name: tx("التكرارية", "Repeatability"), crit: "RSD ≤ 2 %", val: f(D.rsd1, 2) + " %", pass: P.rep },
+      { k: "inter", name: tx("الدقة المتوسطة", "Intermediate precision"), crit: "RSD ≤ 2 %", val: f(D.rsdAll, 2) + " %", pass: P.inter }
+    ];
+    $("#tDec").innerHTML = "<thead><tr><th>" + tx("الخاصية", "Parameter") + "</th><th>" + tx("معيار القبول", "Criterion") + "</th><th>" + tx("نتيجتك", "Your result") + "</th><th>" + tx("حكمك", "Your judgement") + "</th></tr></thead><tbody>" +
+      D.rows.map(function (w) {
+        return '<tr id="r-' + w.k + '"><td>' + w.name + '</td><td class="num">' + w.crit + '</td><td class="num">' + w.val + '</td><td><select aria-label="' + w.name + '"><option value="">' + tx("اختر", "Choose") + '</option><option value="1">' + tx("يحقق المعيار", "Meets") + '</option><option value="0">' + tx("لا يحقق المعيار", "Does not meet") + "</option></select></td></tr>";
+      }).join("") + "</tbody>";
+    $("#decOut").innerHTML = ""; $("#scDec").textContent = "";
+
+    $$("details.sol").forEach(function (d) { d.open = false; });
+    $$(".field input").forEach(function (i) { i.addEventListener("keydown", function (e) { if (e.key === "Enter") check(i.closest(".station").id.slice(2)); }); });
+    paintDone();
+  }
+
+  function checkDecision() {
+    var good = 0, tried = 0;
+    D.rows.forEach(function (w) {
+      var tr = $("#r-" + w.k), v = tr.querySelector("select").value;
+      tr.classList.remove("ok", "bad");
+      if (v === "") return;
+      tried++;
+      if ((v === "1") === w.pass) { tr.classList.add("ok"); good++; } else tr.classList.add("bad");
+    });
+    var fin = ($('input[name="final"]:checked') || {}).value, valid = D.rows.every(function (w) { return w.pass; });
+    if (!tried && !fin) { $("#scDec").textContent = tx("اختر حكمك لكل خاصية أولًا.", "Choose a judgement for each parameter first."); return; }
+    $("#scDec").textContent = tx(good + " من " + D.rows.length + " أحكام صحيحة", good + " of " + D.rows.length + " judgements correct");
+    var out = "";
+    if (fin) {
+      var right = (fin === "yes") === valid, shift = (D.m2 / D.m1 - 1) * 100;
+      var why = valid
+        ? tx("حققت كل الخصائص معايير القبول، فالطريقة صالحة لتقدير الكافيين في هذا المنتج ضمن مدى العمل المدروس، مع استكمال النوعية والمتانة قبل اعتمادها رسميًا.",
+             "Every parameter meets its criterion, so the method is fit for determining caffeine in this product over the studied range; specificity and robustness should still be completed before formal adoption.")
+        : D.sc === 1
+          ? tx("الاسترداد منخفض عند المستوى الأدنى فقط، بينما هو مقبول عند المستويين الآخرين. هذا النمط يشير غالبًا إلى أثر للمصفوفة أو فقد أثناء التحضير يظهر أوضح عند التراكيز المنخفضة. الخطوة التالية: فحص خطوة الاستخلاص والترشيح، وتجربة معايرة بمحاليل مطابقة للمصفوفة أو طريقة الإضافة القياسية، ثم إعادة اختبار الضبط.",
+               "Recovery is low at the lowest level only and acceptable at the other two. This pattern usually points to a matrix effect or a preparation loss that shows most at low concentration. Next step: examine the extraction and filtration step, try matrix-matched calibration or standard addition, then repeat the accuracy test.")
+          : tx("التكرارية جيدة داخل اليوم الواحد، لكن نتائج اليوم الثاني أعلى بنحو " + N(shift, 1) + " % بشكل منتظم، فارتفعت قيمة RSD للدقة المتوسطة. هذا خطأ منتظم بين اليومين أو المحللين وليس تشتتًا عشوائيًا. الخطوة التالية: مراجعة تحضير المحاليل القياسية في اليوم الثاني، وثبات المحاليل، وفحوص ملاءمة النظام، ثم إعادة اختبار الدقة المتوسطة.",
+               "Repeatability within a day is good, but day 2 results are consistently about " + N(shift, 1) + " % higher, which inflates the intermediate-precision RSD. This is a systematic difference between days or analysts, not random scatter. Next step: review the day 2 standard preparation, solution stability and system-suitability checks, then repeat the intermediate-precision study.");
+      out = '<div class="result ' + (right ? (valid ? "ok" : "warn") : "bad") + '"><b>' + (right ? tx("قرارك صحيح.", "Your decision is correct.") : tx("راجع قرارك.", "Reconsider your decision.")) + "</b> " + why + "</div>";
+    }
+    $("#decOut").innerHTML = out;
+    if (fin && good === D.rows.length && (fin === "yes") === valid) markDone("dec");
+  }
+
+  /* ================= what-if sandbox ================= */
+  function wif() {
+    var noise = +$("#wNoise").value, n = +$("#wN").value, mx = +$("#wMax").value, out = $("#wOut").checked, curve = $("#wCurve").checked;
+    $("#vNoise").textContent = noise.toFixed(1) + " %"; $("#vN").textContent = n; $("#vMax").textContent = mx + " mg/L";
+    var r = mulberry32(4242), b = 42, a = 1.8, step = mx / n, oi = Math.ceil(n / 2) - 1, x = [], y = [];
+    for (var i = 0; i < n; i++) {
+      var c = +(step * (i + 1)).toFixed(2), sig = b * c * (curve ? 1 / (1 + c / 180) : 1) + a;
+      if (out && i === oi) sig *= 1.08;
+      x.push(c); y.push(+(sig * (1 + gauss(r) * noise / 100) + gauss(r) * 0.6).toFixed(1));
+    }
+    var R = linreg(x, y), lod = 3.3 * R.syx / R.b, loq = 10 * R.syx / R.b;
+    $("#wStats").innerHTML = [["r", f(R.r, 5)], ["R²", f(R.r2, 5)], ["s<sub>y/x</sub>", f(R.syx, 2)], ["LOD (mg/L)", f(lod, 2)], ["LOQ (mg/L)", f(loq, 2)], [tx("أدنى تركيز", "Lowest standard"), f(x[0], 1)]]
+      .map(function (s) { return '<div class="stat"><span>' + s[0] + "</span><b>" + s[1] + "</b></div>"; }).join("");
+    var notes = [];
+    if (R.r2 >= 0.99 && loq > x[0]) notes.push(tx("معامل التحديد ما زال " + N(R.r2, 4) + "، لكن حد التقدير الكمي (" + N(loq, 2) + " mg/L) أعلى من أدنى تركيز في المنحنى. ارتفاع R² وحده لا يضمن طريقة صالحة عند التراكيز المنخفضة.",
+      "R² is still " + N(R.r2, 4) + ", yet the LOQ (" + N(loq, 2) + " mg/L) is above the lowest standard. A high R² alone does not guarantee a usable method at low concentration."));
+    if (out) notes.push(tx("القيمة الشاذة تظهر بوضوح في رسم البواقي، وترفع s<sub>y/x</sub> فيرتفع معها حدا الكشف والتقدير.", "The outlier stands out in the residual plot and inflates s<sub>y/x</sub>, raising both LOD and LOQ."));
+    if (curve) notes.push(tx("لاحظ شكل القوس في رسم البواقي: هذا دليل على انحناء الاستجابة، والحل تضييق مدى العمل أو تخفيف العينات.", "Notice the arch in the residual plot: evidence of curvature. Narrow the working range or dilute the samples."));
+    if (!notes.length) notes.push(tx("زِد التشتت أو قلّل عدد المحاليل القياسية، وراقب كيف يتغير حد الكشف بينما يبقى r قريبًا من 1.", "Increase the scatter or reduce the number of standards, and watch the LOD change while r stays close to 1."));
+    $("#wNote").innerHTML = notes.join("<br><br>");
+    var ymax = Math.max.apply(null, y), conc = tx("التركيز (mg/L)", "Concentration (mg/L)");
+    $("#cWif").innerHTML = plot({ xr: [0, mx * 1.08], yr: [0, ymax * 1.1], xlab: conc, ylab: tx("مساحة القمة", "Peak area"), label: tx("منحنى المعايرة التجريبي", "Sandbox calibration"),
+      path: [[0, R.a], [mx * 1.08, R.a + R.b * mx * 1.08]], pts: x.map(function (c, i) { return { x: c, y: y[i], cls: out && i === oi ? "o" : "p" }; }) });
+    var rm = Math.max.apply(null, R.res.map(Math.abs)) * 1.5 || 1;
+    $("#cWifRes").innerHTML = plot({ h: 210, xr: [0, mx * 1.08], yr: [-rm, rm], xlab: conc, ylab: tx("الباقي", "Residual"), label: tx("رسم البواقي التجريبي", "Sandbox residuals"), yfmt: function (t) { return +t.toFixed(1); },
+      lines: [{ cls: "zero", x1: 0, x2: mx * 1.08, y1: 0, y2: 0 }], pts: x.map(function (c, i) { return { x: c, y: R.res[i], cls: out && i === oi ? "o" : "p" }; }) });
+  }
+
+  /* ================= navigation & progress ================= */
+  var CUR = "lin", GRADED = ["lin", "lod", "acc", "pre", "dec"];
+  function show(s) {
+    CUR = s;
+    $$(".steps button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.s === s ? "true" : "false"); });
+    $$(".station").forEach(function (x) { x.hidden = x.id !== "s-" + s; });
+    if (s === "wif") wif();
+    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search + "#" + s);
+  }
+  function markDone(st) { DONE[st] = true; paintDone(); }
+  function paintDone() {
+    $$(".steps button").forEach(function (b) { b.classList.toggle("done", !!DONE[b.dataset.s]); });
+    var n = GRADED.filter(function (s) { return DONE[s]; }).length;
+    $("#progBar").style.width = (n / GRADED.length * 100) + "%";
+    $("#progTxt").textContent = tx("أنجزت " + n + " من " + GRADED.length, n + " of " + GRADED.length + " done");
+  }
+  function load(g) {
+    g = Math.max(1, Math.min(9999, Math.round(g) || 1));
+    $("#grp").value = g;
+    try { localStorage.setItem("mv-group", String(g)); } catch (e) { }
+    D = makeData(g); DONE = {};
+    $$('input[name="final"]').forEach(function (x) { x.checked = false; });
+    render();
+  }
+  function setLang(l) {
+    /* keep the student's answers when switching language */
+    var keep = {}; $$(".field input").forEach(function (i) { keep[i.id] = i.value; });
+    var sel = $$("#tDec select").map(function (s) { return s.value; });
+    LANG = l;
+    try { localStorage.setItem("mv-lang", l); } catch (e) { }
+    applyStatic(); render();
+    Object.keys(keep).forEach(function (id) { var i = document.getElementById(id); if (i) i.value = keep[id]; });
+    $$("#tDec select").forEach(function (s, i) { s.value = sel[i] || ""; });
+    if (CUR === "wif") wif();
+  }
+
+  $$(".steps button").forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.s); var top = $("#steps").getBoundingClientRect().top + window.scrollY; if (window.scrollY > top) window.scrollTo({ top: top, behavior: "smooth" }); }); });
+  $$("[data-check]").forEach(function (b) { b.addEventListener("click", function () { var s = b.dataset.check; if (s === "dec") checkDecision(); else check(s); }); });
+  ["wNoise", "wN", "wMax", "wOut", "wCurve"].forEach(function (id) { $("#" + id).addEventListener("input", wif); });
+  $("#grpGo").addEventListener("click", function () { load(parseNum($("#grp").value)); });
+  $("#grp").addEventListener("keydown", function (e) { if (e.key === "Enter") load(parseNum($("#grp").value)); });
+  $("#langBtn").addEventListener("click", function () { setLang(LANG === "ar" ? "en" : "ar"); });
+
+  LANG = initLang(); applyStatic();
+  var saved = 0; try { saved = parseInt(localStorage.getItem("mv-group"), 10) || 0; } catch (e) { }
+  load(saved || (1 + Math.floor(Math.random() * 99)));
+  var h = (location.hash || "").slice(1);
+  show(["lin", "lod", "acc", "pre", "dec", "wif"].indexOf(h) >= 0 ? h : "lin");
+  window.__mv = { data: function () { return D; }, load: load, makeData: makeData, setLang: setLang };
+})();
+</script>
+</body>
+</html>
