@@ -51,7 +51,7 @@ window.SITE = {
     { id: "orcid",    label: "ORCID",           url: "https://orcid.org/0000-0003-3100-5747" },
     { id: "scopus",   label: "Scopus",          url: "https://www.scopus.com/authid/detail.uri?authorId=57203391301" },
     { id: "wos",      label: "Web of Science",  url: "https://www.webofscience.com/wos/author/record/ABG-4543-2020" },
-    { id: "ksu",      label: { en: "KSU Faculty Page", ar: "صفحة جامعة الملك سعود" }, url: "https://faculty.ksu.edu.sa/ar/mhatshan" },
+    { id: "ksu",      label: { en: "KSU Faculty Page", ar: "صفحة عضو هيئة التدريس" }, url: "https://faculty.ksu.edu.sa/ar/mhatshan" },
     { id: "linkedin", label: "LinkedIn",        url: "https://www.linkedin.com/in/dr-mohammad-hatshan-867041238/" },
     { id: "x",        label: "X",               url: "https://x.com/mohammadhatshan" }
   ],
@@ -76,7 +76,7 @@ window.SITE = {
       { label: { en: "Rank", ar: "الرتبة" }, value: { en: "Associate Professor", ar: "أستاذ مشارك" } },
       { label: { en: "Field", ar: "التخصص" }, value: { en: "Analytical Chemistry", ar: "الكيمياء التحليلية" } },
       { label: { en: "Affiliation", ar: "جهة العمل" }, value: { en: "Department of Chemistry, College of Science, King Saud University", ar: "قسم الكيمياء، كلية العلوم، جامعة الملك سعود" } },
-      { label: { en: "Societies", ar: "الجمعيات" }, value: { en: "Saudi Chemical Society (Board) · American Chemical Society", ar: "الجمعية الكيميائية السعودية (مجلس الإدارة) · الجمعية الكيميائية الأمريكية" } }
+      { label: { en: "Societies", ar: "الجمعيات" }, value: { en: "Saudi Chemical Society (Board Member) · American Chemical Society", ar: "الجمعية الكيميائية السعودية (عضو مجلس الإدارة) · الجمعية الكيميائية الأمريكية" } }
     ]
   },
 
@@ -130,19 +130,19 @@ window.SITE = {
         text:  { en: "Photocatalytic degradation of dyes and pharmaceuticals, adsorption of arsenic and phosphate, CO₂ capture and pollutant recovery.", ar: "التحلل الضوئي التحفيزي للأصباغ والمركبات الدوائية، وامتزاز الزرنيخ والفوسفات، واحتجاز ثاني أكسيد الكربون واسترجاع الملوثات." } },
       { topic: "nanomaterials", icon: "lattice",
         title: { en: "Functional Nanomaterials", ar: "المواد النانوية الوظيفية" },
-        text:  { en: "Green and controlled synthesis of metal-oxide heterostructures, silver and gold nanostructures, graphene-based composites and MOFs.", ar: "التحضير الأخضر والمتحكَّم به لتراكيب أكاسيد الفلزات، وتراكيب الفضة والذهب النانوية، والمركبات القائمة على الجرافين، والأطر الفلزية العضوية." } },
+        text:  { en: "Green and controlled synthesis of metal-oxide heterostructures, silver and gold nanostructures, graphene-based composites and MOFs.", ar: "التخليق الأخضر والمتحكَّم به للتراكيب غير المتجانسة من أكاسيد الفلزات، وتراكيب الفضة والذهب النانوية، والمركبات القائمة على الجرافين، والأطر الفلزية العضوية." } },
       { topic: "analytical", icon: "peak",
         title: { en: "Chemical Sensing & Analysis", ar: "الاستشعار والتحليل الكيميائي" },
-        text:  { en: "Electrochemical and colorimetric sensing, chromogenic probes for toxic vapours, and validated GC–MS methods for genotoxic impurities.", ar: "الاستشعار الكهروكيميائي واللوني، والمجسات اللونية للأبخرة السامة، وطرق GC–MS مصادق عليها لتقدير الشوائب السامة جينيًا." } },
+        text:  { en: "Electrochemical and colorimetric sensing, chromogenic probes for toxic vapours, and validated GC–MS methods for genotoxic impurities.", ar: "الاستشعار الكهروكيميائي واللوني، والمجسات اللونية للأبخرة السامة، وطرق GC–MS مُتحقَّق من صلاحيتها لتقدير الشوائب ذات السمية الجينية." } },
       { topic: "biomedical", icon: "cell",
         title: { en: "Nanomedicine & Bio-evaluation", ar: "الطب النانوي والتقييم الحيوي" },
-        text:  { en: "Anticancer, antimicrobial and toxicity assessment of engineered and plant-mediated nanoparticles.", ar: "تقييم النشاط المضاد للسرطان والمضاد للميكروبات والسمية للجسيمات النانوية المصنّعة والمحضّرة نباتيًا." } },
+        text:  { en: "Anticancer, antimicrobial and toxicity assessment of engineered and plant-mediated nanoparticles.", ar: "تقييم النشاط المضاد للسرطان والمضاد للميكروبات والسمية للجسيمات النانوية المصنّعة والمخلَّقة بمستخلصات نباتية." } },
       { topic: "energy", icon: "bolt",
         title: { en: "Energy & Catalysis", ar: "الطاقة والحفز" },
-        text:  { en: "Hydrogen and oxygen evolution electrocatalysis, hydrogen storage, biodiesel production and energy-storage materials.", ar: "الحفز الكهربائي لتوليد الهيدروجين والأكسجين، وتخزين الهيدروجين، وإنتاج وقود الديزل الحيوي، ومواد تخزين الطاقة." } },
+        text:  { en: "Hydrogen and oxygen evolution electrocatalysis, hydrogen storage, biodiesel production and energy-storage materials.", ar: "الحفز الكهروكيميائي لتفاعلَي تصاعد الهيدروجين والأكسجين، وتخزين الهيدروجين، وإنتاج وقود الديزل الحيوي، ومواد تخزين الطاقة." } },
       { topic: "computational", icon: "orbital",
         title: { en: "Computational Chemistry", ar: "الكيمياء الحاسوبية" },
-        text:  { en: "DFT and COSMO-RS modelling of adsorption and non-covalent interactions, and molecular docking.", ar: "نمذجة الامتزاز والتآثرات غير التساهمية بنظرية الكثافة الوظيفية و COSMO-RS، والالتحام الجزيئي." } }
+        text:  { en: "DFT and COSMO-RS modelling of adsorption and non-covalent interactions, and molecular docking.", ar: "نمذجة الامتزاز والتآثرات غير التساهمية بنظرية دالّيّة الكثافة (DFT) وطريقة COSMO-RS، والالتحام الجزيئي." } }
     ],
     /* Optional: ongoing research projects. Example:
        { title: {en:"...", ar:"..."}, text: {en:"...", ar:"..."}, status: {en:"Ongoing", ar:"جارٍ"} } */
@@ -157,7 +157,7 @@ window.SITE = {
       { code: "MSc", title: { en: "Master’s Programme", ar: "مرحلة الماجستير" },
         text: { en: "Teaching courses in the Master’s programme in Chemistry.", ar: "تدريس مقررات في برنامج الماجستير في الكيمياء." } },
       { code: "PhD", title: { en: "Doctoral Programme", ar: "مرحلة الدكتوراه" },
-        text: { en: "Teaching courses in the Doctoral programme in Chemistry.", ar: "تدريس مقررات في برنامج الدكتوراه في الكيمياء." } }
+        text: { en: "Teaching courses in the doctoral programme in Chemistry.", ar: "تدريس مقررات في برنامج الدكتوراه في الكيمياء." } }
     ],
     executive: [
       { en: "Forensic Sciences", ar: "العلوم الجنائية" },
