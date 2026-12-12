@@ -237,6 +237,16 @@ window.SITE = {
         },
         photo: "assets/img/team/naif-almutairi.jpg",   /* provided by Dr. Hatshan */
         url:   { en: "https://faculty.ksu.edu.sa/en/nalmutairi3", ar: "https://faculty.ksu.edu.sa/ar/nalmutairi3" }
+      },
+      {   /* provided by Dr. Hatshan (2026-12-12) */
+        name:  { en: "Feras Khalid Alwetaid", ar: "فراس خالد الوتيد" },
+        role:  { en: "Science Communicator", ar: "متخصص في التواصل العلمي" },
+        focus: {
+          en: "Energy science communication, with a research background in non-thermal plasma CO₂ conversion",
+          ar: "التواصل العلمي في علوم الطاقة، بخلفية بحثية في تحويل ثاني أكسيد الكربون بالبلازما غير الحرارية"
+        },
+        photo: "",   /* no photo yet: initials are shown */
+        url:   "https://www.linkedin.com/in/falwetaid"
       }
     ]
   },
