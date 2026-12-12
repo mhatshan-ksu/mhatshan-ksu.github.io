@@ -277,7 +277,14 @@
 
     document.title = tr(P.name) + " · " + tr(P.title) + " · " + tr(P.university);
     var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute("content", tr(P.name) + ": " + tr(P.title) + ", " + tr(P.department) + ", " + tr(P.university) + ".");
+    var sep = lang === "ar" ? "، " : ", ";
+    if (md) md.setAttribute("content", tr(P.name) + ": " + tr(P.title) + sep + tr(P.department) + sep + tr(P.university) + ".");
+    /* Canonical address of the language shown, so search engines index the English (/) and
+       Arabic (/?lang=ar) versions as two pages instead of treating one as a copy of the other. */
+    var home = (document.querySelector('meta[property="og:url"]') || {}).content || "https://mhatshan-ksu.github.io/";
+    var canon = document.querySelector('link[rel="canonical"]');
+    if (!canon) { canon = document.createElement("link"); canon.rel = "canonical"; document.head.appendChild(canon); }
+    canon.href = lang === "ar" ? home + "?lang=ar" : home;
   }
   function tr2(v, l) { return v ? (v[l] || v.en || "") : ""; }
   function formatDate(iso) {
