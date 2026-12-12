@@ -798,7 +798,9 @@
   function clipFrame(c, title) {
     if (c.kind === "yt") return '<div class="media__frame"><button type="button" class="media__play" data-yt="' + esc(c.id) + '" data-title="' + esc(title) + '" aria-label="' + esc(ui("media.play")(title)) + '">' +
       '<img src="https://i.ytimg.com/vi/' + esc(c.id) + '/hqdefault.jpg" alt="" loading="lazy" decoding="async">' + PLAY + "</button></div>";
-    if (c.kind === "file") return '<div class="media__frame"><video controls playsinline preload="metadata" src="' + esc(c.url) + '#t=0.5" title="' + esc(title) + '"></video></div>';
+    /* A cover image with the same name as the clip (assets/video/x.mp4 → x.jpg) shows before playback,
+       and the video itself is then not fetched until it plays. Without one, the first frame is used. */
+    if (c.kind === "file") return '<div class="media__frame"><video controls playsinline preload="none" data-poster="' + esc(c.url.replace(/\.\w+$/, ".jpg")) + '" src="' + esc(c.url) + '#t=0.5" title="' + esc(title) + '"></video></div>';
     var host = hostOf(c.url);
     return '<a class="media__frame media__frame--ext" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(ui("media.watchOn")(host)) + ": " + esc(title) + '">' + PLAY +
       '<span class="media__host">' + esc(host) + "</span></a>";
@@ -839,6 +841,13 @@
   function armVideo(v, userStarted) {
     if (v.getAttribute("data-armed")) return;
     v.setAttribute("data-armed", "1");
+    var cover = v.getAttribute("data-poster");
+    if (cover) {
+      var img = new Image();
+      img.onload = function () { v.poster = cover; };
+      img.onerror = function () { if (v.preload === "none") { v.preload = "metadata"; if (v.paused && !v.currentTime) v.load(); } };
+      img.src = cover;
+    }
     v.muted = userStarted ? false : !soundOn;
     if (userStarted) soundOn = true;
     showUnmute(v);
