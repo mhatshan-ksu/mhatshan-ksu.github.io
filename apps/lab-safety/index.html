@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>السلامة في المختبر</title>
+<meta name="description" content="Interactive bilingual laboratory safety tool: dress code, GHS pictograms, labels and SDS, the lab map, bench rules, emergencies and a readiness check.">
+<meta name="theme-color" content="#06141D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Laboratory Safety. Single file, no external scripts.
+   Same design system as the other teaching tools and the main site. */
+:root{
+  --navy:#081A25; --navy-2:#0B2231; --night:#06141D;
+  --blue:#0084BD; --blue-dk:#006A97; --blue-lt:#3FA9DA; --blue-wash:#E6F2F8;
+  --cream:#F3F1EA; --paper:#FBFAF6; --sand:#E3E0D2;
+  --ink:#0E1D27; --ink-soft:#2A3A45; --muted:#5D6E78; --line:#E1DDCF;
+  --brass:#B4975A; --brass-lt:#D8C59B;
+  --ok:#1F7A4D; --ok-wash:#E4F3EA; --bad:#B3261E; --bad-wash:#FBE8E6; --warn:#8A5A00; --warn-wash:#FBF1DC;
+  --ghs:#D52B1E;
+  --body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  --display:"Amiri","IBM Plex Sans Arabic",serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+  --shadow:0 1px 2px rgba(14,29,39,.04),0 14px 36px -20px rgba(14,29,39,.22);
+  --radius:18px;
+}
+html[lang="en"]{--body:"Inter","Segoe UI",Arial,sans-serif;--display:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.8}
+html[lang="en"] body{font-size:16px;line-height:1.7}
+a{color:var(--blue-dk)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+bdi.n{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+bdi.f{direction:ltr;unicode-bidi:isolate}
+sub,sup{font-size:.72em;line-height:0}
+h1,h2,h3{margin:0;line-height:1.25}
+button{font:inherit;color:inherit}
+
+/* ---------- hero (cinematic) ---------- */
+.hero{position:relative;color:#EEEBE1;background:radial-gradient(1100px 560px at 80% -10%,rgba(63,169,218,.20),transparent 60%),radial-gradient(900px 520px at 0% 115%,rgba(213,43,30,.13),transparent 60%),linear-gradient(180deg,var(--night) 0%,var(--navy-2) 100%);overflow:hidden;padding-bottom:96px;isolation:isolate}
+.hero__lattice{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none;z-index:-2}
+.hero__lattice path{fill:none;stroke:rgba(255,255,255,.05);stroke-width:1}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.beam{position:absolute;inset:-40% -10%;background:linear-gradient(105deg,transparent 40%,rgba(216,197,155,.07) 48%,rgba(255,255,255,.10) 50%,rgba(216,197,155,.07) 52%,transparent 60%);transform:translateX(-60%);animation:beam 11s ease-in-out infinite;pointer-events:none;z-index:-1}
+@keyframes beam{0%,15%{transform:translateX(-60%)}60%,100%{transform:translateX(60%)}}
+.topbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px;font-size:14px}
+.topbar a{color:#C9D6DD;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.topbar a:hover{color:#fff}
+.lang{font-size:14px;font-weight:600;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 18px;cursor:pointer}
+.lang:hover{background:rgba(255,255,255,.12);border-color:var(--brass-lt)}
+.lang [lang="ar"]{font-family:"IBM Plex Sans Arabic",sans-serif}
+.lang [lang="en"]{font-family:"Inter",sans-serif}
+.hero__in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding-top:26px}
+.emblem{width:380px;height:380px;margin:0;position:relative}
+.emblem svg{width:100%;height:100%;overflow:visible}
+.orbit{transform-origin:210px 210px;animation:spin 140s linear infinite}
+.orbit .up{transform-box:fill-box;transform-origin:center;animation:spin 140s linear infinite reverse}
+.ring2{transform-origin:210px 210px;animation:spin 60s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.core-pulse{transform-origin:210px 210px;animation:pulse 3.6s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.8);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-lt);margin:0 0 14px}
+html[lang="ar"] .eyebrow{letter-spacing:0;font-size:14px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--brass)}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(40px,6.4vw,78px);line-height:1.1;color:#fff;background:linear-gradient(100deg,#fff 0%,#fff 40%,var(--brass-lt) 50%,#fff 60%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:intro 1.1s .35s cubic-bezier(.2,.7,.2,1) forwards,shine 7s 1.5s ease-in-out infinite}
+@keyframes shine{0%,30%{background-position:100% 0}70%,100%{background-position:0 0}}
+html[lang="en"] .hero h1{font-weight:600}
+.lead{font-family:var(--display);font-size:clamp(19px,2.3vw,26px);color:var(--blue-lt);margin:14px 0 0;line-height:1.5;max-width:30ch}
+html[lang="en"] .lead{font-style:italic}
+.by{margin:18px 0 0;font-size:15px;color:#B7C5CD}
+.by a{color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid var(--brass)}
+.by a:hover{color:var(--brass-lt)}
+.cue{display:inline-flex;align-items:center;gap:10px;margin-top:26px;color:#C9D6DD;font-size:14px;text-decoration:none}
+.cue i{width:22px;height:34px;border:1.5px solid rgba(255,255,255,.4);border-radius:12px;position:relative}
+.cue i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--brass-lt);animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(-3px)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+.facts{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin-top:54px;border-top:1px solid rgba(255,255,255,.12)}
+.facts div{padding:20px 22px 0;border-inline-start:1px solid rgba(255,255,255,.1)}
+.facts div:first-child{border-inline-start:0;padding-inline-start:0}
+.facts b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(26px,3vw,36px);font-weight:600;color:#fff;line-height:1.1;direction:ltr;unicode-bidi:isolate;text-align:start;font-variant-numeric:lining-nums}
+.facts span{font-size:13.5px;color:#A3B4BE}
+.intro>*{opacity:0;transform:translateY(16px);filter:blur(6px);animation:intro 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+.intro>*:nth-child(1){animation-delay:.15s}.intro>*:nth-child(2){animation-delay:.35s}.intro>*:nth-child(3){animation-delay:.6s}.intro>*:nth-child(4){animation-delay:.8s}.intro>*:nth-child(5){animation-delay:1s}
+@keyframes intro{to{opacity:1;transform:none;filter:none}}
+
+/* ---------- brief ---------- */
+.brief{position:relative;margin-top:-58px;z-index:2}
+.brief__card{display:grid;grid-template-columns:1.35fr 1fr;background:#fff;border-radius:22px;box-shadow:0 30px 70px -30px rgba(8,26,37,.45),0 0 0 1px rgba(14,29,39,.05);overflow:hidden}
+.brief__case{padding:26px 30px;display:flex;gap:20px;align-items:flex-start}
+.brief__icon{flex:none;width:58px;height:58px;border-radius:16px;background:var(--bad-wash);display:grid;place-items:center}
+.brief__icon svg{width:36px;height:36px}
+.label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+html[lang="ar"] .label{letter-spacing:0;font-size:13.5px}
+.brief__case h2{font-family:var(--display);font-size:clamp(21px,2.3vw,27px);font-weight:700;margin:2px 0 6px}
+html[lang="en"] .brief__case h2{font-weight:600}
+.brief__case p{margin:0;color:var(--muted);font-size:14.5px}
+.pill{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--warn-wash);color:var(--warn);border-radius:12px;padding:4px 12px;font-size:12.5px;font-weight:600;line-height:1.6}
+.brief__group{background:var(--paper);border-inline-start:1px solid var(--line);padding:22px 28px}
+.prog{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
+.prog a{display:grid;place-items:center;gap:2px;text-decoration:none;color:var(--muted);font-size:11.5px;text-align:center;line-height:1.3}
+.prog a b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-weight:500;font-size:13px;background:#fff;border:1.5px solid var(--sand);color:var(--muted);transition:all .3s}
+.prog a.done b{background:var(--ok);border-color:var(--ok);color:#fff}
+.progtxt{margin-top:12px;font-size:13.5px;color:var(--ink-soft)}
+
+/* ---------- chapter nav ---------- */
+.cnav{position:sticky;top:0;z-index:30;background:rgba(243,241,234,.9);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);margin-top:34px}
+.cnav ol{list-style:none;margin:0 auto;padding:10px 28px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:1180px}
+.cnav ol::-webkit-scrollbar{display:none}
+.cnav a{display:flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none;color:var(--muted);font-size:14px;padding:6px 12px 6px 8px;border-radius:999px;transition:background .2s,color .2s}
+html[dir="rtl"] .cnav a{padding:6px 8px 6px 12px}
+.cnav a b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:11.5px;font-weight:500;border:1.5px solid var(--sand);background:#fff}
+.cnav a.on{background:var(--navy);color:#fff}
+.cnav a.on b{border-color:var(--brass);background:var(--navy);color:var(--brass-lt)}
+.cnav a.done b{background:var(--ok);border-color:var(--ok);color:#fff}
+
+/* ---------- chapter title cards ---------- */
+main.wrap{padding-top:10px;padding-bottom:56px}
+.ch{scroll-margin-top:64px}
+.chap{position:relative;margin:64px 0 30px;border-radius:26px;overflow:hidden;color:#EEEBE1;background:radial-gradient(700px 300px at 90% 0%,rgba(63,169,218,.18),transparent 60%),linear-gradient(160deg,var(--night),var(--navy-2));padding:44px 46px 40px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:34px;align-items:end;box-shadow:0 30px 60px -36px rgba(6,20,29,.7)}
+.chap::before,.chap::after{content:"";position:absolute;left:0;right:0;height:10px;background:#000;opacity:.35}
+.chap::before{top:0}.chap::after{bottom:0}
+.chap__num{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(92px,12vw,164px);line-height:.78;color:transparent;-webkit-text-stroke:1.4px rgba(216,197,155,.75);direction:ltr;font-variant-numeric:lining-nums}
+.chap__k{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-lt)}
+html[lang="ar"] .chap__k{letter-spacing:0;font-size:14px}
+.chap h2{font-family:var(--display);font-size:clamp(32px,4.4vw,54px);font-weight:700;color:#fff;margin:6px 0 8px}
+html[lang="en"] .chap h2{font-weight:600}
+.chap p{margin:0;color:#B7C5CD;font-size:clamp(15.5px,1.7vw,18px);max-width:58ch}
+.chap .sweep{position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.08) 50%,transparent 65%);transform:translateX(-100%);pointer-events:none}
+.chap.in .sweep{animation:sweep 1.8s .3s ease-out}
+@keyframes sweep{to{transform:translateX(100%)}}
+.chap .line{position:absolute;bottom:28px;inset-inline-start:46px;height:1px;width:0;background:var(--brass);transition:width 1.4s .4s ease}
+.chap.in .line{width:120px}
+
+/* reveal */
+.js .rev{opacity:0;transform:translateY(26px);filter:blur(5px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1),filter .9s ease}
+.js .rev.in{opacity:1;transform:none;filter:none}
+
+/* ---------- generic ---------- */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;box-shadow:var(--shadow);min-width:0}
+.card h3{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;margin-bottom:10px}
+.card h3::before{content:"";width:18px;height:2px;background:var(--brass);border-radius:2px;flex:none}
+.goal{color:var(--muted);margin:0 0 18px;max-width:78ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.mt{margin-top:22px}
+.btn{font-size:15px;font-weight:600;border-radius:12px;padding:10px 20px;cursor:pointer;border:0;background:linear-gradient(180deg,#0A8FCB,var(--blue-dk));color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 8px 18px -10px rgba(0,106,151,.8);transition:transform .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--ink-soft)}
+.btn.navy{background:linear-gradient(180deg,#123247,var(--navy))}
+.btn.big{font-size:17px;padding:13px 28px;border-radius:14px}
+.note{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 10px}
+.tag.ok{background:var(--ok-wash);color:var(--ok)}.tag.bad{background:var(--bad-wash);color:var(--bad)}.tag.warn{background:var(--warn-wash);color:var(--warn)}
+.donebar{display:none;align-items:center;gap:10px;margin-top:16px;background:var(--ok-wash);color:var(--ok);border-radius:12px;padding:10px 14px;font-weight:600;font-size:14.5px}
+.donebar.on{display:flex;animation:pop .5s ease}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- 01 door ---------- */
+.door-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+.kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:10px}
+.kit button{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:11px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);cursor:pointer;transition:border-color .18s,background .18s,transform .18s;font-size:14.5px;line-height:1.5}
+.kit button:hover{border-color:var(--blue-lt);transform:translateY(-1px)}
+.kit button .bx{flex:none;width:24px;height:24px;border-radius:7px;border:1.5px solid var(--sand);background:#fff;display:grid;place-items:center;color:#fff;font-size:14px;transition:all .18s}
+.kit button[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-wash)}
+.kit button[aria-pressed="true"] .bx{background:var(--blue);border-color:var(--blue)}
+.kit button.miss{border-color:var(--warn);background:var(--warn-wash)}
+.kit button.wrong{border-color:var(--bad);background:var(--bad-wash)}
+.doorbox{position:sticky;top:70px;border-radius:var(--radius);overflow:hidden;background:linear-gradient(180deg,#0B2231,#06141D);display:flex;flex-direction:column}
+.doorbox svg{width:100%;display:block;padding:18px 10px 6px}
+#doorL,#doorR{transition:transform 1.6s cubic-bezier(.7,0,.2,1)}
+.doorbox.open #doorL{transform:translateX(-118px)}
+.doorbox.open #doorR{transform:translateX(118px)}
+#labGlow{opacity:.15;transition:opacity 1.6s}
+.doorbox.open #labGlow{opacity:1}
+.doorbox.shake svg{animation:shake .5s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.doormsg{padding:14px 18px;color:#DDE6EA;font-size:14.5px;border-top:1px solid rgba(255,255,255,.08);min-height:56px}
+.doormsg b{color:#fff}
+.issues{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.issues li{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--bad);border-radius:10px;padding:8px 12px;font-size:14px}
+.issues li.m{border-inline-start-color:var(--warn)}
+.issues b{display:block}
+
+/* ---------- 02 hazard language ---------- */
+.picts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:14px}
+.pc{display:block;width:100%;perspective:900px;height:236px;cursor:pointer;border:0;background:none;padding:0;text-align:start}
+.pc .in{display:block;position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.pc.flip .in{transform:rotateY(180deg)}
+.pc .fa,.pc .ba{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);padding:14px;display:flex;flex-direction:column}
+.pc .fa{align-items:center;justify-content:center;gap:8px;text-align:center}
+.pc .fa svg{width:110px;height:110px;transition:transform .4s}
+.pc:hover .fa svg{transform:scale(1.06) rotate(-2deg)}
+.pc .fa b{font-size:15px;line-height:1.4}
+.pc .fa small{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.pc .ba{transform:rotateY(180deg);background:var(--navy);color:#DDE6EA;border-color:var(--navy);font-size:13.2px;line-height:1.6;overflow:auto}
+.pc .ba b{color:#fff;font-size:14.5px;display:block;margin-bottom:4px}
+.pc .ba .ex{margin-top:auto;padding-top:8px;color:var(--brass-lt);font-size:12.8px}
+.pc.seen .fa::after{content:"✓";position:absolute;top:10px;inset-inline-end:12px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font-size:12px;display:grid;place-items:center}
+.signal{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.signal div{border-radius:14px;padding:14px 16px;font-size:14.5px}
+.signal .d{background:var(--bad-wash);border:1px solid #F0C8C3}
+.signal .w{background:var(--warn-wash);border:1px solid #EBD9AE}
+.signal b{display:block;font-size:20px;font-family:var(--display)}
+.labelwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.glabel{position:relative;background:#fff;border:2px solid #222;border-radius:6px;padding:16px 18px;direction:ltr;text-align:left;font-family:"Inter",Arial,sans-serif;color:#111;font-size:13px;line-height:1.5}
+.glabel .hs{position:relative;border-radius:6px;cursor:pointer;transition:background .2s,box-shadow .2s;outline-offset:2px}
+.glabel .hs:hover,.glabel .hs.on{background:rgba(63,169,218,.12);box-shadow:0 0 0 2px var(--blue-lt)}
+.glabel .hs i{position:absolute;top:-9px;right:-9px;width:20px;height:20px;border-radius:50%;background:var(--brass);color:#fff;font-style:normal;font-size:11px;font-weight:700;display:grid;place-items:center;font-family:var(--mono)}
+.glabel .pn{font-size:22px;font-weight:700;letter-spacing:.02em}
+.glabel .sw{font-size:20px;font-weight:800;color:var(--ghs);letter-spacing:.06em}
+.glabel .pg{display:flex;gap:6px}
+.glabel .pg svg{width:62px;height:62px}
+.glabel .row{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin:8px 0}
+.glabel p{margin:4px 0}
+.hsinfo{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:150px;font-size:14.5px}
+.hsinfo b{display:block;font-size:16px;margin-bottom:4px}
+.nfpa{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
+.nfpa svg{width:150px;height:150px}
+.nfpa svg .q{cursor:pointer;transition:filter .2s,transform .2s;transform-box:fill-box;transform-origin:center}
+.nfpa svg .q:hover,.nfpa svg .q.on{filter:brightness(1.12) drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:10px}
+.scale span{text-align:center;border-radius:8px;padding:4px 2px;font-family:var(--mono);font-size:13px;background:var(--sand)}
+.sds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sds button{display:flex;gap:8px;align-items:flex-start;text-align:start;padding:9px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);cursor:pointer;font-size:13px;line-height:1.45;transition:all .2s}
+.sds button b{flex:none;font-family:var(--mono);font-weight:500;width:24px;height:24px;border-radius:7px;background:#fff;border:1px solid var(--sand);display:grid;place-items:center;font-size:12px}
+.sds button.key{border-color:var(--brass-lt);background:#FBF6EA}
+.sds button:hover{border-color:var(--blue-lt)}
+.sds button.ok{border-color:var(--ok);background:var(--ok-wash)}
+.sds button.no{border-color:var(--bad);background:var(--bad-wash);animation:shake .4s}
+.sdsq{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:14px;padding:12px 16px;margin-bottom:12px}
+.sdsq b{font-weight:600}
+.sdsq span{font-family:var(--mono);font-size:13px;color:var(--brass-lt)}
+
+/* ---------- 03 map ---------- */
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+.mapbox{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.mapbox svg{display:block;width:100%;height:auto}
+.hsp{cursor:pointer}
+.hsp .halo{fill:none;stroke:var(--blue-lt);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.hsp:hover .halo,.hsp.on .halo{opacity:1}
+.explore .hsp .halo{animation:halo 2.4s ease-out infinite;opacity:.6}
+@keyframes halo{0%{transform:scale(.9);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+.hsp .bg{fill:#fff;stroke:#9FB0BA;stroke-width:1.5;transition:all .2s}
+.hsp:hover .bg,.hsp.on .bg{stroke:var(--blue);stroke-width:2.5}
+.hsp.found .bg{stroke:var(--ok);stroke-width:3}
+.hsp.nope .bg{stroke:var(--bad);stroke-width:3}
+.hsp:focus{outline:none}
+.hsp:focus-visible .bg{stroke:var(--brass);stroke-width:3}
+.mapbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--line);background:var(--paper)}
+.mapbar .prompt{font-weight:600}
+.mapbar .prompt em{font-style:normal;color:var(--blue-dk)}
+.info{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;min-height:260px}
+.info .ic{width:54px;height:54px;border-radius:14px;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;margin-bottom:10px}
+.info .ic svg{width:40px;height:40px}
+.info h4{margin:0 0 6px;font-size:19px;font-family:var(--display)}
+.info p{margin:0;font-size:14.8px;color:var(--ink-soft)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.legend button{font-size:12.5px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:3px 10px;cursor:pointer}
+.legend button.f{background:var(--ok-wash);border-color:#BFE0CC;color:var(--ok)}
+
+/* ---------- 04 bench ---------- */
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px}
+.rule{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.rule .no{flex:none;font-variant-numeric:lining-nums;font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;line-height:1;color:var(--brass);width:34px;direction:ltr;text-align:center}
+.rule b{display:block;font-size:15px;line-height:1.5;margin-bottom:2px}
+.rule span{font-size:13.6px;color:var(--muted);line-height:1.6;display:block}
+.mixer{display:grid;grid-template-columns:minmax(0,1fr) 300px minmax(0,1fr);gap:18px;align-items:center}
+.chems{display:grid;gap:8px}
+.chems button{display:flex;align-items:center;gap:10px;text-align:start;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);cursor:pointer;font-size:14px;line-height:1.4;transition:all .18s}
+.chems button i{flex:none;width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.chems button[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-wash);font-weight:600}
+.chems button:disabled{opacity:.4;cursor:not-allowed}
+.flaskbox{position:relative;background:radial-gradient(circle at 50% 70%,#123247,#06141D);border-radius:22px;aspect-ratio:1/1.1;overflow:hidden;display:grid;place-items:center}
+.flaskbox svg{width:86%;height:auto}
+.flaskbox.danger{animation:alarm 1.2s ease-in-out 3}
+@keyframes alarm{50%{box-shadow:inset 0 0 0 4px var(--bad),0 0 40px rgba(213,43,30,.5)}}
+.fume{opacity:0}
+.flaskbox.danger .fume{animation:fume 3s ease-out infinite}
+.flaskbox.danger .fume:nth-child(2){animation-delay:.8s}.flaskbox.danger .fume:nth-child(3){animation-delay:1.6s}
+@keyframes fume{0%{opacity:0;transform:translateY(10px) scale(.6)}30%{opacity:.8}100%{opacity:0;transform:translateY(-70px) scale(1.6)}}
+.bub{opacity:0}
+.flaskbox.warm .bub,.flaskbox.danger .bub{animation:bub 1.6s ease-in infinite}
+@keyframes bub{0%{opacity:0;transform:translateY(0)}20%{opacity:.9}100%{opacity:0;transform:translateY(-50px)}}
+.rx{margin-top:16px;border-radius:16px;padding:16px 18px;border:1px solid var(--line);background:#fff;min-height:92px}
+.rx.danger{border-color:#F0C8C3;background:var(--bad-wash)}
+.rx.warn{border-color:#EBD9AE;background:var(--warn-wash)}
+.rx.none{background:var(--paper)}
+.rx b{display:block;font-size:16px;margin-bottom:3px}
+
+/* ---------- 05 emergency (cinema) ---------- */
+.cinema{position:relative;background:#030B10;border-radius:24px;overflow:hidden;color:#E8EEF1;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.cinema::before,.cinema::after{content:"";position:absolute;left:0;right:0;height:16px;background:#000;z-index:2}
+.cinema::before{top:0}.cinema::after{bottom:0}
+.scene{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:440px}
+.scene__art{position:relative;background:radial-gradient(circle at 50% 55%,rgba(213,43,30,.22),transparent 65%),linear-gradient(180deg,#081A25,#030B10);display:grid;place-items:center;padding:30px}
+.scene__art svg{width:min(260px,80%);height:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
+.scene__art .vig{position:absolute;inset:0;box-shadow:inset 0 0 120px rgba(0,0,0,.9);pointer-events:none}
+.scene__txt{padding:40px 38px 36px;display:flex;flex-direction:column}
+.scene__k{font-family:var(--mono);font-size:12.5px;color:var(--brass-lt);letter-spacing:.1em}
+.scene h3{font-family:var(--display);font-size:clamp(24px,3vw,34px);font-weight:700;color:#fff;margin:6px 0 10px}
+html[lang="en"] .scene h3{font-weight:600}
+.scene p.s{margin:0 0 18px;color:#B7C5CD;font-size:15.5px}
+.choices{display:grid;gap:9px}
+.choices button{display:flex;gap:12px;align-items:flex-start;text-align:start;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);cursor:pointer;font-size:14.6px;line-height:1.55;color:#E8EEF1;transition:all .2s}
+.choices button:hover:not(:disabled){background:rgba(255,255,255,.09);border-color:var(--brass-lt)}
+.choices button:disabled{cursor:default}
+.choices button .k{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-size:12.5px}
+.choices button.ok{background:rgba(31,122,77,.28);border-color:#3FAE76}
+.choices button.ok .k{background:#3FAE76;border-color:#3FAE76}
+.choices button.bad{background:rgba(179,38,30,.25);border-color:#E0574E}
+.choices button.bad .k{background:#E0574E;border-color:#E0574E}
+.choices button.dim{opacity:.45}
+.fbk{margin-top:14px;border-radius:12px;padding:12px 14px;font-size:14.5px;display:none}
+.fbk.on{display:block;animation:pop .4s ease}
+.fbk.ok{background:rgba(31,122,77,.2);border:1px solid rgba(63,174,118,.5)}
+.fbk.bad{background:rgba(179,38,30,.18);border:1px solid rgba(224,87,78,.5)}
+.scene__nav{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:auto;padding-top:20px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18)}
+.dots i.cur{background:var(--brass-lt)}
+.dots i.done{background:#3FAE76}
+.btn.light{background:#fff;color:var(--navy);box-shadow:none}
+.btn.lghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);box-shadow:none}
+.fires{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.fires button{padding:12px 10px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);cursor:pointer;font-size:14px;line-height:1.45;text-align:center;transition:all .2s}
+.fires button svg{width:38px;height:38px;display:block;margin:0 auto 6px}
+.fires button[aria-pressed="true"]{border-color:var(--bad);background:#FFF5F3}
+.exts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ext{border-radius:14px;border:1px solid var(--line);background:#fff;padding:12px;font-size:13.5px;line-height:1.55;transition:all .3s}
+.ext b{display:block;font-size:14.5px;margin-bottom:4px}
+.ext .v{display:inline-block;margin-bottom:6px}
+.ext.y{border-color:#BFE0CC;background:var(--ok-wash)}
+.ext.n{border-color:#F0C8C3;background:var(--bad-wash)}
+.ext.l{border-color:#EBD9AE;background:var(--warn-wash)}
+.pass{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pass div{position:relative;background:var(--navy);color:#DDE6EA;border-radius:16px;padding:16px;font-size:14px;line-height:1.55;overflow:hidden}
+.pass div b{display:block;font-variant-numeric:lining-nums;font-family:"Cormorant Garamond",Georgia,serif;font-size:44px;line-height:1;color:var(--brass-lt);direction:ltr;text-align:start}
+.pass div strong{display:block;color:#fff;font-size:15.5px;margin:4px 0 2px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.nums div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.5}
+.nums b{display:block;font-family:var(--mono);font-size:28px;font-weight:500;color:var(--bad);direction:ltr;text-align:start}
+.labnum{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:14px}
+.labnum input{font:inherit;font-family:var(--mono);direction:ltr;width:180px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.labnum input:focus{border-color:var(--blue);outline:none}
+
+/* ---------- 06 quiz ---------- */
+.quiz{max-width:860px;margin:0 auto}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin-bottom:10px}
+.qbar{height:6px;border-radius:99px;background:var(--sand);overflow:hidden;margin-bottom:16px}
+.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brass),var(--brass-lt));transition:width .5s}
+.qq{font-size:19px;font-weight:600;line-height:1.6;margin:0 0 14px}
+html[lang="en"] .qq{font-size:18px}
+.qopts{display:grid;gap:9px}
+.qopts button{display:flex;gap:12px;align-items:flex-start;text-align:start;padding:12px 14px;border:1.5px solid var(--line);border-radius:13px;background:var(--paper);cursor:pointer;font-size:15.2px;line-height:1.55;transition:all .2s}
+.qopts button:hover:not(:disabled){border-color:var(--blue-lt);transform:translateY(-1px)}
+.qopts button .k{flex:none;width:28px;height:28px;border-radius:9px;background:#fff;border:1.5px solid var(--sand);display:grid;place-items:center;font-size:13px;color:var(--muted)}
+.qopts button.ok{border-color:var(--ok);background:var(--ok-wash)}
+.qopts button.ok .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.qopts button.bad{border-color:var(--bad);background:var(--bad-wash)}
+.qopts button.bad .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.qopts button:disabled{cursor:default}
+.qex{display:none;margin-top:12px;border-radius:12px;padding:12px 14px;background:var(--paper);border:1px solid var(--line);font-size:14.5px}
+.qex.on{display:block;animation:pop .35s ease}
+.qnav{display:flex;justify-content:flex-end;margin-top:14px}
+.res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:30px;align-items:center}
+.seal{width:230px;height:230px}
+.seal svg{width:100%;height:100%;overflow:visible}
+.seal.stamp svg{animation:stamp .9s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes stamp{from{transform:scale(1.8) rotate(-18deg);opacity:0}to{transform:none;opacity:1}}
+.seal .sr{transform-origin:115px 115px;animation:spin 40s linear infinite}
+.res h3{font-family:var(--display);font-size:clamp(28px,3.4vw,40px);font-weight:700;margin:0 0 6px}
+html[lang="en"] .res h3{font-weight:600}
+.res p{margin:0 0 10px;color:var(--ink-soft)}
+.res ul{margin:6px 0 14px;padding-inline-start:20px;color:var(--ink-soft);font-size:14.5px}
+.res .btns{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---------- reference ---------- */
+.more{margin-top:60px;display:grid;grid-template-columns:repeat(2,1fr);gap:18px;align-items:start}
+.more details{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.more summary{cursor:pointer;padding:16px 20px;font-family:var(--display);font-size:20px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
+html[lang="en"] .more summary{font-weight:600}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+";font-family:var(--mono);font-size:18px;color:var(--brass)}
+.more details[open] summary::after{content:"−"}
+.more .body{padding:0 20px 16px;font-size:14.5px}
+.more ol,.more ul{padding-inline-start:20px;margin:0}
+.more li+li{margin-top:6px}
+footer{background:var(--night);color:#A3B4BE;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;align-items:center;padding-top:26px;padding-bottom:28px}
+footer a{color:#fff;text-decoration:none;border-bottom:1px solid var(--brass)}
+
+@media (prefers-reduced-motion:reduce){
+  .beam,.orbit,.orbit .up,.ring2,.core-pulse,.hero h1,.intro>*,.seal .sr,.cue i::after{animation:none!important}
+  .intro>*{opacity:1;transform:none;filter:none}
+  .js .rev{opacity:1;transform:none;filter:none;transition:none}
+  .pc .in,#doorL,#doorR{transition:none}
+}
+@media (max-width:980px){
+  .hero__in{grid-template-columns:1fr}
+  .emblem{width:300px;height:300px;justify-self:center;order:-1}
+  .doorbox{position:relative;top:0;order:-1;max-width:460px;width:100%;justify-self:center}
+  .door-grid,.labelwrap,.mapgrid,.grid2,.res,.more{grid-template-columns:minmax(0,1fr)}
+  .mixer{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .mixer .flaskbox{grid-column:1/-1;grid-row:1;max-width:320px;width:100%;justify-self:center}
+  .sds{grid-template-columns:repeat(2,1fr)}
+  .scene{grid-template-columns:minmax(0,1fr)}
+  .scene__art{min-height:220px}
+  .exts,.fires,.pass{grid-template-columns:repeat(2,1fr)}
+  .res{justify-items:center;text-align:center}
+  .res .btns{justify-content:center}
+  .res ul{text-align:start}
+}
+@media (max-width:760px){
+  .wrap{padding:0 18px}
+  .cnav ol{padding:8px 18px}
+  .hero{padding-bottom:84px}
+  .hero__in{text-align:center;justify-items:center;gap:10px;padding-top:6px}
+  .eyebrow{justify-content:center}
+  .lead{margin-inline:auto}
+  .emblem{width:240px;height:240px}
+  .facts{grid-template-columns:repeat(2,1fr);margin-top:36px}
+  .facts div{padding:16px 14px 0;border-inline-start:0}
+  .facts div:first-child{padding-inline-start:14px}
+  .facts div:nth-child(even){border-inline-start:1px solid rgba(255,255,255,.1)}
+  .facts div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.08);margin-top:16px}
+  .facts div:nth-child(3){grid-column:1/-1}
+  .brief__card{grid-template-columns:minmax(0,1fr)}
+  .brief__group{border-inline-start:0;border-top:1px solid var(--line)}
+  .brief__case,.brief__group{padding:20px}
+  .card{padding:18px}
+  .chap{grid-template-columns:minmax(0,1fr);gap:8px;padding:30px 22px 34px;margin-top:48px}
+  .chap .line{inset-inline-start:22px;bottom:20px}
+  .chap__num{font-size:84px}
+  .picts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pc{height:250px}
+  .pc .fa svg{width:88px;height:88px}
+  .pc .ba{font-size:12.4px;padding:12px}
+  .signal{grid-template-columns:minmax(0,1fr)}
+  .nfpa{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .nfpa svg{width:180px;height:180px}
+  .sds{grid-template-columns:minmax(0,1fr)}
+  .mixer{grid-template-columns:minmax(0,1fr)}
+  .mixer .flaskbox{grid-row:auto}
+  .scene__txt{padding:30px 20px 30px}
+  .exts,.fires{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pass{grid-template-columns:minmax(0,1fr)}
+  .nums{grid-template-columns:minmax(0,1fr)}
+  .prog a{font-size:10.5px}
+  .prog a b{width:30px;height:30px}
+}
+@media print{.lang,.cnav,.emblem,#dust,.beam{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <svg class="hero__lattice" aria-hidden="true"><defs><pattern id="hex" width="84" height="48.5" patternUnits="userSpaceOnUse"><path d="M14 0h28l14 24.25-14 24.25H14L0 24.25z"/><path d="M56 24.25h28l14 24.25-14 24.25H56L42 48.5z"/><path d="M56 -24.25h28l14 24.25-14 24.25H56L42 0z"/></pattern></defs><rect width="100%" height="100%" fill="url(#hex)"/></svg>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="beam" aria-hidden="true"></div>
+  <div class="wrap topbar">
+    <a id="backTop" href="../../?lang=ar"><span aria-hidden="true" id="backArrow">→</span><span data-t="back"></span></a>
+    <button class="lang" id="langBtn" type="button"></button>
+  </div>
+  <div class="wrap hero__in">
+    <div class="intro">
+      <p class="eyebrow" data-t="eyebrow"></p>
+      <h1 data-t="h1"></h1>
+      <p class="lead" data-t="lead"></p>
+      <p class="by" data-t="by"></p>
+      <a class="cue" href="#c1"><i aria-hidden="true"></i><span data-t="cue"></span></a>
+    </div>
+    <figure class="emblem" aria-hidden="true" id="emblem"></figure>
+  </div>
+  <div class="wrap">
+    <div class="facts">
+      <div><b>06</b><span data-t="f1"></span></div>
+      <div><b>09</b><span data-t="f2"></span></div>
+      <div><b>15 min</b><span data-t="f3"></span></div>
+    </div>
+  </div>
+</header>
+
+<section class="wrap brief" aria-labelledby="briefTitle">
+  <div class="brief__card">
+    <div class="brief__case">
+      <div class="brief__icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4 34 9v10c0 9-6 15-14 18C12 34 6 28 6 19V9z" stroke="#0E1D27" stroke-width="1.7"/><path d="M14 20l4.5 4.5L27 15" stroke="#B3261E" stroke-width="2.2"/></svg></div>
+      <div>
+        <div class="label" data-t="briefLbl"></div>
+        <h2 id="briefTitle" data-t="briefTitle"></h2>
+        <p data-t="briefTxt"></p>
+        <span class="pill" data-t="pill"></span>
+      </div>
+    </div>
+    <div class="brief__group">
+      <div class="label" data-t="progLbl"></div>
+      <div class="prog" id="prog"></div>
+      <div class="progtxt" id="progTxt"></div>
+    </div>
+  </div>
+</section>
+
+<nav class="cnav" aria-label="Chapters" id="cnav"><ol id="cnavList"></ol></nav>
+
+<main class="wrap">
+
+  <!-- 01 -->
+  <section class="ch" id="c1" aria-labelledby="c1h">
+    <div class="chap rev"><span class="sweep"></span><span class="line"></span><div class="chap__num">01</div><div><div class="chap__k" data-t="c1k"></div><h2 id="c1h" data-t="c1h"></h2><p data-t="c1s"></p></div></div>
+    <div class="door-grid">
+      <div class="card rev">
+        <h3 data-t="kitH"></h3>
+        <p class="goal" data-t="kitGoal"></p>
+        <div class="kit" id="kit"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <button class="btn big" id="checkBtn" type="button" data-t="checkBtn"></button>
+          <button class="btn ghost" id="kitReset" type="button" data-t="kitReset"></button>
+        </div>
+        <ul class="issues" id="issues"></ul>
+      </div>
+      <div class="doorbox rev" id="doorbox">
+        <svg viewBox="0 0 360 300" aria-hidden="true">
+          <defs>
+            <radialGradient id="glowG" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="#FFF4D6"/><stop offset=".55" stop-color="#3FA9DA" stop-opacity=".55"/><stop offset="1" stop-color="#06141D" stop-opacity="0"/></radialGradient>
+            <clipPath id="doorClip"><rect x="62" y="36" width="236" height="248"/></clipPath>
+          </defs>
+          <g id="labGlow"><rect x="62" y="36" width="236" height="248" fill="url(#glowG)"/>
+            <g fill="#0B2231" opacity=".55"><rect x="82" y="196" width="196" height="16" rx="3"/><rect x="92" y="212" width="8" height="64"/><rect x="260" y="212" width="8" height="64"/><path d="M120 196v-26h10v26zM150 196v-40h6v40zM200 196l8-30h8l8 30z"/></g></g>
+          <g clip-path="url(#doorClip)">
+            <g id="doorL"><rect x="62" y="36" width="118" height="248" fill="#16384D" stroke="#2C5770" stroke-width="2"/><rect x="82" y="64" width="78" height="66" rx="4" fill="#0B2231" stroke="#3FA9DA" stroke-opacity=".35"/><rect x="166" y="150" width="6" height="34" rx="3" fill="#B4975A"/></g>
+            <g id="doorR"><rect x="180" y="36" width="118" height="248" fill="#16384D" stroke="#2C5770" stroke-width="2"/><rect x="200" y="64" width="78" height="66" rx="4" fill="#0B2231" stroke="#3FA9DA" stroke-opacity=".35"/><rect x="188" y="150" width="6" height="34" rx="3" fill="#B4975A"/>
+              <g transform="translate(212 150)"><path d="M28 0 56 28 28 56 0 28Z" fill="#fff" stroke="#D52B1E" stroke-width="4"/><rect x="25" y="14" width="6" height="18" rx="3" fill="#111"/><circle cx="28" cy="39" r="3.4" fill="#111"/></g></g>
+          </g>
+          <rect x="56" y="30" width="248" height="256" fill="none" stroke="#B4975A" stroke-width="3" rx="4"/>
+          <rect x="150" y="10" width="60" height="16" rx="8" fill="#0B2231" stroke="#2C5770"/>
+          <circle id="doorLight" cx="180" cy="18" r="5" fill="#5D6E78"/>
+        </svg>
+        <div class="doormsg" id="doormsg"></div>
+      </div>
+    </div>
+    <div class="donebar" id="done1"><span>✓</span><span data-t="done1"></span></div>
+  </section>
+
+  <!-- 02 -->
+  <section class="ch" id="c2" aria-labelledby="c2h">
+    <div class="chap rev"><span class="sweep"></span><span class="line"></span><div class="chap__num">02</div><div><div class="chap__k" data-t="c2k"></div><h2 id="c2h" data-t="c2h"></h2><p data-t="c2s"></p></div></div>
+    <div class="card rev">
+      <h3 data-t="pictH"></h3>
+      <p class="goal" data-t="pictGoal"></p>
+      <div class="picts" id="picts"></div>
+      <p class="note" id="pictCount"></p>
+    </div>
+    <div class="grid2 mt">
+      <div class="card rev">
+        <h3 data-t="sigH"></h3>
+        <p class="goal" data-t="sigGoal"></p>
+        <div class="signal"><div class="d"><b data-t="sigD"></b><span data-t="sigDt"></span></div><div class="w"><b data-t="sigW"></b><span data-t="sigWt"></span></div></div>
+        <p class="note" data-t="sigCat"></p>
+      </div>
+      <div class="card rev">
+        <h3 data-t="nfpaH"></h3>
+        <div class="nfpa">
+          <svg viewBox="0 0 200 200" id="nfpaSvg" role="group">
+            <g class="q" data-q="h" tabindex="0" role="button"><path d="M50 100 100 50 50 0 0 50Z" transform="translate(0 50)" fill="#1F5FAD" stroke="#fff" stroke-width="3"/><text x="50" y="108" text-anchor="middle" font-family="Inter,Arial" font-weight="700" font-size="30" fill="#fff">2</text></g>
+            <g class="q" data-q="f" tabindex="0" role="button"><path d="M100 0 150 50 100 100 50 50Z" fill="#D52B1E" stroke="#fff" stroke-width="3"/><text x="100" y="60" text-anchor="middle" font-family="Inter,Arial" font-weight="700" font-size="30" fill="#fff">3</text></g>
+            <g class="q" data-q="i" tabindex="0" role="button"><path d="M150 50 200 100 150 150 100 100Z" fill="#F2C511" stroke="#fff" stroke-width="3"/><text x="150" y="110" text-anchor="middle" font-family="Inter,Arial" font-weight="700" font-size="30" fill="#111">0</text></g>
+            <g class="q" data-q="s" tabindex="0" role="button"><path d="M100 100 150 150 100 200 50 150Z" fill="#fff" stroke="#888" stroke-width="2"/><text x="100" y="158" text-anchor="middle" font-family="Inter,Arial" font-weight="700" font-size="22" fill="#111">OX</text></g>
+          </svg>
+          <div><div class="hsinfo" id="nfpaInfo"></div><div class="scale" id="nfpaScale"></div></div>
+        </div>
+        <p class="note" data-t="nfpaNote"></p>
+      </div>
+    </div>
+    <div class="card rev mt">
+      <h3 data-t="labH"></h3>
+      <p class="goal" data-t="labGoal"></p>
+      <div class="labelwrap">
+        <div class="glabel" id="glabel">
+          <div class="hs" data-h="1" tabindex="0" role="button"><i>1</i><div class="pn">Methanol</div><div style="font-size:12px;color:#555">CAS No. 67-56-1</div></div>
+          <div class="row">
+            <div class="hs pg" data-h="3" tabindex="0" role="button" id="labPg"><i>3</i></div>
+            <div class="hs" data-h="2" tabindex="0" role="button"><i>2</i><div class="sw">DANGER</div></div>
+          </div>
+          <div class="hs" data-h="4" tabindex="0" role="button"><i>4</i>
+            <p><b>H225</b> Highly flammable liquid and vapour.</p>
+            <p><b>H301+H311+H331</b> Toxic if swallowed, in contact with skin or if inhaled.</p>
+            <p><b>H370</b> Causes damage to organs.</p>
+          </div>
+          <div class="hs" data-h="5" tabindex="0" role="button"><i>5</i>
+            <p><b>P210</b> Keep away from heat, hot surfaces, sparks, open flames and other ignition sources. No smoking.</p>
+            <p><b>P280</b> Wear protective gloves/protective clothing/eye protection/face protection.</p>
+          </div>
+          <div class="hs" data-h="6" tabindex="0" role="button" style="margin-top:6px;border-top:1px solid #ccc;padding-top:6px;font-size:12px;color:#444"><i>6</i>Supplier name · Address · Telephone</div>
+        </div>
+        <div class="hsinfo" id="labInfo"></div>
+      </div>
+    </div>
+    <div class="card rev mt">
+      <h3 data-t="sdsH"></h3>
+      <p class="goal" data-t="sdsGoal"></p>
+      <div class="sdsq" id="sdsq"></div>
+      <div class="sds" id="sds"></div>
+    </div>
+    <div class="donebar" id="done2"><span>✓</span><span data-t="done2"></span></div>
+  </section>
+
+  <!-- 03 -->
+  <section class="ch" id="c3" aria-labelledby="c3h">
+    <div class="chap rev"><span class="sweep"></span><span class="line"></span><div class="chap__num">03</div><div><div class="chap__k" data-t="c3k"></div><h2 id="c3h" data-t="c3h"></h2><p data-t="c3s"></p></div></div>
+    <div class="mapgrid">
+      <div class="mapbox rev">
+        <svg viewBox="0 0 900 520" id="map" class="explore"></svg>
+        <div class="mapbar"><span class="prompt" id="mapPrompt"></span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn navy" id="chalBtn" type="button"></button></span></div>
+      </div>
+      <div class="rev">
+        <div class="info" id="mapInfo"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+    </div>
+    <div class="donebar" id="done3"><span>✓</span><span data-t="done3"></span></div>
+  </section>
+
+  <!-- 04 -->
+  <section class="ch" id="c4" aria-labelledby="c4h">
+    <div class="chap rev"><span class="sweep"></span><span class="line"></span><div class="chap__num">04</div><div><div class="chap__k" data-t="c4k"></div><h2 id="c4h" data-t="c4h"></h2><p data-t="c4s"></p></div></div>
+    <div class="rules" id="rules"></div>
+    <div class="card rev mt">
+      <h3 data-t="mixH"></h3>
+      <p class="goal" data-t="mixGoal"></p>
+      <div class="mixer">
+        <div class="chems" id="chemA"></div>
+        <div class="flaskbox" id="flaskbox">
+          <svg viewBox="0 0 200 220" aria-hidden="true">
+            <g fill="#D9D3C2"><circle class="fume" cx="92" cy="40" r="16"/><circle class="fume" cx="110" cy="34" r="20"/><circle class="fume" cx="100" cy="46" r="14"/></g>
+            <path d="M84 30h32v52l46 92q6 14-8 16H46q-14-2-8-16l46-92z" fill="rgba(255,255,255,.06)" stroke="#C9D6DD" stroke-width="3" stroke-linejoin="round"/>
+            <clipPath id="fkClip"><path d="M84 30h32v52l46 92q6 14-8 16H46q-14-2-8-16l46-92z"/></clipPath>
+            <g clip-path="url(#fkClip)"><rect id="fkLiq" x="20" y="150" width="160" height="60" fill="#3FA9DA" fill-opacity=".55" style="transition:fill .8s,y .8s"/>
+              <g fill="#fff"><circle class="bub" cx="80" cy="185" r="3"/><circle class="bub" cx="104" cy="190" r="2.5" style="animation-delay:.5s"/><circle class="bub" cx="122" cy="186" r="3.5" style="animation-delay:1s"/></g></g>
+            <rect x="80" y="24" width="40" height="8" rx="3" fill="#C9D6DD"/>
+          </svg>
+        </div>
+        <div class="chems" id="chemB"></div>
+      </div>
+      <div class="rx none" id="rx"></div>
+    </div>
+    <div class="donebar" id="done4"><span>✓</span><span data-t="done4"></span></div>
+  </section>
+
+  <!-- 05 -->
+  <section class="ch" id="c5" aria-labelledby="c5h">
+    <div class="chap rev"><span class="sweep"></span><span class="line"></span><div class="chap__num">05</div><div><div class="chap__k" data-t="c5k"></div><h2 id="c5h" data-t="c5h"></h2><p data-t="c5s"></p></div></div>
+    <div class="cinema rev">
+      <div class="scene">
+        <div class="scene__art"><div id="sceneArt"></div><div class="vig"></div></div>
+        <div class="scene__txt" aria-live="polite">
+          <div class="scene__k" id="sceneK"></div>
+          <h3 id="sceneT"></h3>
+          <p class="s" id="sceneS"></p>
+          <div class="choices" id="choices"></div>
+          <div class="fbk" id="fbk"></div>
+          <div class="scene__nav"><div class="dots" id="dots"></div><span style="display:flex;gap:8px"><button class="btn lghost" id="scPrev" type="button"></button><button class="btn light" id="scNext" type="button"></button></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card rev mt">
+      <h3 data-t="fireH"></h3>
+      <p class="goal" data-t="fireGoal"></p>
+      <div class="fires" id="fires"></div>
+      <div class="exts" id="exts"></div>
+      <p class="note" data-t="fireNote"></p>
+    </div>
+    <div class="card rev mt">
+      <h3 data-t="passH"></h3>
+      <p class="goal" data-t="passGoal"></p>
+      <div class="pass" id="pass"></div>
+    </div>
+    <div class="card rev mt">
+      <h3 data-t="numH"></h3>
+      <div class="nums">
+        <div><b>911</b><span data-t="n911"></span></div>
+        <div><b>997</b><span data-t="n997"></span></div>
+        <div><b>998</b><span data-t="n998"></span></div>
+      </div>
+      <div class="labnum"><label for="labNum" data-t="labNumL"></label><input id="labNum" type="tel" inputmode="tel" autocomplete="off"><span class="note" style="margin:0" data-t="labNumN"></span></div>
+    </div>
+    <div class="donebar" id="done5"><span>✓</span><span data-t="done5"></span></div>
+  </section>
+
+  <!-- 06 -->
+  <section class="ch" id="c6" aria-labelledby="c6h">
+    <div class="chap rev"><span class="sweep"></span><span class="line"></span><div class="chap__num">06</div><div><div class="chap__k" data-t="c6k"></div><h2 id="c6h" data-t="c6h"></h2><p data-t="c6s"></p></div></div>
+    <div class="card rev quiz" id="quiz"></div>
+  </section>
+
+  <div class="more">
+    <details><summary data-t="m_scope"></summary><div class="body" data-t="m_scopeB"></div></details>
+    <details><summary data-t="m_refs"></summary><div class="body"><ol>
+      <li>United Nations. Globally Harmonized System of Classification and Labelling of Chemicals (GHS), Rev. 10. UN, 2023.</li>
+      <li>OSHA. Hazard Communication Standard Pictogram, QuickCard (OSHA 3491).</li>
+      <li>OSHA. Hazard Communication Standard: Safety Data Sheets, OSHA Brief (OSHA 3514).</li>
+      <li>OSHA. Laboratory Safety: Chemical Fume Hoods, QuickFacts (OSHA 3407).</li>
+      <li>ANSI/ISEA Z358.1-2014 (R2020). American National Standard for Emergency Eyewash and Shower Equipment.</li>
+      <li>NFPA 704. Standard System for the Identification of the Hazards of Materials for Emergency Response. National Fire Protection Association.</li>
+      <li>National Research Council. Prudent Practices in the Laboratory: Handling and Management of Chemical Hazards, updated version. National Academies Press, 2011.</li>
+      <li>American Chemical Society. Safety in Academic Chemistry Laboratories, 8th ed. ACS, 2017.</li>
+      <li>Communications, Space and Technology Commission (Saudi Arabia). National numbering plan: emergency numbers.</li>
+    </ol></div></details>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-t="foot"></span>
+    <a id="backFoot" href="../../?lang=ar" data-t="foot_back"></a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  document.documentElement.classList.add("js");
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var LANG = "ar";
+  function L(o) { return o == null ? "" : (typeof o === "string" ? o : o[LANG]); }
+  function tx(a, e) { return LANG === "ar" ? a : e; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var AR_L = ["أ", "ب", "ج", "د"], EN_L = ["A", "B", "C", "D"];
+  function letter(i) { return (LANG === "ar" ? AR_L : EN_L)[i]; }
+
+  /* ================= storage ================= */
+  var KEY = "ls-state-v1";
+  var ST = (function () { try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.done) return s; } catch (e) { } return { done: {}, labnum: "", best: null }; })();
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) { } }
+
+  /* ================= static text ================= */
+  var T = {
+    ar: {
+      title: "السلامة في المختبر",
+      back: "الموقع الشخصي لـ د. محمد رافع بن هتشان",
+      eyebrow: "أداة تعليمية تفاعلية · السلامة في المختبر",
+      h1: "السلامة في المختبر",
+      lead: "اعرف المخاطر، واعرف مكان أدوات الطوارئ، واعرف ماذا تفعل في الثواني الأولى.",
+      by: 'إعداد وتطوير <a href="../../?lang=ar">د. محمد رافع بن هتشان</a>',
+      cue: "ابدأ من المحطة الأولى",
+      f1: "محطات تفاعلية", f2: "رموز خطر في نظام GHS", f3: "أقل مدة لغسل العين",
+      briefLbl: "قبل أن تبدأ", briefTitle: "ست محطات، ورحلة واحدة",
+      briefTxt: "تنقّل بين المحطات بالترتيب أو كما تشاء: جرّب واختر وأخطئ هنا، حيث الخطأ بلا ثمن. كل محطة تكتمل حين تنهي مهمتها، وتقدّمك يُحفظ في متصفحك.",
+      pill: "هذه الأداة لا تغني عن تدريب السلامة في معملك، ولا عن تعليمات المشرف فيه.",
+      progLbl: "تقدّمك",
+      c1k: "المحطة الأولى", c1h: "عند الباب", c1s: "ما ترتديه وما تحمله يقرر إن كنت ستدخل أصلًا.",
+      kitH: "جهّز نفسك للدخول", kitGoal: "اختر كل ما يلزمك قبل الدخول، واترك ما لا مكان له في المعمل، ثم اطلب فتح الباب.",
+      checkBtn: "اطلب فتح الباب", kitReset: "ابدأ من جديد",
+      done1: "اكتملت المحطة الأولى: أنت جاهز للدخول.",
+      c2k: "المحطة الثانية", c2h: "لغة الخطر", c2s: "الرموز والملصقات وصحائف بيانات السلامة تخبرك بالكثير، إن قرأتها.",
+      pictH: "رموز الخطر التسعة في نظام GHS", pictGoal: "اقلب كل بطاقة لتعرف ما يعنيه الرمز وأين تراه في المعمل. تكتمل هذه المهمة حين تقلب البطاقات التسع.",
+      sigH: "كلمة التنبيه", sigGoal: "تظهر على الملصق كلمة واحدة فقط من اثنتين، تدل على شدة الخطر.",
+      sigD: "خطر · Danger", sigDt: "للمخاطر الأشد.", sigW: "تحذير · Warning", sigWt: "للمخاطر الأقل شدة.",
+      sigCat: "في نظام GHS تعني الفئة 1 أشد درجات الخطر داخل الصنف، وهذا عكس مقياس NFPA حيث 4 هو الأشد. لا تخلط بينهما.",
+      nfpaH: "معيّن NFPA 704", nfpaNote: "الأرقام في الشكل للتوضيح فقط، وليست لمادة بعينها. اضغط كل جزء لتعرف معناه.",
+      labH: "اقرأ الملصق", labGoal: "ملصق الميثانول وفق نظام GHS. اضغط كل رقم لتعرف ما يقوله لك هذا الجزء.",
+      sdsH: "صحيفة بيانات السلامة (SDS)", sdsGoal: "لكل مادة خطرة صحيفة من ستة عشر قسمًا بترتيب ثابت. الأقسام المميزة بالذهبي هي ما تقرؤه قبل كل تجربة. أجب عن الأسئلة باختيار القسم الصحيح.",
+      done2: "اكتملت المحطة الثانية: أصبحت تقرأ لغة الخطر.",
+      c3k: "المحطة الثالثة", c3h: "خريطة المعمل", c3s: "اعرف مكان كل أداة طوارئ قبل أن تحتاجها، لا بعد.",
+      done3: "اكتملت المحطة الثالثة: تعرف مكان أدوات الطوارئ.",
+      c4k: "المحطة الرابعة", c4h: "على طاولة العمل", c4s: "قواعد بسيطة تمنع كثيرًا من الحوادث.",
+      mixH: "ماذا يحدث لو خلطتهما؟", mixGoal: "اختر مادة من كل جانب لترى ما يحدث عند خلطهما. هذه تجربة على الشاشة فقط: لا تخلط أيًّا منها في المعمل. تكتمل المهمة بعد تجربة أربعة أزواج.",
+      done4: "اكتملت المحطة الرابعة.",
+      c5k: "المحطة الخامسة", c5h: "حين يقع الخطأ", c5s: "في الطوارئ، الثواني الأولى هي الأهم. قرّر الآن، وأنت هادئ.",
+      fireH: "أي طفاية لأي حريق؟", fireGoal: "اختر نوع الحريق لترى أي الطفايات تصلح له وأيها تزيده سوءًا.",
+      fireNote: "اقرأ الملصق على الطفاية القريبة منك قبل أن تحتاجها؛ الأنواع وتصنيفاتها تختلف بين الدول والمصنّعين.",
+      passH: "استخدام الطفاية: أربع خطوات", passGoal: "لا تحاول إطفاء الحريق إلا إن كان صغيرًا، وكنت مدرّبًا، ومخرجك خلفك. وإلا فاخرج وأطلق الإنذار.",
+      numH: "أرقام الطوارئ في المملكة العربية السعودية",
+      n911: "الرقم الموحد للطوارئ (في مناطق الرياض ومكة المكرمة والمدينة المنورة والشرقية)",
+      n997: "الهلال الأحمر (الإسعاف)", n998: "الدفاع المدني",
+      labNumL: "رقم الطوارئ الداخلي في مبناك:", labNumN: "اسأل مشرفك عنه واكتبه هنا؛ يُحفظ في متصفحك.",
+      done5: "اكتملت المحطة الخامسة: تعرف ماذا تفعل في الطوارئ.",
+      c6k: "المحطة السادسة", c6h: "اختبار الجاهزية", c6s: "خمسة عشر سؤالًا من بنك أكبر، تتغير في كل مرة. تحتاج اثني عشر جوابًا صحيحًا.",
+      m_scope: "حدود هذه الأداة",
+      m_scopeB: "<p>تعرض الأداة مبادئ عامة متفق عليها في سلامة المختبرات الكيميائية، مستندة إلى المراجع المذكورة. لكل معمل قواعد خاصة بموقعه وأجهزته وموادّه، ولها الأولوية دائمًا.</p><p>أرقام الطوارئ من خطة الترقيم الوطنية الصادرة عن هيئة الاتصالات والفضاء والتقنية، والرقم 911 يعمل في المناطق المذكورة؛ تحقّق من الأرقام المعلنة في مبناك.</p><p>الإجابات عن الطوارئ هنا للتعلم، وليست بديلًا عن الإسعاف المختص.</p>",
+      m_refs: "المراجع",
+      foot: "مادة تعليمية غير ربحية.",
+      foot_back: "العودة إلى الموقع الشخصي"
+    },
+    en: {
+      title: "Laboratory Safety",
+      back: "Personal website of Dr. Mohammad Rafe Hatshan",
+      eyebrow: "Interactive teaching tool · Laboratory safety",
+      h1: "Laboratory Safety",
+      lead: "Know the hazards, know where the emergency equipment is, and know what to do in the first seconds.",
+      by: 'Developed by <a href="../../">Dr. Mohammad Rafe Hatshan</a>',
+      cue: "Start at the first station",
+      f1: "interactive stations", f2: "GHS hazard pictograms", f3: "minimum eye-rinse time",
+      briefLbl: "Before you start", briefTitle: "Six stations, one journey",
+      briefTxt: "Go through the stations in order or as you like: try, choose and make mistakes here, where mistakes cost nothing. Each station is complete when you finish its task, and your progress is saved in your browser.",
+      pill: "This tool does not replace your lab's own safety training or your supervisor's instructions.",
+      progLbl: "Your progress",
+      c1k: "Station one", c1h: "At the door", c1s: "What you wear and carry decides whether you get in at all.",
+      kitH: "Get ready to enter", kitGoal: "Pick everything you need before entering, leave behind what has no place in the lab, then ask for the door to open.",
+      checkBtn: "Ask to open the door", kitReset: "Start again",
+      done1: "Station one complete: you are ready to enter.",
+      c2k: "Station two", c2h: "The language of hazard", c2s: "Pictograms, labels and safety data sheets tell you a great deal, if you read them.",
+      pictH: "The nine GHS hazard pictograms", pictGoal: "Flip each card to learn what the pictogram means and where you meet it in the lab. This task is complete once you have flipped all nine.",
+      sigH: "Signal word", sigGoal: "A label carries only one of two words, which shows how severe the hazard is.",
+      sigD: "Danger", sigDt: "for the more severe hazards.", sigW: "Warning", sigWt: "for the less severe hazards.",
+      sigCat: "In the GHS, category 1 is the most severe within a hazard class, the opposite of the NFPA scale, where 4 is the most severe. Don't mix them up.",
+      nfpaH: "The NFPA 704 diamond", nfpaNote: "The numbers in the figure are for illustration only, not for a particular substance. Tap each part to learn what it means.",
+      labH: "Read the label", labGoal: "A GHS label for methanol. Tap each number to learn what that part tells you.",
+      sdsH: "Safety data sheet (SDS)", sdsGoal: "Every hazardous chemical has a sheet of sixteen sections in a fixed order. The sections marked in gold are the ones to read before every experiment. Answer the questions by choosing the right section.",
+      done2: "Station two complete: you can now read the language of hazard.",
+      c3k: "Station three", c3h: "The lab map", c3s: "Know where every piece of emergency equipment is before you need it, not after.",
+      done3: "Station three complete: you know where the emergency equipment is.",
+      c4k: "Station four", c4h: "At the bench", c4s: "Simple rules that prevent many accidents.",
+      mixH: "What happens if you mix them?", mixGoal: "Choose one substance from each side to see what happens when they meet. This is on screen only: never mix any of these in the lab. The task is complete after trying four pairs.",
+      done4: "Station four complete.",
+      c5k: "Station five", c5h: "When things go wrong", c5s: "In an emergency the first seconds matter most. Decide now, while you are calm.",
+      fireH: "Which extinguisher for which fire?", fireGoal: "Choose the type of fire to see which extinguishers suit it and which make it worse.",
+      fireNote: "Read the label on the extinguisher near you before you need it; types and their class markings differ between countries and manufacturers.",
+      passH: "Using an extinguisher: four steps", passGoal: "Only fight a fire if it is small, you are trained, and your exit is behind you. Otherwise leave and raise the alarm.",
+      numH: "Emergency numbers in Saudi Arabia",
+      n911: "Unified emergency number (in the Riyadh, Makkah, Madinah and Eastern Province regions)",
+      n997: "Saudi Red Crescent (ambulance)", n998: "Civil Defense",
+      labNumL: "Internal emergency number in your building:", labNumN: "Ask your supervisor and write it here; it is saved in your browser.",
+      done5: "Station five complete: you know what to do in an emergency.",
+      c6k: "Station six", c6h: "Readiness check", c6s: "Fifteen questions from a larger bank, different every time. You need twelve right.",
+      m_scope: "Scope of this tool",
+      m_scopeB: "<p>The tool presents general, widely agreed principles of chemical laboratory safety, based on the references listed. Every lab has rules specific to its site, equipment and chemicals, and those always come first.</p><p>The emergency numbers come from the national numbering plan of the Communications, Space and Technology Commission; 911 operates in the regions listed. Check the numbers posted in your building.</p><p>The emergency answers here are for learning and are no substitute for professional first aid.</p>",
+      m_refs: "References",
+      foot: "Non-profit teaching material.",
+      foot_back: "Back to the personal website"
+    }
+  };
+  function initLang() {
+    var q = (location.search.match(/[?&]lang=(ar|en)/) || [])[1];
+    if (q) return q;
+    try { var s = localStorage.getItem("ls-lang"); if (s === "ar" || s === "en") return s; } catch (e) { }
+    return /^ar/i.test(navigator.language || "") ? "ar" : "en";
+  }
+  function applyStatic() {
+    var d = T[LANG], h = document.documentElement;
+    h.lang = LANG; h.dir = LANG === "ar" ? "rtl" : "ltr";
+    $$("[data-t]").forEach(function (el) { var v = d[el.getAttribute("data-t")]; el.innerHTML = v == null ? "" : v; });
+    document.title = d.title;
+    var home = LANG === "ar" ? "../../?lang=ar" : "../../";
+    $("#backTop").href = home; $("#backFoot").href = home;
+    $("#backArrow").textContent = LANG === "ar" ? "→" : "←";
+    $("#langBtn").innerHTML = LANG === "ar" ? '<span lang="en">English</span>' : '<span lang="ar">العربية</span>';
+    $("#langBtn").setAttribute("aria-label", LANG === "ar" ? "Switch to English" : "التبديل إلى العربية");
+    $("#cnav").setAttribute("aria-label", tx("المحطات", "Stations"));
+  }
+
+  /* ================= GHS pictograms ================= */
+  var PG = {
+    bomb: '<circle cx="43" cy="60" r="9" fill="#111"/><g stroke="#111" stroke-width="3.4" stroke-linecap="round"><path d="M52 51 60 43M55 57 67 55M47 49 47 37M58 48l9-12M61 62l9 3M38 50l-5-8"/></g><path d="M63 34l6-2-1 6zM71 51l6 1-3 5zM44 30l3-5 3 6zM70 66l5 3-5 2z" fill="#111"/>',
+    flame: '<path d="M50 26c3 8 13 12 13 25a13 13 0 0 1-26 0c0-7 3-10 6-15 0 6 2 8 4 9-1-8 1-13 3-19z" fill="#111"/><rect x="34" y="68" width="32" height="4.5" fill="#111"/>',
+    oxid: '<circle cx="50" cy="57" r="9.5" fill="none" stroke="#111" stroke-width="4.6"/><path d="M50 24c2 5 9 8 9 15a9 9 0 0 1-18 0c0-4 2-7 4-10 0 4 1 5 3 6-1-5 0-8 2-11z" fill="#111"/><rect x="34" y="70" width="32" height="4.5" fill="#111"/>',
+    gas: '<g fill="#111"><rect x="27" y="49" width="39" height="14" rx="7"/><rect x="66" y="52.5" width="5" height="7"/><rect x="71" y="50" width="3.5" height="12" rx="1"/></g>',
+    corr: '<g stroke="#111" stroke-width="6.5" stroke-linecap="round"><path d="M27 25l15 11M55 25l15 11"/></g><g fill="#111"><circle cx="43" cy="44" r="3"/><circle cx="43" cy="52" r="2.4"/><circle cx="70" cy="44" r="3"/><circle cx="70" cy="52" r="2.4"/><path d="M26 60h27v10H26z"/><path d="M57 63h15q3 0 3 3v1q0 3-3 3H57z"/><path d="M58 55h3v9h-3zM62 54h3v10h-3zM66 55h3v9h-3z"/></g><path d="M38 60l3 5 3-5z" fill="#fff"/>',
+    skull: '<path d="M50 27c-9 0-15 6-15 13 0 5 3 8 5 9v6h20v-6c2-1 5-4 5-9 0-7-6-13-15-13z" fill="#111"/><path d="M35 60l30 11M65 60 35 71" stroke="#111" stroke-width="5" stroke-linecap="round"/><circle cx="44.5" cy="40" r="3.8" fill="#fff"/><circle cx="55.5" cy="40" r="3.8" fill="#fff"/><path d="M50 45l-2.2 3.5h4.4z" fill="#fff"/>',
+    excl: '<rect x="45.5" y="26" width="9" height="31" rx="4.5" fill="#111"/><circle cx="50" cy="66" r="5.2" fill="#111"/>',
+    health: '<g fill="#111"><circle cx="50" cy="32" r="6"/><path d="M37 72V52c0-7 6-12 13-12s13 5 13 12v20z"/></g><path d="M50 49l2 5 5-2-2 5 5 2-5 2 2 5-5-2-2 5-2-5-5 2 2-5-5-2 5-2-2-5 5 2z" fill="#fff"/>',
+    env: '<g stroke="#111" stroke-width="3" stroke-linecap="round" fill="none"><path d="M36 64V35M36 44l-7-7M36 51l8-7M36 40l6-6"/><path d="M25 66h50"/></g><path d="M51 58c5-6 13-6 17 0-4 6-12 6-17 0zM68 58l6-4v8z" fill="#111"/><circle cx="56" cy="57" r="1.3" fill="#fff"/>'
+  };
+  function pict(k, size) {
+    return '<svg viewBox="0 0 100 100"' + (size ? ' width="' + size + '" height="' + size + '"' : "") + ' aria-hidden="true"><path d="M50 5 95 50 50 95 5 50Z" fill="#fff" stroke="#D52B1E" stroke-width="7" stroke-linejoin="miter"/>' + PG[k] + "</svg>";
+  }
+  var PICTS = [
+    { k: "flame", c: "GHS02", n: { ar: "اللهب", en: "Flame" },
+      h: { ar: "غازات وسوائل ومواد صلبة قابلة للاشتعال، ومواد تشتعل ذاتيًا في الهواء، ومواد ذاتية التسخين، ومواد تطلق غازًا قابلًا للاشتعال مع الماء، ومواد ذاتية التفاعل، وبيروكسيدات عضوية.", en: "Flammable gases, liquids and solids; pyrophoric and self-heating substances; substances that emit flammable gas with water; self-reactive substances; organic peroxides." },
+      e: { ar: "في المعمل: الإيثانول، والأسيتون.", en: "In the lab: ethanol, acetone." } },
+    { k: "oxid", c: "GHS03", n: { ar: "اللهب فوق دائرة", en: "Flame over circle" },
+      h: { ar: "مواد مؤكسدة: غازات أو سوائل أو مواد صلبة تمدّ الحريق بالأكسجين فتجعله أشد.", en: "Oxidisers: gases, liquids or solids that feed a fire with oxygen and make it fiercer." },
+      e: { ar: "في المعمل: برمنغنات البوتاسيوم، ونترات الفضة.", en: "In the lab: potassium permanganate, silver nitrate." } },
+    { k: "bomb", c: "GHS01", n: { ar: "القنبلة المنفجرة", en: "Exploding bomb" },
+      h: { ar: "متفجرات، ومواد ذاتية التفاعل، وبيروكسيدات عضوية.", en: "Explosives, self-reactive substances, organic peroxides." },
+      e: { ar: "في المعمل: حمض البكريك إذا جفّ.", en: "In the lab: picric acid once it has dried out." } },
+    { k: "corr", c: "GHS05", n: { ar: "التآكل", en: "Corrosion" },
+      h: { ar: "تآكل الجلد وحروقه، وتلف العين الشديد، والتآكل للفلزات.", en: "Skin corrosion and burns, serious eye damage, corrosive to metals." },
+      e: { ar: "في المعمل: حمض الهيدروكلوريك المركز، وهيدروكسيد الصوديوم.", en: "In the lab: concentrated hydrochloric acid, sodium hydroxide." } },
+    { k: "gas", c: "GHS04", n: { ar: "أسطوانة الغاز", en: "Gas cylinder" },
+      h: { ar: "غازات تحت الضغط: قد تنفجر الأسطوانة إذا سُخّنت، والغاز المبرَّد قد يسبب حروقًا من البرد.", en: "Gases under pressure: the cylinder may explode if heated, and refrigerated gas can cause cold burns." },
+      e: { ar: "في المعمل: أسطوانات النيتروجين والأرغون.", en: "In the lab: nitrogen and argon cylinders." } },
+    { k: "skull", c: "GHS06", n: { ar: "الجمجمة والعظمتان", en: "Skull and crossbones" },
+      h: { ar: "سمية حادة: مادة قاتلة أو سامة بالبلع أو بملامسة الجلد أو بالاستنشاق، ولو بكمية صغيرة.", en: "Acute toxicity: fatal or toxic if swallowed, in contact with skin or inhaled, even in small amounts." },
+      e: { ar: "في المعمل: الميثانول، وسيانيد الصوديوم.", en: "In the lab: methanol, sodium cyanide." } },
+    { k: "excl", c: "GHS07", n: { ar: "علامة التعجب", en: "Exclamation mark" },
+      h: { ar: "مهيّج للجلد أو العين، ومحسّس للجلد، وسمية حادة أقل (ضار)، وتأثير مخدّر، وتهيّج الجهاز التنفسي.", en: "Skin or eye irritant, skin sensitiser, lower acute toxicity (harmful), narcotic effects, respiratory tract irritation." },
+      e: { ar: "في المعمل: كربونات الصوديوم (تهيّج العين).", en: "In the lab: sodium carbonate (eye irritation)." } },
+    { k: "health", c: "GHS08", n: { ar: "الخطر الصحي", en: "Health hazard" },
+      h: { ar: "مسرطن، ومطفِّر، وسام للتناسل، ومحسّس للجهاز التنفسي، وسام لأعضاء محددة، وخطر الشفط إلى الرئتين.", en: "Carcinogen, mutagen, reproductive toxicity, respiratory sensitiser, target organ toxicity, aspiration hazard." },
+      e: { ar: "في المعمل: ثنائي كلورو الميثان، والميثانول (يتلف الأعضاء).", en: "In the lab: dichloromethane; methanol (organ damage)." } },
+    { k: "env", c: "GHS09", n: { ar: "البيئة", en: "Environment" },
+      h: { ar: "خطر على البيئة المائية: سام للكائنات المائية، وقد يدوم أثره طويلًا. لا يُسكب في المغسلة أبدًا.", en: "Hazardous to the aquatic environment: toxic to aquatic life, sometimes with long-lasting effects. Never down the sink." },
+      e: { ar: "في المعمل: نترات الفضة، وكبريتات النحاس.", en: "In the lab: silver nitrate, copper(II) sulfate." } }
+  ];
+  var FLIPPED = {};
+  function renderPicts() {
+    $("#picts").innerHTML = PICTS.map(function (p, i) {
+      return '<button class="pc' + (FLIPPED[p.k] ? " seen" : "") + '" type="button" data-i="' + i + '" aria-label="' + L(p.n) + '"><span class="in"><span class="fa">' + pict(p.k) + "<b>" + L(p.n) + '</b><small>' + p.c + '</small></span><span class="ba"><b>' + L(p.n) + "</b>" + L(p.h) + '<span class="ex">' + L(p.e) + "</span></span></span></button>";
+    }).join("");
+    $$("#picts .pc").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var p = PICTS[+b.dataset.i]; b.classList.toggle("flip"); FLIPPED[p.k] = true; b.classList.add("seen"); pictCount(); check2();
+      });
+    });
+    pictCount();
+  }
+  function pictCount() { var n = Object.keys(FLIPPED).length; $("#pictCount").textContent = tx("قلبت ", "Flipped ") + n + " / 9"; }
+
+  /* ================= label ================= */
+  var LAB = {
+    1: { ar: ["معرّف المنتج", "اسم المادة كما في صحيفة بيانات السلامة، ومعه رقم CAS الذي يحدد المادة دون لبس."], en: ["Product identifier", "The name used in the safety data sheet, with the CAS number that identifies the substance unambiguously."] },
+    2: { ar: ["كلمة التنبيه", "«خطر» هنا لأن للميثانول مخاطر شديدة. لو كانت المخاطر أقل لظهرت «تحذير»."], en: ["Signal word", "“Danger” here because methanol has severe hazards. Less severe hazards would carry “Warning”."] },
+    3: { ar: ["رموز الخطر", "ثلاثة رموز: اللهب (قابل للاشتعال)، والجمجمة (سام)، والخطر الصحي (يتلف الأعضاء). الرمز يلفت نظرك، والتفاصيل في العبارات."], en: ["Pictograms", "Three pictograms: flame (flammable), skull and crossbones (toxic) and health hazard (organ damage). The pictogram catches your eye; the details are in the statements."] },
+    4: { ar: ["عبارات الخطر (H)", "تصف طبيعة الخطر بصياغة موحدة ولكل منها رمز يبدأ بالحرف H، مثل H225: سائل وبخار شديد القابلية للاشتعال."], en: ["Hazard statements (H)", "Describe the nature of the hazard in standard wording, each with a code starting with H, such as H225: highly flammable liquid and vapour."] },
+    5: { ar: ["عبارات الاحتياط (P)", "تقول لك ماذا تفعل: كيف تمنع الخطر، وكيف تستجيب، وكيف تخزّن المادة وتتخلص منها. رموزها تبدأ بالحرف P."], en: ["Precautionary statements (P)", "Tell you what to do: how to prevent harm, how to respond, and how to store and dispose of the substance. Their codes start with P."] },
+    6: { ar: ["بيانات المورّد", "اسم الشركة المصنّعة أو المورّدة وعنوانها وهاتفها، لتعرف مصدر المادة ومن تسأل."], en: ["Supplier identification", "Name, address and telephone number of the manufacturer or supplier, so you know where the chemical came from and whom to ask."] }
+  };
+  var LAB_ON = 0;
+  function renderLabel() {
+    $("#labPg").innerHTML = "<i>3</i>" + pict("flame") + pict("skull") + pict("health");
+    $$("#glabel .hs").forEach(function (h) {
+      h.classList.toggle("on", +h.dataset.h === LAB_ON);
+      h.onclick = function () { LAB_ON = +h.dataset.h; renderLabel(); };
+      h.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); h.click(); } };
+    });
+    var d = LAB[LAB_ON];
+    $("#labInfo").innerHTML = d ? "<b>" + LAB_ON + " · " + d[LANG][0] + "</b>" + d[LANG][1] : tx("اضغط رقمًا على الملصق.", "Tap a number on the label.");
+  }
+
+  /* ================= NFPA ================= */
+  var NF = {
+    h: { ar: ["الأزرق: الخطر الصحي", "مدى ضرر المادة على الصحة عند التعرض لها في حالة طارئة، من 0 (لا خطر يُذكر) إلى 4 (قد يسبب الوفاة بتعرض قصير)."], en: ["Blue: health", "How harmful exposure is during an emergency, from 0 (no significant hazard) to 4 (short exposure could be fatal)."] },
+    f: { ar: ["الأحمر: قابلية الاشتعال", "مدى سهولة اشتعال المادة، من 0 (لا تشتعل) إلى 4 (تشتعل بسرعة في الظروف العادية)."], en: ["Red: flammability", "How easily the material burns, from 0 (will not burn) to 4 (ignites readily under normal conditions)."] },
+    i: { ar: ["الأصفر: عدم الثبات", "مدى قابلية المادة للتفاعل العنيف أو الانفجار، من 0 (ثابتة) إلى 4 (قد تنفجر في الظروف العادية)."], en: ["Yellow: instability", "How likely the material is to react violently or explode, from 0 (stable) to 4 (may detonate under normal conditions)."] },
+    s: { ar: ["الأبيض: مخاطر خاصة", "رموز مثل OX (مادة مؤكسدة)، وW مشطوبة بخط (تتفاعل مع الماء فلا يُستخدم الماء)، وSA (غاز خانق بسيط)."], en: ["White: special hazards", "Symbols such as OX (oxidiser), W with a line through it (reacts with water, so no water), and SA (simple asphyxiant gas)."] }
+  };
+  var NF_ON = "h";
+  function renderNfpa() {
+    $$("#nfpaSvg .q").forEach(function (g) {
+      g.classList.toggle("on", g.dataset.q === NF_ON);
+      g.setAttribute("aria-label", NF[g.dataset.q][LANG][0]);
+      g.onclick = function () { NF_ON = g.dataset.q; renderNfpa(); };
+      g.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); g.onclick(); } };
+    });
+    var d = NF[NF_ON][LANG];
+    $("#nfpaInfo").innerHTML = "<b>" + d[0] + "</b>" + d[1];
+    var cols = ["#E9F1E2", "#F6EFC8", "#F7DDB0", "#F2B9A4", "#E58A80"];
+    $("#nfpaScale").innerHTML = NF_ON === "s" ? "" : [0, 1, 2, 3, 4].map(function (n) { return '<span style="background:' + cols[n] + '">' + n + "</span>"; }).join("");
+  }
+
+  /* ================= SDS ================= */
+  var SDS = [
+    { ar: "التعريف", en: "Identification" }, { ar: "تحديد المخاطر", en: "Hazard identification", key: 1 },
+    { ar: "التركيب ومعلومات المكونات", en: "Composition / ingredients" }, { ar: "تدابير الإسعافات الأولية", en: "First-aid measures", key: 1 },
+    { ar: "تدابير مكافحة الحريق", en: "Fire-fighting measures" }, { ar: "تدابير الانسكاب العرضي", en: "Accidental release measures" },
+    { ar: "المناولة والتخزين", en: "Handling and storage", key: 1 }, { ar: "ضوابط التعرض والحماية الشخصية", en: "Exposure controls / personal protection", key: 1 },
+    { ar: "الخواص الفيزيائية والكيميائية", en: "Physical and chemical properties" }, { ar: "الثبات والتفاعلية", en: "Stability and reactivity" },
+    { ar: "المعلومات السمية", en: "Toxicological information" }, { ar: "المعلومات البيئية", en: "Ecological information" },
+    { ar: "اعتبارات التخلص", en: "Disposal considerations" }, { ar: "معلومات النقل", en: "Transport information" },
+    { ar: "المعلومات التنظيمية", en: "Regulatory information" }, { ar: "معلومات أخرى", en: "Other information" }
+  ];
+  var SDSQ = [
+    { s: 8, ar: "أي القفازات والنظارات يلزمك ارتداؤها؟", en: "Which gloves and eye protection do you need?" },
+    { s: 4, ar: "ماذا تفعل إذا ابتلع زميلك المادة؟", en: "What do you do if a colleague swallows it?" },
+    { s: 10, ar: "ما التفاعلات الخطرة والظروف التي يجب تجنبها؟", en: "Which hazardous reactions and conditions must be avoided?" },
+    { s: 9, ar: "ما نقطة الوميض للمادة؟", en: "What is the substance's flash point?" },
+    { s: 7, ar: "كيف تُخزَّن المادة؟", en: "How should the substance be stored?" },
+    { s: 6, ar: "كيف يُتعامل مع انسكاب المادة؟", en: "How is a spill of the substance handled?" }
+  ];
+  var SQ = { order: shuffle(SDSQ.map(function (q, i) { return i; })), i: 0, done: false };
+  function renderSds() {
+    $("#sds").innerHTML = SDS.map(function (s, i) { return '<button type="button" data-s="' + (i + 1) + '"' + (s.key ? ' class="key"' : "") + "><b>" + (i + 1) + "</b><span>" + L(s) + "</span></button>"; }).join("");
+    $$("#sds button").forEach(function (b) { b.addEventListener("click", function () { sdsAnswer(+b.dataset.s, b); }); });
+    renderSdsQ();
+  }
+  function renderSdsQ() {
+    if (SQ.done) { $("#sdsq").innerHTML = "<b>" + tx("أحسنت! أجبت عن الأسئلة الستة.", "Well done! You answered all six questions.") + '</b><button class="btn light" type="button" id="sdsAgain">' + tx("أعد الأسئلة", "Repeat") + "</button>"; $("#sdsAgain").onclick = function () { SQ = { order: shuffle(SDSQ.map(function (q, i) { return i; })), i: 0, done: false }; renderSds(); }; return; }
+    var q = SDSQ[SQ.order[SQ.i]];
+    $("#sdsq").innerHTML = "<b>" + L(q) + "</b><span>" + (SQ.i + 1) + " / " + SDSQ.length + "</span>";
+  }
+  function sdsAnswer(s, b) {
+    if (SQ.done) return;
+    var q = SDSQ[SQ.order[SQ.i]];
+    if (s === q.s) {
+      b.classList.add("ok");
+      setTimeout(function () { b.classList.remove("ok"); SQ.i++; if (SQ.i >= SDSQ.length) { SQ.done = true; ST.sds = true; save(); check2(); } renderSdsQ(); }, 700);
+    } else { b.classList.remove("no"); void b.offsetWidth; b.classList.add("no"); setTimeout(function () { b.classList.remove("no"); }, 700); }
+  }
+  function check2() { if (Object.keys(FLIPPED).length >= 9 && (SQ.done || ST.sds)) complete(2); }
+
+  /* ================= 01 door ================= */
+  var KIT = [
+    { k: "goggles", ok: 1, ar: "نظارة واقية من رذاذ المواد الكيميائية", en: "Chemical splash goggles", w: { ar: "تُلبس طوال وجود مواد كيميائية في المعمل، حتى لو لم تكن أنت من يستخدمها.", en: "Worn whenever chemicals are in use in the lab, even when you are not the one using them." } },
+    { k: "coat", ok: 1, ar: "معطف المختبر مغلق الأزرار", en: "Lab coat, buttoned", w: { ar: "يحمي جلدك وملابسك من الرذاذ؛ والمعطف المفتوح لا يحمي الجذع.", en: "Protects your skin and clothes from splashes; an open coat leaves your body exposed." } },
+    { k: "shoes", ok: 1, ar: "حذاء مغلق يغطي القدم كلها", en: "Closed shoes covering the whole foot", w: { ar: "الانسكاب والزجاج المكسور يصلان إلى الأرض أولًا.", en: "Spills and broken glass reach the floor first." } },
+    { k: "legs", ok: 1, ar: "ملابس تغطي الساقين", en: "Clothing that covers the legs", w: { ar: "الجلد المكشوف أول ما يصيبه الرذاذ.", en: "Exposed skin is the first thing a splash hits." } },
+    { k: "hair", ok: 1, ar: "شعر طويل مربوط، وأطراف الملابس الفضفاضة مثبتة", en: "Long hair tied back, loose ends secured", w: { ar: "الشعر والأطراف المتدلية قد تلامس اللهب أو تعلق في الأجهزة.", en: "Hair and loose ends can reach a flame or catch in equipment." } },
+    { k: "prelab", ok: 1, ar: "قرأت خطوات التجربة وصحائف بيانات السلامة", en: "Procedure and SDSs read beforehand", w: { ar: "تعرف المخاطر قبل أن تبدأ، لا أثناء التجربة.", en: "You know the hazards before you start, not halfway through." } },
+    { k: "sandals", ok: 0, ar: "صندل أو حذاء مفتوح", en: "Sandals or open shoes", w: { ar: "يترك القدم مكشوفة للانسكاب والزجاج.", en: "Leaves your feet exposed to spills and glass." } },
+    { k: "shorts", ok: 0, ar: "بنطال قصير", en: "Shorts", w: { ar: "يترك الساقين مكشوفتين؛ المعطف لا يغطيهما.", en: "Leaves your legs exposed; the lab coat does not cover them." } },
+    { k: "food", ok: 0, ar: "قهوة أو وجبة خفيفة", en: "Coffee or a snack", w: { ar: "الطعام والشراب ممنوعان في المعمل: قد يمتصان المواد الكيميائية فتُبتلع.", en: "No food or drink in the lab: they can pick up chemicals that you then swallow." } },
+    { k: "glasses", ok: 0, ar: "نظارة طبية عادية بدل الواقية", en: "Ordinary glasses instead of goggles", w: { ar: "تترك فراغات حول العين، وليست مصممة لصد الرذاذ. توجد نظارات واقية تُلبس فوق النظارة الطبية.", en: "They leave gaps around the eyes and are not designed to stop splashes. Goggles that fit over prescription glasses exist." } },
+    { k: "jewel", ok: 0, ar: "أساور وقلائد متدلية", en: "Dangling bracelets and necklaces", w: { ar: "قد تعلق في الأجهزة، أو تحبس المادة الكيميائية على الجلد.", en: "They can catch on equipment or trap a chemical against your skin." } }
+  ];
+  var KITORDER = shuffle(KIT.map(function (k, i) { return i; }));
+  var PICK = {}, KIT_CHECKED = false;
+  function renderKit() {
+    $("#kit").innerHTML = KITORDER.map(function (i) {
+      var k = KIT[i], on = !!PICK[k.k], cls = "";
+      if (KIT_CHECKED) { if (on && !k.ok) cls = "wrong"; else if (!on && k.ok) cls = "miss"; }
+      return '<button type="button" data-k="' + k.k + '" aria-pressed="' + on + '"' + (cls ? ' class="' + cls + '"' : "") + '><span class="bx">' + (on ? "✓" : "") + "</span><span>" + L(k) + "</span></button>";
+    }).join("");
+    $$("#kit button").forEach(function (b) { b.addEventListener("click", function () { PICK[b.dataset.k] = !PICK[b.dataset.k]; KIT_CHECKED = false; $("#issues").innerHTML = ""; renderKit(); }); });
+    if (!$("#doorbox").classList.contains("open")) $("#doormsg").innerHTML = tx("الباب مغلق. اختر ما يلزمك ثم اطلب فتحه.", "The door is closed. Choose what you need, then ask for it to open.");
+    else $("#doormsg").innerHTML = "<b>" + tx("فُتح الباب.", "The door is open.") + "</b> " + tx("مرحبًا بك في المعمل.", "Welcome to the lab.");
+  }
+  function checkDoor() {
+    KIT_CHECKED = true;
+    var miss = KIT.filter(function (k) { return k.ok && !PICK[k.k]; }), wrong = KIT.filter(function (k) { return !k.ok && PICK[k.k]; });
+    var box = $("#doorbox");
+    renderKit();
+    if (!miss.length && !wrong.length) {
+      box.classList.add("open"); $("#doorLight").setAttribute("fill", "#3FAE76");
+      $("#issues").innerHTML = "";
+      $("#doormsg").innerHTML = "<b>" + tx("فُتح الباب.", "The door is open.") + "</b> " + tx("مرحبًا بك في المعمل.", "Welcome to the lab.");
+      complete(1);
+    } else {
+      box.classList.remove("open", "shake"); void box.offsetWidth; box.classList.add("shake");
+      $("#doorLight").setAttribute("fill", "#E0574E");
+      $("#doormsg").innerHTML = "<b>" + tx("الباب لا يُفتح.", "The door stays shut.") + "</b> " + tx("راجع الملاحظات بجانبك.", "Check the notes beside you.");
+      $("#issues").innerHTML = wrong.map(function (k) { return "<li><b>" + tx("اتركه خارج المعمل: ", "Leave it outside: ") + L(k) + "</b>" + L(k.w) + "</li>"; }).join("") +
+        miss.map(function (k) { return '<li class="m"><b>' + tx("ينقصك: ", "Missing: ") + L(k) + "</b>" + L(k.w) + "</li>"; }).join("");
+    }
+  }
+
+  /* ================= 03 map ================= */
+  var MI = {
+    exit: '<rect x="-15" y="-10" width="30" height="20" rx="3" fill="#1F7A4D"/><path d="M-8 0h12M0-6l6 6-6 6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    alarm: '<rect x="-12" y="-12" width="24" height="24" rx="3" fill="#D52B1E"/><circle r="6" fill="#fff"/><circle r="2.4" fill="#D52B1E"/>',
+    ext: '<rect x="-6" y="-9" width="12" height="20" rx="5" fill="#D52B1E"/><rect x="-3" y="-14" width="6" height="5" fill="#333"/><path d="M3-12h7l2 4" stroke="#333" stroke-width="2" fill="none"/>',
+    blanket: '<rect x="-12" y="-12" width="24" height="24" rx="3" fill="#D52B1E"/><path d="M-6-4h12M-6 1h12M-6 6h12" stroke="#fff" stroke-width="2"/>',
+    shower: '<path d="M-10-6h20l-4 5h-12z" fill="#0084BD"/><path d="M-6 3v6M0 3v8M6 3v6" stroke="#3FA9DA" stroke-width="2" stroke-linecap="round"/><rect x="-1.5" y="-13" width="3" height="7" fill="#0084BD"/>',
+    eyewash: '<rect x="-13" y="-12" width="26" height="24" rx="4" fill="#1F7A4D"/><path d="M-9 0q9-9 18 0q-9 9-18 0z" fill="#fff"/><circle r="3" fill="#1F7A4D"/>',
+    aid: '<rect x="-12" y="-12" width="24" height="24" rx="3" fill="#1F7A4D"/><path d="M-2.5-7h5v4.5H7v5H2.5V7h-5V2.5H-7v-5h4.5z" fill="#fff"/>',
+    hood: '<rect x="-14" y="-11" width="28" height="22" rx="2" fill="#5D6E78"/><rect x="-10" y="-7" width="20" height="10" fill="#C9D6DD"/><path d="M-8 7h16" stroke="#fff" stroke-width="2"/>',
+    spill: '<path d="M-10-8h20l-3 18h-14z" fill="#E8B83A"/><rect x="-11" y="-11" width="22" height="4" rx="2" fill="#8A5A00"/><path d="M-4 0h8" stroke="#8A5A00" stroke-width="2"/>',
+    waste: '<rect x="-9" y="-10" width="18" height="21" rx="2" fill="#8A5A00"/><rect x="-4" y="-14" width="8" height="4" fill="#5D3C00"/><rect x="-6" y="-3" width="12" height="7" fill="#fff"/>',
+    glass: '<rect x="-12" y="-9" width="24" height="19" rx="2" fill="#E3E0D2" stroke="#5D6E78" stroke-width="1.5"/><path d="M-6 4l3-9 3 6 2-4 3 7z" fill="#3FA9DA"/>'
+  };
+  var MAP = [
+    { k: "exit", x: 862, y: 260, n: { ar: "مخرج الطوارئ", en: "Emergency exit" }, t: { ar: "اعرف طريقين للخروج من كل معمل. أبقِ الممرات والأبواب خالية دائمًا، ولا تسدّ مخرجًا ولو مؤقتًا.", en: "Know two ways out of every lab. Keep corridors and doors clear at all times, and never block an exit, even briefly." } },
+    { k: "alarm", x: 852, y: 186, n: { ar: "زر إنذار الحريق", en: "Fire alarm call point" }, t: { ar: "شغّله عند حريق لا يمكن السيطرة عليه، ثم غادر فورًا من أقرب مخرج.", en: "Activate it for a fire that cannot be controlled, then leave at once by the nearest exit." } },
+    { k: "ext", x: 852, y: 112, n: { ar: "طفاية الحريق", en: "Fire extinguisher" }, t: { ar: "اعرف نوعها من ملصقها قبل أن تحتاجها. تُستخدم للحرائق الصغيرة فقط، وظهرك إلى المخرج. تذكّر الخطوات الأربع في المحطة الخامسة.", en: "Know its type from the label before you need it. Use it only on small fires, with your back to the exit. The four steps are in station five." } },
+    { k: "blanket", x: 852, y: 360, n: { ar: "بطانية الحريق", en: "Fire blanket" }, t: { ar: "تخنق الحريق الصغير بقطع الهواء عنه، ويمكن أن تساعد في إطفاء ملابس مشتعلة. اسحب الشريطين إلى أسفل بقوة لإخراجها.", en: "Smothers a small fire by cutting off air, and can help put out burning clothing. Pull both tapes sharply downwards to release it." } },
+    { k: "shower", x: 64, y: 66, n: { ar: "دش الطوارئ", en: "Safety shower" }, t: { ar: "للانسكاب الكبير على الجسم أو للملابس المشتعلة. اسحب المقبض، واخلع الملابس الملوثة تحت الماء، واغسل 15 دقيقة على الأقل.", en: "For large splashes on the body or burning clothing. Pull the handle, remove contaminated clothing under the water and rinse for at least 15 minutes." } },
+    { k: "eyewash", x: 150, y: 52, n: { ar: "محطة غسل العين", en: "Eyewash station" }, t: { ar: "يجب أن تصلها خلال نحو 10 ثوانٍ. أبقِ جفنيك مفتوحين بأصابعك واغسل 15 دقيقة على الأقل، وانزع العدسات اللاصقة أثناء الغسل.", en: "You should reach it within about 10 seconds. Hold your eyelids open with your fingers and rinse for at least 15 minutes, removing contact lenses while rinsing." } },
+    { k: "aid", x: 430, y: 40, n: { ar: "حقيبة الإسعافات الأولية", en: "First-aid kit" }, t: { ar: "للإصابات البسيطة فقط. أبلغ المشرف عن كل إصابة مهما صغرت.", en: "For minor injuries only. Report every injury to your supervisor, however small." } },
+    { k: "hood", x: 660, y: 50, n: { ar: "خزانة الأبخرة", en: "Fume hood" }, t: { ar: "للمواد المتطايرة أو السامة أو ذات الرائحة. اعمل على بعد 15 سم (6 بوصات) على الأقل خلف الواجهة، وأنزل الواجهة قدر الإمكان، ولا تُدخل رأسك، ولا تجعلها مخزنًا.", en: "For volatile, toxic or odorous chemicals. Work at least 15 cm (6 in) behind the sash, keep the sash as low as practical, never put your head inside and don't use it as storage." } },
+    { k: "spill", x: 70, y: 444, n: { ar: "عدة الانسكاب", en: "Spill kit" }, t: { ar: "مواد ماصة ومعادِلة للانسكابات الصغيرة، يستخدمها المدرَّبون. في الانسكاب الكبير أو المجهول: غادر وأبلغ.", en: "Absorbents and neutralisers for small spills, used by trained people. For a large or unknown spill: leave and alert." } },
+    { k: "waste", x: 300, y: 472, n: { ar: "حاويات النفايات الكيميائية", en: "Chemical waste containers" }, t: { ar: "حاويات منفصلة وموسومة، مثل المذيبات العضوية المهلجنة، وغير المهلجنة، والمحاليل المائية. أبقها مغلقة، ولا تخلط نفايات مجهولة.", en: "Separate, labelled containers, such as halogenated organic, non-halogenated organic and aqueous waste. Keep them closed and never mix unknown wastes." } },
+    { k: "glass", x: 430, y: 472, n: { ar: "صندوق الزجاج المكسور", en: "Broken-glass box" }, t: { ar: "الزجاج المكسور هنا فقط، لا في السلة العامة. اجمعه بفرشاة ومجرفة، لا بيدك.", en: "Broken glass goes here only, never in the general bin. Collect it with a brush and dustpan, not your hands." } }
+  ];
+  var MS = { mode: "explore", on: null, q: [], i: 0, miss: 0, found: {} };
+  function drawMap() {
+    var s = '<rect x="0" y="0" width="900" height="520" fill="#F6F4EE"/>' +
+      '<g fill="none" stroke="#2A3A45" stroke-width="6"><path d="M880 228V20H20V500H880V292"/></g>' +
+      '<path d="M880 228q-40 0-40 32" fill="none" stroke="#9FB0BA" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+      '<g fill="#E3E0D2" stroke="#B9B2A0"><rect x="190" y="170" width="440" height="64" rx="6"/><rect x="190" y="312" width="440" height="64" rx="6"/><rect x="560" y="22" width="200" height="56" rx="3" fill="#D5DDE1"/><rect x="24" y="120" width="40" height="260" rx="4"/></g>' +
+      '<g fill="#C9D6DD"><rect x="390" y="190" width="40" height="24" rx="5"/><rect x="390" y="332" width="40" height="24" rx="5"/></g>' +
+      '<g font-family="Inter,Arial" font-size="12" fill="#8A9AA4" text-anchor="middle"><text x="300" y="207">BENCH 1</text><text x="300" y="349">BENCH 2</text><text x="520" y="207">BENCH 1</text><text x="520" y="349">BENCH 2</text></g>';
+    s += MAP.map(function (m, i) {
+      return '<g class="hsp" data-i="' + i + '" tabindex="0" role="button" transform="translate(' + m.x + " " + m.y + ')"><circle class="halo" r="24"/><circle class="bg" r="24"/>' + MI[m.k] + "</g>";
+    }).join("");
+    $("#map").innerHTML = s;
+    $$("#map .hsp").forEach(function (g) {
+      g.addEventListener("click", function () { mapClick(+g.dataset.i, g); });
+      g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); mapClick(+g.dataset.i, g); } });
+    });
+    renderMapState();
+  }
+  function mapIcon(k) { return '<svg viewBox="-20 -20 40 40">' + MI[k] + "</svg>"; }
+  function renderMapState() {
+    $("#map").classList.toggle("explore", MS.mode === "explore");
+    $$("#map .hsp").forEach(function (g) {
+      var i = +g.dataset.i, m = MAP[i];
+      g.classList.toggle("on", MS.on === i);
+      g.classList.toggle("found", !!MS.found[m.k] && MS.mode === "chal");
+      g.setAttribute("aria-label", MS.mode === "chal" && !MS.found[m.k] ? tx("موضع على الخريطة", "Map location") : L(m.n));
+    });
+    if (MS.mode === "explore") {
+      $("#mapPrompt").innerHTML = tx("استكشف: اضغط أي أيقونة لتعرف ما هي.", "Explore: tap any icon to learn what it is.");
+      $("#chalBtn").textContent = ST.done[3] ? tx("أعد التحدي", "Retry the challenge") : tx("ابدأ التحدي", "Start the challenge");
+    } else if (MS.i < MS.q.length) {
+      $("#mapPrompt").innerHTML = tx("أين ", "Where is the ") + "<em>" + L(MAP[MS.q[MS.i]].n) + "</em>" + tx("؟", "?") + ' <span class="note" style="margin:0">(' + (MS.i + 1) + " / " + MS.q.length + ")</span>";
+      $("#chalBtn").textContent = tx("أنهِ التحدي", "Stop the challenge");
+    }
+    var m = MS.on != null ? MAP[MS.on] : null;
+    $("#mapInfo").innerHTML = m ? '<div class="ic">' + mapIcon(m.k) + "</div><h4>" + L(m.n) + "</h4><p>" + L(m.t) + "</p>" :
+      "<h4>" + tx("خريطة المعمل", "The lab map") + "</h4><p>" + tx("هذا مخطط معمل نموذجي. في التحدي تظهر الأيقونات بلا أسماء، وعليك أن تجد كل أداة. ثم ابحث عن مواقعها الفعلية في معملك.", "A typical lab plan. In the challenge the icons lose their names and you must find each item. Then look for their real locations in your own lab.") + "</p>";
+    $("#legend").innerHTML = MAP.map(function (mm, i) { return '<button type="button" data-i="' + i + '"' + (MS.found[mm.k] ? ' class="f"' : "") + ">" + (MS.found[mm.k] ? "✓ " : "") + L(mm.n) + "</button>"; }).join("");
+    $("#legend").style.display = MS.mode === "chal" ? "none" : "flex";
+    $$("#legend button").forEach(function (b) { b.onclick = function () { MS.on = +b.dataset.i; renderMapState(); }; });
+  }
+  function mapClick(i, g) {
+    if (MS.mode === "explore") { MS.on = i; renderMapState(); return; }
+    var want = MS.q[MS.i];
+    if (i === want) {
+      MS.found[MAP[i].k] = true; MS.on = i; MS.i++;
+      if (MS.i >= MS.q.length) {
+        MS.mode = "explore"; complete(3);
+        renderMapState();
+        $("#mapPrompt").innerHTML = "✓ " + tx("وجدت الأدوات كلها", "You found them all") + (MS.miss ? tx("، مع " + (MS.miss === 1 ? "محاولة خاطئة واحدة." : MS.miss === 2 ? "محاولتين خاطئتين." : MS.miss <= 10 ? MS.miss + " محاولات خاطئة." : MS.miss + " محاولة خاطئة."), " with " + MS.miss + (MS.miss === 1 ? " wrong tap." : " wrong taps.")) : tx(" دون أي خطأ!", " without a single miss!"));
+        return;
+      }
+      renderMapState();
+    } else {
+      MS.miss++; g.classList.remove("nope"); void g.getBBox(); g.classList.add("nope");
+      setTimeout(function () { g.classList.remove("nope"); }, 700);
+      $("#mapInfo").innerHTML = "<h4>" + tx("ليس هذا", "Not this one") + "</h4><p>" + tx("هذا ", "That is the ") + "<b>" + L(MAP[i].n) + "</b>. " + tx("حاول مرة أخرى.", "Try again.") + "</p>";
+    }
+  }
+  $("#chalBtn").addEventListener("click", function () {
+    if (MS.mode === "chal") { MS.mode = "explore"; MS.on = null; renderMapState(); return; }
+    MS = { mode: "chal", on: null, q: shuffle(MAP.map(function (m, i) { return i; })), i: 0, miss: 0, found: {} };
+    renderMapState();
+    $("#mapInfo").innerHTML = "<h4>" + tx("التحدي", "The challenge") + "</h4><p>" + tx("اضغط على الأيقونة التي تمثل الأداة المذكورة أسفل الخريطة.", "Tap the icon for the item named below the map.") + "</p>";
+  });
+
+  /* ================= 04 rules ================= */
+  var RULES = [
+    { ar: ["لا طعام ولا شراب", "ولا علكة ولا مستحضرات تجميل، ولا تحفظ طعامًا في ثلاجات المعمل."], en: ["No food or drink", "No gum or cosmetics either, and never store food in lab fridges."] },
+    { ar: ["لا تسحب بالفم أبدًا", "استخدم دائمًا أداة سحب الماصّة."], en: ["Never pipette by mouth", "Always use a pipette filler."] },
+    { ar: ["لا تعمل وحدك", "اعمل في الأوقات المحددة وبوجود المشرف فقط."], en: ["Never work alone", "Work only at scheduled times, with a supervisor present."] },
+    { ar: ["أضف الحمض إلى الماء", "ببطء ومع التحريك، لا العكس؛ فالحرارة قد تغلي الماء وتقذف الحمض."], en: ["Add acid to water", "Slowly, with stirring, never the reverse: the heat can boil the water and spit acid out."] },
+    { ar: ["ضع ملصقًا على كل وعاء", "اسم المادة وتركيزها والتاريخ واسمك، حتى لو كان الوعاء مؤقتًا."], en: ["Label every container", "Name, concentration, date and your name, even on a temporary container."] },
+    { ar: ["لا تُعِد المتبقي إلى القارورة الأصلية", "خذ ما تحتاجه فقط، وتخلّص من الزائد بالطريقة المحددة."], en: ["Never return reagent to the stock bottle", "Take only what you need and dispose of the excess as instructed."] },
+    { ar: ["استخدم خزانة الأبخرة", "للمواد المتطايرة أو السامة، وعلى بعد 15 سم على الأقل خلف الواجهة."], en: ["Use the fume hood", "For volatile or toxic chemicals, at least 15 cm behind the sash."] },
+    { ar: ["وجّه فوهة الأنبوب بعيدًا", "عند التسخين، بعيدًا عنك وعن غيرك، ولا تسخّن نظامًا مغلقًا أبدًا."], en: ["Point the tube away", "When heating, away from yourself and others, and never heat a closed system."] },
+    { ar: ["الزجاج الساخن يبدو باردًا", "استخدم الملقط أو قفازات الحرارة، واترك الزجاج يبرد."], en: ["Hot glass looks cold", "Use tongs or heat-resistant gloves, and let glassware cool."] },
+    { ar: ["لا تشمّ ولا تتذوق المواد", "وإن طُلب منك تمييز رائحة فقرّب البخار بيدك من بعيد."], en: ["Don't smell or taste chemicals", "If asked to note an odour, waft the vapour towards you from a distance."] },
+    { ar: ["تخلّص من النفايات في حاويتها", "ولا شيء في المغسلة إلا ما يسمح به المشرف صراحة."], en: ["Waste goes in its container", "Nothing down the sink unless your supervisor explicitly allows it."] },
+    { ar: ["اخلع القفازات قبل لمس المقابض", "والهاتف ولوحة المفاتيح، واغسل يديك قبل مغادرة المعمل."], en: ["Gloves off before door handles", "And phones and keyboards, and wash your hands before leaving the lab."] },
+    { ar: ["القفاز ليس واحدًا لكل المواد", "تحقق من مناسبته للمادة في القسم 8 من صحيفة بيانات السلامة."], en: ["No glove suits every chemical", "Check it suits the chemical in section 8 of the SDS."] },
+    { ar: ["ثبّت أسطوانات الغاز", "قائمة ومربوطة بسلسلة أو حزام، وغطاء الصمام في مكانه عند النقل."], en: ["Secure gas cylinders", "Upright and held by a chain or strap, with the valve cap on when moving."] },
+    { ar: ["أبلغ عن كل حادث", "انسكاب أو كسر أو إصابة، مهما بدا صغيرًا."], en: ["Report every incident", "Spill, breakage or injury, however small it seems."] }
+  ];
+  function renderRules() {
+    $("#rules").innerHTML = RULES.map(function (r, i) { var d = r[LANG]; return '<div class="rule rev"><span class="no">' + (i + 1 < 10 ? "0" : "") + (i + 1) + "</span><div><b>" + d[0] + "</b><span>" + d[1] + "</span></div></div>"; }).join("");
+    observe();
+  }
+
+  /* ================= 04 mixer ================= */
+  var CH = [
+    { k: "bleach", c: "#E9F3C8", aq: 1, ar: "مبيّض (هيبوكلوريت الصوديوم)", en: "Bleach (sodium hypochlorite)" },
+    { k: "nh3", c: "#E6F2F8", aq: 1, ar: "محلول الأمونيا", en: "Ammonia solution" },
+    { k: "hcl", c: "#F3F1EA", aq: 1, ar: "حمض الهيدروكلوريك", en: "Hydrochloric acid" },
+    { k: "h2so4", c: "#FBF1DC", ar: "حمض الكبريتيك المركز", en: "Concentrated sulfuric acid" },
+    { k: "naoh", c: "#FFFFFF", ar: "هيدروكسيد الصوديوم الصلب", en: "Solid sodium hydroxide" },
+    { k: "water", c: "#BFE3F5", aq: 1, ar: "ماء", en: "Water" },
+    { k: "na", c: "#C9D6DD", ar: "فلز الصوديوم", en: "Sodium metal" },
+    { k: "kmno4", c: "#7B2D7A", ar: "برمنغنات البوتاسيوم", en: "Potassium permanganate" },
+    { k: "etoh", c: "#F6F4EE", ar: "إيثانول", en: "Ethanol" },
+    { k: "nacn", c: "#FFFFFF", ar: "سيانيد الصوديوم", en: "Sodium cyanide" },
+    { k: "na2s", c: "#F2E6A6", ar: "كبريتيد الصوديوم", en: "Sodium sulfide" }
+  ];
+  function R(lv, ar, en) { return { lv: lv, ar: ar, en: en }; }
+  var CL2 = R("danger", ["غاز الكلور السام", "يتحرر غاز الكلور، وهو سام ويهيّج العينين والرئتين بشدة."], ["Toxic chlorine gas", "Chlorine gas is released; it is toxic and severely irritates the eyes and lungs."]);
+  var HCN = R("danger", ["غاز سيانيد الهيدروجين القاتل", "الحمض يحوّل السيانيد إلى غاز HCN شديد السمية. لهذا تُحفظ أملاح السيانيد بعيدًا عن الأحماض دائمًا."], ["Deadly hydrogen cyanide gas", "Acid turns cyanide into highly toxic HCN gas. That is why cyanide salts are always kept away from acids."]);
+  var H2S = R("danger", ["غاز كبريتيد الهيدروجين السام", "يتحرر غاز H<sub>2</sub>S السام. رائحته كالبيض الفاسد، لكنه يُتلف حاسة الشم عند التركيز العالي فلا تعود تشمه."], ["Toxic hydrogen sulfide gas", "Toxic H<sub>2</sub>S is released. It smells of rotten eggs, but at high concentration it knocks out your sense of smell."]);
+  var NAW = R("danger", ["تفاعل عنيف مع الماء", "يتفاعل الصوديوم مع الماء مطلقًا غاز الهيدروجين وحرارة كبيرة، وقد يشتعل الهيدروجين أو ينفجر. يُحفظ الصوديوم تحت زيت معدني."], ["Violent reaction with water", "Sodium reacts with water, giving off hydrogen and a lot of heat; the hydrogen can ignite or explode. Sodium is stored under mineral oil."]);
+  var NEUT = R("warn", ["تعادل طارد للحرارة", "تفاعل الحمض والقاعدة يطلق حرارة كبيرة إذا كانا مركّزين، وقد يتطاير الرذاذ. يُجرى ببطء ومع التبريد."], ["Exothermic neutralisation", "Concentrated acid and base release a lot of heat and can spatter. Done slowly, with cooling."]);
+  var RX = {
+    "bleach|nh3": R("danger", ["أبخرة الكلورامين السامة", "يتكوّن الكلورامين، وأبخرته سامة وتهيّج الرئتين. هذا خطر شائع حتى في التنظيف المنزلي."], ["Toxic chloramine vapours", "Chloramines form; their vapours are toxic and irritate the lungs. This is a common hazard even in household cleaning."]),
+    "bleach|hcl": CL2, "bleach|h2so4": CL2, "hcl|kmno4": CL2,
+    "hcl|nacn": HCN, "h2so4|nacn": HCN,
+    "hcl|na2s": H2S, "h2so4|na2s": H2S,
+    "na|water": NAW,
+    "hcl|na": R("danger", ["تفاعل عنيف جدًا", "الصوديوم مع الحمض أعنف من تفاعله مع الماء: هيدروجين وحرارة وخطر اشتعال."], ["Very violent reaction", "Sodium with acid is even more violent than with water: hydrogen, heat and a risk of fire."]),
+    "h2so4|na": R("danger", ["تفاعل عنيف جدًا", "الصوديوم مع الحمض المركز يتفاعل بعنف شديد مع خطر اشتعال."], ["Very violent reaction", "Sodium with concentrated acid reacts very violently, with a risk of fire."]),
+    "etoh|na": R("warn", ["يتحرر الهيدروجين", "التفاعل أبطأ من الماء لكنه يطلق غاز الهيدروجين القابل للاشتعال. لا يُجرى إلا بإشراف وفي ظروف مضبوطة."], ["Hydrogen is released", "Slower than with water, but it still gives off flammable hydrogen. Only done under supervision, in controlled conditions."]),
+    "etoh|kmno4": R("danger", ["مؤكسد قوي مع مادة عضوية", "برمنغنات البوتاسيوم مؤكسدة قوية، وقد تُشعل المواد العضوية أو تسبب تفاعلًا عنيفًا معها. تُخزّن المؤكسدات بعيدًا عن المواد العضوية."], ["Strong oxidiser with an organic", "Potassium permanganate is a strong oxidiser that can ignite organic materials or react violently with them. Oxidisers are stored away from organics."]),
+    "h2so4|kmno4": R("danger", ["خطر انفجار", "يتكوّن سباعي أكسيد ثنائي المنغنيز (Mn<sub>2</sub>O<sub>7</sub>)، وهو مادة غير ثابتة قد تنفجر."], ["Explosion hazard", "Manganese heptoxide (Mn<sub>2</sub>O<sub>7</sub>) forms, an unstable compound that can explode."]),
+    "h2so4|water": R("warn", ["حرارة شديدة", "تخفيف الحمض المركز يطلق حرارة كبيرة. أضف الحمض إلى الماء ببطء ومع التحريك، ولا تضف الماء إلى الحمض أبدًا."], ["Intense heat", "Diluting the concentrated acid releases a lot of heat. Add acid to water slowly with stirring, never water to acid."]),
+    "naoh|water": R("warn", ["حرارة عند الذوبان", "ذوبان هيدروكسيد الصوديوم الصلب يطلق حرارة كبيرة، وقد يغلي المحلول موضعيًا ويتطاير. أضفه تدريجيًا مع التحريك."], ["Heat on dissolving", "Dissolving solid sodium hydroxide releases a lot of heat; the solution can boil locally and spatter. Add it gradually, with stirring."]),
+    "hcl|naoh": NEUT, "h2so4|naoh": NEUT,
+    "hcl|nh3": R("warn", ["حرارة وأبخرة بيضاء", "تفاعل تعادل طارد للحرارة، وتظهر أبخرة بيضاء من كلوريد الأمونيوم."], ["Heat and white fumes", "An exothermic neutralisation, with white fumes of ammonium chloride."]),
+    "etoh|h2so4": R("warn", ["حرارة عند الخلط", "خلط الحمض المركز بالإيثانول يطلق حرارة؛ يُضاف الحمض ببطء ومع التبريد."], ["Heat on mixing", "Mixing the concentrated acid with ethanol releases heat; add the acid slowly, with cooling."]),
+    "bleach|etoh": R("danger", ["تتكون مركبات كلورية", "قد يتكوّن الكلوروفورم ومركبات مكلورة أخرى ضارة."], ["Chlorinated compounds form", "Chloroform and other harmful chlorinated compounds can form."])
+  };
+  var MX = { a: null, b: null, tried: {} };
+  function rxFor(a, b) {
+    var key = [a, b].sort().join("|"); if (RX[key]) return RX[key];
+    var ca = CH.filter(function (c) { return c.k === a; })[0], cb = CH.filter(function (c) { return c.k === b; })[0];
+    if ((a === "na" && cb.aq) || (b === "na" && ca.aq)) return NAW;
+    return null;
+  }
+  function renderMixer() {
+    function col(side) {
+      var other = side === "a" ? MX.b : MX.a;
+      return CH.map(function (c) { return '<button type="button" data-k="' + c.k + '" aria-pressed="' + (MX[side] === c.k) + '"' + (other === c.k ? " disabled" : "") + '><i style="background:' + c.c + '"></i>' + L(c) + "</button>"; }).join("");
+    }
+    $("#chemA").innerHTML = col("a"); $("#chemB").innerHTML = col("b");
+    ["a", "b"].forEach(function (side) {
+      $$("#chem" + side.toUpperCase() + " button").forEach(function (b) { b.addEventListener("click", function () { MX[side] = MX[side] === b.dataset.k ? null : b.dataset.k; renderMixer(); mix(); }); });
+    });
+    mix(true);
+  }
+  function mix(quiet) {
+    var box = $("#flaskbox"), out = $("#rx"), liq = $("#fkLiq");
+    box.classList.remove("danger", "warm");
+    if (!MX.a || !MX.b) { out.className = "rx none"; out.innerHTML = tx("اختر مادة من كل جانب.", "Choose one substance from each side."); liq.setAttribute("fill", "#3FA9DA"); liq.setAttribute("y", MX.a || MX.b ? 170 : 190); return; }
+    var r = rxFor(MX.a, MX.b);
+    liq.setAttribute("y", 150);
+    if (!quiet) { MX.tried[[MX.a, MX.b].sort().join("|")] = 1; if (Object.keys(MX.tried).length >= 4) complete(4); }
+    if (!r) { out.className = "rx none"; liq.setAttribute("fill", "#9FB0BA"); out.innerHTML = "<b>" + tx("لا تفاعل خطر معروف مدرج هنا", "No hazardous reaction listed here") + "</b>" + tx("هذا لا يعني أن الخلط آمن. ارجع دائمًا إلى القسم 10 (الثبات والتفاعلية) في صحيفة بيانات السلامة لكل مادة.", "That does not prove the mixture is safe. Always check section 10 (stability and reactivity) of each substance's SDS."); return; }
+    var d = r[LANG];
+    out.className = "rx " + r.lv;
+    out.innerHTML = '<span class="tag ' + (r.lv === "danger" ? "bad" : "warn") + '">' + (r.lv === "danger" ? tx("خطر", "Danger") : tx("حذر", "Caution")) + "</span><b>" + d[0] + "</b>" + d[1];
+    liq.setAttribute("fill", r.lv === "danger" ? "#D52B1E" : "#E8B83A");
+    void box.offsetWidth; box.classList.add(r.lv === "danger" ? "danger" : "warm");
+  }
+
+  /* ================= 05 scenarios ================= */
+  var ART = {
+    eye: '<svg viewBox="0 0 200 200"><path d="M20 100q80-70 160 0-80 70-160 0z" fill="#E8EEF1"/><circle cx="100" cy="100" r="30" fill="#3FA9DA"/><circle cx="100" cy="100" r="13" fill="#06141D"/><circle cx="108" cy="92" r="5" fill="#fff"/><path d="M140 30q8 16 0 22-8-6 0-22z" fill="#E8B83A"/><path d="M128 50q5 10 0 14-5-4 0-14z" fill="#E8B83A" opacity=".7"/></svg>',
+    sleeve: '<svg viewBox="0 0 200 200"><path d="M30 150 120 90l24 30-90 60z" fill="#E8EEF1"/><path d="M118 92c10-20 0-30 10-50 6 16 20 18 18 40 8-8 6-18 6-24 12 18 12 40-4 54z" fill="#E8B83A"/><path d="M124 96c6-12 2-20 8-30 4 10 12 12 10 26z" fill="#D52B1E"/><path d="M150 140h30v8h-30z" fill="#5D6E78"/><path d="M160 140c-4-10 4-16 0-26 8 6 10 16 4 26z" fill="#3FA9DA"/></svg>',
+    beaker: '<svg viewBox="0 0 200 200"><path d="M60 70h80v90q0 10-10 10H70q-10 0-10-10z" fill="rgba(255,255,255,.08)" stroke="#E8EEF1" stroke-width="4"/><rect x="62" y="120" width="76" height="48" fill="#3FA9DA" opacity=".5"/><path d="M70 72c6-26 18-20 14-48 14 14 22 24 16 48 8-10 10-20 8-30 14 18 12 26 8 30z" fill="#E8B83A"/><path d="M84 72c4-14 10-12 8-26 8 10 12 14 8 26z" fill="#D52B1E"/><rect x="40" y="172" width="120" height="14" rx="4" fill="#5D6E78"/></svg>',
+    hand: '<svg viewBox="0 0 200 200"><path d="M40 170V110q0-12 12-12t12 12V70q0-12 12-12t12 12v-8q0-12 12-12t12 12v10q0-12 12-12t12 12v70q0 40-40 40H70q-30 0-30-20z" fill="#E8EEF1"/><path d="M110 40h40v-18h-40z" fill="#5D6E78"/><path d="M118 40v40q-4 20-12 30" stroke="#E8B83A" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="104" cy="118" r="12" fill="#D52B1E" opacity=".5"/></svg>',
+    spill: '<svg viewBox="0 0 200 200"><path d="M20 150q30-14 70-6t90-4q-10 30-80 30T20 150z" fill="#3FA9DA" opacity=".5"/><path d="M80 120l20-60h20l20 60z" fill="rgba(255,255,255,.08)" stroke="#E8EEF1" stroke-width="4"/><path d="M60 140l14-10M140 140l-10-12M100 150v-14" stroke="#E8EEF1" stroke-width="3"/><g fill="#D9D3C2" opacity=".5"><circle cx="60" cy="100" r="14"/><circle cx="150" cy="96" r="18"/><circle cx="110" cy="40" r="12"/></g></svg>',
+    glass: '<svg viewBox="0 0 200 200"><path d="M40 160l30-40 10 30zM90 150l20-50 20 46zM140 164l20-30 14 26zM60 110l10-20 10 18z" fill="rgba(63,169,218,.35)" stroke="#E8EEF1" stroke-width="3" stroke-linejoin="round"/><path d="M20 170h160" stroke="#5D6E78" stroke-width="4"/></svg>',
+    alarm: '<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="44" fill="#D52B1E"/><circle cx="100" cy="100" r="20" fill="#fff"/><circle cx="100" cy="100" r="8" fill="#D52B1E"/><path d="M40 60q-14 40 0 80M24 46q-24 54 0 108M160 60q14 40 0 80M176 46q24 54 0 108" stroke="#E8B83A" stroke-width="5" fill="none" stroke-linecap="round"/></svg>',
+    dizzy: '<svg viewBox="0 0 200 200"><circle cx="100" cy="90" r="40" fill="#E8EEF1"/><path d="M80 82l10 10M90 82 80 92M110 82l10 10M120 82l-10 10" stroke="#06141D" stroke-width="4" stroke-linecap="round"/><path d="M84 110q16-8 32 0" stroke="#06141D" stroke-width="4" fill="none"/><path d="M60 40q20-16 40 0t40 0" stroke="#E8B83A" stroke-width="4" fill="none"/><g fill="#D9D3C2" opacity=".5"><circle cx="40" cy="150" r="16"/><circle cx="160" cy="150" r="20"/><circle cx="100" cy="170" r="14"/></g></svg>'
+  };
+  function C(ok, ar, en, far, fen) { return { ok: ok, ar: ar, en: en, f: { ar: far, en: fen } }; }
+  var SCEN = [
+    { a: "eye", t: { ar: "رذاذ في العين", en: "A splash in the eye" }, s: { ar: "تنقل حمض الهيدروكلوريك المخفف، فتتطاير قطرة إلى عينك.", en: "You are transferring dilute hydrochloric acid when a drop splashes into your eye." },
+      c: [C(1, "أذهب فورًا إلى محطة غسل العين، وأبقي جفنيّ مفتوحين، وأغسل 15 دقيقة على الأقل بينما يستدعي زميل المساعدة.", "Go straight to the eyewash, hold my eyelids open and rinse for at least 15 minutes while a colleague calls for help.", "صحيح. السرعة أهم شيء: ابدأ الغسل خلال ثوانٍ، وأبقِ الجفنين مفتوحين، وانزع العدسات اللاصقة أثناء الغسل، ثم اطلب رعاية طبية وأبلغ عن الحادث.", "Correct. Speed matters most: start rinsing within seconds, keep the eyelids open, take out contact lenses while rinsing, then get medical attention and report it."),
+        C(0, "أفرك عيني برفق لإخراج القطرة.", "Rub my eye gently to get the drop out.", "الفرك ينشر الحمض وقد يخدش القرنية. اغسل بالماء بدلًا من ذلك.", "Rubbing spreads the acid and can scratch the cornea. Rinse with water instead."),
+        C(0, "أقطّر فيها محلول بيكربونات الصوديوم المخفف لأعادل الحمض.", "Drip dilute sodium bicarbonate into it to neutralise the acid.", "لا تعادل أبدًا داخل العين: التفاعل يطلق حرارة، والقاعدة نفسها ضارة. الماء الوفير فقط.", "Never neutralise in the eye: the reaction gives off heat and the base itself is harmful. Plenty of water only."),
+        C(0, "أغسلها بقنينة الغسيل لدقيقة ثم أكمل التجربة.", "Rinse it with a wash bottle for a minute and carry on.", "دقيقة واحدة قصيرة جدًا. اغسل 15 دقيقة على الأقل في محطة غسل العين، وأبلغ المشرف.", "One minute is far too short. Rinse for at least 15 minutes at the eyewash and tell your supervisor.")] },
+    { a: "sleeve", t: { ar: "كمّك يشتعل", en: "Your sleeve catches fire" }, s: { ar: "يلامس كمّك لهب موقد بنزن فيشتعل.", en: "Your sleeve brushes a Bunsen burner flame and catches fire." },
+      c: [C(1, "أتوقف وأسقط على الأرض وأتدحرج، أو أقف تحت دش الطوارئ إن كان بجانبي تمامًا.", "Stop, drop and roll, or step under the safety shower if it is right beside me.", "صحيح. «توقف، اسقط، تدحرج» يخنق اللهب، ودش الطوارئ القريب يطفئه ويبرد الحرق. بعدها اطلب الإسعاف وأبلغ.", "Correct. Stop, drop and roll smothers the flames, and a nearby safety shower puts them out and cools the burn. Then get first aid and report it."),
+        C(0, "أركض إلى المخرج لأطلب المساعدة.", "Run to the exit to get help.", "الركض يمد اللهب بالهواء فيزداد اشتعالًا.", "Running feeds the flames with air and makes them worse."),
+        C(0, "أضرب اللهب بدفتري.", "Beat the flames with my notebook.", "قد ينشر اللهب ويؤخر الإطفاء. توقف واسقط وتدحرج.", "It can spread the flames and delays putting them out. Stop, drop and roll."),
+        C(0, "أخلع المعطف وأنا واقف ثم أفكر بالخطوة التالية.", "Take the coat off while standing and then decide.", "خلع الملابس المشتعلة وأنت واقف يقرّب اللهب من وجهك ويضيّع الثواني. توقف واسقط وتدحرج.", "Pulling off burning clothing while standing brings the flames towards your face and wastes seconds. Stop, drop and roll.")] },
+    { a: "beaker", t: { ar: "حريق في كأس", en: "A fire in a beaker" }, s: { ar: "يشتعل الهكسان في كأس صغيرة قرب سخان كهربائي. اللهب صغير ومحصور في الكأس.", en: "Hexane in a small beaker near a hot plate catches fire. The flames are small and contained in the beaker." },
+      c: [C(1, "أطفئ السخان إن أمكن بأمان، وأغطي الكأس بزجاجة ساعة أو كأس أكبر لأقطع الهواء، وأنبّه المشرف.", "Turn off the hot plate if it is safe, cover the beaker with a watch glass or a larger beaker to cut off the air, and alert the supervisor.", "صحيح. الحريق الصغير المحصور يُخنق بتغطيته. إن لم ينطفئ أو كبر: استخدم طفاية مناسبة إن كنت مدرّبًا، أو غادر وأطلق الإنذار.", "Correct. A small, contained fire is smothered by covering it. If it does not go out or grows: use a suitable extinguisher if trained, or leave and raise the alarm."),
+        C(0, "أسكب عليه الماء.", "Pour water on it.", "الهكسان أخف من الماء ولا يمتزج به، فيطفو مشتعلًا وينتشر اللهب.", "Hexane is lighter than water and does not mix with it, so it floats, still burning, and the fire spreads."),
+        C(0, "أحمل الكأس إلى المغسلة.", "Carry the beaker to the sink.", "حمل وعاء مشتعل ينشر الحريق ويحرق يديك.", "Carrying a burning container spreads the fire and burns your hands."),
+        C(0, "أنفخ عليه بقوة.", "Blow on it hard.", "النفخ يمدّ اللهب بالهواء وقد ينثر السائل المشتعل.", "Blowing feeds the flames with air and can scatter the burning liquid.")] },
+    { a: "hand", t: { ar: "حمض على الجلد", en: "Acid on the skin" }, s: { ar: "يسيل حمض الكبريتيك المركز على جدار القارورة إلى يدك ومعصمك.", en: "Concentrated sulfuric acid runs down the outside of the bottle onto your hand and wrist." },
+      c: [C(1, "أغسل تحت ماء جارٍ وفير، أو دش الطوارئ إن كانت المساحة كبيرة، 15 دقيقة على الأقل، وأخلع الساعة والملابس الملوثة، ثم أبلغ.", "Rinse under plenty of running water, or the safety shower for a large area, for at least 15 minutes, remove my watch and contaminated clothing, then report it.", "صحيح. الماء الوفير والطويل يخفف الحمض ويحمل الحرارة بعيدًا. ثم اطلب رعاية طبية.", "Correct. Plenty of water for a long time dilutes the acid and carries the heat away. Then get medical attention."),
+        C(0, "أمسحه وأضع عليه محلول هيدروكسيد الصوديوم لأعادله.", "Wipe it and put sodium hydroxide solution on it to neutralise it.", "لا تعادل على الجلد أبدًا: الحرارة والقاعدة تزيدان الإصابة. الماء فقط.", "Never neutralise on the skin: the heat and the base make the injury worse. Water only."),
+        C(0, "أضع كريمًا وأغطيه بضماد.", "Put cream on it and cover it.", "الكريم يحبس الحمض على الجلد. اغسل بالماء أولًا وطويلًا.", "Cream traps the acid on the skin. Rinse with water first, and for a long time."),
+        C(0, "أغسله بسرعة لدقيقة وأعود للعمل.", "Rinse it quickly for a minute and get back to work.", "دقيقة واحدة لا تكفي. اغسل 15 دقيقة على الأقل وأبلغ.", "One minute is not enough. Rinse for at least 15 minutes and report it.")] },
+    { a: "spill", t: { ar: "انسكاب مذيب", en: "A solvent spill" }, s: { ar: "تسقط قارورة أسيتون سعتها لتر واحد وتنكسر، وينتشر السائل على الأرض.", en: "A one-litre bottle of acetone falls and breaks, and the liquid spreads across the floor." },
+      c: [C(1, "أنبّه الجميع، وأطفئ اللهب ومصادر الحرارة القريبة إن أمكن بأمان، وأغادر المكان وأبلغ المشرف.", "Warn everyone, switch off nearby flames and heat if it is safe, leave the area and tell the supervisor.", "صحيح. أبخرة الأسيتون قابلة للاشتعال وتنتشر بسرعة. الانسكاب الكبير ينظفه المدرَّبون بعدة الانسكاب.", "Correct. Acetone vapour is flammable and spreads quickly. A large spill is cleaned by trained people with the spill kit."),
+        C(0, "أمسحه بالمناديل الورقية وأرميها في السلة.", "Wipe it up with paper towels and throw them in the bin.", "المناديل المشبعة بالمذيب في السلة العامة خطر حريق، وأنت تستنشق الأبخرة أثناء المسح.", "Solvent-soaked towels in a general bin are a fire hazard, and you breathe the vapour while wiping."),
+        C(0, "أفتح النافذة وأكمل التجربة.", "Open the window and carry on.", "التهوية لا تزيل الخطر: الأبخرة قابلة للاشتعال وقد تصل إلى مصدر اشتعال.", "Ventilation does not remove the danger: the vapour is flammable and can reach an ignition source."),
+        C(0, "أغطيه بالماء ليتخفف.", "Cover it with water to dilute it.", "تخفيف انسكاب كبير بالماء يوسّع المساحة الملوثة ولا يمنع الأبخرة.", "Diluting a large spill with water spreads the contamination and does not stop the vapour.")] },
+    { a: "glass", t: { ar: "زجاج مكسور", en: "Broken glass" }, s: { ar: "تصطدم يدك بكأس فارغة فتسقط وتتحطم على الأرض.", en: "Your hand knocks over an empty beaker and it shatters on the floor." },
+      c: [C(1, "أنبّه من حولي، وأجمع القطع بفرشاة ومجرفة، وأضعها في صندوق الزجاج المكسور.", "Warn people around me, sweep the pieces with a brush and dustpan, and put them in the broken-glass box.", "صحيح. لو كانت في الكأس مادة خطرة فعامل الموقف كانسكاب أيضًا.", "Correct. If the beaker held a hazardous substance, treat it as a spill as well."),
+        C(0, "ألتقط القطع الكبيرة بيدي وأرميها في السلة العامة.", "Pick up the large pieces by hand and drop them in the general bin.", "يدك ستُجرح، والزجاج في السلة العامة يجرح عمال النظافة.", "You will cut your hand, and glass in the general bin injures cleaning staff."),
+        C(0, "أتركه وأخبر عامل النظافة لاحقًا.", "Leave it and tell the cleaner later.", "الزجاج على الأرض يجرح من يمر. نظفه فورًا بالطريقة الصحيحة.", "Glass on the floor injures whoever walks past. Clean it up straight away, the right way."),
+        C(0, "أدفع القطع تحت الطاولة بقدمي.", "Push the pieces under the bench with my foot.", "ستبقى خطرًا مخفيًا لمن بعدك.", "They become a hidden hazard for the next person.")] },
+    { a: "alarm", t: { ar: "إنذار الحريق", en: "The fire alarm" }, s: { ar: "يدوّي إنذار الحريق بينما خليطك يسخن.", en: "The fire alarm goes off while your mixture is heating." },
+      c: [C(1, "أطفئ مصدر الحرارة إن كان ذلك يستغرق ثانية، وأخرج من أقرب مخرج دون استخدام المصعد، وأذهب إلى نقطة التجمع.", "Switch off the heat if it takes a second, leave by the nearest exit without using the lift, and go to the assembly point.", "صحيح. عامل كل إنذار كأنه حقيقي، ولا تعد إلى المبنى حتى يُسمح بذلك.", "Correct. Treat every alarm as real, and don't go back in until you are told it is safe."),
+        C(0, "أكمل خطوتي أولًا؛ لعله تدريب.", "Finish my step first; it is probably a drill.", "لا تفترض أنه تدريب. كل دقيقة تأخير قد تكون حاسمة.", "Never assume it is a drill. Every minute of delay can be critical."),
+        C(0, "أستخدم المصعد لأنه أسرع.", "Take the lift because it is faster.", "المصاعد قد تتوقف أو تمتلئ بالدخان أثناء الحريق. استخدم الدرج.", "Lifts can stop or fill with smoke during a fire. Use the stairs."),
+        C(0, "أجمع أدواتي وعيناتي قبل الخروج.", "Collect my things and samples before leaving.", "لا شيء يستحق التأخير. اخرج فورًا.", "Nothing is worth the delay. Leave at once.")] },
+    { a: "dizzy", t: { ar: "رائحة ودوار", en: "An odour and dizziness" }, s: { ar: "تشم رائحة مذيب قوية وتبدأ تشعر بالدوار.", en: "You notice a strong solvent smell and begin to feel dizzy." },
+      c: [C(1, "أتوقف، وأنتقل إلى هواء نقي، وأخبر المشرف، ثم نراجع إن كان يجب العمل داخل خزانة الأبخرة.", "Stop, move to fresh air, tell the supervisor, then check whether the work should be in the fume hood.", "صحيح. الدوار علامة تعرض. اطلب رعاية طبية إن استمرت الأعراض.", "Correct. Dizziness is a sign of exposure. Get medical attention if the symptoms continue."),
+        C(0, "أجلس على طاولتي حتى يزول الدوار.", "Sit at my bench until it passes.", "البقاء في المكان يعني استمرار التعرض. اخرج إلى هواء نقي.", "Staying put means the exposure continues. Get to fresh air."),
+        C(0, "أشم القارورة لأعرف مصدر الرائحة.", "Sniff the bottle to find the source.", "هذا يزيد التعرض. لا تشم المواد أبدًا.", "That increases the exposure. Never smell chemicals."),
+        C(0, "أشرب ماء وأكمل العمل.", "Drink some water and carry on.", "الطعام والشراب ممنوعان في المعمل، والتعرض مستمر.", "Food and drink are not allowed in the lab, and the exposure continues.")] }
+  ];
+  var SC = { i: 0, ord: SCEN.map(function () { return null; }), solved: {}, pick: {} };
+  SCEN.forEach(function (s, i) { SC.ord[i] = shuffle([0, 1, 2, 3]); });
+  function renderScene() {
+    var s = SCEN[SC.i], picked = SC.pick[SC.i];
+    $("#sceneArt").innerHTML = ART[s.a];
+    $("#sceneK").textContent = tx("المشهد ", "SCENE ") + (SC.i + 1) + " / " + SCEN.length;
+    $("#sceneT").textContent = L(s.t); $("#sceneS").textContent = L(s.s);
+    $("#choices").innerHTML = SC.ord[SC.i].map(function (ci, j) {
+      var c = s.c[ci], cls = "";
+      if (picked != null) { if (ci === picked) cls = c.ok ? "ok" : "bad"; else if (SC.solved[SC.i]) cls = c.ok ? "ok" : "dim"; }
+      return '<button type="button" data-c="' + ci + '"' + (cls ? ' class="' + cls + '"' : "") + (SC.solved[SC.i] ? " disabled" : "") + '><span class="k">' + letter(j) + "</span><span>" + L(c) + "</span></button>";
+    }).join("");
+    $$("#choices button").forEach(function (b) { b.addEventListener("click", function () { var ci = +b.dataset.c; SC.pick[SC.i] = ci; if (s.c[ci].ok) SC.solved[SC.i] = true; renderScene(); check5(); }); });
+    var fb = $("#fbk");
+    if (picked != null) { var c = s.c[picked]; fb.className = "fbk on " + (c.ok ? "ok" : "bad"); fb.innerHTML = (c.ok ? "" : "<b>" + tx("ليس هذا. ", "Not this. ") + "</b>") + L(c.f) + (c.ok ? "" : " " + tx("جرّب خيارًا آخر.", "Try another option.")); }
+    else { fb.className = "fbk"; fb.innerHTML = ""; }
+    $("#dots").innerHTML = SCEN.map(function (x, i) { return '<i class="' + (i === SC.i ? "cur" : SC.solved[i] ? "done" : "") + '"></i>'; }).join("");
+    $("#scPrev").textContent = tx("السابق", "Previous"); $("#scPrev").disabled = SC.i === 0;
+    $("#scNext").textContent = SC.i === SCEN.length - 1 ? tx("إلى البداية", "Back to start") : tx("المشهد التالي", "Next scene");
+  }
+  $("#scPrev").addEventListener("click", function () { if (SC.i > 0) { SC.i--; renderScene(); } });
+  $("#scNext").addEventListener("click", function () { SC.i = (SC.i + 1) % SCEN.length; renderScene(); });
+
+  /* ================= 05 fires ================= */
+  var FIRES = [
+    { k: "solid", ar: "ورق وخشب وقماش", en: "Paper, wood, fabric", ic: '<path d="M8 30h24M10 30l6-8h8l6 8" stroke="#8A5A00" stroke-width="2.4" fill="none"/><path d="M20 22c-4-6 2-10 0-16 6 4 8 10 4 16z" fill="#D52B1E"/>' },
+    { k: "liquid", ar: "سوائل قابلة للاشتعال", en: "Flammable liquids", ic: '<path d="M12 12h16v18H12z" fill="#3FA9DA" opacity=".5" stroke="#2A3A45" stroke-width="2"/><path d="M16 12c-2-5 2-7 1-11 5 3 6 7 4 11zM23 12c-1-3 1-5 1-8 3 2 4 5 2 8z" fill="#D52B1E"/>' },
+    { k: "elec", ar: "أجهزة كهربائية", en: "Electrical equipment", ic: '<rect x="8" y="12" width="24" height="18" rx="3" fill="#C9D6DD" stroke="#2A3A45" stroke-width="2"/><path d="M21 14l-5 8h4l-2 7 6-9h-4l2-6z" fill="#E8B83A" stroke="#8A5A00" stroke-width="1"/>' },
+    { k: "metal", ar: "فلزات نشطة (Na، K، Mg)", en: "Reactive metals (Na, K, Mg)", ic: '<rect x="10" y="20" width="20" height="10" rx="2" fill="#9FB0BA" stroke="#2A3A45" stroke-width="2"/><path d="M15 20c-2-6 2-8 1-13 5 3 7 8 4 13zM23 20c0-4 2-6 2-9 3 3 3 6 1 9z" fill="#fff" stroke="#D52B1E" stroke-width="1.5"/>' }
+  ];
+  var EXT = [
+    { k: "water", n: { ar: "ماء", en: "Water" }, v: {
+      solid: ["y", { ar: "مناسب: يبرد المادة المشتعلة.", en: "Suitable: it cools the burning material." }],
+      liquid: ["n", { ar: "خطر: ينشر السائل المشتعل.", en: "Dangerous: it spreads the burning liquid." }],
+      elec: ["n", { ar: "خطر: الماء يوصل الكهرباء فيصعقك.", en: "Dangerous: water conducts electricity and can electrocute you." }],
+      metal: ["n", { ar: "خطر: يتفاعل الفلز مع الماء بعنف ويطلق الهيدروجين.", en: "Dangerous: the metal reacts violently with water, releasing hydrogen." }] } },
+    { k: "co2", n: { ar: "ثاني أكسيد الكربون", en: "Carbon dioxide (CO₂)" }, v: {
+      solid: ["l", { ar: "محدود: قد يعود الاشتعال لأنه لا يبرد المادة كثيرًا.", en: "Limited: the fire can reignite because it cools little." }],
+      liquid: ["y", { ar: "مناسب: يزيح الأكسجين ولا يترك أثرًا.", en: "Suitable: it displaces oxygen and leaves no residue." }],
+      elec: ["y", { ar: "مناسب: لا يوصل الكهرباء ولا يترك بقايا على الأجهزة.", en: "Suitable: non-conductive, and leaves no residue on equipment." }],
+      metal: ["n", { ar: "غير مناسب: قد تتفاعل الفلزات النشطة معه.", en: "Unsuitable: reactive metals can react with it." }] } },
+    { k: "abc", n: { ar: "بودرة جافة متعددة الأغراض (ABC)", en: "Multi-purpose dry powder (ABC)" }, v: {
+      solid: ["y", { ar: "مناسب.", en: "Suitable." }],
+      liquid: ["y", { ar: "مناسب.", en: "Suitable." }],
+      elec: ["y", { ar: "مناسب، لكنه يترك بقايا قد تتلف الأجهزة.", en: "Suitable, but leaves a residue that can damage equipment." }],
+      metal: ["n", { ar: "غير مناسب للفلزات النشطة.", en: "Unsuitable for reactive metals." }] } },
+    { k: "d", n: { ar: "بودرة الفلزات (صنف D) أو رمل جاف", en: "Metal-fire powder (class D) or dry sand" }, v: {
+      solid: ["n", { ar: "غير مصمم لهذا النوع.", en: "Not designed for this fire." }],
+      liquid: ["n", { ar: "غير مصمم لهذا النوع.", en: "Not designed for this fire." }],
+      elec: ["n", { ar: "غير مصمم لهذا النوع.", en: "Not designed for this fire." }],
+      metal: ["y", { ar: "المناسب الوحيد: يغطي الفلز ويعزله عن الهواء.", en: "The right choice: it covers the metal and shuts out the air." }] } }
+  ];
+  var FIRE_ON = "solid", FIRE_SEEN = {};
+  function renderFires() {
+    $("#fires").innerHTML = FIRES.map(function (f) { return '<button type="button" data-k="' + f.k + '" aria-pressed="' + (FIRE_ON === f.k) + '"><svg viewBox="0 0 40 40" aria-hidden="true">' + f.ic + "</svg>" + L(f) + "</button>"; }).join("");
+    $$("#fires button").forEach(function (b) { b.addEventListener("click", function () { FIRE_ON = b.dataset.k; FIRE_SEEN[FIRE_ON] = 1; renderFires(); check5(); }); });
+    var lab = { y: tx("مناسب", "Suitable"), n: tx("لا تستخدمه", "Don't use"), l: tx("محدود", "Limited") }, tg = { y: "ok", n: "bad", l: "warn" };
+    $("#exts").innerHTML = EXT.map(function (e) { var v = e.v[FIRE_ON]; return '<div class="ext ' + v[0] + '"><span class="tag ' + tg[v[0]] + ' v">' + lab[v[0]] + "</span><b>" + L(e.n) + "</b>" + L(v[1]) + "</div>"; }).join("");
+  }
+  var PASS = [
+    { l: "P", ar: ["اسحب", "اسحب مسمار الأمان من المقبض."], en: ["Pull", "Pull the safety pin from the handle."] },
+    { l: "A", ar: ["وجّه", "وجّه الفوهة إلى قاعدة اللهب، لا إلى أعلاه."], en: ["Aim", "Aim the nozzle at the base of the fire, not the flames."] },
+    { l: "S", ar: ["اضغط", "اضغط المقبض ببطء وثبات."], en: ["Squeeze", "Squeeze the handle slowly and steadily."] },
+    { l: "S", ar: ["حرّك", "حرّك الفوهة يمينًا ويسارًا على قاعدة اللهب."], en: ["Sweep", "Sweep the nozzle from side to side across the base of the fire."] }
+  ];
+  function renderPass() { $("#pass").innerHTML = PASS.map(function (p) { var d = p[LANG]; return "<div><b>" + p.l + "</b><strong>" + d[0] + "</strong>" + d[1] + "</div>"; }).join(""); }
+  function check5() { var all = SCEN.every(function (s, i) { return SC.solved[i]; }); if (all && Object.keys(FIRE_SEEN).length >= 4) complete(5); }
+
+  /* ================= 06 quiz ================= */
+  function Q(ar, en, opts, ex) { return { ar: ar, en: en, o: opts, x: ex }; }
+  function O(ar, en) { return { ar: ar, en: en }; }
+  var QB = [
+    Q("أي كلمتي التنبيه تدل على الخطر الأشد؟", "Which signal word indicates the more severe hazard?", [O("خطر (Danger)", "Danger"), O("تحذير (Warning)", "Warning"), O("انتباه (Caution)", "Caution"), O("ملاحظة (Notice)", "Notice")], O("في نظام GHS كلمتان فقط: «خطر» للأشد و«تحذير» للأقل.", "The GHS uses only two words: Danger for the more severe and Warning for the less severe hazards.")),
+    Q("كم دقيقة على الأقل تغسل العين بعد إصابتها بمادة كيميائية؟", "For at least how long should you rinse an eye hit by a chemical?", [O("15 دقيقة", "15 minutes"), O("دقيقة واحدة", "1 minute"), O("5 دقائق", "5 minutes"), O("حتى يزول الألم", "Until it stops stinging")], O("15 دقيقة على الأقل، والجفنان مفتوحان، ثم رعاية طبية.", "At least 15 minutes with the eyelids held open, then medical attention.")),
+    Q("أي رمز يدل على مادة مؤكسدة؟", "Which pictogram marks an oxidiser?", [O("اللهب فوق دائرة", "Flame over circle"), O("اللهب", "Flame"), O("القنبلة المنفجرة", "Exploding bomb"), O("علامة التعجب", "Exclamation mark")], O("اللهب فوق دائرة (GHS03) للمؤكسدات، واللهب وحده للمواد القابلة للاشتعال.", "Flame over circle (GHS03) is for oxidisers; the plain flame is for flammables.")),
+    Q("في أي قسم من صحيفة بيانات السلامة تجد معدات الحماية الشخصية المطلوبة؟", "In which SDS section do you find the personal protective equipment required?", [O("القسم 8", "Section 8"), O("القسم 2", "Section 2"), O("القسم 4", "Section 4"), O("القسم 11", "Section 11")], O("القسم 8: ضوابط التعرض والحماية الشخصية.", "Section 8: exposure controls / personal protection.")),
+    Q("كيف تخفف حمض الكبريتيك المركز؟", "How do you dilute concentrated sulfuric acid?", [O("أضيف الحمض إلى الماء ببطء مع التحريك", "Add the acid to water slowly, with stirring"), O("أضيف الماء إلى الحمض", "Add water to the acid"), O("أخلطهما بسرعة بحجمين متساويين", "Mix them quickly in equal volumes"), O("أسكب الماء على الحمض في الحوض", "Pour water onto the acid in the sink")], O("الحرارة الناتجة كبيرة؛ إضافة الماء إلى الحمض قد تغليه موضعيًا وتقذف الحمض.", "A lot of heat is released; adding water to acid can boil it locally and spit acid out.")),
+    Q("ماذا ينتج عن خلط المبيّض بحمض الهيدروكلوريك؟", "What does mixing bleach with hydrochloric acid produce?", [O("غاز الكلور السام", "Toxic chlorine gas"), O("غاز الهيدروجين", "Hydrogen gas"), O("غاز الأكسجين", "Oxygen gas"), O("لا شيء خطر", "Nothing hazardous")], O("يتحرر الكلور، وهو سام ومهيّج شديد للرئتين.", "Chlorine is released, a toxic and severe lung irritant.")),
+    Q("ماذا ينتج عن خلط المبيّض بالأمونيا؟", "What does mixing bleach with ammonia produce?", [O("أبخرة كلورامين سامة", "Toxic chloramine vapours"), O("ملح غير ضار", "A harmless salt"), O("ماء وأكسجين", "Water and oxygen"), O("غاز الهيدروجين", "Hydrogen gas")], O("الكلورامينات سامة وتهيّج الجهاز التنفسي.", "Chloramines are toxic and irritate the airways.")),
+    Q("حريق صغير في جهاز كهربائي. أي طفاية تختار؟", "A small fire in an electrical device. Which extinguisher do you choose?", [O("ثاني أكسيد الكربون", "Carbon dioxide"), O("الماء", "Water"), O("الرغوة", "Foam"), O("بودرة الفلزات (صنف D)", "Metal-fire powder (class D)")], O("ثاني أكسيد الكربون لا يوصل الكهرباء ولا يترك بقايا. الماء والرغوة يوصلان الكهرباء.", "CO₂ does not conduct electricity and leaves no residue. Water and foam conduct.")),
+    Q("يحترق فلز الصوديوم. بماذا تطفئه؟", "Sodium metal is burning. What do you put it out with?", [O("بودرة الفلزات (صنف D) أو رمل جاف", "Class D metal-fire powder or dry sand"), O("الماء", "Water"), O("ثاني أكسيد الكربون", "Carbon dioxide"), O("الرغوة", "Foam")], O("الماء يتفاعل مع الصوديوم بعنف، والفلزات النشطة قد تتفاعل مع ثاني أكسيد الكربون.", "Water reacts violently with sodium, and reactive metals can react with CO₂.")),
+    Q("اشتعلت ملابسك. ما أول ما تفعله؟", "Your clothing catches fire. What do you do first?", [O("أتوقف وأسقط وأتدحرج", "Stop, drop and roll"), O("أركض طلبًا للمساعدة", "Run for help"), O("أبحث عن طفاية", "Look for an extinguisher"), O("أخلع المعطف وأنا واقف", "Take off the coat while standing")], O("الركض يزيد اللهب. التدحرج يخنقه، ودش الطوارئ القريب يطفئه.", "Running fans the flames. Rolling smothers them, and a nearby safety shower puts them out.")),
+    Q("أين تعمل داخل خزانة الأبخرة؟", "Where do you work inside a fume hood?", [O("على بعد 15 سم على الأقل خلف الواجهة", "At least 15 cm behind the sash"), O("عند حافة الواجهة تمامًا", "Right at the sash opening"), O("ورأسي داخل الخزانة لأرى جيدًا", "With my head inside to see better"), O("والواجهة مرفوعة بالكامل", "With the sash fully raised")], O("العمل في العمق والواجهة منخفضة يحسّن سحب الأبخرة بعيدًا عنك.", "Working well inside with the sash low improves how the hood pulls vapours away from you.")),
+    Q("في معيّن NFPA 704، ماذا يمثل الجزء الأزرق؟", "In the NFPA 704 diamond, what does the blue section show?", [O("الخطر الصحي", "Health hazard"), O("قابلية الاشتعال", "Flammability"), O("عدم الثبات", "Instability"), O("المخاطر الخاصة", "Special hazards")], O("الأزرق صحة، والأحمر اشتعال، والأصفر عدم ثبات، والأبيض مخاطر خاصة.", "Blue health, red flammability, yellow instability, white special hazards.")),
+    Q("ما الرقم الأشد خطرًا في مقياس NFPA 704؟", "Which number is the most severe on the NFPA 704 scale?", [O("4", "4"), O("0", "0"), O("1", "1"), O("2", "2")], O("المقياس من 0 إلى 4، و4 الأشد. أما في GHS فالفئة 1 هي الأشد.", "The scale runs from 0 to 4, with 4 the most severe. In the GHS, category 1 is the most severe.")),
+    Q("في نظام GHS، ماذا تعني الفئة 1 داخل صنف الخطر؟", "In the GHS, what does category 1 within a hazard class mean?", [O("أشد درجات الخطر", "The most severe hazard"), O("أقل درجات الخطر", "The least severe hazard"), O("لا خطر", "No hazard"), O("خطر بيئي فقط", "An environmental hazard only")], O("الفئة 1 هي الأشد، عكس أرقام NFPA.", "Category 1 is the most severe, the opposite of the NFPA numbers.")),
+    Q("أي رمز يدل على مادة قاتلة أو سامة بتعرض حاد؟", "Which pictogram marks a substance that is fatal or toxic on acute exposure?", [O("الجمجمة والعظمتان", "Skull and crossbones"), O("علامة التعجب", "Exclamation mark"), O("الخطر الصحي", "Health hazard"), O("التآكل", "Corrosion")], O("الجمجمة للسمية الحادة الشديدة، وعلامة التعجب للسمية الأقل (ضار).", "The skull is for severe acute toxicity; the exclamation mark for lower toxicity (harmful).")),
+    Q("أي رمز يدل على مادة مسرطنة؟", "Which pictogram marks a carcinogen?", [O("الخطر الصحي", "Health hazard"), O("الجمجمة والعظمتان", "Skull and crossbones"), O("علامة التعجب", "Exclamation mark"), O("البيئة", "Environment")], O("رمز الخطر الصحي للمخاطر طويلة الأمد: المسرطنات والمطفرات وغيرها.", "The health hazard pictogram covers long-term hazards: carcinogens, mutagens and others.")),
+    Q("أي حذاء يناسب المعمل؟", "Which footwear is right for the lab?", [O("حذاء مغلق يغطي القدم كلها", "Closed shoes covering the whole foot"), O("صندل", "Sandals"), O("حذاء مفتوح من الخلف", "Open-backed slides"), O("أي حذاء ما دمت ألبس المعطف", "Any shoes, as long as I wear the coat")], O("الانسكاب والزجاج يصلان إلى الأرض أولًا.", "Spills and glass reach the floor first.")),
+    Q("كيف تسحب محلولًا بالماصّة؟", "How do you draw liquid into a pipette?", [O("بأداة سحب الماصّة", "With a pipette filler"), O("بالفم وبحذر", "By mouth, carefully"), O("بالفم إن كان المحلول ماء", "By mouth if it is only water"), O("بالفم مع قطنة في الطرف", "By mouth with a cotton plug")], O("السحب بالفم ممنوع دائمًا.", "Mouth pipetting is always forbidden.")),
+    Q("بقي معك كاشف زائد. ماذا تفعل به؟", "You have leftover reagent. What do you do with it?", [O("أتخلص منه كما يحدد المشرف، ولا أعيده إلى القارورة الأصلية", "Dispose of it as the supervisor instructs, never back into the stock bottle"), O("أعيده إلى القارورة الأصلية", "Pour it back into the stock bottle"), O("أسكبه في المغسلة", "Pour it down the sink"), O("أتركه في كأس بلا ملصق", "Leave it in an unlabelled beaker")], O("الإعادة قد تلوث المخزون كله.", "Returning it can contaminate the whole stock.")),
+    Q("انكسرت كأس على الأرض. ما الصحيح؟", "A beaker breaks on the floor. What is right?", [O("أجمعه بفرشاة ومجرفة إلى صندوق الزجاج المكسور", "Sweep it with a brush and dustpan into the broken-glass box"), O("أجمعه بيدي", "Pick it up by hand"), O("أرميه في السلة العامة", "Put it in the general bin"), O("أتركه لعامل النظافة", "Leave it for the cleaner")], O("الزجاج المكسور له صندوقه الخاص فقط.", "Broken glass has its own box, and only that box.")),
+    Q("انسكب لتر من مذيب قابل للاشتعال. ماذا تفعل؟", "A litre of flammable solvent spills. What do you do?", [O("أنبّه الجميع، وأطفئ مصادر الاشتعال إن أمكن بأمان، وأغادر وأبلغ", "Warn everyone, switch off ignition sources if safe, leave and report"), O("أمسحه بالمناديل الورقية", "Wipe it with paper towels"), O("أفتح النافذة وأكمل", "Open a window and carry on"), O("أخففه بالماء", "Dilute it with water")], O("الانسكاب الكبير ينظفه المدرَّبون بعدة الانسكاب.", "A large spill is cleaned by trained people with the spill kit.")),
+    Q("دوّى إنذار الحريق. ما الصحيح؟", "The fire alarm sounds. What is right?", [O("أخرج من أقرب مخرج دون استخدام المصعد", "Leave by the nearest exit without using the lift"), O("أكمل خطوتي أولًا", "Finish my step first"), O("أستخدم المصعد", "Take the lift"), O("أنتظر لأتأكد أنه ليس تدريبًا", "Wait to make sure it is not a drill")], O("عامل كل إنذار كأنه حقيقي، واذهب إلى نقطة التجمع.", "Treat every alarm as real and go to the assembly point.")),
+    Q("خلال كم ثانية تقريبًا يجب أن تصل إلى محطة غسل العين؟", "Within about how many seconds should you be able to reach the eyewash?", [O("10 ثوانٍ", "10 seconds"), O("دقيقة", "One minute"), O("5 دقائق", "5 minutes"), O("لا يهم المكان", "Location does not matter")], O("المعيار ANSI Z358.1 يحدد الوصول خلال نحو 10 ثوانٍ.", "ANSI Z358.1 calls for reaching it within about 10 seconds.")),
+    Q("أي قسم من صحيفة بيانات السلامة يصف الثبات والتفاعلات الخطرة؟", "Which SDS section describes stability and hazardous reactions?", [O("القسم 10", "Section 10"), O("القسم 13", "Section 13"), O("القسم 2", "Section 2"), O("القسم 16", "Section 16")], O("القسم 10: الثبات والتفاعلية.", "Section 10: stability and reactivity.")),
+    Q("ما الصحيح عن القفازات؟", "What is true about gloves?", [O("أتحقق من مناسبتها للمادة، وأخلعها قبل لمس المقابض والهاتف", "Check they suit the chemical, and take them off before touching handles and phones"), O("قفاز واحد يصلح لكل المواد", "One glove type suits every chemical"), O("أبقيها وأنا أستخدم هاتفي", "Keep them on while using my phone"), O("أعيد استخدام القفازات ذات الاستعمال الواحد", "Reuse single-use gloves")], O("لا يوجد قفاز يصلح لكل شيء، والقفاز الملوث ينقل المادة إلى كل ما يلمسه.", "No glove suits everything, and a contaminated glove spreads the chemical to everything it touches.")),
+    Q("كيف تُحفظ أسطوانة الغاز؟", "How is a gas cylinder kept?", [O("قائمة ومثبتة بسلسلة أو حزام", "Upright, held by a chain or strap"), O("ممددة على الأرض", "Lying on the floor"), O("مسنودة إلى الطاولة", "Leaning against the bench"), O("في أي مكان ما دام الصمام مغلقًا", "Anywhere, as long as the valve is closed")], O("الأسطوانة الساقطة قد تكسر صمامها فتندفع كالقذيفة.", "A falling cylinder can break its valve and shoot off like a missile.")),
+    Q("وأنت تسخّن أنبوب اختبار، إلى أين توجّه فوهته؟", "When heating a test tube, where do you point its mouth?", [O("بعيدًا عني وعن الآخرين", "Away from myself and others"), O("نحوي لأراقب التفاعل", "Towards me to watch the reaction"), O("نحو الجدار القريب من زميلي", "Towards the wall by my neighbour"), O("أغلقه بسدادة أولًا", "Stopper it first")], O("قد يندفع السائل فجأة، ولا تسخّن نظامًا مغلقًا أبدًا.", "The liquid can bump out suddenly, and a closed system must never be heated.")),
+    Q("ماذا ينتج عن خلط حمض بملح سيانيد؟", "What does mixing an acid with a cyanide salt produce?", [O("غاز سيانيد الهيدروجين القاتل", "Deadly hydrogen cyanide gas"), O("ثاني أكسيد الكربون", "Carbon dioxide"), O("لا شيء خطر", "Nothing hazardous"), O("غاز الكلور", "Chlorine gas")], O("لذلك تُحفظ أملاح السيانيد بعيدًا عن الأحماض دائمًا.", "That is why cyanide salts are always kept away from acids.")),
+    Q("هل النظارة الطبية العادية تكفي لحماية العين؟", "Are ordinary prescription glasses enough eye protection?", [O("لا، يلزم نظارة واقية مصممة لذلك", "No, proper safety eyewear is needed"), O("نعم، إن كانت عدساتها زجاجية", "Yes, if the lenses are glass"), O("نعم، للتجارب القصيرة", "Yes, for short experiments"), O("نعم، مع معطف المختبر", "Yes, with a lab coat")], O("تترك فراغات حول العين وليست مختبرة ضد الرذاذ.", "They leave gaps around the eyes and are not tested against splashes.")),
+    Q("متى يُسمح بالأكل أو الشرب في المعمل؟", "When may you eat or drink in the lab?", [O("أبدًا", "Never"), O("إن كان الكوب مغطى", "If the cup has a lid"), O("في الاستراحة عند طاولتي", "During a break at my bench"), O("بعد خلع القفازات", "After taking off my gloves")], O("الطعام والشراب قد يتلوثان بالمواد فتُبتلع.", "Food and drink can become contaminated and the chemicals swallowed.")),
+    Q("ما الخطوة الأولى في استخدام طفاية الحريق؟", "What is the first step in using a fire extinguisher?", [O("سحب مسمار الأمان", "Pull the safety pin"), O("الضغط على المقبض", "Squeeze the handle"), O("التوجيه إلى أعلى اللهب", "Aim at the top of the flames"), O("هز الطفاية بقوة", "Shake it hard")], O("اسحب، وجّه إلى القاعدة، اضغط، حرّك.", "Pull, aim at the base, squeeze, sweep.")),
+    Q("اشتعل مذيب في كأس صغيرة واللهب محصور. ما الأنسب؟", "Solvent in a small beaker catches fire and the flames are contained. What is best?", [O("أغطي الكأس لأقطع الهواء وأطفئ مصدر الحرارة", "Cover the beaker to cut off the air and switch off the heat"), O("أسكب عليه الماء", "Pour water on it"), O("أحمله إلى المغسلة", "Carry it to the sink"), O("أنفخ عليه", "Blow it out")], O("الحريق الصغير المحصور يُخنق بتغطيته.", "A small, contained fire is smothered by covering it.")),
+    Q("كيف تعرف أن الزجاج ساخن؟", "How can you tell that glassware is hot?", [O("غالبًا لا أستطيع؛ الزجاج الساخن يبدو كالبارد، فأستخدم الملقط", "Often you can't: hot glass looks like cold glass, so use tongs"), O("يتغير لونه إلى الأحمر", "It turns red"), O("يتصاعد منه البخار دائمًا", "It always steams"), O("ألمسه بسرعة بإصبعي", "Touch it quickly with a finger")], O("كثير من الحروق سببها زجاج بدا باردًا.", "Many burns come from glass that looked cold.")),
+    Q("أين تجد كيفية التعامل مع انسكاب المادة في صحيفة بيانات السلامة؟", "Where in the SDS do you find how to deal with a spill?", [O("القسم 6", "Section 6"), O("القسم 5", "Section 5"), O("القسم 12", "Section 12"), O("القسم 14", "Section 14")], O("القسم 6: تدابير الانسكاب العرضي.", "Section 6: accidental release measures."))
+  ];
+  var QZ = null, NQ = 15, PASSM = 12;
+  function newQuiz() {
+    var qs = shuffle(QB.map(function (q, i) { return i; })).slice(0, NQ);
+    QZ = { qs: qs, ord: qs.map(function () { return shuffle([0, 1, 2, 3]); }), i: 0, ans: qs.map(function () { return null; }), phase: "q" };
+    renderQuiz();
+  }
+  function renderQuiz() {
+    var box = $("#quiz");
+    if (!QZ || QZ.phase === "intro") {
+      box.innerHTML = '<div style="text-align:center;padding:16px 6px"><p class="qq" style="margin-bottom:8px">' + tx("هل أنت جاهز؟", "Are you ready?") + '</p><p class="goal" style="margin:0 auto 18px">' + tx("خمسة عشر سؤالًا تختار من بنك من " + QB.length + " سؤالًا، وتتغير في كل مرة. ترى التفسير بعد كل إجابة. تحتاج " + PASSM + " إجابة صحيحة على الأقل.", "Fifteen questions drawn from a bank of " + QB.length + ", different every time. You see an explanation after each answer. You need at least " + PASSM + " right.") + (ST.best != null ? "<br>" + tx("أفضل نتيجة لك: ", "Your best score: ") + '<bdi class="n">' + ST.best + " / " + NQ + "</bdi>" : "") + '</p><button class="btn big" id="qStart" type="button">' + tx("ابدأ الاختبار", "Start the check") + "</button></div>";
+      $("#qStart").onclick = newQuiz; return;
+    }
+    if (QZ.phase === "res") return renderRes();
+    var qi = QZ.qs[QZ.i], q = QB[qi], a = QZ.ans[QZ.i], score = QZ.ans.filter(function (x) { return x === 0; }).length;
+    box.innerHTML = '<div class="qtop"><span>' + tx("السؤال ", "Question ") + '<bdi class="n">' + (QZ.i + 1) + " / " + NQ + "</bdi></span><span>" + tx("صحيحة: ", "Correct: ") + '<bdi class="n">' + score + '</bdi></span></div><div class="qbar"><i style="width:' + (100 * QZ.i / NQ) + '%"></i></div>' +
+      '<p class="qq">' + L(q) + '</p><div class="qopts">' + QZ.ord[QZ.i].map(function (oi, j) {
+        var cls = ""; if (a != null) { if (oi === 0) cls = "ok"; else if (oi === a) cls = "bad"; }
+        return '<button type="button" data-o="' + oi + '"' + (cls ? ' class="' + cls + '"' : "") + (a != null ? " disabled" : "") + '><span class="k">' + letter(j) + "</span><span>" + L(q.o[oi]) + "</span></button>";
+      }).join("") + '</div><div class="qex' + (a != null ? " on" : "") + '">' + (a != null ? "<b>" + (a === 0 ? tx("صحيح. ", "Correct. ") : tx("ليس صحيحًا. ", "Not quite. ")) + "</b>" + L(q.x) : "") + '</div><div class="qnav"><button class="btn" id="qNext" type="button"' + (a == null ? " disabled" : "") + ">" + (QZ.i === NQ - 1 ? tx("اعرض النتيجة", "See the result") : tx("التالي", "Next")) + "</button></div>";
+    $$("#quiz .qopts button").forEach(function (b) { b.addEventListener("click", function () { if (QZ.ans[QZ.i] != null) return; QZ.ans[QZ.i] = +b.dataset.o; renderQuiz(); }); });
+    $("#qNext").onclick = function () { if (QZ.i < NQ - 1) { QZ.i++; renderQuiz(); } else { QZ.phase = "res"; renderQuiz(); } };
+  }
+  function renderRes() {
+    var score = QZ.ans.filter(function (x) { return x === 0; }).length, ok = score >= PASSM;
+    if (ST.best == null || score > ST.best) ST.best = score;
+    save();
+    if (ok) complete(6);
+    var wrong = QZ.qs.filter(function (qi, k) { return QZ.ans[k] !== 0; }).map(function (qi) { return QB[qi]; });
+    var seal = '<svg viewBox="0 0 230 230" aria-hidden="true"><defs><path id="sealP" d="M115 115m-82 0a82 82 0 1 1 164 0a82 82 0 1 1-164 0"/></defs>' +
+      '<g class="sr"><circle cx="115" cy="115" r="108" fill="none" stroke="' + (ok ? "#B4975A" : "#9FB0BA") + '" stroke-width="2" stroke-dasharray="3 7"/></g>' +
+      '<circle cx="115" cy="115" r="96" fill="' + (ok ? "#0B2231" : "#F3F1EA") + '" stroke="' + (ok ? "#D8C59B" : "#C9D6DD") + '" stroke-width="3"/>' +
+      '<text direction="ltr" style="direction:ltr;unicode-bidi:normal" font-family="Inter,Arial" font-size="12.5" font-weight="600" fill="' + (ok ? "#D8C59B" : "#5D6E78") + '"><textPath href="#sealP" startOffset="0" textLength="508" lengthAdjust="spacing">' + (ok ? "LAB READY · LAB READY · LAB READY · " : "KEEP GOING · KEEP GOING · ") + "</textPath></text>" +
+      '<circle cx="115" cy="115" r="64" fill="none" stroke="' + (ok ? "#B4975A" : "#C9D6DD") + '" stroke-width="1"/>' +
+      '<text x="115" y="120" direction="ltr" style="font-variant-numeric:lining-nums" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="44" font-weight="600" fill="' + (ok ? "#fff" : "#0E1D27") + '">' + score + "/" + NQ + "</text>" +
+      (ok ? '<path d="M101 148l9 9 20-22" stroke="#3FAE76" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' : "") + "</svg>";
+    $("#quiz").innerHTML = '<div class="res"><div class="seal stamp">' + seal + "</div><div><h3>" + (ok ? tx("أنت جاهز للمعمل", "You are lab ready") : tx("اقتربت؛ راجع ثم حاول مجددًا", "Nearly there: review and try again")) + "</h3><p>" +
+      (ok ? tx("أجبت إجابة صحيحة عن " + score + " من " + NQ + ". تذكّر أن معملك قد تكون له قواعد إضافية؛ اسأل مشرفك عنها.", "You answered " + score + " of " + NQ + " correctly. Remember your lab may have extra rules of its own; ask your supervisor.") :
+        tx("أجبت إجابة صحيحة عن " + score + " من " + NQ + "، وتحتاج " + PASSM + ". هذه الأسئلة تستحق المراجعة:", "You answered " + score + " of " + NQ + " correctly; you need " + PASSM + ". These questions are worth reviewing:")) + "</p>" +
+      (wrong.length ? "<ul>" + wrong.map(function (q) { return "<li>" + L(q) + " <b>" + L(q.o[0]) + "</b></li>"; }).join("") + "</ul>" : "") +
+      '<div class="btns"><button class="btn" id="qAgain" type="button">' + tx("اختبار جديد بأسئلة مختلفة", "A new check with different questions") + "</button></div></div></div>";
+    $("#qAgain").onclick = newQuiz;
+  }
+
+  /* ================= completion & progress ================= */
+  var CH_NAMES = [{ ar: "عند الباب", en: "At the door" }, { ar: "لغة الخطر", en: "Hazard language" }, { ar: "خريطة المعمل", en: "Lab map" }, { ar: "طاولة العمل", en: "At the bench" }, { ar: "الطوارئ", en: "Emergencies" }, { ar: "الجاهزية", en: "Readiness" }];
+  function complete(n) { if (!ST.done[n]) { ST.done[n] = 1; save(); } renderProg(); }
+  function renderProg() {
+    var n = 0;
+    $("#prog").innerHTML = CH_NAMES.map(function (c, i) { var d = !!ST.done[i + 1]; if (d) n++; return '<a href="#c' + (i + 1) + '" class="' + (d ? "done" : "") + '"><b>' + (d ? "✓" : "0" + (i + 1)) + "</b>" + L(c) + "</a>"; }).join("");
+    $("#progTxt").innerHTML = n === 6 ? tx("أكملت المحطات الست. ", "All six stations complete. ") + '<button class="btn ghost" style="padding:2px 10px;font-size:12.5px" id="progReset" type="button">' + tx("امسح التقدّم", "Clear progress") + "</button>" : tx("أكملت ", "Completed ") + '<bdi class="n">' + n + " / 6</bdi>";
+    var r = $("#progReset"); if (r) r.onclick = function () { ST.done = {}; ST.sds = false; ST.best = null; save(); renderProg(); renderQuiz(); };
+    $("#cnavList").innerHTML = CH_NAMES.map(function (c, i) { return '<li><a href="#c' + (i + 1) + '" data-c="' + (i + 1) + '" class="' + (ST.done[i + 1] ? "done" : "") + (CUR === i + 1 ? " on" : "") + '"><b>' + (ST.done[i + 1] ? "✓" : i + 1) + "</b>" + L(c) + "</a></li>"; }).join("");
+    for (var i = 1; i <= 5; i++) { var el = $("#done" + i); if (el) el.classList.toggle("on", !!ST.done[i]); }
+  }
+  var CUR = 0;
+  function spy() {
+    var y = window.scrollY + 140, cur = 0;
+    for (var i = 1; i <= 6; i++) { var s = $("#c" + i); if (s && s.offsetTop <= y) cur = i; }
+    if (cur !== CUR) { CUR = cur; $$("#cnavList a").forEach(function (a) { a.classList.toggle("on", +a.dataset.c === CUR); }); var on = $("#cnavList a.on"); if (on && on.scrollIntoView && window.innerWidth < 900) { var ol = $("#cnavList"); ol.scrollLeft = on.offsetLeft - 40 - (document.dir === "rtl" ? ol.clientWidth - on.clientWidth - 80 : 0); } }
+  }
+  window.addEventListener("scroll", spy, { passive: true });
+
+  /* ================= reveal ================= */
+  var IO = "IntersectionObserver" in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); IO.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px", threshold: .08 }) : null;
+  function observe() { $$(".rev:not(.in)").forEach(function (el) { if (IO) IO.observe(el); else el.classList.add("in"); }); }
+
+  /* ================= hero emblem & dust ================= */
+  function renderEmblem() {
+    var keys = ["flame", "oxid", "bomb", "corr", "gas", "skull", "excl", "health", "env"], s = "";
+    keys.forEach(function (k, i) { var a = -Math.PI / 2 + i * 2 * Math.PI / 9, x = 210 + 168 * Math.cos(a), y = 210 + 168 * Math.sin(a); s += '<g transform="translate(' + (x - 25).toFixed(1) + " " + (y - 25).toFixed(1) + ')"><g class="up"><svg width="50" height="50" viewBox="0 0 100 100"><path d="M50 5 95 50 50 95 5 50Z" fill="#fff" stroke="#D52B1E" stroke-width="7"/>' + PG[k] + "</svg></g></g>"; });
+    $("#emblem").innerHTML = '<svg viewBox="0 0 420 420"><defs><radialGradient id="coreG"><stop offset="0" stop-color="#3FA9DA" stop-opacity=".45"/><stop offset="1" stop-color="#3FA9DA" stop-opacity="0"/></radialGradient></defs>' +
+      '<circle cx="210" cy="210" r="168" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1"/>' +
+      '<g class="ring2"><circle cx="210" cy="210" r="124" fill="none" stroke="rgba(216,197,155,.45)" stroke-width="1.2" stroke-dasharray="2 9"/></g>' +
+      '<circle cx="210" cy="210" r="110" fill="url(#coreG)"/><circle class="core-pulse" cx="210" cy="210" r="70" fill="none" stroke="rgba(63,169,218,.5)" stroke-width="1.5"/>' +
+      '<g class="orbit">' + s + "</g>" +
+      '<g transform="translate(210 210)"><path d="M0-62 50-42v32c0 36-22 58-50 70C-28 48-50 26-50-10v-32z" fill="#0B2231" stroke="#D8C59B" stroke-width="2.5"/>' +
+      '<path d="M-30-6h60q6 0 6 6v8q0 8-8 8h-12q-6 0-9-6l-3-5h-4l-3 5q-3 6-9 6h-12q-8 0-8-8V0q0-6 6-6z" fill="#3FA9DA" fill-opacity=".85" stroke="#fff" stroke-width="2"/><path d="M-36 0h-6M36 0h6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g></svg>';
+  }
+  function dust() {
+    var c = $("#dust"); if (!c || !c.getContext) return;
+    var x = c.getContext("2d"), P = [], W = 0, H = 0, red = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function size() { var r = c.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); }
+    size(); window.addEventListener("resize", size);
+    for (var i = 0; i < 70; i++) P.push({ x: Math.random(), y: Math.random(), r: .4 + Math.random() * 1.6, v: .00008 + Math.random() * .00025, a: .15 + Math.random() * .5, p: Math.random() * 6 });
+    var last = performance.now();
+    function f(now) {
+      var dt = Math.min(Math.max(now - last, 0), 50); last = now;
+      x.clearRect(0, 0, W, H);
+      P.forEach(function (p) { if (!red) { p.y -= p.v * dt; p.x += Math.sin(now * .0003 + p.p) * .00005 * dt; if (p.y < -.02) { p.y = 1.02; p.x = Math.random(); } } x.beginPath(); x.arc(p.x * W, p.y * H, p.r, 0, 6.283); x.fillStyle = "rgba(216,197,155," + (p.a * (.6 + .4 * Math.sin(now * .001 + p.p))).toFixed(3) + ")"; x.fill(); });
+      if (!red) requestAnimationFrame(f);
+    }
+    requestAnimationFrame(f);
+  }
+
+  /* ================= language & init ================= */
+  function setLang(l) {
+    LANG = l; try { localStorage.setItem("ls-lang", l); } catch (e) { }
+    applyStatic(); renderAll();
+  }
+  function renderAll() {
+    renderKit(); renderPicts(); renderLabel(); renderNfpa(); renderSds(); renderMapState(); renderRules(); renderMixer(); renderScene(); renderFires(); renderPass(); renderQuiz(); renderProg();
+    if (KIT_CHECKED && !$("#doorbox").classList.contains("open")) checkDoor();
+  }
+  $("#kitReset").addEventListener("click", function () { PICK = {}; KIT_CHECKED = false; $("#issues").innerHTML = ""; $("#doorbox").classList.remove("open", "shake"); $("#doorLight").setAttribute("fill", "#5D6E78"); renderKit(); });
+  $("#checkBtn").addEventListener("click", checkDoor);
+  $("#langBtn").addEventListener("click", function () { setLang(LANG === "ar" ? "en" : "ar"); });
+  var ln = $("#labNum"); ln.value = ST.labnum || ""; ln.addEventListener("input", function () { ST.labnum = ln.value.slice(0, 30); save(); });
+
+  LANG = initLang(); applyStatic(); renderEmblem(); drawMap(); renderAll(); observe(); spy(); dust();
+  window.__ls = { ST: ST, setLang: setLang, complete: complete, QB: QB, SCEN: SCEN, RX: RX, rxFor: rxFor, newQuiz: newQuiz, get QZ() { return QZ; } };
+})();
+</script>
+</body>
+</html>
