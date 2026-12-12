@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر تطوير طريقة HPLC</title>
+<meta name="description" content="Interactive bilingual HPLC method development lab: chromatogram figures of merit, solvent strength, mobile-phase pH, the resolution equation and an optimisation challenge with robustness, using a simulated retention model.">
+<meta name="theme-color" content="#081A25">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* HPLC Method Development Lab. Single file, no external scripts.
+   Same design system as the Method Validation Lab and the Titration Simulator. */
+:root{
+  --navy:#081A25; --navy-2:#0B2231;
+  --blue:#0084BD; --blue-dk:#006A97; --blue-lt:#3FA9DA; --blue-wash:#E6F2F8;
+  --cream:#F3F1EA; --paper:#FBFAF6; --sand:#E3E0D2;
+  --ink:#0E1D27; --ink-soft:#2A3A45; --muted:#5D6E78; --line:#E1DDCF;
+  --brass:#B4975A; --brass-lt:#D8C59B;
+  --ok:#1F7A4D; --ok-wash:#E4F3EA; --bad:#B3261E; --bad-wash:#FBE8E6; --warn:#8A5A00; --warn-wash:#FBF1DC;
+  --body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  --display:"Amiri","IBM Plex Sans Arabic",serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+  --shadow:0 1px 2px rgba(14,29,39,.04),0 14px 36px -20px rgba(14,29,39,.22);
+  --radius:18px;
+}
+html[lang="en"]{--body:"Inter","Segoe UI",Arial,sans-serif;--display:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.8}
+html[lang="en"] body{font-size:16px;line-height:1.7}
+a{color:var(--blue-dk)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+bdi.n,.num{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+h1,h2,h3{margin:0;line-height:1.25}
+
+/* hero */
+.hero{position:relative;color:#EEEBE1;background:radial-gradient(1200px 520px at 85% -10%,rgba(63,169,218,.22),transparent 60%),radial-gradient(900px 480px at 0% 120%,rgba(180,151,90,.16),transparent 60%),linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);overflow:hidden;padding-bottom:92px}
+.hero__lattice{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.hero__lattice path{fill:none;stroke:rgba(255,255,255,.055);stroke-width:1}
+.topbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px;font-size:14px}
+.topbar a{color:#C9D6DD;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.topbar a:hover{color:#fff}
+.lang{font:inherit;font-size:14px;font-weight:600;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 18px;cursor:pointer}
+.lang:hover{background:rgba(255,255,255,.12);border-color:var(--brass-lt)}
+.lang [lang="ar"]{font-family:"IBM Plex Sans Arabic",sans-serif}
+.lang [lang="en"]{font-family:"Inter",sans-serif}
+.hero__in{position:relative;display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center;padding-top:34px}
+.me{position:relative;width:184px;height:184px;margin:0}
+.me__orbit{position:absolute;inset:-7%;width:114%;height:114%;overflow:visible;animation:spin 120s linear infinite}
+.me__orbit>circle{fill:none;stroke:rgba(255,255,255,.2);stroke-width:1.6}
+.me__orbit polygon{fill:none;stroke:var(--blue-lt);stroke-width:2;opacity:.7}
+.me__atoms circle{fill:var(--navy);stroke:var(--blue-lt);stroke-width:3.2}
+@keyframes spin{to{transform:rotate(360deg)}}
+.me__frame{position:absolute;inset:9%;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 24px 60px -20px rgba(0,0,0,.6)}
+.me__frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.04)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-lt);margin:0 0 14px}
+html[lang="ar"] .eyebrow{letter-spacing:0;font-size:14px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--brass)}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(36px,5.4vw,64px);line-height:1.15;color:#fff}
+html[lang="en"] .hero h1{font-weight:600}
+.lead{font-family:var(--display);font-size:clamp(19px,2.3vw,26px);color:var(--blue-lt);margin:12px 0 0;line-height:1.45}
+html[lang="en"] .lead{font-style:italic}
+.by{margin:18px 0 0;font-size:15px;color:#B7C5CD}
+.by a{color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid var(--brass)}
+.by a:hover{color:var(--brass-lt)}
+.facts{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin-top:54px;border-top:1px solid rgba(255,255,255,.12)}
+.facts div{padding:20px 22px 0;border-inline-start:1px solid rgba(255,255,255,.1)}
+.facts div:first-child{border-inline-start:0;padding-inline-start:0}
+.facts b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(26px,3vw,36px);font-weight:600;color:#fff;line-height:1.1;direction:ltr;unicode-bidi:isolate;text-align:start;font-variant-numeric:lining-nums}
+.facts span{font-size:13.5px;color:#A3B4BE}
+
+/* brief */
+.brief{position:relative;margin-top:-58px;z-index:2}
+.brief__card{display:grid;grid-template-columns:1.35fr 1fr;background:#fff;border-radius:22px;box-shadow:0 30px 70px -30px rgba(8,26,37,.45),0 0 0 1px rgba(14,29,39,.05);overflow:hidden}
+.brief__case{padding:26px 30px;display:flex;gap:20px;align-items:flex-start}
+.brief__icon{flex:none;width:58px;height:58px;border-radius:16px;background:var(--blue-wash);display:grid;place-items:center}
+.brief__icon svg{width:36px;height:36px}
+.label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+html[lang="ar"] .label{letter-spacing:0;font-size:13.5px}
+.brief__case h2{font-family:var(--display);font-size:clamp(21px,2.3vw,27px);font-weight:700;margin:2px 0 6px}
+html[lang="en"] .brief__case h2{font-weight:600}
+.brief__case p{margin:0;color:var(--muted);font-size:14.5px}
+.pill{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--warn-wash);color:var(--warn);border-radius:999px;padding:2px 12px;font-size:12.5px;font-weight:600}
+.brief__group{background:var(--paper);border-inline-start:1px solid var(--line);padding:26px 30px}
+.brief__group label{display:block;font-weight:600;margin-bottom:8px}
+.grp{display:flex;gap:10px}
+.grp input{flex:1;min-width:0;font:inherit;font-family:var(--mono);font-size:20px;text-align:center;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff;direction:ltr}
+.grp input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 4px rgba(0,132,189,.12)}
+.brief__group small{display:block;color:var(--muted);font-size:13px;margin-top:8px;line-height:1.6}
+
+/* buttons */
+.btn{font:inherit;font-size:15px;font-weight:600;border-radius:12px;padding:10px 20px;cursor:pointer;border:0;background:linear-gradient(180deg,#0A8FCB,var(--blue-dk));color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 8px 18px -10px rgba(0,106,151,.8);transition:transform .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--ink-soft)}
+
+/* stepper */
+.steps{position:sticky;top:0;z-index:20;background:rgba(243,241,234,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);margin-top:34px}
+.steps__in{display:flex;align-items:center;gap:18px}
+.steps ol{flex:1;list-style:none;margin:0;padding:12px 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.steps ol::-webkit-scrollbar{display:none}
+.steps li{flex:1 0 auto}
+.steps button{width:100%;font:inherit;font-size:14px;display:flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--muted);padding:6px 12px;border-radius:12px;cursor:pointer;white-space:nowrap}
+.steps button:hover{background:rgba(14,29,39,.04);color:var(--ink)}
+.steps .k{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--sand);font-family:var(--mono);font-size:12px;background:#fff;color:var(--muted);transition:all .2s}
+.steps button[aria-selected="true"]{color:var(--ink);font-weight:600}
+.steps button[aria-selected="true"] .k{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 0 0 4px rgba(8,26,37,.1)}
+.steps button.done .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.prog{flex:none;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.prog__bar{width:110px;height:6px;border-radius:999px;background:var(--sand);overflow:hidden}
+.prog__bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--blue-lt));border-radius:inherit;transition:width .4s}
+
+/* stations */
+main.wrap{padding-top:44px;padding-bottom:56px}
+.station[hidden]{display:none}
+.station{animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.st-head{display:grid;grid-template-columns:auto 1fr;gap:6px 26px;align-items:end;margin-bottom:26px}
+.st-num{grid-row:span 2;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(60px,7vw,92px);line-height:.8;color:transparent;-webkit-text-stroke:1.2px var(--brass);font-weight:600;direction:ltr;font-variant-numeric:lining-nums}
+.st-head h2{font-family:var(--display);font-size:clamp(28px,3.4vw,40px);font-weight:700}
+html[lang="en"] .st-head h2{font-weight:600}
+.st-head h2 em{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;color:var(--blue-dk);font-size:.72em;margin-inline-start:12px;display:inline-block;unicode-bidi:isolate}
+.goal{color:var(--muted);margin:0;max-width:74ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:22px;align-items:start}
+.col{display:grid;gap:22px;min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);min-width:0}
+.card h3{display:flex;align-items:center;gap:10px;font-size:16.5px;font-weight:600;margin-bottom:12px}
+.card h3::before{content:"";width:18px;height:2px;background:var(--brass);border-radius:2px;flex:none}
+.card p{margin:0 0 10px}
+.small{font-size:14.5px;color:var(--ink-soft)}
+.note{background:var(--blue-wash);border-radius:12px;padding:12px 16px;font-size:14.5px;margin:14px 0 0;border-inline-start:3px solid var(--blue)}
+
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 12px;text-align:center}
+thead th{font-weight:600;color:var(--muted);font-size:12.5px;letter-spacing:.04em;border-bottom:1.5px solid var(--ink)}
+html[lang="en"] thead th{text-transform:uppercase}
+tbody td,tbody th{border-bottom:1px solid var(--line)}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+td.num{font-size:14.5px}
+td.nm{text-align:start;white-space:nowrap}
+td.good{color:var(--ok);font-weight:600}
+td.mid{color:var(--warn);font-weight:600}
+td.low{color:var(--bad);font-weight:600}
+.kv th{text-align:start;font-weight:500;color:var(--ink-soft)}
+.kv td{text-align:end}
+.scroll{overflow-x:auto}
+.eq{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;display:block;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:13.5px;overflow-x:auto;white-space:nowrap;color:var(--ink-soft)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:8px;vertical-align:0}
+
+/* charts */
+.chart{width:100%;height:auto;display:block;direction:ltr}
+.chart text{font-family:var(--mono);font-size:10.5px;fill:#6B7B84}
+.chart .lab{font-family:var(--body);font-size:12px;fill:var(--muted)}
+.chart .axis{stroke:#B9C2C7;stroke-width:1}
+.chart .gridl{stroke:#F0EDE4;stroke-width:1}
+.chart .sig{fill:none;stroke:var(--navy);stroke-width:1.6;stroke-linejoin:round}
+.chart .ln{fill:none;stroke-width:2.2;stroke-linejoin:round}
+.chart .vline{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:5 4}
+.chart .t0{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3}
+.chart circle{stroke:#fff;stroke-width:1.6}
+.chart .pk{font-family:var(--mono);font-size:12px;font-weight:600}
+.legend{display:flex;gap:8px 18px;font-size:13px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+
+/* animated column */
+.sep{margin:0 0 6px}
+.sep__bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.btn.sm{padding:7px 16px;font-size:14px}
+.sep__clk{font-family:var(--mono);font-size:13px;color:var(--muted);direction:ltr;unicode-bidi:isolate}
+.sep__col{display:block;width:100%;height:92px;background:linear-gradient(180deg,#F7F9FA,#fff);border-radius:12px;border:1px solid var(--line)}
+.sep__lbl{display:flex;justify-content:space-between;direction:ltr;font-size:12px;color:var(--muted);padding:3px 6px 0}
+.cw{position:relative}
+.cw .cover{position:absolute;right:2.5%;background:#fff;pointer-events:none;border-left:2px solid var(--blue);display:none}
+.cw.playing .cover{display:block}
+
+/* answers */
+.ask{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.ask.wide{grid-template-columns:minmax(0,1fr)}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.field label .u{font-weight:400;color:var(--muted);font-size:12.5px}
+.field input,.field select{width:100%;font:inherit;font-family:var(--mono);font-size:15.5px;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;direction:ltr;text-align:left;background:var(--paper)}
+.field select{font-family:var(--body);font-size:14.5px;direction:inherit;text-align:start}
+.field input:focus,.field select:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(0,132,189,.12)}
+.field.ok input,.field.ok select{border-color:var(--ok);background:var(--ok-wash)}
+.field.bad input,.field.bad select{border-color:var(--bad);background:var(--bad-wash)}
+.field .msg{font-size:12.5px;min-height:1.4em;margin-top:4px}
+.field.ok .msg{color:var(--ok)}
+.field.bad .msg{color:var(--bad)}
+.field.ok .msg::before{content:"✓ "}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;align-items:center}
+.score{font-size:14px;color:var(--muted)}
+details.sol{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+details.sol summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--blue-dk);list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.sol summary::-webkit-details-marker{display:none}
+details.sol summary::after{content:"+";font-family:var(--mono);font-size:18px;color:var(--brass)}
+details.sol[open] summary::after{content:"−"}
+details.sol .body{padding:0 18px 14px;font-size:14.5px}
+.result{margin-top:14px;border-radius:14px;padding:12px 16px;border-inline-start:4px solid;font-size:14.5px}
+.result.ok{background:var(--ok-wash);border-color:var(--ok)}
+.result.bad{background:var(--bad-wash);border-color:var(--bad)}
+.result ul{margin:6px 0 0;padding-inline-start:20px}
+
+/* controls */
+.ctrl{display:grid;gap:16px}
+.ctrl .lbl{display:flex;justify-content:space-between;font-size:14.5px;font-weight:600;margin-bottom:4px;gap:10px}
+.ctrl input[type=range]{width:100%;accent-color:var(--blue)}
+.ctrl select{direction:ltr;width:100%;font-family:var(--mono)!important;font:inherit;font-size:14.5px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stat span{display:block;font-size:12px;color:var(--muted)}
+.stat b{font-family:var(--mono);font-size:17px;font-weight:500;direction:ltr;unicode-bidi:isolate;display:block;text-align:start}
+.stat.big b{font-size:26px}
+.crit{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.crit li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--paper);font-size:14.5px}
+.crit .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700}
+.crit li.pass .ic{background:var(--ok)}
+.crit li.fail .ic{background:var(--bad)}
+.crit li.fail{background:var(--bad-wash);border-color:#F1C9C5}
+.crit .v{font-family:var(--mono);font-size:13.5px;direction:ltr;unicode-bidi:isolate;color:var(--ink-soft)}
+.method{background:linear-gradient(180deg,var(--navy),var(--navy-2));color:#DDE5EA;border-radius:16px;padding:16px 20px;font-size:14px}
+.method b{color:#fff}
+.method table{font-size:14px}
+.method th{color:#A3B4BE;font-weight:500;text-align:start;border-bottom:1px solid rgba(255,255,255,.1)}
+.method td{text-align:end;border-bottom:1px solid rgba(255,255,255,.1);font-family:var(--mono);direction:ltr;color:#fff}
+.method tr:last-child th,.method tr:last-child td{border-bottom:0}
+
+/* reference */
+.more{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.more details{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.more summary{cursor:pointer;padding:16px 20px;font-family:var(--display);font-size:20px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
+html[lang="en"] .more summary{font-weight:600}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+";font-family:var(--mono);font-size:18px;color:var(--brass)}
+.more details[open] summary::after{content:"−"}
+.more .body{padding:0 20px 16px;font-size:14.5px}
+.more ol,.more ul{padding-inline-start:20px;margin:0}
+.more li+li{margin-top:6px}
+footer{background:var(--navy);color:#A3B4BE;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;align-items:center;padding-top:26px;padding-bottom:28px}
+footer a{color:#fff;text-decoration:none;border-bottom:1px solid var(--brass)}
+
+@media (prefers-reduced-motion:reduce){.me__orbit,.station{animation:none}}
+@media (max-width:1120px){.prog{display:none}}
+@media (max-width:980px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .more{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .wrap{padding:0 18px}
+  .hero{padding-bottom:84px}
+  .hero__in{grid-template-columns:1fr;gap:26px;padding-top:14px;text-align:center;justify-items:center}
+  .eyebrow{justify-content:center}
+  .me{width:132px;height:132px}
+  .facts{grid-template-columns:repeat(2,1fr);margin-top:36px}
+  .facts div{padding:16px 14px 0;border-inline-start:0}
+  .facts div:first-child{padding-inline-start:14px}
+  .facts div:nth-child(even){border-inline-start:1px solid rgba(255,255,255,.1)}
+  .facts div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.08);margin-top:16px}
+  .facts div:nth-child(3){grid-column:1/-1}
+  .brief__card{grid-template-columns:minmax(0,1fr)}
+  .brief__group{border-inline-start:0;border-top:1px solid var(--line)}
+  .brief__case,.brief__group{padding:20px}
+  .card{padding:18px}
+  .st-head{grid-template-columns:1fr}
+  .st-num{grid-row:auto;font-size:52px}
+  th,td{padding:8px 7px}
+}
+@media print{.steps,.brief__group,.actions,.lang,.me{display:none}.station[hidden]{display:block}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="hero__lattice" aria-hidden="true"><defs><pattern id="hex" width="84" height="48.5" patternUnits="userSpaceOnUse"><path d="M14 0h28l14 24.25-14 24.25H14L0 24.25z"/><path d="M56 24.25h28l14 24.25-14 24.25H56L42 48.5z"/><path d="M56 -24.25h28l14 24.25-14 24.25H56L42 0z"/></pattern></defs><rect width="100%" height="100%" fill="url(#hex)"/></svg>
+  <div class="wrap topbar">
+    <a id="backTop" href="../../?lang=ar"><span aria-hidden="true" id="backArrow">→</span><span data-t="back"></span></a>
+    <button class="lang" id="langBtn" type="button"></button>
+  </div>
+  <div class="wrap hero__in">
+    <figure class="me" aria-hidden="true"><svg class="me__orbit" viewBox="0 0 400 400"><circle cx="200" cy="200" r="192"/><polygon points="200,8 366.3,104 366.3,296 200,392 33.7,296 33.7,104"/><g class="me__atoms"><circle cx="200" cy="8" r="9"/><circle cx="366.3" cy="104" r="9"/><circle cx="366.3" cy="296" r="9"/><circle cx="200" cy="392" r="9"/><circle cx="33.7" cy="296" r="9"/><circle cx="33.7" cy="104" r="9"/></g></svg><span class="me__frame"><img src="../../assets/img/profile.jpg" width="476" height="476" alt=""></span></figure>
+    <div>
+      <p class="eyebrow" data-t="eyebrow"></p>
+      <h1 data-t="h1"></h1>
+      <p class="lead" data-t="lead"></p>
+      <p class="by" data-t="by"></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="facts">
+      <div><b>05</b><span data-t="f1"></span></div>
+      <div><b>04</b><span data-t="f2"></span></div>
+      <div><b>400 bar</b><span data-t="f3"></span></div>
+    </div>
+  </div>
+</header>
+
+<section class="wrap brief" aria-labelledby="caseTitle">
+  <div class="brief__card">
+    <div class="brief__case">
+      <div class="brief__icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 33h32" stroke="#0E1D27" stroke-width="1.6"/><path d="M4 32h4c1.5 0 2-14 3.5-14s2 14 3.5 14h3c1.4 0 1.8-22 3.4-22s2 22 3.4 22h2c1.2 0 1.6-9 2.8-9s1.6 9 2.8 9H36" stroke="#0084BD" stroke-width="1.8"/></svg></div>
+      <div>
+        <div class="label" data-t="caseLbl"></div>
+        <h2 id="caseTitle" data-t="caseTitle"></h2>
+        <p data-t="caseTxt"></p>
+        <span class="pill" data-t="sim"></span>
+      </div>
+    </div>
+    <div class="brief__group">
+      <label for="grp" data-t="grpLbl"></label>
+      <div class="grp"><input id="grp" inputmode="numeric" maxlength="4" autocomplete="off"><button class="btn" id="grpGo" type="button" data-t="grpBtn"></button></div>
+      <small data-t="grpHelp"></small>
+    </div>
+  </div>
+</section>
+
+<nav class="steps" id="steps">
+  <div class="wrap steps__in">
+    <ol role="tablist">
+      <li><button role="tab" data-s="read"><span class="k">01</span><span data-t="tab_read"></span></button></li>
+      <li><button role="tab" data-s="lss"><span class="k">02</span><span data-t="tab_lss"></span></button></li>
+      <li><button role="tab" data-s="ph"><span class="k">03</span><span data-t="tab_ph"></span></button></li>
+      <li><button role="tab" data-s="res"><span class="k">04</span><span data-t="tab_res"></span></button></li>
+      <li><button role="tab" data-s="opt"><span class="k">05</span><span data-t="tab_opt"></span></button></li>
+    </ol>
+    <div class="prog" aria-live="polite"><span class="prog__bar"><i id="progBar"></i></span><span id="progTxt"></span></div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 01 read -->
+<section class="station" id="s-read" role="tabpanel">
+  <div class="st-head"><span class="st-num" aria-hidden="true">01</span><h2><span data-t="read_h"></span><em>Figures of merit</em></h2><p class="goal" data-t="read_goal"></p></div>
+  <div class="grid">
+    <div class="col">
+      <div class="card"><h3 data-t="read_cond"></h3><table class="kv" id="tCond"></table></div>
+      <div class="card"><h3 data-t="read_data"></h3><div class="scroll"><table id="tRead"></table></div>
+        <span class="eq">k = (tR − t0) / t0        α = k2 / k1</span>
+        <span class="eq">N = 5.54 (tR / w½)²        Rs = 1.18 (tR2 − tR1) / (w½,1 + w½,2)</span></div>
+    </div>
+    <div class="col">
+      <div class="card"><h3 data-t="chrom_h"></h3>
+        <div class="sep" id="sepRead"><div class="sep__bar"><button class="btn sm" type="button"></button><span class="sep__clk"></span></div><canvas class="sep__col"></canvas><div class="sep__lbl"><span data-t="inlet"></span><span data-t="detector"></span></div></div>
+        <div class="cw" id="cRead"></div><div class="legend" id="lgRead"></div><p class="note" data-t="sep_note"></p></div>
+      <div class="card"><h3 data-t="calc_q"></h3><div class="ask" id="aRead"></div>
+        <div class="actions"><button class="btn" data-check="read" type="button" data-t="check"></button><span class="score" id="scRead"></span></div>
+        <details class="sol" id="solRead"><summary data-t="sol"></summary><div class="body"></div></details></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 lss -->
+<section class="station" id="s-lss" role="tabpanel" hidden>
+  <div class="st-head"><span class="st-num" aria-hidden="true">02</span><h2><span data-t="lss_h"></span><em>Solvent strength</em></h2><p class="goal" data-t="lss_goal"></p></div>
+  <div class="grid">
+    <div class="col">
+      <div class="card"><h3 data-t="lss_data"></h3><p class="small" data-t="lss_data_p"></p><table id="tLss"></table>
+        <span class="eq">log k = log kw − S φ        (φ = %B / 100)</span></div>
+      <div class="card"><h3 data-t="calc_q"></h3><div class="ask" id="aLss"></div>
+        <div class="actions"><button class="btn" data-check="lss" type="button" data-t="check"></button><span class="score" id="scLss"></span></div>
+        <details class="sol" id="solLss"><summary data-t="sol"></summary><div class="body"></div></details></div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="ctrl"><div><div class="lbl"><label for="lB" data-t="pctB"></label><bdi class="num" id="vLB"></bdi></div><input type="range" id="lB" min="10" max="80" step="1" value="40"></div></div>
+        <div class="sep" id="sepLss" style="margin-top:14px"><div class="sep__bar"><button class="btn sm" type="button"></button><span class="sep__clk"></span></div><canvas class="sep__col"></canvas><div class="sep__lbl"><span data-t="inlet"></span><span data-t="detector"></span></div></div>
+        <div class="cw" id="cLss"></div><div class="legend" id="lgLss"></div>
+        <div class="scroll" style="margin-top:10px"><table id="pkLss"></table></div></div>
+      <div class="card"><h3 data-t="logk_h"></h3><div id="cLogk"></div><p class="note" data-t="lss_note"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 pH -->
+<section class="station" id="s-ph" role="tabpanel" hidden>
+  <div class="st-head"><span class="st-num" aria-hidden="true">03</span><h2><span data-t="ph_h"></span><em>Mobile-phase pH</em></h2><p class="goal" data-t="ph_goal"></p></div>
+  <div class="grid">
+    <div class="col">
+      <div class="card"><h3 data-t="pka_h"></h3><table id="tPka"></table>
+        <span class="eq">f(neutral) = 1 / (1 + 10^(pH − pKa))</span>
+        <p class="note" data-t="ph_note"></p></div>
+      <div class="card"><h3 data-t="calc_q"></h3><div class="ask wide" id="aPh"></div>
+        <div class="actions"><button class="btn" data-check="ph" type="button" data-t="check"></button><span class="score" id="scPh"></span></div>
+        <details class="sol" id="solPh"><summary data-t="sol"></summary><div class="body"></div></details></div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="ctrl"><div><div class="lbl"><label for="pP" data-t="phLbl"></label><bdi class="num" id="vPP"></bdi></div><input type="range" id="pP" min="2" max="7.5" step="0.1" value="2.5"></div></div>
+        <div class="sep" id="sepPh" style="margin-top:14px"><div class="sep__bar"><button class="btn sm" type="button"></button><span class="sep__clk"></span></div><canvas class="sep__col"></canvas><div class="sep__lbl"><span data-t="inlet"></span><span data-t="detector"></span></div></div>
+        <div class="cw" id="cPh"></div><div class="legend" id="lgPh"></div>
+        <div class="scroll" style="margin-top:10px"><table id="pkPh"></table></div></div>
+      <div class="card"><h3 data-t="kph_h"></h3><div id="cKph"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 resolution -->
+<section class="station" id="s-res" role="tabpanel" hidden>
+  <div class="st-head"><span class="st-num" aria-hidden="true">04</span><h2><span data-t="res_h"></span><em>Purnell equation</em></h2><p class="goal" data-t="res_goal"></p></div>
+  <div class="grid">
+    <div class="col">
+      <div class="card"><h3 data-t="res_data"></h3><p class="small" data-t="res_data_p"></p><table class="kv" id="tRes"></table>
+        <span class="eq">Rs = (√N / 4) × ((α − 1) / α) × (k / (1 + k))</span>
+        <span class="eq">N(req) = 16 Rs² (α / (α − 1))² ((1 + k) / k)²</span>
+        <span class="eq">L(req) = L × N(req) / N</span></div>
+      <div class="card"><h3 data-t="calc_q"></h3><div class="ask" id="aRes"></div>
+        <div class="actions"><button class="btn" data-check="res" type="button" data-t="check"></button><span class="score" id="scRes"></span></div>
+        <details class="sol" id="solRes"><summary data-t="sol"></summary><div class="body"></div></details></div>
+    </div>
+    <div class="card"><h3 data-t="pur_h"></h3>
+      <div class="ctrl">
+        <div><div class="lbl"><label for="uA" data-t="u_a"></label><bdi class="num" id="vUA"></bdi></div><input type="range" id="uA" min="1.01" max="1.5" step="0.01" value="1.1"></div>
+        <div><div class="lbl"><label for="uK" data-t="u_k"></label><bdi class="num" id="vUK"></bdi></div><input type="range" id="uK" min="0.3" max="20" step="0.1" value="3"></div>
+        <div><div class="lbl"><label for="uN" data-t="u_n"></label><bdi class="num" id="vUN"></bdi></div><input type="range" id="uN" min="2000" max="40000" step="500" value="10000"></div>
+      </div>
+      <div class="stats" id="uStats"></div>
+      <div id="cPur" style="margin-top:14px"></div>
+      <p class="note" data-t="pur_note"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 optimise -->
+<section class="station" id="s-opt" role="tabpanel" hidden>
+  <div class="st-head"><span class="st-num" aria-hidden="true">05</span><h2><span data-t="opt_h"></span><em>Optimise &amp; robustness</em></h2><p class="goal" data-t="opt_goal"></p></div>
+  <div class="grid">
+    <div class="col">
+      <div class="card"><h3 data-t="opt_ctrl"></h3>
+        <div class="ctrl">
+          <div><div class="lbl"><label for="oB" data-t="pctB"></label><bdi class="num" id="vOB"></bdi></div><input type="range" id="oB" min="10" max="80" step="1" value="50"></div>
+          <div><div class="lbl"><label for="oP" data-t="phLbl"></label><bdi class="num" id="vOP"></bdi></div><input type="range" id="oP" min="2" max="7.5" step="0.1" value="3.5"></div>
+          <div><div class="lbl"><label for="oF" data-t="flow"></label><bdi class="num" id="vOF"></bdi></div><input type="range" id="oF" min="0.2" max="2" step="0.05" value="1"></div>
+          <div class="two">
+            <div><div class="lbl"><label for="oL" data-t="colL"></label></div><select id="oL"><option value="50">50 mm</option><option value="100">100 mm</option><option value="150">150 mm</option><option value="250" selected>250 mm</option></select></div>
+            <div><div class="lbl"><label for="oD" data-t="colD"></label></div><select id="oD"><option value="5" selected>5 µm</option><option value="3">3 µm</option><option value="1.8">1.8 µm</option></select></div>
+          </div>
+        </div>
+        <div class="actions"><button class="btn ghost" type="button" id="oReset" data-t="reset"></button></div>
+      </div>
+      <div class="card"><h3 data-t="crit_h"></h3><ul class="crit" id="oCrit"></ul>
+        <div class="actions"><button class="btn" type="button" id="oSubmit" data-t="submit"></button><span class="score" id="scOpt"></span></div>
+        <div id="oRes"></div></div>
+    </div>
+    <div class="col">
+      <div class="card"><h3 data-t="chrom_h"></h3>
+        <div class="sep" id="sepOpt"><div class="sep__bar"><button class="btn sm" type="button"></button><span class="sep__clk"></span></div><canvas class="sep__col"></canvas><div class="sep__lbl"><span data-t="inlet"></span><span data-t="detector"></span></div></div>
+        <div class="cw" id="cOpt"></div><div class="legend" id="lgOpt"></div>
+        <div class="scroll" style="margin-top:10px"><table id="pkOpt"></table></div>
+        <div class="stats" id="oStats"></div></div>
+      <div class="method" id="oMethod"></div>
+    </div>
+  </div>
+</section>
+
+<div class="more">
+  <details><summary data-t="m_formulas"></summary><div class="body">
+    <span class="eq">t0 = Vm / F        k = (tR − t0) / t0</span>
+    <span class="eq">α = k2 / k1        N = 5.54 (tR / w½)² = L / H</span>
+    <span class="eq">Rs = 1.18 (tR2 − tR1) / (w½,1 + w½,2)</span>
+    <span class="eq">Rs = (√N / 4)((α − 1)/α)(k/(1 + k))</span>
+    <span class="eq">log k = log kw − S φ</span>
+    <span class="eq">f(neutral) = 1 / (1 + 10^(pH − pKa))</span>
+    <span class="eq">ΔP ∝ η F L / (dp² dc²)</span>
+  </div></details>
+  <details><summary data-t="m_scope"></summary><div class="body" data-t="m_scope_body"></div></details>
+  <details><summary data-t="m_refs"></summary><div class="body"><ol>
+    <li>L. R. Snyder, J. J. Kirkland, J. W. Dolan. Introduction to Modern Liquid Chromatography, 3rd ed. Wiley, 2010.</li>
+    <li>L. R. Snyder, J. J. Kirkland, J. L. Glajch. Practical HPLC Method Development, 2nd ed. Wiley, 1997.</li>
+    <li>United States Pharmacopeia. General Chapter &lt;621&gt; Chromatography.</li>
+    <li>ICH Q14. Analytical Procedure Development, 2023; ICH Q2(R2). Validation of Analytical Procedures, 2023.</li>
+  </ol></div></details>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-t="foot"></span>
+    <a id="backFoot" href="../../?lang=ar" data-t="foot_back"></a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* ================= language ================= */
+  var T = {
+    ar: {
+      title: "مختبر تطوير طريقة HPLC",
+      back: "الموقع الشخصي لـ د. محمد رافع بن هتشان",
+      eyebrow: "أداة تعليمية تفاعلية · الكروماتوغرافيا السائلة",
+      h1: "مختبر تطوير طريقة HPLC",
+      lead: "من أول حقنة إلى طريقة متينة: غيّر الطور المتحرك والعمود، وشاهد الفصل يتحسن أمامك.",
+      by: 'إعداد وتطوير <a href="../../?lang=ar">د. محمد رافع بن هتشان</a>',
+      f1: "مراحل تفاعلية", f2: "مركبات في العينة", f3: "حد ضغط الجهاز",
+      caseLbl: "الحالة الدراسية",
+      caseTitle: "فصل مكونات قرص مسكّن",
+      caseTxt: 'طوّر طريقة HPLC بالطور المعكوس لفصل الباراسيتامول والكافيين والأسبرين وناتج تحلله حمض الساليسيليك، على عمود C18 قطره <bdi class="n">4.6 mm</bdi>، وطور متحرك من الأسيتونيتريل ومحلول فوسفات منظم، مع كاشف UV.',
+      sim: "نموذج احتباس محاكى لأغراض التدريب",
+      grpLbl: "رقم مجموعتك", grpBtn: "ابدأ",
+      grpHelp: "لكل رقم مجموعة بيانات مختلفة في المراحل الأربع الأولى، فلا تتطابق الإجابات بين المجموعات.",
+      tab_read: "قراءة الكروماتوجرام", tab_lss: "قوة الطور المتحرك", tab_ph: "أثر pH", tab_res: "معادلة الفصل", tab_opt: "تحدي التطوير",
+      check: "تحقق من إجاباتي", sol: "الحل خطوة بخطوة", calc_q: "احسب",
+      chrom_h: "الكروماتوجرام",
+      inlet: "دخول العينة", detector: "الكاشف",
+      sep_note: "اضغط «احقن العينة» وشاهد المركبات داخل العمود. تدخل كلها معًا في شريط واحد، ثم يتحرك كل مركب بسرعة تعتمد على قوة احتباسه في الطور الثابت: الأقل احتباسًا يسبق، والأشد احتباسًا يتأخر. وكلما تحرك الشريط اتسع قليلًا، وهذا الاتساع هو عرض القمة في الكروماتوجرام.",
+      pctB: "نسبة الأسيتونيتريل (%B)", phLbl: "pH الطور المتحرك", flow: "معدل التدفق", colL: "طول العمود", colD: "حجم الحبيبات",
+      read_h: "قراءة الكروماتوجرام",
+      read_goal: "أول حقنة للعينة. من زمن الاحتجاز وعرض القمة عند نصف الارتفاع احسب معامل الاحتجاز والانتقائية وعدد الصفائح النظرية ودرجة الفصل لأصعب زوج في الكروماتوجرام: الأسبرين وحمض الساليسيليك.",
+      read_cond: "ظروف الحقنة", read_data: "قراءات الزوج الحرج",
+      lss_h: "قوة الطور المتحرك",
+      lss_goal: "في الطور المعكوس يقل الاحتجاز كلما زادت نسبة المذيب العضوي. من حقنتين استطلاعيتين احسب ثابتي النموذج الخطي لقوة المذيب للكافيين، ثم تنبأ بزمن احتجازه عند نسبة جديدة.",
+      lss_data: "حقنتان استطلاعيتان", lss_data_p: 'زمن احتجاز الكافيين عند نسبتين من الأسيتونيتريل، على عمود <bdi class="n">150 × 4.6 mm</bdi> وبتدفق <bdi class="n">1.0 mL/min</bdi>:',
+      logk_h: "log k مقابل نسبة الأسيتونيتريل",
+      lss_note: "العلاقة خطية تقريبًا لكل مركب، لكن الميول مختلفة. لهذا قد تتقارب قمتان أو يتبادلان الترتيب عند نسبة معينة من المذيب.",
+      ph_h: "أثر pH الطور المتحرك",
+      ph_goal: "الأسبرين وحمض الساليسيليك حمضان ضعيفان. الصورة المتعادلة تحتبس في عمود C18 أكثر بكثير من الصورة المتأينة، فيتغير زمن احتجازهما بقوة مع pH. حرّك pH ولاحظ ما يحدث، ثم أجب.",
+      pka_h: "ثوابت التفكك (قيم تقريبية)",
+      ph_note: "قاعدة عملية: اختر pH يبعد وحدة واحدة على الأقل عن pKa إن أمكن. قرب pKa يغيّر خطأ صغير في تحضير المحلول المنظم زمن الاحتجاز كثيرًا، فتفقد الطريقة متانتها.",
+      kph_h: "log k مقابل pH",
+      res_h: "معادلة الفصل",
+      res_goal: "معادلة بيرنل تفصل درجة الفصل إلى ثلاثة عوامل: الكفاءة N، والانتقائية α، والاحتجاز k. احسب درجة الفصل للزوج المعطى، ثم عدد الصفائح وطول العمود اللازمين للوصول إلى درجة فصل 2.0.",
+      res_data: "بيانات الزوج الحرج", res_data_p: 'ظروف ثابتة على عمود طوله <bdi class="n">150 mm</bdi>:',
+      pur_h: "جرّب العوامل الثلاثة",
+      u_a: "الانتقائية α", u_k: "معامل الاحتجاز k", u_n: "عدد الصفائح N",
+      pur_note: "مضاعفة N تزيد درجة الفصل بنسبة 41% فقط (الجذر التربيعي) وتضاعف زمن التحليل. أما رفع α من 1.05 إلى 1.10 فيضاعف درجة الفصل تقريبًا. لذلك تبدأ عادة بتحسين الانتقائية بتغيير المذيب أو pH أو العمود.",
+      opt_h: "تحدي التطوير",
+      opt_goal: "اجمع ما تعلمته. اضبط الطور المتحرك والعمود والتدفق حتى تحقق كل شروط القبول معًا، ثم اعتمد طريقتك.",
+      opt_ctrl: "إعدادات الطريقة", crit_h: "شروط القبول", submit: "اعتمد الطريقة", reset: "ارجع للإعدادات الأولى",
+      m_formulas: "ورقة القوانين", m_scope: "ما لا يغطيه التمرين", m_refs: "المراجع",
+      m_scope_body: "<ul><li>ثوابت الاحتباس في النموذج قيم تعليمية اختيرت لتتصرف تصرفًا واقعيًا، وليست قياسات لعمود معين. قيم pKa تقريبية من المراجع.</li><li>التمرين بالتصفية الثابتة (isocratic) فقط، دون تدرج، وعند درجة حرارة ثابتة.</li><li>يُهمل اتساع القمم خارج العمود، وذيلية القمم، وتأثير المحلول المنظم في الكاشف.</li><li>الضغط محسوب للعمود وحده بمعادلة تقريبية، ولا يشمل أنابيب الجهاز.</li></ul>",
+      foot: "مادة تعليمية غير ربحية. البيانات محاكاة لأغراض التدريب.",
+      foot_back: "العودة إلى الموقع الشخصي"
+    },
+    en: {
+      title: "HPLC Method Development Lab",
+      back: "Dr. Mohammad Rafe Hatshan · personal site",
+      eyebrow: "Interactive teaching tool · Liquid chromatography",
+      h1: "HPLC Method Development Lab",
+      lead: "From the first injection to a robust method: change the mobile phase and the column, and watch the separation improve.",
+      by: 'Developed by <a href="../../">Dr. Mohammad Rafe Hatshan</a>',
+      f1: "Interactive stages", f2: "Compounds in the sample", f3: "Instrument pressure limit",
+      caseLbl: "Case study",
+      caseTitle: "Separating an analgesic tablet",
+      caseTxt: 'Develop a reversed-phase HPLC method to separate paracetamol, caffeine, aspirin and its degradation product salicylic acid on a C18 column, <bdi class="n">4.6 mm</bdi> i.d., with acetonitrile and phosphate buffer as mobile phase and UV detection.',
+      sim: "Simulated retention model for training",
+      grpLbl: "Your group number", grpBtn: "Start",
+      grpHelp: "Each group number gives different data in the first four stages, so answers differ between groups.",
+      tab_read: "Read the chromatogram", tab_lss: "Solvent strength", tab_ph: "Effect of pH", tab_res: "Resolution equation", tab_opt: "Method challenge",
+      check: "Check my answers", sol: "Step-by-step solution", calc_q: "Calculate",
+      chrom_h: "Chromatogram",
+      inlet: "Inlet", detector: "Detector",
+      sep_note: "Press “Inject sample” and watch inside the column. All compounds enter together as one band; each then moves at a speed set by how strongly it is held by the stationary phase: the least retained leads, the most retained lags. Each band also widens as it travels, and that widening is the peak width you see in the chromatogram.",
+      pctB: "Acetonitrile (%B)", phLbl: "Mobile-phase pH", flow: "Flow rate", colL: "Column length", colD: "Particle size",
+      read_h: "Reading the chromatogram",
+      read_goal: "The first injection of the sample. From retention times and peak widths at half height, calculate the retention factor, selectivity, plate number and resolution for the hardest pair: aspirin and salicylic acid.",
+      read_cond: "Injection conditions", read_data: "Critical-pair readings",
+      lss_h: "Solvent strength",
+      lss_goal: "In reversed phase, retention falls as the organic fraction rises. From two scouting runs, find the two constants of the linear solvent-strength model for caffeine, then predict its retention time at a new composition.",
+      lss_data: "Two scouting runs", lss_data_p: 'Caffeine retention times at two acetonitrile fractions, on a <bdi class="n">150 × 4.6 mm</bdi> column at <bdi class="n">1.0 mL/min</bdi>:',
+      logk_h: "log k against acetonitrile fraction",
+      lss_note: "Each compound gives a near-straight line, but with different slopes. That is why two peaks can merge, or even swap order, at a particular solvent strength.",
+      ph_h: "Effect of mobile-phase pH",
+      ph_goal: "Aspirin and salicylic acid are weak acids. Their neutral forms are retained on C18 far more strongly than their ionised forms, so their retention changes sharply with pH. Move the pH, watch what happens, then answer.",
+      pka_h: "Dissociation constants (approximate)",
+      ph_note: "Rule of thumb: choose a pH at least one unit away from the pKa where possible. Near the pKa, a small error in buffer preparation shifts retention a lot, and the method loses robustness.",
+      kph_h: "log k against pH",
+      res_h: "The resolution equation",
+      res_goal: "The Purnell equation splits resolution into three factors: efficiency N, selectivity α and retention k. Calculate the resolution of the given pair, then the plate number and column length needed to reach a resolution of 2.0.",
+      res_data: "Critical-pair data", res_data_p: 'Fixed conditions on a <bdi class="n">150 mm</bdi> column:',
+      pur_h: "Try the three factors",
+      u_a: "Selectivity α", u_k: "Retention factor k", u_n: "Plate number N",
+      pur_note: "Doubling N raises resolution by only 41% (a square root) and doubles analysis time. Raising α from 1.05 to 1.10 nearly doubles resolution. So method development usually starts with selectivity: solvent, pH or column chemistry.",
+      opt_h: "Method challenge",
+      opt_goal: "Put it all together. Adjust the mobile phase, column and flow until every acceptance criterion is met at once, then submit your method.",
+      opt_ctrl: "Method settings", crit_h: "Acceptance criteria", submit: "Submit method", reset: "Back to starting settings",
+      m_formulas: "Formula sheet", m_scope: "Beyond this exercise", m_refs: "References",
+      m_scope_body: "<ul><li>The retention constants in the model are teaching values chosen to behave realistically; they are not measurements on a particular column. The pKa values are approximate literature values.</li><li>Isocratic elution only, no gradients, at constant temperature.</li><li>Extra-column band broadening, peak tailing and buffer effects on detection are ignored.</li><li>Pressure is estimated for the column alone with an approximate equation and excludes instrument tubing.</li></ul>",
+      foot: "Non-profit teaching material. All data are simulated for training.",
+      foot_back: "Back to the personal site"
+    }
+  };
+  var LANG = "ar";
+  function tx(a, e) { return LANG === "ar" ? a : e; }
+  function initLang() {
+    var q = (location.search.match(/[?&]lang=(ar|en)/) || [])[1];
+    if (q) return q;
+    try { var s = localStorage.getItem("hp-lang"); if (s === "ar" || s === "en") return s; } catch (e) { }
+    return /^ar/i.test(navigator.language || "") ? "ar" : "en";
+  }
+  function applyStatic() {
+    var d = T[LANG], h = document.documentElement;
+    h.lang = LANG; h.dir = LANG === "ar" ? "rtl" : "ltr";
+    $$("[data-t]").forEach(function (el) { var v = d[el.getAttribute("data-t")]; el.innerHTML = v == null ? "" : v; });
+    document.title = d.title;
+    var home = LANG === "ar" ? "../../?lang=ar" : "../../";
+    $("#backTop").href = home; $("#backFoot").href = home;
+    $("#backArrow").textContent = LANG === "ar" ? "→" : "←";
+    $("#langBtn").innerHTML = LANG === "ar" ? '<span lang="en">English</span>' : '<span lang="ar">العربية</span>';
+    $("#langBtn").setAttribute("aria-label", LANG === "ar" ? "Switch to English" : "التبديل إلى العربية");
+    $("#steps").setAttribute("aria-label", tx("مراحل المختبر", "Lab stages"));
+  }
+
+  /* ================= model ================= */
+  /* Teaching retention model (not measured data): linear solvent strength for the neutral form,
+     ionised form retained 'ratio' times less; fraction neutral from pKa. */
+  var CMP = [
+    { id: "pa", ar: "باراسيتامول", en: "Paracetamol", lkw: 1.30, S: 3.2, pKa: 9.5, ratio: 20, area: 1.0, col: "#0084BD" },
+    { id: "ca", ar: "كافيين", en: "Caffeine", lkw: 1.60, S: 3.6, pKa: null, ratio: 1, area: 0.8, col: "#B4975A" },
+    { id: "as", ar: "أسبرين", en: "Aspirin", lkw: 2.30, S: 4.0, pKa: 3.5, ratio: 20, area: 1.1, col: "#1F7A4D" },
+    { id: "sa", ar: "حمض الساليسيليك", en: "Salicylic acid", lkw: 2.50, S: 4.1, pKa: 2.97, ratio: 25, area: 0.35, col: "#B3261E" }
+  ];
+  function cmp(id) { for (var i = 0; i < CMP.length; i++) if (CMP[i].id === id) return CMP[i]; }
+  function cname(c) { return tx(c.ar, c.en); }
+  function fNeutral(c, pH) { return c.pKa == null ? 1 : 1 / (1 + Math.pow(10, pH - c.pKa)); }
+  function kOf(c, phi, pH) { var kn = Math.pow(10, c.lkw - c.S * phi), fn = fNeutral(c, pH); return kn * (fn + (1 - fn) / c.ratio); }
+  var DC = 0.46, ET = 0.65, DM = 1e-5, FR = 1000;
+  function vm(L) { return ET * Math.PI * Math.pow(DC / 2, 2) * L / 10; }
+  function eta(phi) { return 0.89 + 0.6 * phi - 1.1 * phi * phi; }
+  function column(m) {
+    var t0 = vm(m.L) / m.F, u = (m.L / 10) / (t0 * 60), nu = u * (m.dp * 1e-4) / DM;
+    var h = Math.cbrt(nu) + 2 / nu + 0.05 * nu, H = h * m.dp, N = m.L * 1000 / H * (m.Nf || 1);
+    var dP = FR * eta(m.phi) * 1e-3 * (u / 100) * (m.L / 1000) / Math.pow(m.dp * 1e-6, 2) / 1e5;
+    return { t0: t0, u: u, nu: nu, h: h, H: H, N: N, dP: dP };
+  }
+  function run(m) {
+    var c = column(m);
+    var pk = CMP.map(function (x) { var k = kOf(x, m.phi, m.pH), tR = c.t0 * (1 + k), s = tR / Math.sqrt(c.N); return { c: x, k: k, tR: tR, s: s, w: 2.3548 * s }; })
+      .sort(function (a, b) { return a.tR - b.tR; });
+    var rsMin = Infinity;
+    pk.forEach(function (p, i) { if (i < pk.length - 1) { p.rs = (pk[i + 1].tR - p.tR) / (2 * (p.s + pk[i + 1].s)); rsMin = Math.min(rsMin, p.rs); } else p.rs = null; });
+    return { m: m, col: c, pk: pk, rsMin: rsMin, tLast: pk[pk.length - 1].tR, k1: pk[0].k };
+  }
+  function peak(R, id) { for (var i = 0; i < R.pk.length; i++) if (R.pk[i].c.id === id) return R.pk[i]; }
+
+  /* ================= group data ================= */
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var LOG = Math.log10;
+  function makeData(g) {
+    var r = mulberry32(g * 7919 + 29), D = { g: g };
+    var m1 = { phi: Math.round(34 + r() * 8) / 100, pH: 2.5, L: 150, dp: 5, F: 1.0, Nf: 0.92 + r() * 0.13 };
+    var R1 = run(m1), a = peak(R1, "as"), s = peak(R1, "sa");
+    var rd = { m: m1, R: R1, t0: +R1.col.t0.toFixed(2), t1: +a.tR.toFixed(2), w1: +a.w.toFixed(3), t2: +s.tR.toFixed(2), w2: +s.w.toFixed(3) };
+    rd.k1 = (rd.t1 - rd.t0) / rd.t0; rd.k2 = (rd.t2 - rd.t0) / rd.t0; rd.a = rd.k2 / rd.k1;
+    rd.N = 5.54 * Math.pow(rd.t2 / rd.w2, 2); rd.Rs = 1.18 * (rd.t2 - rd.t1) / (rd.w1 + rd.w2);
+    D.read = rd;
+    var pa = 30 + Math.floor(r() * 6), pb = pa + 15 + Math.floor(r() * 6), pt = [38, 40, 42, 44][Math.floor(r() * 4)], cf = cmp("ca"), t0 = rd.t0;
+    var ls = { pa: pa, pb: pb, pt: pt, t0: t0, tA: +(t0 * (1 + kOf(cf, pa / 100, 2.5))).toFixed(2), tB: +(t0 * (1 + kOf(cf, pb / 100, 2.5))).toFixed(2) };
+    ls.kA = (ls.tA - t0) / t0; ls.kB = (ls.tB - t0) / t0;
+    ls.S = (LOG(ls.kA) - LOG(ls.kB)) / ((pb - pa) / 100); ls.lkw = LOG(ls.kA) + ls.S * pa / 100;
+    ls.kt = Math.pow(10, ls.lkw - ls.S * pt / 100); ls.tRt = t0 * (1 + ls.kt);
+    D.lss = ls;
+    var phq = [2.8, 3.0, 3.2, 3.5, 3.8, 4.0, 4.2][Math.floor(r() * 7)];
+    D.ph = { pH: phq, fn: 100 / (1 + Math.pow(10, phq - 3.5)) };
+    var rs = { a: +(1.05 + r() * 0.07).toFixed(2), k: +(1.5 + r() * 4.5).toFixed(1), N: Math.round((5000 + r() * 10000) / 100) * 100 };
+    rs.Rs = Math.sqrt(rs.N) / 4 * (rs.a - 1) / rs.a * rs.k / (1 + rs.k);
+    rs.Nreq = 16 * 4 * Math.pow(rs.a / (rs.a - 1), 2) * Math.pow((1 + rs.k) / rs.k, 2);
+    rs.Lreq = 150 * rs.Nreq / rs.N;
+    D.res = rs;
+    return D;
+  }
+
+  /* ================= charts ================= */
+  var CLIP = 0;
+  function f(v, d) { return Number(v).toFixed(d); }
+  function N(v, d) { return '<bdi class="n">' + f(v, d) + "</bdi>"; }
+  function ticks(lo, hi, n) {
+    var span = hi - lo || 1, step = Math.pow(10, Math.floor(Math.log10(span / n))), err = span / n / step;
+    step *= err >= 7.5 ? 10 : err >= 3.5 ? 5 : err >= 1.5 ? 2 : 1;
+    var t = [], v = Math.ceil(lo / step) * step;
+    for (; v <= hi + step * 1e-9; v += step) t.push(+v.toFixed(10));
+    return t;
+  }
+  function plot(o) {
+    var W = 560, H = o.h || 280, L = 50, R = 14, Tp = 14, B = 42, id = "cp" + (++CLIP);
+    var X = function (v) { return L + (v - o.xr[0]) / (o.xr[1] - o.xr[0]) * (W - L - R); };
+    var Y = function (v) { return H - B - (v - o.yr[0]) / (o.yr[1] - o.yr[0]) * (H - Tp - B); };
+    var s = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + (o.label || "") + '"><defs><clipPath id="' + id + '"><rect x="' + L + '" y="' + Tp + '" width="' + (W - L - R) + '" height="' + (H - Tp - B) + '"/></clipPath></defs>';
+    ticks(o.yr[0], o.yr[1], 5).forEach(function (t) { s += '<line class="gridl" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(t) + '" y2="' + Y(t) + '"/>' + (o.noY ? "" : '<text x="' + (L - 8) + '" y="' + (Y(t) + 4) + '" text-anchor="end">' + (o.yfmt ? o.yfmt(t) : t) + "</text>"); });
+    ticks(o.xr[0], o.xr[1], 7).forEach(function (t) { s += '<text x="' + X(t) + '" y="' + (H - B + 17) + '" text-anchor="middle">' + (o.xfmt ? o.xfmt(t) : t) + "</text>"; });
+    s += '<g clip-path="url(#' + id + ')">';
+    (o.lines || []).forEach(function (l) { s += '<line class="' + l.cls + '" x1="' + X(l.x1) + '" x2="' + X(l.x2) + '" y1="' + Y(l.y1) + '" y2="' + Y(l.y2) + '"' + (l.stroke ? ' style="stroke:' + l.stroke + '"' : "") + "/>"; });
+    (o.paths || []).forEach(function (p) { s += '<polyline class="' + (p.cls || "ln") + '"' + (p.stroke ? ' style="stroke:' + p.stroke + '"' : "") + ' points="' + p.pts.map(function (q) { return X(q[0]).toFixed(1) + "," + Y(q[1]).toFixed(1); }).join(" ") + '"/>'; });
+    (o.pts || []).forEach(function (p) { s += '<circle cx="' + X(p.x) + '" cy="' + Y(p.y) + '" r="' + (p.r || 4) + '" style="fill:' + (p.fill || "var(--blue)") + '"><title>' + (p.t || "") + "</title></circle>"; });
+    s += "</g>";
+    (o.labels || []).forEach(function (g) { s += '<text class="pk" x="' + X(g.x) + '" y="' + Math.max(Tp + 10, Y(g.y) - 6) + '" text-anchor="middle" style="fill:' + g.col + '">' + g.t + "</text>"; });
+    s += '<line class="axis" x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '"/><line class="axis" x1="' + L + '" x2="' + L + '" y1="' + Tp + '" y2="' + (H - B) + '"/>';
+    s += '<text class="lab" x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + o.xlab + "</text>";
+    s += '<text class="lab" transform="translate(14 ' + ((Tp + H - B) / 2) + ') rotate(-90)" text-anchor="middle">' + o.ylab + "</text>";
+    return s + "</svg>";
+  }
+  function chromT(R) { var last = R.pk[R.pk.length - 1]; return Math.max(R.col.t0 * 2.5, (last.tR + 4 * last.s) * 1.06); }
+  function chrom(R, h) {
+    var tmax = chromT(R), n = 900;
+    var hts = R.pk.map(function (p) { return p.c.area / (p.s * Math.sqrt(2 * Math.PI)); }), hmax = Math.max.apply(null, hts);
+    var rnd = mulberry32(99), pts = [], s0 = R.col.t0 * 0.025;
+    function sig(t) {
+      var y = 0;
+      R.pk.forEach(function (p, i) { y += hts[i] / hmax * 100 * Math.exp(-Math.pow(t - p.tR, 2) / (2 * p.s * p.s)); });
+      y += -4 * Math.exp(-Math.pow(t - R.col.t0, 2) / (2 * s0 * s0)) + 2.5 * Math.exp(-Math.pow(t - R.col.t0 - 2.2 * s0, 2) / (2 * s0 * s0));
+      return y;
+    }
+    for (var i = 0; i <= n; i++) { var t = tmax * i / n; pts.push([t, sig(t) + (rnd() - 0.5) * 0.5]); }
+    var labels = R.pk.map(function (p) { return { x: p.tR, y: sig(p.tR), t: String(CMP.indexOf(p.c) + 1), col: p.c.col }; });
+    return plot({ h: h || 250, xr: [0, tmax], yr: [-6, 112], noY: true, xlab: tx("الزمن (min)", "Time (min)"), ylab: tx("الإشارة", "Signal"), label: tx("كروماتوجرام", "Chromatogram"),
+      xfmt: function (t) { return +t.toFixed(1); }, lines: [{ cls: "t0", x1: R.col.t0, x2: R.col.t0, y1: -6, y2: 112 }], paths: [{ pts: pts, cls: "sig" }], labels: labels });
+  }
+  /* ---------- animated column: bands move at u/(1+k), spatial σ = L·√(σ0² + x/(L·N)) ---------- */
+  var DOTS = (function () { var r = mulberry32(7), a = []; for (var i = 0; i < 320; i++) a.push([r(), r()]); return a; })();
+  function Sep(key) {
+    var root = $("#sep" + key), cv = root.querySelector("canvas"), btn = root.querySelector("button"), clk = root.querySelector(".sep__clk"), chart = $("#c" + key);
+    var R = null, t = 0, tEnd = 1, playing = false, raf = 0, start = 0, dur = 8000, ov = null, S0 = 0.012;
+    function label() { btn.textContent = playing ? tx("❚❚ إيقاف", "❚❚ Stop") : t > 0 ? tx("↻ احقن من جديد", "↻ Inject again") : tx("▶ احقن العينة", "▶ Inject sample"); }
+    function clock() { clk.textContent = "t = " + f(t, 2) + " min"; }
+    function cover() {
+      if (!ov) return;
+      var svg = chart.querySelector("svg"); if (!svg) return;
+      var vb = svg.viewBox.baseVal, Hh = vb.height, frac = Math.min(1, t / tEnd);
+      ov.style.left = ((50 + frac * 496) / 560 * 100) + "%";
+      ov.style.right = (14 / 560 * 100) + "%";
+      ov.style.top = (14 / Hh * 100) + "%";
+      ov.style.height = ((Hh - 14 - 42) / Hh * 100) + "%";
+    }
+    function paint() {
+      var w = cv.clientWidth, h = cv.clientHeight; if (!w || !R) return;
+      var dpr = window.devicePixelRatio || 1;
+      if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+      var c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+      var x0 = 30, x1 = w - 30, yT = h * 0.34, yB = h * 0.86, Lp = x1 - x0;
+      /* mobile-phase flow arrows */
+      c.strokeStyle = "rgba(0,132,189,.45)"; c.lineWidth = 1.4;
+      var sp = 34, off = ((t / R.col.t0) * Lp) % sp;
+      for (var ax = x0 + off - sp; ax < x1; ax += sp) { if (ax < x0) continue; c.beginPath(); c.moveTo(ax - 4, h * 0.12); c.lineTo(ax, h * 0.2); c.lineTo(ax - 4, h * 0.28); c.stroke(); }
+      /* end fittings */
+      c.fillStyle = "#22343F"; c.fillRect(x0 - 12, yT - 6, 12, yB - yT + 12); c.fillRect(x1, yT - 6, 12, yB - yT + 12);
+      c.fillStyle = "#A9B5BC"; c.fillRect(4, (yT + yB) / 2 - 2, x0 - 16, 4); c.fillRect(x1 + 12, (yT + yB) / 2 - 2, w - x1 - 16, 4);
+      /* packed bed */
+      c.fillStyle = "#EEF2F4"; c.fillRect(x0, yT, Lp, yB - yT);
+      c.fillStyle = "#D3DADF";
+      DOTS.forEach(function (d) { c.fillRect(x0 + d[0] * Lp, yT + 2 + d[1] * (yB - yT - 4), 1.6, 1.6); });
+      /* bands */
+      c.globalCompositeOperation = "multiply";
+      R.pk.forEach(function (p) {
+        var fr = t / p.tR, sig = Math.sqrt(S0 * S0 + Math.min(fr, 1.2) / R.col.N), cx = x0 + fr * Lp, sx = sig * Lp;
+        if (t <= 0 || cx - 3 * sx > x1) return;
+        var a = Math.min(0.95, 0.95 * Math.pow(p.c.area, 0.35) * Math.sqrt(S0 / sig));
+        c.fillStyle = p.c.col;
+        for (var px = Math.floor(cx - 3 * sx); px <= cx + 3 * sx; px++) {
+          if (px < x0 || px >= x1) continue;
+          c.globalAlpha = a * Math.exp(-Math.pow(px + 0.5 - cx, 2) / (2 * sx * sx)); c.fillRect(px, yT, 1, yB - yT);
+        }
+      });
+      c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
+      c.strokeStyle = "#6F8793"; c.lineWidth = 1.4; c.strokeRect(x0, yT, Lp, yB - yT);
+      /* detector lamp: glows in the colour of the band now passing */
+      var best = null, bi = 0;
+      R.pk.forEach(function (p) { var v = Math.exp(-Math.pow(t - p.tR, 2) / (2 * p.s * p.s)) * p.c.area; if (v > bi) { bi = v; best = p; } });
+      c.beginPath(); c.arc(w - 10, h * 0.2, 6, 0, Math.PI * 2); c.fillStyle = "#fff"; c.fill(); c.strokeStyle = "#6F8793"; c.lineWidth = 1; c.stroke();
+      if (best && bi > 0.02) { c.globalAlpha = Math.min(1, bi * 1.2); c.beginPath(); c.arc(w - 10, h * 0.2, 6, 0, Math.PI * 2); c.fillStyle = best.c.col; c.fill(); c.globalAlpha = 1; }
+    }
+    function frame(now) {
+      t = Math.min(tEnd, (now - start) / dur * tEnd);
+      paint(); cover(); clock();
+      if (t >= tEnd) { playing = false; chart.classList.remove("playing"); label(); return; }
+      raf = requestAnimationFrame(frame);
+    }
+    function play() {
+      if (!R) return;
+      cancelAnimationFrame(raf); playing = true; t = 0;
+      dur = Math.min(14, Math.max(7, 4 + tEnd * 0.6)) * 1000;
+      chart.classList.add("playing"); label();
+      start = performance.now(); raf = requestAnimationFrame(frame);
+    }
+    function stop() { cancelAnimationFrame(raf); playing = false; chart.classList.remove("playing"); }
+    btn.addEventListener("click", function () { if (playing) { stop(); t = tEnd; paint(); clock(); label(); } else play(); });
+    return {
+      set: function (r) { stop(); R = r; tEnd = chromT(r); t = 0; ov = document.createElement("div"); ov.className = "cover"; chart.appendChild(ov); paint(); clock(); label(); },
+      paint: paint, play: play, state: function () { return { t: t, tEnd: tEnd, playing: playing }; }
+    };
+  }
+  var SEP = {};
+
+  function legend() { return CMP.map(function (c, i) { return '<span><span class="dot" style="background:' + c.col + '"></span><bdi class="n">' + (i + 1) + "</bdi> " + cname(c) + "</span>"; }).join(""); }
+  function rsCls(v) { return v == null ? "" : v >= 2 ? "good" : v >= 1.5 ? "mid" : "low"; }
+  function peakTable(R) {
+    return "<thead><tr><th>" + tx("المركب", "Compound") + "</th><th>tR (min)</th><th>k</th><th>w½ (min)</th><th>Rs</th></tr></thead><tbody>" +
+      R.pk.map(function (p) {
+        return '<tr><td class="nm"><span class="dot" style="background:' + p.c.col + '"></span>' + cname(p.c) + '</td><td class="num">' + f(p.tR, 2) + '</td><td class="num">' + f(p.k, 2) + '</td><td class="num">' + f(p.w, 3) + '</td><td class="num ' + rsCls(p.rs) + '">' + (p.rs == null ? "—" : f(p.rs, 2)) + "</td></tr>";
+      }).join("") + "</tbody>";
+  }
+
+  /* ================= answer fields ================= */
+  var FIELDS = {}, D = null, DONE = {}, CUR = "read", ST = ["read", "lss", "ph", "res", "opt"];
+  function field(st, id, label, unit, expect, tol, big) {
+    FIELDS[st] = FIELDS[st] || []; FIELDS[st].push({ id: id, type: "num", expect: expect, tol: tol, big: big });
+    return '<div class="field" id="f-' + id + '"><label for="i-' + id + '">' + label + (unit ? ' <span class="u">(' + unit + ")</span>" : "") + '</label><input id="i-' + id + '" inputmode="decimal" autocomplete="off" dir="ltr"><div class="msg" aria-live="polite"></div></div>';
+  }
+  function choice(st, id, label, opts, correct, why) {
+    FIELDS[st] = FIELDS[st] || []; FIELDS[st].push({ id: id, type: "sel", expect: function () { return correct; }, why: why });
+    return '<div class="field" id="f-' + id + '"><label for="i-' + id + '">' + label + '</label><select id="i-' + id + '"><option value="">' + tx("اختر", "Choose") + "</option>" +
+      opts.map(function (o, i) { return '<option value="' + i + '">' + o + "</option>"; }).join("") + '</select><div class="msg" aria-live="polite"></div></div>';
+  }
+  function parseNum(s, big) {
+    s = String(s || "").trim().replace(/[٠-٩]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩".indexOf(c); }).replace(/[−–]/g, "-").replace(/[%\s]/g, "");
+    s = big ? s.replace(/[,٬]/g, "").replace(/٫/g, ".") : s.replace(/[٫,]/g, ".");
+    if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s)) return NaN;
+    return parseFloat(s);
+  }
+  var rel = function (p) { return function (e) { return Math.abs(e) * p; }; };
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function check(st) {
+    var list = FIELDS[st] || [], good = 0, tried = 0;
+    list.forEach(function (F) {
+      var box = $("#f-" + F.id), el = $("#i-" + F.id), msg = box.querySelector(".msg");
+      box.classList.remove("ok", "bad");
+      if (el.value.trim() === "") { msg.textContent = ""; return; }
+      tried++;
+      if (F.type === "sel") {
+        var ok = el.value === String(F.expect());
+        box.classList.add(ok ? "ok" : "bad"); msg.textContent = ok ? tx("صحيح", "Correct") : (F.why ? F.why() : tx("راجع اختيارك.", "Reconsider your choice."));
+        if (ok) good++; return;
+      }
+      var v = parseNum(el.value, F.big), e = F.expect();
+      if (isNaN(v)) { box.classList.add("bad"); msg.textContent = tx("اكتب رقمًا صحيحًا.", "Enter a valid number."); return; }
+      var tol = typeof F.tol === "function" ? F.tol(e) : F.tol;
+      if (Math.abs(v - e) <= tol) { box.classList.add("ok"); msg.textContent = tx("صحيح", "Correct"); good++; }
+      else { box.classList.add("bad"); msg.textContent = Math.abs(v - e) <= tol * 5 ? tx("قريبة، راجع التقريب أو القراءة.", "Close: check rounding or your reading.") : tx("غير صحيحة، راجع الحساب.", "Not correct: recheck the calculation."); }
+    });
+    $("#sc" + cap(st)).textContent = tried ? tx(good + " من " + list.length + " صحيحة", good + " of " + list.length + " correct") : tx("اكتب إجاباتك أولًا.", "Enter your answers first.");
+    if (good === list.length) markDone(st);
+  }
+
+  /* ---------- 01 read ---------- */
+  function renderRead() {
+    var r = D.read, m = r.m;
+    $("#tCond").innerHTML = "<tbody>" + [
+      [tx("العمود", "Column"), "C18, 150 × 4.6 mm, 5 µm"],
+      [tx("الطور المتحرك", "Mobile phase"), "ACN / buffer pH 2.5 = " + Math.round(m.phi * 100) + " / " + (100 - Math.round(m.phi * 100))],
+      [tx("التدفق", "Flow rate"), "1.0 mL/min"],
+      ["t0", f(r.t0, 2) + " min"]
+    ].map(function (x) { return "<tr><th>" + x[0] + '</th><td class="num">' + x[1] + "</td></tr>"; }).join("") + "</tbody>";
+    $("#tRead").innerHTML = "<thead><tr><th>" + tx("القمة", "Peak") + "</th><th>tR (min)</th><th>w½ (min)</th></tr></thead><tbody>" +
+      '<tr><td class="nm"><span class="dot" style="background:' + cmp("as").col + '"></span>' + tx("1: أسبرين", "1: Aspirin") + '</td><td class="num">' + f(r.t1, 2) + '</td><td class="num">' + f(r.w1, 3) + "</td></tr>" +
+      '<tr><td class="nm"><span class="dot" style="background:' + cmp("sa").col + '"></span>' + tx("2: حمض الساليسيليك", "2: Salicylic acid") + '</td><td class="num">' + f(r.t2, 2) + '</td><td class="num">' + f(r.w2, 3) + "</td></tr></tbody>";
+    $("#cRead").innerHTML = chrom(r.R); $("#lgRead").innerHTML = legend(); SEP.Read.set(r.R);
+    $("#aRead").innerHTML =
+      field("read", "rk", tx("معامل الاحتجاز k لحمض الساليسيليك", "Retention factor k of salicylic acid"), "", function () { return r.k2; }, rel(0.01)) +
+      field("read", "ra", tx("الانتقائية α", "Selectivity α"), "", function () { return r.a; }, 0.006) +
+      field("read", "rn", tx("عدد الصفائح N لحمض الساليسيليك", "Plate number N of salicylic acid"), "", function () { return r.N; }, rel(0.02), true) +
+      field("read", "rr", tx("درجة الفصل Rs", "Resolution Rs"), "", function () { return r.Rs; }, rel(0.02));
+    $("#solRead .body").innerHTML =
+      '<span class="eq">k1 = (' + f(r.t1, 2) + " − " + f(r.t0, 2) + ") / " + f(r.t0, 2) + " = " + f(r.k1, 3) + "</span>" +
+      '<span class="eq">k2 = (' + f(r.t2, 2) + " − " + f(r.t0, 2) + ") / " + f(r.t0, 2) + " = " + f(r.k2, 3) + "</span>" +
+      '<span class="eq">α = ' + f(r.k2, 3) + " / " + f(r.k1, 3) + " = " + f(r.a, 3) + "</span>" +
+      '<span class="eq">N = 5.54 × (' + f(r.t2, 2) + " / " + f(r.w2, 3) + ")² = " + f(r.N, 0) + "</span>" +
+      '<span class="eq">Rs = 1.18 × (' + f(r.t2, 2) + " − " + f(r.t1, 2) + ") / (" + f(r.w1, 3) + " + " + f(r.w2, 3) + ") = " + f(r.Rs, 2) + "</span>" +
+      "<p>" + tx("درجة فصل 1.5 تعني فصلًا يكاد يصل إلى خط الأساس، وكثير من الطرق تشترط 2.0 هامشَ أمان. ", "A resolution of 1.5 means near-baseline separation; many methods require 2.0 as a safety margin. ") +
+      (r.Rs >= 2 ? tx("هذا الزوج مفصول جيدًا في هذه الحقنة، لكن زمن التحليل ونسبة المذيب تحتاج تحسينًا.", "This pair is well separated here, but run time and solvent strength still need work.") : tx("هذا الزوج يحتاج تحسينًا.", "This pair needs improvement.")) + "</p>";
+  }
+
+  /* ---------- 02 lss ---------- */
+  function renderLss() {
+    var l = D.lss;
+    $("#tLss").innerHTML = "<thead><tr><th>%B</th><th>t0 (min)</th><th>tR " + tx("كافيين", "caffeine") + " (min)</th></tr></thead><tbody>" +
+      '<tr><td class="num">' + l.pa + '</td><td class="num">' + f(l.t0, 2) + '</td><td class="num">' + f(l.tA, 2) + "</td></tr>" +
+      '<tr><td class="num">' + l.pb + '</td><td class="num">' + f(l.t0, 2) + '</td><td class="num">' + f(l.tB, 2) + "</td></tr></tbody>";
+    $("#aLss").innerHTML =
+      field("lss", "lk", "k " + tx("عند", "at") + " " + l.pa + "% B", "", function () { return l.kA; }, rel(0.01)) +
+      field("lss", "ls", tx("الميل S", "Slope S"), "", function () { return l.S; }, rel(0.02)) +
+      field("lss", "lw", "log kw", "", function () { return l.lkw; }, 0.02) +
+      field("lss", "lt", tx("زمن الاحتجاز المتوقع عند ", "Predicted tR at ") + l.pt + "% B", "min", function () { return l.tRt; }, rel(0.02));
+    $("#solLss .body").innerHTML =
+      '<span class="eq">k(' + l.pa + "%) = (" + f(l.tA, 2) + " − " + f(l.t0, 2) + ") / " + f(l.t0, 2) + " = " + f(l.kA, 3) + "   → log k = " + f(LOG(l.kA), 4) + "</span>" +
+      '<span class="eq">k(' + l.pb + "%) = (" + f(l.tB, 2) + " − " + f(l.t0, 2) + ") / " + f(l.t0, 2) + " = " + f(l.kB, 3) + "   → log k = " + f(LOG(l.kB), 4) + "</span>" +
+      '<span class="eq">S = (' + f(LOG(l.kA), 4) + " − " + f(LOG(l.kB), 4) + ") / (" + f(l.pb / 100, 2) + " − " + f(l.pa / 100, 2) + ") = " + f(l.S, 3) + "</span>" +
+      '<span class="eq">log kw = ' + f(LOG(l.kA), 4) + " + " + f(l.S, 3) + " × " + f(l.pa / 100, 2) + " = " + f(l.lkw, 3) + "</span>" +
+      '<span class="eq">k(' + l.pt + "%) = 10^(" + f(l.lkw, 3) + " − " + f(l.S, 3) + " × " + f(l.pt / 100, 2) + ") = " + f(l.kt, 3) + "</span>" +
+      '<span class="eq">tR = ' + f(l.t0, 2) + " × (1 + " + f(l.kt, 3) + ") = " + f(l.tRt, 2) + " min</span>" +
+      "<p>" + tx("تحقق من توقعك: حرّك المؤشر إلى ", "Check your prediction: move the slider to ") + N(l.pt, 0) + "% " + tx("واقرأ زمن احتجاز الكافيين في الجدول.", "and read caffeine's retention time in the table.") + "</p>";
+    drawLss();
+  }
+  function drawLss() {
+    var b = +$("#lB").value; $("#vLB").textContent = b + " %";
+    var R = run({ phi: b / 100, pH: 2.5, L: 150, dp: 5, F: 1.0 });
+    $("#cLss").innerHTML = chrom(R); $("#lgLss").innerHTML = legend(); $("#pkLss").innerHTML = peakTable(R); SEP.Lss.set(R);
+    var paths = CMP.map(function (c) { var p = []; for (var x = 10; x <= 80; x += 1) p.push([x, LOG(kOf(c, x / 100, 2.5))]); return { pts: p, stroke: c.col }; });
+    var l = D.lss, cf = cmp("ca");
+    $("#cLogk").innerHTML = plot({ h: 250, xr: [10, 80], yr: [-1, 2.5], xlab: tx("نسبة الأسيتونيتريل (%B)", "Acetonitrile (%B)"), ylab: "log k", label: "log k vs %B", yfmt: function (t) { return +t.toFixed(1); },
+      lines: [{ cls: "vline", x1: b, x2: b, y1: -1, y2: 2.5 }], paths: paths,
+      pts: [{ x: l.pa, y: LOG(l.kA), fill: cf.col, r: 5 }, { x: l.pb, y: LOG(l.kB), fill: cf.col, r: 5 }] });
+  }
+
+  /* ---------- 03 pH ---------- */
+  function renderPh() {
+    $("#tPka").innerHTML = "<thead><tr><th>" + tx("المركب", "Compound") + "</th><th>pKa</th><th>" + tx("الطبيعة", "Nature") + "</th></tr></thead><tbody>" +
+      CMP.map(function (c) {
+        return '<tr><td class="nm"><span class="dot" style="background:' + c.col + '"></span>' + cname(c) + '</td><td class="num">' + (c.pKa == null ? "—" : f(c.pKa, c.pKa === 2.97 ? 2 : 1)) + "</td><td>" +
+          (c.id === "ca" ? tx("متعادل في هذا المدى", "Neutral in this range") : c.id === "pa" ? tx("حمض ضعيف جدًا", "Very weak acid") : tx("حمض كربوكسيلي", "Carboxylic acid")) + "</td></tr>";
+      }).join("") + "</tbody>";
+    var p = D.ph;
+    $("#aPh").innerHTML =
+      field("ph", "pf", tx("نسبة الصورة المتعادلة من الأسبرين عند pH ", "Neutral fraction of aspirin at pH ") + f(p.pH, 1), "%", function () { return p.fn; }, 0.6) +
+      choice("ph", "pm1", tx("أي pH أنسب لطريقة متينة لهذه العينة؟", "Which pH suits a robust method for this sample?"), ["pH 2.5", "pH 3.5", "pH 4.5", "pH 6.5"], 0,
+        function () { return tx("قرب pKa أو فوقه يتأين الحمضان، فيقل احتجازهما وتتغير مواقعهما مع أي خطأ صغير في pH.", "Near or above the pKa the acids ionise, so they lose retention and shift with any small pH error."); }) +
+      choice("ph", "pm2", tx("عند pH 6.5 و40% أسيتونيتريل، أين تظهر قمتا الأسبرين وحمض الساليسيليك؟", "At pH 6.5 and 40% acetonitrile, where do aspirin and salicylic acid elute?"),
+        [tx("قرب t0، قبل الباراسيتامول", "Near t0, before paracetamol"), tx("بعد الكافيين، باحتجاز أكبر من pH 2.5", "After caffeine, more retained than at pH 2.5"), tx("في نفس موقعهما عند pH 2.5", "At the same place as at pH 2.5")], 0,
+        function () { return tx("جرّب pH 6.5 على المؤشر وانظر إلى الكروماتوجرام.", "Set the slider to pH 6.5 and look at the chromatogram."); });
+    var fsa = 100 / (1 + Math.pow(10, 2.5 - 2.97)), fas = 100 / (1 + Math.pow(10, 2.5 - 3.5));
+    $("#solPh .body").innerHTML =
+      '<span class="eq">f = 1 / (1 + 10^(' + f(p.pH, 1) + " − 3.5)) = " + f(p.fn / 100, 3) + " = " + f(p.fn, 1) + " %</span>" +
+      "<p>" + tx("عند pH 2.5 يكون الأسبرين متعادلًا بنسبة ", "At pH 2.5 aspirin is ") + N(fas, 0) + "% " + tx("وحمض الساليسيليك بنسبة ", "neutral and salicylic acid ") + N(fsa, 0) + "%" +
+      tx("، فيحتبسان جيدًا ويبقى أثر الخطأ الصغير في pH محدودًا. لا ننزل كثيرًا تحت pH 2 لأن أعمدة السيليكا تتلف في الوسط شديد الحموضة.", ", so both are well retained and small pH errors have limited effect. We do not go much below pH 2 because silica columns degrade in strong acid.") + "</p>" +
+      "<p>" + tx("عند pH 3.5 يقع الأسبرين على pKa تمامًا، فأي تغير بمقدار 0.1 يحرك قمته بوضوح. وعند pH 6.5 يتأين الحمضان تقريبًا كليًا فيخرجان قرب t0 قبل الباراسيتامول.", "At pH 3.5 aspirin sits exactly on its pKa, so a 0.1 change visibly moves its peak. At pH 6.5 both acids are almost fully ionised and elute near t0, before paracetamol.") + "</p>";
+    drawPh();
+  }
+  function drawPh() {
+    var pH = +$("#pP").value; $("#vPP").textContent = f(pH, 1);
+    var R = run({ phi: 0.40, pH: pH, L: 150, dp: 5, F: 1.0 });
+    $("#cPh").innerHTML = chrom(R); $("#lgPh").innerHTML = legend(); $("#pkPh").innerHTML = peakTable(R); SEP.Ph.set(R);
+    var paths = CMP.map(function (c) { var p = []; for (var x = 2; x <= 7.5001; x += 0.05) p.push([x, LOG(kOf(c, 0.40, x))]); return { pts: p, stroke: c.col }; });
+    $("#cKph").innerHTML = plot({ h: 240, xr: [2, 7.5], yr: [-1, 1], xlab: "pH", ylab: "log k (40% B)", label: "log k vs pH", yfmt: function (t) { return +t.toFixed(1); },
+      lines: [{ cls: "vline", x1: pH, x2: pH, y1: -1, y2: 1 }], paths: paths });
+  }
+
+  /* ---------- 04 resolution ---------- */
+  function renderRes() {
+    var r = D.res;
+    $("#tRes").innerHTML = "<tbody>" + [["α", f(r.a, 2)], ["k " + tx("للقمة الثانية", "of the second peak"), f(r.k, 1)], ["N", String(r.N)], ["L", "150 mm"]]
+      .map(function (x) { return "<tr><th>" + x[0] + '</th><td class="num">' + x[1] + "</td></tr>"; }).join("") + "</tbody>";
+    $("#aRes").innerHTML =
+      field("res", "qr", tx("درجة الفصل Rs", "Resolution Rs"), "", function () { return r.Rs; }, rel(0.02)) +
+      field("res", "qn", tx("N اللازم لدرجة فصل 2.0", "N needed for Rs = 2.0"), "", function () { return r.Nreq; }, rel(0.02), true) +
+      field("res", "ql", tx("طول العمود اللازم", "Column length needed"), "mm", function () { return r.Lreq; }, rel(0.02));
+    var t1 = Math.sqrt(r.N) / 4, t2 = (r.a - 1) / r.a, t3 = r.k / (1 + r.k);
+    $("#solRes .body").innerHTML =
+      '<span class="eq">√N/4 = ' + f(t1, 2) + "    (α−1)/α = " + f(t2, 4) + "    k/(1+k) = " + f(t3, 4) + "</span>" +
+      '<span class="eq">Rs = ' + f(t1, 2) + " × " + f(t2, 4) + " × " + f(t3, 4) + " = " + f(r.Rs, 2) + "</span>" +
+      '<span class="eq">N(req) = 16 × 2.0² × (' + f(r.a, 2) + " / " + f(r.a - 1, 2) + ")² × (" + f(1 + r.k, 1) + " / " + f(r.k, 1) + ")² = " + f(r.Nreq, 0) + "</span>" +
+      '<span class="eq">L(req) = 150 × ' + f(r.Nreq, 0) + " / " + r.N + " = " + f(r.Lreq, 0) + " mm</span>" +
+      "<p>" + (r.Lreq > 300 ? tx("الطول المطلوب غير عملي، والأفضل رفع الانتقائية α بدل إطالة العمود.", "That length is impractical; raising the selectivity α is better than a longer column.") :
+        r.Lreq <= 150 ? tx("العمود الحالي كافٍ لهذا الهدف.", "The current column is already long enough for this target.") :
+        tx("يمكن الوصول للهدف بعمود أطول، لكن زمن التحليل والضغط يزيدان بالنسبة نفسها.", "A longer column reaches the target, but run time and pressure rise in the same proportion.")) + "</p>";
+  }
+  function drawPur() {
+    var a = +$("#uA").value, k = +$("#uK").value, n = +$("#uN").value;
+    $("#vUA").textContent = f(a, 2); $("#vUK").textContent = f(k, 1); $("#vUN").textContent = n;
+    var t1 = Math.sqrt(n) / 4, t2 = (a - 1) / a, t3 = k / (1 + k), rs = t1 * t2 * t3;
+    $("#uStats").innerHTML = [["Rs", f(rs, 2), "big"], ["√N / 4", f(t1, 1)], ["(α − 1) / α", f(t2, 3)], ["k / (1 + k)", f(t3, 3)]]
+      .map(function (s) { return '<div class="stat ' + (s[2] || "") + '"><span>' + s[0] + "</span><b>" + s[1] + "</b></div>"; }).join("");
+    var pts = [], n2 = 600;
+    /* two Gaussian peaks of equal width (σ = 1) separated by 4σ·Rs */
+    var sep = 4 * rs, xmax = 6 + sep + 6;
+    for (var i = 0; i <= n2; i++) { var x = xmax * i / n2; pts.push([x, Math.exp(-Math.pow(x - 6, 2) / 2) * 100 + Math.exp(-Math.pow(x - 6 - sep, 2) / 2) * 70]); }
+    $("#cPur").innerHTML = plot({ h: 190, xr: [0, xmax], yr: [-4, 110], noY: true, xlab: tx("الزمن (نسبي)", "Time (relative)"), ylab: tx("الإشارة", "Signal"), xfmt: function () { return ""; }, paths: [{ pts: pts, cls: "sig" }] });
+  }
+
+  /* ---------- 05 optimise ---------- */
+  var OPT0 = { B: 50, P: 3.5, F: 1, L: "250", D: "5" };
+  function optM(dB, dP) { return { phi: (+$("#oB").value + (dB || 0)) / 100, pH: +$("#oP").value + (dP || 0), L: +$("#oL").value, dp: +$("#oD").value, F: +$("#oF").value }; }
+  function evalOpt() {
+    var R = run(optM()), worst = Infinity;
+    [[2, 0], [-2, 0], [0, 0.2], [0, -0.2]].forEach(function (v) { worst = Math.min(worst, run(optM(v[0], v[1])).rsMin); });
+    var C = [
+      { ok: R.k1 >= 1, t: tx("احتجاز أول قمة k ≥ 1.0", "First peak retained, k ≥ 1.0"), v: "k = " + f(R.k1, 2) },
+      { ok: R.rsMin >= 2, t: tx("أقل درجة فصل Rs ≥ 2.0", "Minimum resolution Rs ≥ 2.0"), v: "Rs = " + f(R.rsMin, 2) },
+      { ok: R.tLast <= 8, t: tx("زمن التحليل ≤ 8 دقائق", "Run time ≤ 8 min"), v: f(R.tLast, 2) + " min" },
+      { ok: R.col.dP <= 400, t: tx("ضغط العمود ≤ 400 bar", "Column pressure ≤ 400 bar"), v: f(R.col.dP, 0) + " bar" },
+      { ok: worst >= 1.5, t: tx("المتانة: Rs ≥ 1.5 عند تغيير pH ±0.2 و%B ±2", "Robust: Rs ≥ 1.5 with pH ±0.2 and %B ±2"), v: "Rs = " + f(worst, 2) }
+    ];
+    return { R: R, C: C, worst: worst };
+  }
+  function drawOpt() {
+    $("#vOB").textContent = $("#oB").value + " %"; $("#vOP").textContent = f(+$("#oP").value, 1); $("#vOF").textContent = f(+$("#oF").value, 2) + " mL/min";
+    var E = evalOpt(), R = E.R;
+    $("#cOpt").innerHTML = chrom(R, 260); $("#lgOpt").innerHTML = legend(); $("#pkOpt").innerHTML = peakTable(R); SEP.Opt.set(R);
+    $("#oCrit").innerHTML = E.C.map(function (c) { return '<li class="' + (c.ok ? "pass" : "fail") + '"><span class="ic">' + (c.ok ? "✓" : "✕") + "</span><span>" + c.t + '</span><span class="v">' + c.v + "</span></li>"; }).join("");
+    $("#oStats").innerHTML = [["t0", f(R.col.t0, 2) + " min"], ["N", f(R.col.N, 0)], ["H", f(R.col.H, 1) + " µm"], ["ΔP", f(R.col.dP, 0) + " bar"]]
+      .map(function (s) { return '<div class="stat"><span>' + s[0] + "</span><b>" + s[1] + "</b></div>"; }).join("");
+    var m = R.m;
+    $("#oMethod").innerHTML = "<b>" + tx("بطاقة الطريقة", "Method card") + "</b><table style='margin-top:8px'><tbody>" + [
+      [tx("العمود", "Column"), "C18, " + m.L + " × 4.6 mm, " + m.dp + " µm"],
+      [tx("الطور المتحرك", "Mobile phase"), "ACN / phosphate buffer " + Math.round(m.phi * 100) + " / " + (100 - Math.round(m.phi * 100))],
+      ["pH", f(m.pH, 1)], [tx("التدفق", "Flow"), f(m.F, 2) + " mL/min"], [tx("زمن التحليل", "Run time"), f(R.tLast * 1.1, 1) + " min"]
+    ].map(function (x) { return "<tr><th>" + x[0] + "</th><td>" + x[1] + "</td></tr>"; }).join("") + "</tbody></table>";
+    return E;
+  }
+  function submitOpt() {
+    var E = drawOpt(), fails = E.C.filter(function (c) { return !c.ok; });
+    if (!fails.length) {
+      $("#oRes").innerHTML = '<div class="result ok"><b>' + tx("طريقتك مقبولة.", "Your method passes.") + "</b> " + tx("حققت كل الشروط. الخطوة التالية في المختبر الحقيقي هي التحقق من صلاحية الطريقة وفق ICH Q2(R2).", "Every criterion is met. In a real lab the next step is validation to ICH Q2(R2).") + "</div>";
+      $("#scOpt").textContent = tx("5 من 5 شروط", "5 of 5 criteria"); markDone("opt");
+    } else {
+      var hint = [];
+      fails.forEach(function (c, i) {
+        var k = E.C.indexOf(c);
+        hint.push(k === 0 ? tx("قلّل نسبة الأسيتونيتريل لزيادة احتجاز أول قمة.", "Lower %B to retain the first peak more.") :
+          k === 1 ? tx("حسّن الانتقائية بتغيير pH أو %B، أو زد الكفاءة بحبيبات أصغر أو عمود أطول.", "Improve selectivity with pH or %B, or raise efficiency with smaller particles or a longer column.") :
+          k === 2 ? tx("زد التدفق، أو استخدم عمودًا أقصر، أو ارفع %B قليلًا.", "Raise the flow, use a shorter column, or raise %B slightly.") :
+          k === 3 ? tx("قلّل التدفق أو طول العمود، أو استخدم حبيبات أكبر.", "Lower the flow or column length, or use larger particles.") :
+          tx("ابتعد بـ pH عن قيم pKa للحمضين، ووسّع هامش الفصل.", "Move the pH away from the acids' pKa values and widen the resolution margin."));
+      });
+      $("#oRes").innerHTML = '<div class="result bad"><b>' + tx("لم تتحقق كل الشروط بعد:", "Not all criteria are met yet:") + "</b><ul>" + hint.map(function (h) { return "<li>" + h + "</li>"; }).join("") + "</ul></div>";
+      $("#scOpt").textContent = tx((5 - fails.length) + " من 5 شروط", (5 - fails.length) + " of 5 criteria");
+    }
+  }
+
+  /* ================= navigation ================= */
+  function show(s) {
+    CUR = s;
+    $$(".steps button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.s === s ? "true" : "false"); });
+    $$(".station").forEach(function (x) { x.hidden = x.id !== "s-" + s; });
+    Object.keys(SEP).forEach(function (k) { SEP[k].paint(); });
+    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search + "#" + s);
+  }
+  function markDone(st) { DONE[st] = true; paintDone(); }
+  function paintDone() {
+    $$(".steps button").forEach(function (b) { b.classList.toggle("done", !!DONE[b.dataset.s]); });
+    var n = ST.filter(function (s) { return DONE[s]; }).length;
+    $("#progBar").style.width = (n / ST.length * 100) + "%";
+    $("#progTxt").textContent = tx("أنجزت " + n + " من " + ST.length, n + " of " + ST.length + " done");
+  }
+  function renderAll() {
+    FIELDS = {};
+    renderRead(); renderLss(); renderPh(); renderRes(); drawPur(); drawOpt();
+    $$(".field input").forEach(function (i) { i.addEventListener("keydown", function (e) { if (e.key === "Enter") check(i.closest(".station").id.slice(2)); }); });
+    paintDone();
+  }
+  function load(g) {
+    g = Math.max(1, Math.min(9999, Math.round(g) || 1));
+    $("#grp").value = g;
+    try { localStorage.setItem("hp-group", String(g)); } catch (e) { }
+    D = makeData(g); DONE = {};
+    ["Read", "Lss", "Ph", "Res", "Opt"].forEach(function (k) { $("#sc" + k).textContent = ""; });
+    $("#oRes").innerHTML = "";
+    renderAll();
+  }
+  function setLang(l) {
+    var keep = {}; $$(".field input, .field select").forEach(function (i) { keep[i.id] = i.value; });
+    var shown = ["read", "lss", "ph", "res"].filter(function (k) { return $("#sc" + cap(k)).textContent.trim() !== ""; }), optShown = $("#oRes").innerHTML !== "";
+    LANG = l;
+    try { localStorage.setItem("hp-lang", l); } catch (e) { }
+    applyStatic(); renderAll();
+    Object.keys(keep).forEach(function (id) { var i = document.getElementById(id); if (i) i.value = keep[id]; });
+    shown.forEach(check);
+    if (optShown) { var d = DONE.opt; submitOpt(); DONE.opt = d || DONE.opt; paintDone(); }
+  }
+
+  $$(".steps button").forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.s); var top = $("#steps").getBoundingClientRect().top + window.scrollY; if (window.scrollY > top) window.scrollTo({ top: top, behavior: "smooth" }); }); });
+  $$("[data-check]").forEach(function (b) { b.addEventListener("click", function () { check(b.dataset.check); }); });
+  $("#lB").addEventListener("input", drawLss);
+  $("#pP").addEventListener("input", drawPh);
+  ["uA", "uK", "uN"].forEach(function (id) { $("#" + id).addEventListener("input", drawPur); });
+  ["oB", "oP", "oF", "oL", "oD"].forEach(function (id) { $("#" + id).addEventListener("input", function () { drawOpt(); $("#oRes").innerHTML = ""; }); });
+  $("#oReset").addEventListener("click", function () { $("#oB").value = OPT0.B; $("#oP").value = OPT0.P; $("#oF").value = OPT0.F; $("#oL").value = OPT0.L; $("#oD").value = OPT0.D; $("#oRes").innerHTML = ""; drawOpt(); });
+  $("#oSubmit").addEventListener("click", submitOpt);
+  $("#grpGo").addEventListener("click", function () { load(parseNum($("#grp").value)); });
+  $("#grp").addEventListener("keydown", function (e) { if (e.key === "Enter") load(parseNum($("#grp").value)); });
+  $("#langBtn").addEventListener("click", function () { setLang(LANG === "ar" ? "en" : "ar"); });
+
+  ["Read", "Lss", "Ph", "Opt"].forEach(function (k) { SEP[k] = Sep(k); });
+  var rz = 0; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { Object.keys(SEP).forEach(function (k) { SEP[k].paint(); }); }, 120); });
+  LANG = initLang(); applyStatic();
+  var saved = 0; try { saved = parseInt(localStorage.getItem("hp-group"), 10) || 0; } catch (e) { }
+  load(saved || (1 + Math.floor(Math.random() * 99)));
+  var h = (location.hash || "").slice(1);
+  show(ST.indexOf(h) >= 0 ? h : "read");
+  window.__hp = { data: function () { return D; }, load: load, run: run, column: column, kOf: kOf, CMP: CMP, evalOpt: evalOpt, setLang: setLang, check: check, SEP: SEP };
+})();
+</script>
+</body>
+</html>
