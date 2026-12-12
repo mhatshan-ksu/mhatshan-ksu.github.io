@@ -380,10 +380,10 @@ window.SITE = {
     },
     {
       icon: "peak",
-      title: { en: "The Thinner Case · GC-FID", ar: "قضية الثنر · كروماتوغرافيا الغاز" },
+      title: { en: "The Thinner Case · GC-FID", ar: "دراسة حالة مخففات الدهانات (GC–FID)" },   /* Arabic title and text provided by Dr. Hatshan (2026-12-12) */
       text: {
         en: "A gas chromatography story in which you are the analyst: prepare the sample, run the GC-FID, read the chromatogram and decide whether each thinner shipment meets its benzene and toluene limits, through a library of cases from clear-cut to borderline results and quantitation with an internal standard.",
-        ar: "قصة تفاعلية في كروماتوغرافيا الغاز تكون فيها أنت المحلّل: تحضّر العينة، وتشغّل جهاز GC-FID، وتقرأ الكروماتوغرام، وتقرّر هل تطابق شحنة الثنر حدود البنزين والتولوين، عبر مكتبة حالات تتدرج من النتائج الواضحة إلى الحدّية، وصولًا إلى الحساب الكمي بالمعيار الداخلي."
+        ar: "تجربة تفاعلية في كروماتوغرافيا الغاز باستخدام كاشف التأين باللهب (GC–FID)، تؤدي فيها دور المحلل الكيميائي، بدءًا من تحضير العينة وتشغيل الجهاز، مرورًا بقراءة الكروماتوغرام وتحليل النتائج، وصولًا إلى اتخاذ القرار بشأن مدى مطابقة كل شحنة من مخففات الدهانات للحدود المسموح بها لتركيز البنزين والتولوين. تتضمن التجربة مجموعة متنوعة من الحالات التحليلية، تتدرج من النتائج الواضحة إلى النتائج القريبة من الحدود المسموح بها، بالإضافة إلى إجراء التحليل الكمي باستخدام المعيار الداخلي (Internal Standard)."
       },
       tags: [ { en: "Gas chromatography", ar: "كروماتوغرافيا الغاز" }, { en: "Case-based learning", ar: "تعلّم بالحالات" }, { en: "Quantitation", ar: "التحليل الكمي" } ],
       url: "apps/thinner-case/",      /* hosted with this website */
