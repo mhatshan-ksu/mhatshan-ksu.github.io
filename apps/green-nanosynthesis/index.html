@@ -397,11 +397,13 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid var(--brass)}
           <g id="steam" opacity="0"><path d="M80 140c-8-14 8-20 0-36" fill="none" stroke="#B9C7CF" stroke-width="3" stroke-linecap="round"/><path d="M110 136c-8-14 8-20 0-36" fill="none" stroke="#B9C7CF" stroke-width="3" stroke-linecap="round"/><path d="M140 140c-8-14 8-20 0-36" fill="none" stroke="#B9C7CF" stroke-width="3" stroke-linecap="round"/></g>
           <text x="110" y="326" text-anchor="middle" class="st-lab" data-tl="lb_boil"></text>
           <g id="filt" opacity="0">
-            <path d="M336 150h70l-26 46v24h-18v-24z" class="glass" fill="#FFFDF6"/>
-            <path d="M344 154h54l-20 34h-14z" fill="#F4EFE2" stroke="#CFC6B0"/>
+            <g transform="translate(14 26)">
+              <path d="M336 150h70l-26 46v24h-18v-24z" class="glass" fill="#FFFDF6"/>
+              <path d="M344 154h54l-20 34h-14z" fill="#F4EFE2" stroke="#CFC6B0"/>
+            </g>
             <g clip-path="url(#fl3Clip)"><rect id="fl3Liq" x="320" y="300" width="120" height="10" fill="#B9852F" fill-opacity=".8"/></g>
             <path d="M371 238v14l-40 42q-4 7 4 8h100q8-1 4-8l-40-42v-14z" class="glass" fill="none"/>
-            <circle id="fdrop" cx="371" cy="226" r="3" fill="#B9852F"/>
+            <circle id="fdrop" cx="385" cy="250" r="3" fill="#B9852F"/>
             <text x="385" y="326" text-anchor="middle" class="st-lab" data-tl="lb_filt"></text>
           </g>
         </g>
@@ -893,7 +895,7 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid var(--brass)}
       $("#filt").setAttribute("opacity", ease(seg(p, 0.45, 0.6)));
       var fp = seg(p, 0.6, 1), fl = lerp(302, 262, ease(fp));
       $("#fl3Liq").setAttribute("y", fl); $("#fl3Liq").setAttribute("height", 310 - fl);
-      $("#fdrop").setAttribute("cy", 222 + ((now * 0.0015) % 1) * 30); $("#fdrop").setAttribute("opacity", fp > 0 && fp < 1 ? 1 : 0);
+      $("#fdrop").setAttribute("cy", 248 + ((now * 0.0015) % 1) * 30); $("#fdrop").setAttribute("opacity", fp > 0 && fp < 1 ? 1 : 0);
     } else if (i === 3) {
       var Tn = lerp(25, 60, ease(seg(p, 0, 0.6)));
       $("#hpT").textContent = Math.round(Tn) + "°C";
