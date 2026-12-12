@@ -391,10 +391,10 @@ window.SITE = {
     },
     {
       icon: "orbital",
-      title: { en: "UV-Vis Walk-in Lab", ar: "مختبر مطياف الأشعة فوق البنفسجية والمرئية" },
+      title: { en: "UV-Vis Walk-in Lab", ar: "المختبر الافتراضي التفاعلي لجهاز UV–Vis" },   /* Arabic title and text provided by Dr. Hatshan (2026-12-12) */
       text: {
         en: "A walk-in UV-Vis spectrophotometer lab built around determining total iron in well water with 1,10-phenanthroline: meet the instrument, rebuild the light path, see why absorbance is a logarithm, prepare the solutions at the wet bench, then load the cuvettes, measure and work through the readings and calibration, using synthetic teaching data.",
-        ar: "مختبر افتراضي لجهاز مطيافية الأشعة فوق البنفسجية والمرئية مبني على تقدير الحديد الكلي في ماء البئر باستخدام 1,10-فينانثرولين: تعرّف على الجهاز، وأعد بناء مسار الضوء، وافهم لماذا الامتصاصية لوغاريتم، وحضّر المحاليل على طاولة التحضير، ثم حمّل الخلايا وقِس واستخرج القراءات والمعايرة، باستخدام بيانات تعليمية محاكاة."
+        ar: "مختبر افتراضي تفاعلي لمطياف الأشعة فوق البنفسجية والمرئية (UV–Vis)، يتمحور حول تجربة التقدير الكمي للحديد الكلي في مياه الآبار باستخدام كاشف 1,10-فينانثرولين. يتيح المختبر التعرّف على مكونات الجهاز، وإعادة بناء المسار الضوئي، وفهم العلاقة اللوغاريتمية للامتصاصية، وتحضير المحاليل على طاولة المختبر، ثم وضع خلايا القياس في الجهاز، وإجراء القياسات، وتحليل القراءات وإعداد منحنى المعايرة، باستخدام بيانات تعليمية مُحاكاة."
       },
       tags: [ { en: "UV-Vis spectroscopy", ar: "مطيافية UV-Vis" }, { en: "Calibration", ar: "المعايرة" }, { en: "Virtual lab", ar: "مختبر افتراضي" } ],
       url: "apps/uv-vis-lab/",        /* hosted with this website */
