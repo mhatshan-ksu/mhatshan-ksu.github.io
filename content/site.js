@@ -356,6 +356,39 @@ window.SITE = {
       tags: [ { en: "Open data", ar: "بيانات مفتوحة" }, { en: "Calculators", ar: "حاسبات" }, { en: "Analytical exercises", ar: "تمارين تحليلية" } ],
       url: "lab/",          /* hosted with this website: lab/index.html */
       language: { en: "Arabic", ar: "عربي" }
+    },
+    {
+      icon: "lattice",
+      title: { en: "3D Lab Explorer", ar: "مستكشف المختبر ثلاثي الأبعاد" },
+      text: {
+        en: "An interactive 3D analytical chemistry laboratory covering twelve instrumental techniques: rotate each instrument, look inside its working parts, follow the sample and signal paths, and test your understanding, with a formula sheet and study notes for every technique.",
+        ar: "مختبر تفاعلي ثلاثي الأبعاد للكيمياء التحليلية يضم اثنتي عشرة تقنية من تقنيات التحليل الآلي: أدِر كل جهاز، واطّلع على أجزائه من الداخل، وتتبّع مسار العينة والإشارة، واختبر فهمك، مع ورقة قوانين وملاحظات دراسية لكل تقنية."
+      },
+      tags: [ { en: "3D models", ar: "نماذج ثلاثية الأبعاد" }, { en: "Instrumental analysis", ar: "التحليل الآلي" }, { en: "Self-assessment", ar: "تقييم ذاتي" } ],
+      url: "apps/3d-lab-explorer/",   /* hosted with this website */
+      language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
+    },
+    {
+      icon: "peak",
+      title: { en: "The Thinner Case · GC-FID", ar: "قضية الثنر · كروماتوغرافيا الغاز" },
+      text: {
+        en: "A gas chromatography story in which you are the analyst: prepare the sample, run the GC-FID, read the chromatogram and decide whether each thinner shipment meets its benzene and toluene limits, through a library of cases from clear-cut to borderline results and quantitation with an internal standard.",
+        ar: "قصة تفاعلية في كروماتوغرافيا الغاز تكون فيها أنت المحلّل: تحضّر العينة، وتشغّل جهاز GC-FID، وتقرأ الكروماتوغرام، وتقرّر هل تطابق شحنة الثنر حدود البنزين والتولوين، عبر مكتبة حالات تتدرج من النتائج الواضحة إلى الحدّية، وصولًا إلى الحساب الكمي بالمعيار الداخلي."
+      },
+      tags: [ { en: "Gas chromatography", ar: "كروماتوغرافيا الغاز" }, { en: "Case-based learning", ar: "تعلّم بالحالات" }, { en: "Quantitation", ar: "التحليل الكمي" } ],
+      url: "apps/thinner-case/",      /* hosted with this website */
+      language: { en: "English, with Arabic subtitles", ar: "إنجليزي مع ترجمة عربية" }
+    },
+    {
+      icon: "orbital",
+      title: { en: "UV-Vis Walk-in Lab", ar: "مختبر مطياف الأشعة فوق البنفسجية والمرئية" },
+      text: {
+        en: "A walk-in UV-Vis spectrophotometer lab built around determining total iron in well water with 1,10-phenanthroline: meet the instrument, rebuild the light path, see why absorbance is a logarithm, prepare the solutions at the wet bench, then load the cuvettes, measure and work through the readings and calibration, using synthetic teaching data.",
+        ar: "مختبر افتراضي لجهاز مطيافية الأشعة فوق البنفسجية والمرئية مبني على تقدير الحديد الكلي في ماء البئر باستخدام 1,10-فينانثرولين: تعرّف على الجهاز، وأعد بناء مسار الضوء، وافهم لماذا الامتصاصية لوغاريتم، وحضّر المحاليل على طاولة التحضير، ثم حمّل الخلايا وقِس واستخرج القراءات والمعايرة، باستخدام بيانات تعليمية محاكاة."
+      },
+      tags: [ { en: "UV-Vis spectroscopy", ar: "مطيافية UV-Vis" }, { en: "Calibration", ar: "المعايرة" }, { en: "Virtual lab", ar: "مختبر افتراضي" } ],
+      url: "apps/uv-vis-lab/",        /* hosted with this website */
+      language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
     }
   ],
 
