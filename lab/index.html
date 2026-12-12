@@ -52,9 +52,19 @@ sup.ref a{text-decoration:none}
 
 /* masthead */
 .mast{background:var(--surface);border-bottom:1px solid var(--line)}
-.mast .wrap{display:flex;align-items:center;gap:20px;padding-top:18px;padding-bottom:18px}
-.mast .me{flex:none;width:92px;height:92px;border-radius:50%;overflow:hidden;background:#fff;border:3px solid var(--sun);box-shadow:0 0 0 5px color-mix(in srgb,var(--sun) 22%,transparent),0 6px 18px rgba(14,24,64,.18)}
-.mast .me img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.55);transform-origin:50% 36%}
+.mast .wrap{display:flex;align-items:center;gap:24px;padding-top:22px;padding-bottom:22px}
+.mast .me{position:relative;flex:none;width:112px;height:112px;margin:0}
+.mast .me__orbit{position:absolute;inset:-6%;width:112%;height:112%;overflow:visible;animation:me-spin 120s linear infinite}
+.mast .me__orbit>circle{fill:none;stroke:rgba(14,29,39,.22);stroke-width:2}
+.mast .me__orbit polygon{fill:none;stroke:#0084BD;stroke-width:2.4;opacity:.55}
+.mast .me__atoms circle{fill:var(--surface);stroke:#0084BD;stroke-width:3.5}
+@keyframes me-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.mast .me__orbit{animation:none}}
+.mast .me__frame{position:absolute;inset:9%;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 2px 6px rgba(11,34,49,.05),0 18px 40px -18px rgba(11,34,49,.22),0 0 0 1px rgba(14,29,39,.12)}
+.mast .me__frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.04)}
+:root[data-theme="dark"] .mast .me__orbit>circle{stroke:rgba(227,224,210,.22)}
+:root[data-theme="dark"] .mast .me__orbit polygon,:root[data-theme="dark"] .mast .me__atoms circle{stroke:#3FA9DA}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mast .me__orbit>circle{stroke:rgba(227,224,210,.22)}:root:not([data-theme="light"]) .mast .me__orbit polygon,:root:not([data-theme="light"]) .mast .me__atoms circle{stroke:#3FA9DA}}
 .mast .inst{display:flex;flex-direction:column;line-height:1.45;min-width:0}
 .mast .inst b{font-family:var(--font-display);font-weight:800;font-size:clamp(22px,3.4vw,32px);line-height:1.3;color:var(--ink)}
 .mast .inst span{font-size:clamp(14px,1.7vw,17px);color:var(--muted);margin-top:2px}
@@ -186,8 +196,8 @@ footer b{color:#FFFFFF;font-family:var(--font-display);font-weight:700;font-size
 @media (max-width:520px){
   body{font-size:16px}
   .wrap{padding-left:16px;padding-right:16px}
-  .mast .wrap{gap:14px;padding-top:14px;padding-bottom:14px}
-  .mast .me{width:70px;height:70px}
+  .mast .wrap{gap:16px;padding-top:16px;padding-bottom:16px}
+  .mast .me{width:86px;height:86px}
   .hero .wrap{padding-top:30px}
   .btn{flex:1;text-align:center}
   .tiles{gap:10px}
@@ -309,7 +319,7 @@ label.qopt.wrong{border-color:var(--pink);background:color-mix(in srgb,var(--pin
 
 <div class="mast">
   <div class="wrap">
-    <span class="me"><img src="../assets/img/profile.jpg" width="476" height="476" alt="صورة د. محمد رافع بن هتشان"></span>
+    <figure class="me"><svg class="me__orbit" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="192"/><polygon points="200,8 366.3,104 366.3,296 200,392 33.7,296 33.7,104"/><g class="me__atoms"><circle cx="200" cy="8" r="9"/><circle cx="366.3" cy="104" r="9"/><circle cx="366.3" cy="296" r="9"/><circle cx="200" cy="392" r="9"/><circle cx="33.7" cy="296" r="9"/><circle cx="33.7" cy="104" r="9"/></g></svg><span class="me__frame"><img src="../assets/img/profile.jpg" width="476" height="476" alt="صورة د. محمد رافع بن هتشان"></span></figure>
     <div class="inst">
       <b>مختبر البيانات الكيميائية المفتوحة</b>
       <span>بيانات سعودية وأدوات تفاعلية لفهم الكيمياء من حولنا</span>
