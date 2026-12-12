@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dr. Mohammad Rafe Hatshan · Analytical Chemistry · King Saud University</title>
-  <meta name="description" content="Personal academic website of Dr. Mohammad Rafe Hatshan, Associate Professor, Analytical Chemistry, Department of Chemistry, King Saud University: biography, research, publications, teaching and contact.">
+  <title>Dr. Mohammad Rafe Hatshan · د. محمد رافع بن هتشان · Analytical Chemistry · King Saud University</title>
+  <meta name="description" content="Personal academic website of Dr. Mohammad Rafe Hatshan, Associate Professor, Analytical Chemistry, Department of Chemistry, King Saud University: biography, research, publications, teaching and contact. الموقع الأكاديمي الشخصي للدكتور محمد رافع بن هتشان، أستاذ الكيمياء التحليلية المشارك، قسم الكيمياء، جامعة الملك سعود.">
   <meta name="author" content="Mohammad Rafe Hatshan">
   <meta name="google-site-verification" content="XwfGEXo9JaMLBdZUE0yDV7F692h9mPWOltqbisgKFp0">
   <meta name="theme-color" content="#0B2231" media="(prefers-color-scheme: dark)">
@@ -27,6 +27,10 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="canonical" href="https://mhatshan-ksu.github.io/">
+  <!-- English and Arabic versions are separate pages for search engines; app.js adds the canonical link for the language shown. -->
+  <link rel="alternate" hreflang="en" href="https://mhatshan-ksu.github.io/">
+  <link rel="alternate" hreflang="ar" href="https://mhatshan-ksu.github.io/?lang=ar">
+  <link rel="alternate" hreflang="x-default" href="https://mhatshan-ksu.github.io/">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,13 +43,14 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Mohammad Rafe Hatshan",
-    "alternateName": "محمد رافع بن هتشان",
+    "alternateName": ["محمد رافع بن هتشان", "محمد بن هتشان", "محمد هتشان", "د. محمد هتشان", "Mohammad Hatshan", "Mohammad R. Hatshan"],
     "honorificPrefix": "Dr.",
     "jobTitle": "Associate Professor, Analytical Chemistry",
-    "image": "assets/img/profile.jpg",
+    "url": "https://mhatshan-ksu.github.io/",
+    "image": "https://mhatshan-ksu.github.io/assets/img/profile.jpg",
     "email": "mailto:mhatshan@ksu.edu.sa",
     "telephone": "+966114675990",
-    "worksFor": { "@type": "CollegeOrUniversity", "name": "King Saud University", "department": { "@type": "Organization", "name": "Department of Chemistry, College of Science" } },
+    "worksFor": { "@type": "CollegeOrUniversity", "name": "King Saud University", "alternateName": "جامعة الملك سعود", "url": "https://ksu.edu.sa/", "department": { "@type": "Organization", "name": "Department of Chemistry, College of Science" } },
     "alumniOf": [
       { "@type": "CollegeOrUniversity", "name": "Western Michigan University" },
       { "@type": "CollegeOrUniversity", "name": "University of Wollongong" },
@@ -55,7 +60,7 @@
       { "@type": "Organization", "name": "Saudi Chemical Society" },
       { "@type": "Organization", "name": "American Chemical Society" }
     ],
-    "knowsAbout": ["Analytical chemistry", "Nanomaterials", "Photocatalysis", "Chemical sensing", "Environmental chemistry"],
+    "knowsAbout": ["Analytical chemistry", "Nanomaterials", "Photocatalysis", "Chemical sensing", "Environmental chemistry", "الكيمياء التحليلية", "الكيمياء"],
     "sameAs": [
       "https://orcid.org/0000-0003-3100-5747",
       "https://scholar.google.com/citations?user=NGbn-iwAAAAJ",
@@ -444,7 +449,7 @@
   <script src="content/publications.js?v=e5e13975"></script>
   <script src="content/team-publications.js?v=cf3ac3ca"></script>
   <script src="assets/js/vendor/qrcode.min.js?v=c90587a7"></script>
-  <script src="assets/js/app.js?v=0db0ce2a"></script>
+  <script src="assets/js/app.js?v=2411b359"></script>
   <!-- Visit counter: GoatCounter (no cookies) -->
   <script data-goatcounter="https://mhatshan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
