@@ -61,7 +61,7 @@
       profilesTitle: "Academic profiles",
       qrHint: "Scan to open this profile", qrHintContact: "Scan to save my contact details",saveContact: "Save contact (vCard)", downloadQr: "Download QR", shareProfile: "Share profile",
       linkCopied: "Profile link copied", qrSaved: "QR code downloaded", vcfSaved: "Contact card downloaded", copyFail: "Copy not available in this browser",
-      disclaimer: "Personal academic website. Not an official King Saud University website; colours follow the university identity out of affiliation.",
+      disclaimer: "Personal academic website. Not an official King Saud University website; its colours reflect the author’s affiliation with the university.",
       updated: "Last updated", backToTop: "Back to top",
       themeToLight: "Switch to light theme", themeToDark: "Switch to dark theme", langSwitch: "التبديل إلى العربية",
       menuOpen: "Open menu", menuClose: "Close menu", newTab: "(opens in a new tab)",
@@ -102,7 +102,7 @@
       },
       graduatedIn: "تخرّج", currentStudent: "طالب حالي", thesis: "الرسالة", now: "حاليًا",
       expected: function (y) { return "التخرج المتوقع " + y; },
-      noStudents: "لا يوجد طلاب مطابقون لهذه التصفية.", profileLink: "الملف",
+      noStudents: "لا يوجد طلاب مطابقون لهذه التصفية.", profileLink: "الملف الشخصي",
       lede: {
         team: "الباحثون والفريق العامل مع د. محمد بن هتشان.",
         students: "الطلاب الذين أشرف عليهم د. محمد بن هتشان، الحاليون والمتخرجون.",
@@ -117,7 +117,7 @@
         contact: "بيانات تواصل موثقة، وروابط الملفات الأكاديمية، وبطاقة تواصل رقمية."
       },
       downloadCv: "تحميل السيرة الذاتية", getInTouch: "تواصل معي", scrollDown: "الانتقال إلى النبذة",
-      statPubs: "بحثًا محكّمًا", statSince: "النشر منذ", statLevels: "مراحل التدريس",
+      statPubs: function (n) { return n === 1 ? "بحث محكّم" : n === 2 ? "بحثان محكّمان" : arForm(n, "أبحاث محكّمة", "بحثًا محكّمًا", "بحث محكّم"); }, statSince: "النشر منذ", statLevels: "مراحل التدريس",
       degreesTitle: "المؤهلات العلمية", rolesTitle: "المناصب القيادية والخدمة", all: "الكل", education: "المؤهلات", leadership: "القيادة والخدمة",      viewPubs: "عرض الأبحاث", papers: "أبحاث", paper: "بحث",
       searchLabel: "البحث في المنشورات", searchPh: "ابحث بالعنوان أو المؤلف أو المجلة أو DOI",
       yearLabel: "التصفية حسب السنة", allYears: "كل السنوات", sortLabel: "الترتيب",
@@ -129,7 +129,7 @@
       cite: "نسخ الاقتباس", cited: "تم نسخ الاقتباس",
       pubSource: "المصدر: سجل ORCID 0000-0003-3100-5747 وبيانات Crossref. لا تُدرج إشعارات السحب والتصحيح. للاطلاع على السجل الكامل والمحدّث راجع ",
       and: " و",
-      topics: { environment: "البيئة", nanomaterials: "المواد النانوية", analytical: "الاستشعار والتحليل", biomedical: "التطبيقات الحيوية", energy: "الطاقة والحفز", computational: "الحاسوبية" },
+      topics: { environment: "البيئة", nanomaterials: "المواد النانوية", analytical: "الاستشعار والتحليل", biomedical: "التطبيقات الحيوية", energy: "الطاقة والحفز", computational: "الكيمياء الحاسوبية" },
       executiveTitle: "برامج الماجستير التنفيذية", supervisionTitle: "الإشراف الأكاديمي والبحثي", coursesTitle: "المقررات",
       conferencesTitle: "المؤتمرات وورش العمل", projectsTitle: "المشاريع البحثية",
       openTool: "فتح الأداة", language: "اللغة",
@@ -151,16 +151,16 @@
         mailOpened: "فُتح تطبيق البريد لديك وفيه الرسالة، اضغط «إرسال» هناك لإيصالها."
       },
       tp: {
-        title: "الإنتاج البحثي للفريق", total: "بحثًا منشورًا للفريق", shared: "بمشاركة عضوين أو أكثر من الفريق", span: "سنوات النشر",
+        title: "الإنتاج البحثي للفريق", total: function (n) { return n === 1 ? "بحث منشور للفريق" : n === 2 ? "بحثان منشوران للفريق" : arForm(n, "أبحاث منشورة للفريق", "بحثًا منشورًا للفريق", "بحث منشور للفريق"); }, shared: "بمشاركة عضوين أو أكثر من الفريق", span: "سنوات النشر",
         chart: "الأبحاث المنشورة في كل سنة، ويُحسب كل بحث مرة واحدة", legShared: "بمشاركة عضوين أو أكثر", legSolo: "أبحاث أخرى للفريق",
-        tip: function (y, t, s) { return "<strong>" + y + "</strong>" + t + " بحث<br>" + s + " منها بمشاركة عضوين أو أكثر"; },
+        tip: function (y, t, s) { return "<strong>" + y + "</strong>" + arPhrase(t, "بحث واحد", "بحثان", "أبحاث", "بحثًا", "بحث") + "<br>" + (s === 0 ? "لا يوجد منها بحث" : s === 1 ? "واحد منها" : s === 2 ? "اثنان منها" : s + " منها") + " بمشاركة عضوين أو أكثر"; },
         table: "عرض كجدول", year: "السنة", articles: "الأبحاث", coauthored: "مشتركة",
         source: function (d) { return "المصدر: سجلات ORCID العامة للفريق، وتتحدّث تلقائيًا (آخر تحديث " + d + ")."; }
       },
       cit: {
-        title: "أثر الاستشهادات", total: "استشهادًا", h: "مؤشر h", i10: "مؤشر i10", chart: "الاستشهادات في كل سنة", sortCited: "الأكثر استشهادًا",
+        title: "أثر الاستشهادات", total: function (n) { return n === 1 ? "استشهاد" : n === 2 ? "استشهادان" : arForm(n, "استشهادات", "استشهادًا", "استشهاد"); }, h: "مؤشر h", i10: "مؤشر i10", chart: "الاستشهادات في كل سنة", sortCited: "الأكثر استشهادًا",
         citedBy: function (n) { return "الاستشهادات: " + n; },
-        tip: function (y, n, cur) { return "<strong>" + y + (cur ? " (حتى الآن)" : "") + "</strong>" + n + " استشهادًا"; }
+        tip: function (y, n, cur) { return "<strong>" + y + (cur ? " (حتى الآن)" : "") + "</strong>" + arPhrase(n, "استشهاد واحد", "استشهادان", "استشهادات", "استشهادًا", "استشهاد"); }
       }
     }
   };
@@ -189,8 +189,18 @@
   }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function get(obj, path) { return path.split(".").reduce(function (o, k) { return o == null ? null : o[k]; }, obj); }
+  /* Arabic number–noun agreement (العدد والمعدود), judged on the last two digits:
+     3–10 → plural (أبحاث), 11–99 → accusative singular (بحثًا), otherwise singular (بحث: 100, 101, 1000…). */
+  function arForm(n, few, many, single) {
+    var r = n % 100;
+    return (r >= 3 && r <= 10) ? few : (r >= 11 && r <= 99) ? many : single;
+  }
+  /* Full phrase with the number: 1 and 2 are said without the digit (بحث واحد، بحثان). */
+  function arPhrase(n, one, two, few, many, single) { return n === 1 ? one : n === 2 ? two : n + " " + arForm(n, few, many, single); }
+  /* A label shown under a number: a string, or a function of the number for Arabic agreement. */
+  function lbl(v, n) { return typeof v === "function" ? v(n) : v; }
   function countWord(n) {
-    if (lang === "ar") return n === 1 ? "بحث واحد" : n === 2 ? "بحثان" : (n >= 3 && n <= 10) ? "أبحاث" : "بحثًا";
+    if (lang === "ar") return n === 1 ? "بحث واحد" : n === 2 ? "بحثان" : arForm(n, "أبحاث", "بحثًا", "بحث");
     return n === 1 ? "article" : "articles";
   }
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -405,7 +415,7 @@
     var first = years.length ? Math.min.apply(null, years) : "";
     var levels = (SITE.teaching && SITE.teaching.levels || []).map(function (l) { return l.code; }).join(" · ");
     var stats = [
-      { v: PUBS.length, k: ui("statPubs") },
+      { v: PUBS.length, k: lbl(ui("statPubs"), PUBS.length) },
       { v: first, k: ui("statSince") },
       { v: levels, k: ui("statLevels") }
     ];
@@ -963,7 +973,7 @@
     box.innerHTML =
       '<div class="cites__head"><h3 class="cites__title">' + esc(T.title) + "</h3></div>" +
       '<div class="cites__grid"><dl class="cites__stats">' +
-        '<div><dd>' + total.toLocaleString(lang === "ar" ? "ar-SA-u-nu-latn" : "en-GB") + "</dd><dt>" + esc(T.total) + "</dt></div>" +
+        '<div><dd>' + total.toLocaleString(lang === "ar" ? "ar-SA-u-nu-latn" : "en-GB") + "</dd><dt>" + esc(lbl(T.total, total)) + "</dt></div>" +
         "<div><dd>" + h + "</dd><dt>" + esc(T.h) + "</dt></div>" +
         "<div><dd>" + i10 + "</dd><dt>" + esc(T.i10) + "</dt></div>" +
       "</dl>" +
@@ -1185,7 +1195,7 @@
     box.innerHTML =
       '<h3 class="tp-title">' + esc(T.title) + "</h3>" +
       '<dl class="tp-stats">' +
-        "<div><dd>" + D.total + "</dd><dt>" + esc(T.total) + "</dt></div>" +
+        "<div><dd>" + D.total + "</dd><dt>" + esc(lbl(T.total, D.total)) + "</dt></div>" +
         "<div><dd>" + D.shared + "</dd><dt>" + esc(T.shared) + "</dt></div>" +
         '<div><dd dir="ltr">' + first + "–" + last + "</dd><dt>" + esc(T.span) + "</dt></div>" +
       "</dl>" +
