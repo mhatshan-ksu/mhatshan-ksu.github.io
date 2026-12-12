@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر التخليق الأخضر للجسيمات النانوية</title>
+<meta name="description" content="Interactive bilingual lab on green synthesis of silver nanoparticles with a plant extract: animated step-by-step preparation, calculations, UV-Vis characterisation, an optimisation sandbox and green metrics, using a simulated teaching model.">
+<meta name="theme-color" content="#081A25">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Green Nanoparticle Synthesis Lab. Single file, no external scripts.
+   Same design system as the Method Validation, Titration and HPLC tools. */
+:root{
+  --navy:#081A25; --navy-2:#0B2231;
+  --blue:#0084BD; --blue-dk:#006A97; --blue-lt:#3FA9DA; --blue-wash:#E6F2F8;
+  --cream:#F3F1EA; --paper:#FBFAF6; --sand:#E3E0D2;
+  --ink:#0E1D27; --ink-soft:#2A3A45; --muted:#5D6E78; --line:#E1DDCF;
+  --brass:#B4975A; --brass-lt:#D8C59B; --leaf:#4E8F3A; --leaf-wash:#EAF3E4;
+  --ok:#1F7A4D; --ok-wash:#E4F3EA; --bad:#B3261E; --bad-wash:#FBE8E6; --warn:#8A5A00; --warn-wash:#FBF1DC;
+  --body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  --display:"Amiri","IBM Plex Sans Arabic",serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+  --shadow:0 1px 2px rgba(14,29,39,.04),0 14px 36px -20px rgba(14,29,39,.22);
+  --radius:18px;
+}
+html[lang="en"]{--body:"Inter","Segoe UI",Arial,sans-serif;--display:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.8}
+html[lang="en"] body{font-size:16px;line-height:1.7}
+a{color:var(--blue-dk)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+bdi.n,.num{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+h1,h2,h3{margin:0;line-height:1.25}
+
+/* hero */
+.hero{position:relative;color:#EEEBE1;background:radial-gradient(1200px 520px at 85% -10%,rgba(63,169,218,.22),transparent 60%),radial-gradient(900px 480px at 0% 120%,rgba(78,143,58,.18),transparent 60%),linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);overflow:hidden;padding-bottom:92px}
+.hero__lattice{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.hero__lattice path{fill:none;stroke:rgba(255,255,255,.055);stroke-width:1}
+.topbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px;font-size:14px}
+.topbar a{color:#C9D6DD;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.topbar a:hover{color:#fff}
+.lang{font:inherit;font-size:14px;font-weight:600;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 18px;cursor:pointer}
+.lang:hover{background:rgba(255,255,255,.12);border-color:var(--brass-lt)}
+.lang [lang="ar"]{font-family:"IBM Plex Sans Arabic",sans-serif}
+.lang [lang="en"]{font-family:"Inter",sans-serif}
+.hero__in{position:relative;display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center;padding-top:34px}
+.me{position:relative;width:184px;height:184px;margin:0}
+.me__orbit{position:absolute;inset:-7%;width:114%;height:114%;overflow:visible;animation:spin 120s linear infinite}
+.me__orbit>circle{fill:none;stroke:rgba(255,255,255,.2);stroke-width:1.6}
+.me__orbit polygon{fill:none;stroke:var(--blue-lt);stroke-width:2;opacity:.7}
+.me__atoms circle{fill:var(--navy);stroke:var(--blue-lt);stroke-width:3.2}
+@keyframes spin{to{transform:rotate(360deg)}}
+.me__frame{position:absolute;inset:9%;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 24px 60px -20px rgba(0,0,0,.6)}
+.me__frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.04)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-lt);margin:0 0 14px}
+html[lang="ar"] .eyebrow{letter-spacing:0;font-size:14px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--brass)}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,5vw,60px);line-height:1.15;color:#fff}
+html[lang="en"] .hero h1{font-weight:600}
+.lead{font-family:var(--display);font-size:clamp(19px,2.3vw,26px);color:var(--blue-lt);margin:12px 0 0;line-height:1.45}
+html[lang="en"] .lead{font-style:italic}
+.by{margin:18px 0 0;font-size:15px;color:#B7C5CD}
+.by a{color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid var(--brass)}
+.by a:hover{color:var(--brass-lt)}
+.facts{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin-top:54px;border-top:1px solid rgba(255,255,255,.12)}
+.facts div{padding:20px 22px 0;border-inline-start:1px solid rgba(255,255,255,.1)}
+.facts div:first-child{border-inline-start:0;padding-inline-start:0}
+.facts b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(26px,3vw,36px);font-weight:600;color:#fff;line-height:1.1;direction:ltr;unicode-bidi:isolate;text-align:start;font-variant-numeric:lining-nums}
+.facts span{font-size:13.5px;color:#A3B4BE}
+
+/* brief */
+.brief{position:relative;margin-top:-58px;z-index:2}
+.brief__card{display:grid;grid-template-columns:1.35fr 1fr;background:#fff;border-radius:22px;box-shadow:0 30px 70px -30px rgba(8,26,37,.45),0 0 0 1px rgba(14,29,39,.05);overflow:hidden}
+.brief__case{padding:26px 30px;display:flex;gap:20px;align-items:flex-start}
+.brief__icon{flex:none;width:58px;height:58px;border-radius:16px;background:var(--leaf-wash);display:grid;place-items:center}
+.brief__icon svg{width:36px;height:36px}
+.label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+html[lang="ar"] .label{letter-spacing:0;font-size:13.5px}
+.brief__case h2{font-family:var(--display);font-size:clamp(21px,2.3vw,27px);font-weight:700;margin:2px 0 6px}
+html[lang="en"] .brief__case h2{font-weight:600}
+.brief__case p{margin:0;color:var(--muted);font-size:14.5px}
+.pill{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--warn-wash);color:var(--warn);border-radius:999px;padding:2px 12px;font-size:12.5px;font-weight:600}
+.brief__group{background:var(--paper);border-inline-start:1px solid var(--line);padding:26px 30px}
+.brief__group label{display:block;font-weight:600;margin-bottom:8px}
+.grp{display:flex;gap:10px}
+.grp input{flex:1;min-width:0;font:inherit;font-family:var(--mono);font-size:20px;text-align:center;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff;direction:ltr}
+.grp input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 4px rgba(0,132,189,.12)}
+.brief__group small{display:block;color:var(--muted);font-size:13px;margin-top:8px;line-height:1.6}
+
+/* buttons */
+.btn{font:inherit;font-size:15px;font-weight:600;border-radius:12px;padding:10px 20px;cursor:pointer;border:0;background:linear-gradient(180deg,#0A8FCB,var(--blue-dk));color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 8px 18px -10px rgba(0,106,151,.8);transition:transform .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--ink-soft)}
+.btn.sm{padding:7px 16px;font-size:14px}
+
+/* stepper */
+.steps{position:sticky;top:0;z-index:20;background:rgba(243,241,234,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);margin-top:34px}
+.steps__in{display:flex;align-items:center;gap:18px}
+.steps ol{flex:1;list-style:none;margin:0;padding:12px 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.steps ol::-webkit-scrollbar{display:none}
+.steps li{flex:1 0 auto}
+.steps button{width:100%;font:inherit;font-size:14px;display:flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--muted);padding:6px 12px;border-radius:12px;cursor:pointer;white-space:nowrap}
+.steps button:hover{background:rgba(14,29,39,.04);color:var(--ink)}
+.steps .k{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--sand);font-family:var(--mono);font-size:12px;background:#fff;color:var(--muted);transition:all .2s}
+.steps button[aria-selected="true"]{color:var(--ink);font-weight:600}
+.steps button[aria-selected="true"] .k{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 0 0 4px rgba(8,26,37,.1)}
+.steps button.done .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.prog{flex:none;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.prog__bar{width:110px;height:6px;border-radius:999px;background:var(--sand);overflow:hidden}
+.prog__bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--blue-lt));border-radius:inherit;transition:width .4s}
+
+/* stations */
+main.wrap{padding-top:44px;padding-bottom:56px}
+.station[hidden]{display:none}
+.station{animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.st-head{display:grid;grid-template-columns:auto 1fr;gap:6px 26px;align-items:end;margin-bottom:26px}
+.st-num{grid-row:span 2;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(60px,7vw,92px);line-height:.8;color:transparent;-webkit-text-stroke:1.2px var(--brass);font-weight:600;direction:ltr;font-variant-numeric:lining-nums}
+.st-head h2{font-family:var(--display);font-size:clamp(28px,3.4vw,40px);font-weight:700}
+html[lang="en"] .st-head h2{font-weight:600}
+.st-head h2 em{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;color:var(--blue-dk);font-size:.72em;margin-inline-start:12px;display:inline-block;unicode-bidi:isolate}
+.goal{color:var(--muted);margin:0;max-width:74ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:22px;align-items:start}
+.col{display:grid;gap:22px;min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);min-width:0}
+.card h3{display:flex;align-items:center;gap:10px;font-size:16.5px;font-weight:600;margin-bottom:12px}
+.card h3::before{content:"";width:18px;height:2px;background:var(--brass);border-radius:2px;flex:none}
+.card p{margin:0 0 10px}
+.small{font-size:14.5px;color:var(--ink-soft)}
+.note{background:var(--blue-wash);border-radius:12px;padding:12px 16px;font-size:14.5px;margin:14px 0 0;border-inline-start:3px solid var(--blue)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 12px;text-align:center}
+thead th{font-weight:600;color:var(--muted);font-size:12.5px;letter-spacing:.04em;border-bottom:1.5px solid var(--ink)}
+html[lang="en"] thead th{text-transform:uppercase}
+tbody td,tbody th{border-bottom:1px solid var(--line)}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+td.num{font-size:14.5px}
+.kv th{text-align:start;font-weight:500;color:var(--ink-soft)}
+.kv td{text-align:end}
+.scroll{overflow-x:auto}
+.eq{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;display:block;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:13.5px;overflow-x:auto;white-space:nowrap;color:var(--ink-soft)}
+
+/* preparation theatre */
+.theatre{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.stage{background:radial-gradient(130% 90% at 50% 100%,#EAF1F4,#FBFCFC 70%);padding:14px;border-inline-end:1px solid var(--line);min-width:0}
+.stage svg{display:block;width:100%;height:auto;direction:ltr}
+.stage__bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 4px 10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font:inherit;font-family:var(--mono);font-size:13px;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--sand);background:#fff;color:var(--muted);cursor:pointer}
+.chips button.seen{border-color:var(--leaf);color:var(--leaf)}
+.chips button[aria-current="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.cap{padding:24px 26px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.cap__n{font-family:"Cormorant Garamond",Georgia,serif;font-size:15px;color:var(--brass);font-weight:600;letter-spacing:.1em;direction:ltr;text-align:start}
+.cap h3{font-family:var(--display);font-size:clamp(22px,2.4vw,30px);font-weight:700;margin:0}
+html[lang="en"] .cap h3{font-weight:600}
+.cap p{margin:0}
+.why{background:var(--leaf-wash);border-radius:12px;padding:10px 14px;font-size:14.5px;border-inline-start:3px solid var(--leaf)}
+.safe{background:var(--warn-wash);border-radius:12px;padding:10px 14px;font-size:14px;border-inline-start:3px solid var(--brass)}
+.why b,.safe b{display:block;font-size:12.5px;letter-spacing:.04em;margin-bottom:2px}
+.cap__nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+svg .st-txt{font-family:var(--mono);font-size:12px;fill:var(--ink-soft)}
+svg .st-lab{font-family:var(--body);font-size:12px;fill:var(--muted)}
+svg .glass{stroke:#6F8793;stroke-width:1.8}
+svg .metal{fill:#A9B5BC}
+svg .dark{fill:#22343F}
+svg .lcd{fill:#0B2231}
+svg .lcdt{font-family:var(--mono);font-size:15px;fill:#7CE0A0}
+
+/* charts */
+.chart{width:100%;height:auto;display:block;direction:ltr}
+.chart text{font-family:var(--mono);font-size:10.5px;fill:#6B7B84}
+.chart .lab{font-family:var(--body);font-size:12px;fill:var(--muted)}
+.chart .axis{stroke:#B9C2C7;stroke-width:1}
+.chart .gridl{stroke:#F0EDE4;stroke-width:1}
+.chart .ln{fill:none;stroke-width:2.2;stroke-linejoin:round}
+.chart .vline{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:5 4}
+.chart circle{stroke:#fff;stroke-width:1.4}
+.legend{display:flex;gap:8px 18px;font-size:13px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:8px;vertical-align:0}
+
+/* answers */
+.ask{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.ask.wide{grid-template-columns:minmax(0,1fr)}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.field label .u{font-weight:400;color:var(--muted);font-size:12.5px}
+.field input,.field select{width:100%;font:inherit;font-family:var(--mono);font-size:15.5px;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;direction:ltr;text-align:left;background:var(--paper)}
+.field select{font-family:var(--body);font-size:14.5px;direction:inherit;text-align:start}
+.field input:focus,.field select:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(0,132,189,.12)}
+.field.ok input,.field.ok select{border-color:var(--ok);background:var(--ok-wash)}
+.field.bad input,.field.bad select{border-color:var(--bad);background:var(--bad-wash)}
+.field .msg{font-size:12.5px;min-height:1.4em;margin-top:4px}
+.field.ok .msg{color:var(--ok)}
+.field.bad .msg{color:var(--bad)}
+.field.ok .msg::before{content:"✓ "}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;align-items:center}
+.score{font-size:14px;color:var(--muted)}
+details.sol{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+details.sol summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--blue-dk);list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.sol summary::-webkit-details-marker{display:none}
+details.sol summary::after{content:"+";font-family:var(--mono);font-size:18px;color:var(--brass)}
+details.sol[open] summary::after{content:"−"}
+details.sol .body{padding:0 18px 14px;font-size:14.5px}
+.result{margin-top:14px;border-radius:14px;padding:12px 16px;border-inline-start:4px solid;font-size:14.5px}
+.result.ok{background:var(--ok-wash);border-color:var(--ok)}
+.result.bad{background:var(--bad-wash);border-color:var(--bad)}
+.result ul{margin:6px 0 0;padding-inline-start:20px}
+
+/* controls */
+.ctrl{display:grid;gap:16px}
+.ctrl .lbl{display:flex;justify-content:space-between;font-size:14.5px;font-weight:600;margin-bottom:4px;gap:10px}
+.ctrl input[type=range]{width:100%;accent-color:var(--leaf)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stat span{display:block;font-size:12px;color:var(--muted)}
+.stat b{font-family:var(--mono);font-size:17px;font-weight:500;direction:ltr;unicode-bidi:isolate;display:block;text-align:start}
+.crit{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.crit li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--paper);font-size:14.5px}
+.crit .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700}
+.crit li.pass .ic{background:var(--ok)}
+.crit li.fail .ic{background:var(--bad)}
+.crit li.fail{background:var(--bad-wash);border-color:#F1C9C5}
+.crit .v{font-family:var(--mono);font-size:13.5px;direction:ltr;unicode-bidi:isolate;color:var(--ink-soft)}
+.tem{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}
+.tem svg{display:block;width:100%;height:auto;border-radius:12px;direction:ltr}
+
+/* reference */
+.more{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.more details{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.more summary{cursor:pointer;padding:16px 20px;font-family:var(--display);font-size:20px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
+html[lang="en"] .more summary{font-weight:600}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+";font-family:var(--mono);font-size:18px;color:var(--brass)}
+.more details[open] summary::after{content:"−"}
+.more .body{padding:0 20px 16px;font-size:14.5px}
+.more ol,.more ul{padding-inline-start:20px;margin:0}
+.more li+li{margin-top:6px}
+footer{background:var(--navy);color:#A3B4BE;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;align-items:center;padding-top:26px;padding-bottom:28px}
+footer a{color:#fff;text-decoration:none;border-bottom:1px solid var(--brass)}
+
+@media (prefers-reduced-motion:reduce){.me__orbit,.station{animation:none}}
+@media (max-width:1120px){.prog{display:none}}
+@media (max-width:980px){
+  .grid,.theatre{grid-template-columns:minmax(0,1fr)}
+  .stage{border-inline-end:0;border-bottom:1px solid var(--line)}
+  .more{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .wrap{padding:0 18px}
+  .hero{padding-bottom:84px}
+  .hero__in{grid-template-columns:1fr;gap:26px;padding-top:14px;text-align:center;justify-items:center}
+  .eyebrow{justify-content:center}
+  .me{width:132px;height:132px}
+  .facts{grid-template-columns:repeat(2,1fr);margin-top:36px}
+  .facts div{padding:16px 14px 0;border-inline-start:0}
+  .facts div:first-child{padding-inline-start:14px}
+  .facts div:nth-child(even){border-inline-start:1px solid rgba(255,255,255,.1)}
+  .facts div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.08);margin-top:16px}
+  .facts div:nth-child(3){grid-column:1/-1}
+  .brief__card{grid-template-columns:minmax(0,1fr)}
+  .brief__group{border-inline-start:0;border-top:1px solid var(--line)}
+  .brief__case,.brief__group{padding:20px}
+  .card{padding:18px}
+  .cap{padding:18px}
+  .st-head{grid-template-columns:1fr}
+  .st-num{grid-row:auto;font-size:52px}
+  .tem{grid-template-columns:minmax(0,1fr)}
+  th,td{padding:8px 7px}
+}
+@media print{.steps,.brief__group,.actions,.lang,.me,.cap__nav,.stage__bar{display:none}.station[hidden]{display:block}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="hero__lattice" aria-hidden="true"><defs><pattern id="hex" width="84" height="48.5" patternUnits="userSpaceOnUse"><path d="M14 0h28l14 24.25-14 24.25H14L0 24.25z"/><path d="M56 24.25h28l14 24.25-14 24.25H56L42 48.5z"/><path d="M56 -24.25h28l14 24.25-14 24.25H56L42 0z"/></pattern></defs><rect width="100%" height="100%" fill="url(#hex)"/></svg>
+  <div class="wrap topbar">
+    <a id="backTop" href="../../?lang=ar"><span aria-hidden="true" id="backArrow">→</span><span data-t="back"></span></a>
+    <button class="lang" id="langBtn" type="button"></button>
+  </div>
+  <div class="wrap hero__in">
+    <figure class="me" aria-hidden="true"><svg class="me__orbit" viewBox="0 0 400 400"><circle cx="200" cy="200" r="192"/><polygon points="200,8 366.3,104 366.3,296 200,392 33.7,296 33.7,104"/><g class="me__atoms"><circle cx="200" cy="8" r="9"/><circle cx="366.3" cy="104" r="9"/><circle cx="366.3" cy="296" r="9"/><circle cx="200" cy="392" r="9"/><circle cx="33.7" cy="296" r="9"/><circle cx="33.7" cy="104" r="9"/></g></svg><span class="me__frame"><img src="../../assets/img/profile.jpg" width="476" height="476" alt=""></span></figure>
+    <div>
+      <p class="eyebrow" data-t="eyebrow"></p>
+      <h1 data-t="h1"></h1>
+      <p class="lead" data-t="lead"></p>
+      <p class="by" data-t="by"></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="facts">
+      <div><b>07</b><span data-t="f1"></span></div>
+      <div><b>Ag NPs</b><span data-t="f2"></span></div>
+      <div><b>≈ 400 nm</b><span data-t="f3"></span></div>
+    </div>
+  </div>
+</header>
+
+<section class="wrap brief" aria-labelledby="caseTitle">
+  <div class="brief__card">
+    <div class="brief__case">
+      <div class="brief__icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke-linejoin="round"><path d="M15 4h10M17 4v11L7 33c-1 2 0 3 2 3h22c2 0 3-1 2-3L23 15V4" stroke="#0E1D27" stroke-width="1.6"/><path d="M10.5 27h19l2.6 5c.6 1.3 0 2-1.4 2H9.3c-1.4 0-2-.7-1.4-2z" fill="#8A5A1E" fill-opacity=".55"/><circle cx="15" cy="30" r="1.6" fill="#5A6A72"/><circle cx="21" cy="31.5" r="1.3" fill="#5A6A72"/><circle cx="26" cy="29.5" r="1.5" fill="#5A6A72"/><path d="M29 6c4 1 6 4 5 8-4-1-6-4-5-8z" fill="#4E8F3A"/></svg></div>
+      <div>
+        <div class="label" data-t="caseLbl"></div>
+        <h2 id="caseTitle" data-t="caseTitle"></h2>
+        <p data-t="caseTxt"></p>
+        <span class="pill" data-t="sim"></span>
+      </div>
+    </div>
+    <div class="brief__group">
+      <label for="grp" data-t="grpLbl"></label>
+      <div class="grp"><input id="grp" inputmode="numeric" maxlength="4" autocomplete="off"><button class="btn" id="grpGo" type="button" data-t="grpBtn"></button></div>
+      <small data-t="grpHelp"></small>
+    </div>
+  </div>
+</section>
+
+<nav class="steps" id="steps">
+  <div class="wrap steps__in">
+    <ol role="tablist">
+      <li><button role="tab" data-s="prep"><span class="k">01</span><span data-t="tab_prep"></span></button></li>
+      <li><button role="tab" data-s="calc"><span class="k">02</span><span data-t="tab_calc"></span></button></li>
+      <li><button role="tab" data-s="uv"><span class="k">03</span><span data-t="tab_uv"></span></button></li>
+      <li><button role="tab" data-s="opt"><span class="k">04</span><span data-t="tab_opt"></span></button></li>
+      <li><button role="tab" data-s="green"><span class="k">05</span><span data-t="tab_green"></span></button></li>
+    </ol>
+    <div class="prog" aria-live="polite"><span class="prog__bar"><i id="progBar"></i></span><span id="progTxt"></span></div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 01 preparation -->
+<section class="station" id="s-prep" role="tabpanel">
+  <div class="st-head"><span class="st-num" aria-hidden="true">01</span><h2><span data-t="prep_h"></span><em>Step-by-step preparation</em></h2><p class="goal" data-t="prep_goal"></p></div>
+  <div class="theatre">
+    <div class="stage">
+      <div class="stage__bar"><div class="chips" id="chips"></div><button class="btn sm ghost" type="button" id="playAll"></button></div>
+      <svg viewBox="0 0 520 340" id="scene" role="img">
+        <defs>
+          <radialGradient id="agp" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#E9EDF0"/><stop offset=".6" stop-color="#A6B0B7"/><stop offset="1" stop-color="#6F7B83"/></radialGradient>
+          <linearGradient id="amber" x1="0" x2="1"><stop offset="0" stop-color="#5E3609"/><stop offset=".5" stop-color="#8A5513"/><stop offset="1" stop-color="#5E3609"/></linearGradient>
+          <clipPath id="vfClip"><path d="M236 150v52c-28 8-46 30-46 56 0 32 26 46 60 46s60-14 60-46c0-26-18-48-46-56v-52z"/></clipPath>
+          <clipPath id="bk3Clip"><path d="M44 150h132v118q0 14-14 14H58q-14 0-14-14z"/></clipPath>
+          <clipPath id="fl3Clip"><path d="M371 238v14l-40 42q-4 7 4 8h100q8-1 4-8l-40-42v-14z"/></clipPath>
+          <clipPath id="bk4Clip"><path d="M120 150h150v118q0 14-14 14H134q-14 0-14-14z"/></clipPath>
+        </defs>
+        <rect x="0" y="306" width="520" height="34" fill="#E4E9EC"/>
+        <line x1="0" y1="306" x2="520" y2="306" stroke="#C7D0D5"/>
+
+        <!-- 1 weigh -->
+        <g id="v1">
+          <rect x="60" y="176" width="58" height="122" rx="9" fill="url(#amber)"/>
+          <rect x="70" y="160" width="38" height="20" rx="4" class="dark"/>
+          <rect x="66" y="214" width="46" height="34" rx="3" fill="#F7F3E8"/>
+          <text x="89" y="235" text-anchor="middle" class="st-txt" style="font-size:11px">AgNO₃</text>
+          <rect x="190" y="236" width="230" height="62" rx="10" fill="#E9EDF0" stroke="#B9C3C9"/>
+          <rect x="250" y="254" width="110" height="28" rx="5" class="lcd"/>
+          <text id="bal" x="305" y="273" text-anchor="middle" class="lcdt">0.0000 g</text>
+          <rect x="222" y="226" width="166" height="10" rx="3" class="metal"/>
+          <path d="M262 226l9-12h68l9 12z" fill="#fff" stroke="#9AA7AE"/>
+          <ellipse id="pile" cx="305" cy="214" rx="18" ry="6" fill="#F2F0EA" stroke="#D8D4C8" transform="translate(305 214) scale(0) translate(-305 -214)"/>
+          <g id="spat"><line x1="0" y1="0" x2="-70" y2="-34" stroke="#8C969D" stroke-width="4" stroke-linecap="round"/><ellipse cx="2" cy="1" rx="9" ry="4" fill="#A9B5BC"/><circle id="spatPow" cx="2" cy="-2" r="3.4" fill="#F2F0EA"/></g>
+          <text x="305" y="320" text-anchor="middle" class="st-lab" data-tl="lb_bal"></text>
+        </g>
+
+        <!-- 2 dissolve -->
+        <g id="v2" hidden>
+          <g id="vf">
+            <rect x="180" y="140" width="140" height="170" fill="none"/>
+            <g clip-path="url(#vfClip)"><rect id="vfLiq" x="180" y="300" width="140" height="10" fill="#DCEBF3"/></g>
+            <path d="M236 150v52c-28 8-46 30-46 56 0 32 26 46 60 46s60-14 60-46c0-26-18-48-46-56v-52z" class="glass" fill="none"/>
+            <rect x="232" y="138" width="36" height="14" rx="3" fill="#E9EDF0" stroke="#9AA7AE"/>
+            <line x1="236" y1="176" x2="264" y2="176" stroke="#6F8793" stroke-width="1.4"/>
+            <text x="270" y="179" class="st-txt" style="font-size:10px">50 mL</text>
+          </g>
+          <g id="wash"><path d="M60 190h46l8 108H52z" fill="#EEF5F9" stroke="#8FA3AE" stroke-width="1.6"/><rect x="72" y="178" width="22" height="14" rx="3" fill="#CFE3EE"/><path d="M83 178c0-30 60-40 132-20" fill="none" stroke="#8FA3AE" stroke-width="3"/><text x="84" y="250" text-anchor="middle" class="st-txt" style="font-size:10px">H₂O</text></g>
+          <path id="stream" d="M215 158 q4 20 26 40" fill="none" stroke="#9CCBE6" stroke-width="3" stroke-linecap="round" opacity="0"/>
+          <text x="250" y="330" text-anchor="middle" class="st-lab" data-tl="lb_vf"></text>
+        </g>
+
+        <!-- 3 extract -->
+        <g id="v3" hidden>
+          <rect x="30" y="286" width="160" height="20" rx="5" class="dark"/>
+          <circle cx="170" cy="296" r="3" fill="#E85D3A"/>
+          <g clip-path="url(#bk3Clip)"><rect id="bk3Liq" x="40" y="176" width="140" height="110" fill="#DCEBF3"/></g>
+          <g id="leaves"></g>
+          <g id="bubbles"></g>
+          <path d="M44 150h132v118q0 14-14 14H58q-14 0-14-14z" class="glass" fill="none"/>
+          <g id="steam" opacity="0"><path d="M80 140c-8-14 8-20 0-36" fill="none" stroke="#B9C7CF" stroke-width="3" stroke-linecap="round"/><path d="M110 136c-8-14 8-20 0-36" fill="none" stroke="#B9C7CF" stroke-width="3" stroke-linecap="round"/><path d="M140 140c-8-14 8-20 0-36" fill="none" stroke="#B9C7CF" stroke-width="3" stroke-linecap="round"/></g>
+          <text x="110" y="326" text-anchor="middle" class="st-lab" data-tl="lb_boil"></text>
+          <g id="filt" opacity="0">
+            <path d="M336 150h70l-26 46v24h-18v-24z" class="glass" fill="#FFFDF6"/>
+            <path d="M344 154h54l-20 34h-14z" fill="#F4EFE2" stroke="#CFC6B0"/>
+            <g clip-path="url(#fl3Clip)"><rect id="fl3Liq" x="320" y="300" width="120" height="10" fill="#B9852F" fill-opacity=".8"/></g>
+            <path d="M371 238v14l-40 42q-4 7 4 8h100q8-1 4-8l-40-42v-14z" class="glass" fill="none"/>
+            <circle id="fdrop" cx="371" cy="226" r="3" fill="#B9852F"/>
+            <text x="385" y="326" text-anchor="middle" class="st-lab" data-tl="lb_filt"></text>
+          </g>
+        </g>
+
+        <!-- 4 conditions -->
+        <g id="v4" hidden>
+          <rect x="100" y="286" width="190" height="20" rx="5" class="dark"/>
+          <rect x="112" y="290" width="40" height="12" rx="2" class="lcd"/><text id="hpT" x="132" y="300" text-anchor="middle" class="st-txt" style="fill:#FF9C7A;font-size:9px">25°C</text>
+          <g clip-path="url(#bk4Clip)"><rect x="110" y="170" width="170" height="120" fill="#E2EEF5"/></g>
+          <rect id="bar4" x="180" y="272" width="30" height="5" rx="2.5" fill="#F3F1EA"/>
+          <path d="M120 150h150v118q0 14-14 14H134q-14 0-14-14z" class="glass" fill="none"/>
+          <rect x="150" y="60" width="10" height="200" rx="5" fill="#fff" stroke="#8FA3AE"/>
+          <circle cx="155" cy="262" r="9" fill="#D7372C"/>
+          <rect id="therm" x="152.5" y="230" width="5" height="30" fill="#D7372C"/>
+          <line x1="236" y1="90" x2="236" y2="250" stroke="#22343F" stroke-width="6" stroke-linecap="round"/>
+          <path d="M236 250l-4 14h8z" fill="#22343F"/>
+          <rect x="340" y="120" width="150" height="110" rx="12" fill="#E9EDF0" stroke="#B9C3C9"/>
+          <rect x="356" y="138" width="118" height="44" rx="6" class="lcd"/>
+          <text id="phv" x="415" y="168" text-anchor="middle" class="lcdt" style="font-size:22px">pH 6.20</text>
+          <path d="M340 175c-40 0-70-60-104-80" fill="none" stroke="#22343F" stroke-width="2"/>
+          <g id="naoh"><rect x="262" y="40" width="12" height="40" rx="4" fill="#fff" stroke="#8FA3AE"/><ellipse cx="268" cy="36" rx="9" ry="7" fill="#D7372C"/><text x="282" y="60" class="st-txt" style="font-size:10px">NaOH</text></g>
+          <circle id="nd" cx="268" cy="86" r="3" fill="#CFE3EE" opacity="0"/>
+          <text x="415" y="212" text-anchor="middle" class="st-lab" data-tl="lb_phm"></text>
+        </g>
+
+        <!-- 5 reaction (built by JS) -->
+        <g id="v5" hidden></g>
+
+        <!-- 6 UV-Vis -->
+        <g id="v6" hidden>
+          <rect x="20" y="180" width="200" height="110" rx="12" fill="#E9EDF0" stroke="#B9C3C9"/>
+          <rect x="34" y="200" width="30" height="30" rx="6" fill="#FFF3C4" stroke="#C9B26A"/>
+          <line id="beam" x1="64" y1="215" x2="190" y2="215" stroke="#F2C230" stroke-width="3" stroke-dasharray="6 4"/>
+          <rect x="108" y="196" width="26" height="44" rx="2" fill="#fff" stroke="#8FA3AE"/>
+          <rect id="cuv" x="110" y="206" width="22" height="32" fill="#8A5A1E" fill-opacity=".7"/>
+          <rect x="176" y="204" width="24" height="24" rx="4" class="dark"/>
+          <text x="120" y="276" text-anchor="middle" class="st-lab">UV-Vis</text>
+          <g id="uvChart"></g>
+        </g>
+
+        <!-- 7 separate -->
+        <g id="v7" hidden>
+          <rect x="40" y="200" width="170" height="100" rx="14" fill="#E9EDF0" stroke="#B9C3C9"/>
+          <circle cx="125" cy="205" r="62" fill="#DDE3E7" stroke="#B9C3C9"/>
+          <g id="rotor"><circle cx="125" cy="205" r="10" class="dark"/>
+            <rect x="119" y="150" width="12" height="40" rx="5" fill="#fff" stroke="#8FA3AE"/><rect x="119" y="220" width="12" height="40" rx="5" fill="#fff" stroke="#8FA3AE"/>
+            <rect x="70" y="199" width="40" height="12" rx="5" fill="#fff" stroke="#8FA3AE"/><rect x="140" y="199" width="40" height="12" rx="5" fill="#fff" stroke="#8FA3AE"/></g>
+          <text id="rpm" x="125" y="292" text-anchor="middle" class="st-txt">0 rpm</text>
+          <g id="tube" opacity="0">
+            <path d="M262 120h28v130q0 14-14 14t-14-14z" class="glass" fill="#fff"/>
+            <rect id="sup" x="264" y="150" width="24" height="96" fill="#8A5A1E" fill-opacity=".6"/>
+            <path id="pel" d="M264 246h24q0 16-12 16t-12-16z" fill="#3A2A1C" opacity="0"/>
+            <text x="276" y="290" text-anchor="middle" class="st-lab" data-tl="lb_tube"></text>
+          </g>
+          <g id="dish" opacity="0">
+            <ellipse cx="420" cy="262" rx="76" ry="20" fill="#F7F9FA" stroke="#8FA3AE"/>
+            <ellipse cx="420" cy="258" rx="40" ry="9" fill="#3D3127"/>
+            <text x="420" y="300" text-anchor="middle" class="st-lab" data-tl="lb_dish"></text>
+          </g>
+        </g>
+        <text id="clock" x="510" y="24" text-anchor="end" class="st-txt" style="font-size:13px"></text>
+      </svg>
+    </div>
+    <div class="cap">
+      <div class="cap__n" id="capN"></div>
+      <h3 id="capT"></h3>
+      <p id="capB"></p>
+      <div class="why"><b data-t="why"></b><span id="capW"></span></div>
+      <div class="safe"><b data-t="safety"></b><span id="capS"></span></div>
+      <div class="cap__nav">
+        <button class="btn ghost sm" type="button" id="prevS" data-t="prev"></button>
+        <button class="btn ghost sm" type="button" id="replay" data-t="replay"></button>
+        <button class="btn sm" type="button" id="nextS" data-t="next"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 calc -->
+<section class="station" id="s-calc" role="tabpanel" hidden>
+  <div class="st-head"><span class="st-num" aria-hidden="true">02</span><h2><span data-t="calc_h"></span><em>Calculations</em></h2><p class="goal" data-t="calc_goal"></p></div>
+  <div class="grid">
+    <div class="card"><h3 data-t="given_h"></h3><table class="kv" id="tGiven"></table>
+      <span class="eq">m(AgNO3) = C × V × 169.87        (mM × L × g/mol → mg)</span>
+      <span class="eq">m(Ag, theor.) = C × V × 107.87</span>
+      <span class="eq">Yield % = m(recovered) / m(theor.) × 100</span>
+      <span class="eq">C(mix) = C × V / (V + V_extract)</span></div>
+    <div class="card"><h3 data-t="calc_q"></h3><div class="ask" id="aCalc"></div>
+      <div class="actions"><button class="btn" data-check="calc" type="button" data-t="check"></button><span class="score" id="scCalc"></span></div>
+      <details class="sol" id="solCalc"><summary data-t="sol"></summary><div class="body"></div></details></div>
+  </div>
+</section>
+
+<!-- 03 UV-Vis -->
+<section class="station" id="s-uv" role="tabpanel" hidden>
+  <div class="st-head"><span class="st-num" aria-hidden="true">03</span><h2><span data-t="uv_h"></span><em>UV-Vis &amp; kinetics</em></h2><p class="goal" data-t="uv_goal"></p></div>
+  <div class="grid">
+    <div class="col">
+      <div class="card"><h3 data-t="spec_h"></h3><div id="cSpec"></div><p class="small" data-t="spec_hint"></p></div>
+      <div class="card"><h3 data-t="cal_h"></h3><div class="scroll"><table id="tCal"></table></div></div>
+    </div>
+    <div class="col">
+      <div class="card"><h3 data-t="kin_h"></h3><div class="scroll"><table id="tKin"></table></div><div id="cKin" style="margin-top:10px"></div>
+        <span class="eq">−ln(1 − A/A∞) = k t        t½ = ln 2 / k</span></div>
+      <div class="card"><h3 data-t="calc_q"></h3><div class="ask" id="aUv"></div>
+        <div class="actions"><button class="btn" data-check="uv" type="button" data-t="check"></button><span class="score" id="scUv"></span></div>
+        <details class="sol" id="solUv"><summary data-t="sol"></summary><div class="body"></div></details></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 optimise -->
+<section class="station" id="s-opt" role="tabpanel" hidden>
+  <div class="st-head"><span class="st-num" aria-hidden="true">04</span><h2><span data-t="opt_h"></span><em>Optimise the synthesis</em></h2><p class="goal" data-t="opt_goal"></p></div>
+  <div class="grid">
+    <div class="col">
+      <div class="card"><h3 data-t="opt_ctrl"></h3>
+        <div class="ctrl">
+          <div><div class="lbl"><label for="oVe" data-t="o_ve"></label><bdi class="num" id="vVe"></bdi></div><input type="range" id="oVe" min="1" max="10" step="0.5" value="2"></div>
+          <div><div class="lbl"><label for="oC" data-t="o_c"></label><bdi class="num" id="vC"></bdi></div><input type="range" id="oC" min="0.5" max="5" step="0.1" value="2"></div>
+          <div><div class="lbl"><label for="oT" data-t="o_t"></label><bdi class="num" id="vT"></bdi></div><input type="range" id="oT" min="25" max="90" step="1" value="30"></div>
+          <div><div class="lbl"><label for="oP" data-t="o_p"></label><bdi class="num" id="vP"></bdi></div><input type="range" id="oP" min="4" max="11" step="0.1" value="6"></div>
+          <div><div class="lbl"><label for="oTm" data-t="o_tm"></label><bdi class="num" id="vTm"></bdi></div><input type="range" id="oTm" min="5" max="120" step="5" value="30"></div>
+        </div>
+        <div class="actions"><button class="btn ghost sm" type="button" id="oReset" data-t="reset"></button></div></div>
+      <div class="card"><h3 data-t="crit_h"></h3><ul class="crit" id="oCrit"></ul>
+        <div class="actions"><button class="btn" type="button" id="oSubmit" data-t="submit"></button><span class="score" id="scOpt"></span></div>
+        <div id="oRes"></div></div>
+    </div>
+    <div class="col">
+      <div class="card"><h3 data-t="react_h"></h3>
+        <div class="stage__bar" style="padding:0 0 8px"><button class="btn sm" type="button" id="oRun"></button><span class="st-txt num" id="oClock"></span></div>
+        <svg viewBox="0 0 520 340" id="oScene" style="display:block;width:100%;height:auto;direction:ltr"><rect x="0" y="306" width="520" height="34" fill="#EEF2F4"/><g id="oReact"></g></svg>
+        <div class="stats" id="oStats"></div></div>
+      <div class="card"><h3 data-t="spec_h"></h3><div id="cOSpec"></div></div>
+      <div class="card"><h3 data-t="tem_h"></h3><div class="tem"><div id="oTem"></div><div id="oHist"></div></div><p class="small" data-t="tem_note" style="margin-top:8px"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 green -->
+<section class="station" id="s-green" role="tabpanel" hidden>
+  <div class="st-head"><span class="st-num" aria-hidden="true">05</span><h2><span data-t="green_h"></span><em>Green metrics</em></h2><p class="goal" data-t="green_goal"></p></div>
+  <div class="grid">
+    <div class="card"><h3 data-t="routes_h"></h3><div class="scroll"><table id="tRoutes"></table></div>
+      <span class="eq">E-factor = (Σ m(inputs) − m(product)) / m(product)</span>
+      <p class="note" data-t="green_note"></p></div>
+    <div class="card"><h3 data-t="calc_q"></h3><div class="ask" id="aGreen"></div>
+      <div class="actions"><button class="btn" data-check="green" type="button" data-t="check"></button><span class="score" id="scGreen"></span></div>
+      <details class="sol" id="solGreen"><summary data-t="sol"></summary><div class="body"></div></details></div>
+  </div>
+</section>
+
+<div class="more">
+  <details><summary data-t="m_formulas"></summary><div class="body">
+    <span class="eq">2 Ag+ + (polyphenol)red → 2 Ag0 + (polyphenol)ox + 2 H+</span>
+    <span class="eq">X(t) = 1 − e^(−k t)        A(t) = A∞ X(t)</span>
+    <span class="eq">k = A e^(−Ea / RT)</span>
+    <span class="eq">m = C × V × M</span>
+    <span class="eq">E-factor = waste / product</span>
+  </div></details>
+  <details><summary data-t="m_scope"></summary><div class="body" data-t="m_scope_body"></div></details>
+  <details><summary data-t="m_refs"></summary><div class="body"><ol>
+    <li>P. T. Anastas, J. C. Warner. Green Chemistry: Theory and Practice. Oxford University Press, 1998.</li>
+    <li>R. A. Sheldon. The E factor 25 years on: the rise of green chemistry and sustainability. Green Chem. 2017, 19, 18–43.</li>
+    <li>S. Iravani. Green synthesis of metal nanoparticles using plants. Green Chem. 2011, 13, 2638–2650.</li>
+    <li>S. Ahmed, M. Ahmad, B. L. Swami, S. Ikram. A review on plants extract mediated synthesis of silver nanoparticles for antimicrobial applications: a green expertise. J. Adv. Res. 2016, 7, 17–28.</li>
+  </ol></div></details>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-t="foot"></span>
+    <a id="backFoot" href="../../?lang=ar" data-t="foot_back"></a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, at, parent) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; }
+
+  /* ================= language ================= */
+  var T = {
+    ar: {
+      title: "مختبر التخليق الأخضر للجسيمات النانوية",
+      back: "الموقع الشخصي لـ د. محمد رافع بن هتشان",
+      eyebrow: "أداة تعليمية تفاعلية · الكيمياء الخضراء والمواد النانوية",
+      h1: "مختبر التخليق الأخضر للجسيمات النانوية",
+      lead: "حضّر جسيمات الفضة النانوية بمستخلص نباتي، وشاهد تكوّنها من الأيون حتى الجسيم.",
+      by: 'إعداد وتطوير <a href="../../?lang=ar">د. محمد رافع بن هتشان</a>',
+      f1: "خطوات تحضير متحركة", f2: "جسيمات الفضة النانوية", f3: "قمة الرنين البلازموني",
+      caseLbl: "الحالة الدراسية",
+      caseTitle: "جسيمات الفضة النانوية بمستخلص الشاي الأخضر",
+      caseTxt: "تختزل مركبات البوليفينول في المستخلص أيونات الفضة إلى ذرات، فتتجمع الذرات في جسيمات نانوية، ثم تغلفها جزيئات المستخلص نفسها فتمنع تكتلها. طريقة واحدة بلا مختزلات خطرة.",
+      sim: "نموذج تعليمي محاكى، وليس بيانات تجريبية",
+      grpLbl: "رقم مجموعتك", grpBtn: "ابدأ",
+      grpHelp: "لكل رقم مجموعة بيانات مختلفة في الحسابات والأطياف والمقاييس الخضراء.",
+      tab_prep: "التحضير خطوة بخطوة", tab_calc: "الحسابات", tab_uv: "التوصيف الطيفي", tab_opt: "مختبر التحسين", tab_green: "المقاييس الخضراء",
+      check: "تحقق من إجاباتي", sol: "الحل خطوة بخطوة", calc_q: "احسب",
+      prep_h: "التحضير خطوة بخطوة",
+      prep_goal: "سبع خطوات من وزن نترات الفضة حتى المسحوق الجاف. شاهد كل خطوة على المنضدة، وفي خطوة التفاعل انظر داخل المحلول بالمقياس النانوي لترى الأيونات تتحول إلى جسيمات.",
+      why: "لماذا؟", safety: "السلامة", prev: "السابق", next: "التالي", replay: "↻ أعد الخطوة",
+      lb_bal: "ميزان تحليلي", lb_vf: "دورق حجمي", lb_boil: "غلي الأوراق", lb_filt: "الترشيح", lb_phm: "جهاز pH", lb_tube: "بعد الطرد المركزي", lb_dish: "مسحوق جاف",
+      calc_h: "الحسابات",
+      calc_goal: "احسب ما تحتاجه قبل الدخول إلى المختبر، ثم مردود التخليق بعد الفصل والتجفيف.",
+      given_h: "المعطيات",
+      uv_h: "التوصيف بالأشعة فوق البنفسجية والمرئية",
+      uv_goal: "طيف الامتصاص هو بصمة جسيمات الفضة: موقع القمة يدل على الحجم، وارتفاعها مع الزمن يدل على سرعة التفاعل. اقرأ الطيف، وقدّر الحجم، واحسب ثابت السرعة.",
+      spec_h: "طيف الامتصاص", spec_hint: "مرّر المؤشر فوق النقاط لقراءة القيم. الخطوط الرأسية الخفيفة كل 10 nm.",
+      cal_h: "منحنى معايرة تقريبي: موقع القمة مقابل القطر",
+      kin_h: "متابعة التفاعل عند موقع القمة",
+      opt_h: "مختبر التحسين",
+      opt_goal: "المطلوب جسيمات بقطر 10 إلى 15 nm، متقاربة الحجم، بتحويل كامل تقريبًا، وبأقل طاقة ووقت. غيّر الظروف، وشغّل التفاعل، وشاهد النتيجة في المحلول والطيف وصورة المجهر الإلكتروني.",
+      opt_ctrl: "ظروف التخليق", crit_h: "المطلوب", submit: "اعتمد الظروف", reset: "ارجع للإعدادات الأولى",
+      o_ve: "حجم المستخلص المضاف إلى 50 mL", o_c: "تركيز نترات الفضة", o_t: "درجة الحرارة", o_p: "pH", o_tm: "زمن التفاعل",
+      react_h: "داخل الكأس", tem_h: "صورة المجهر الإلكتروني النافذ (محاكاة) وتوزيع الأحجام",
+      tem_note: "كل دائرة جسيم. التوزيع الضيق يعني جسيمات متقاربة الحجم، والتكتل يظهر جسيمات ملتصقة في عناقيد.",
+      green_h: "المقاييس الخضراء",
+      green_goal: "قارن الطريقة الخضراء بالطريقة الكيميائية التقليدية التي تستخدم بوروهيدريد الصوديوم مختزلًا وسترات الصوديوم مثبتًا. احسب معامل البيئة E-factor لكل طريقة، ثم فكّر فيما لا يقيسه هذا الرقم.",
+      routes_h: "كتل المواد لكل تحضير (بدون الماء)",
+      green_note: "معامل البيئة يقيس كمية الفضلات فقط، ولا يقيس خطورتها. لذلك يُقرأ مع مبادئ الكيمياء الخضراء الأخرى: مواد أولية متجددة، ومواد أقل خطرًا، وطاقة أقل.",
+      m_formulas: "ورقة القوانين", m_scope: "ما لا يغطيه التمرين", m_refs: "المراجع",
+      m_scope_body: "<ul><li>كل الأرقام من نموذج تعليمي مبسّط اختير ليعكس الاتجاهات المعروفة في الأدبيات، وليس قياسات تجريبية.</li><li>العلاقة بين موقع القمة والقطر تقريبية، وتتأثر بشكل الجسيمات والوسط المحيط. الحجم الحقيقي يُقاس بالمجهر الإلكتروني وتشتت الضوء الديناميكي.</li><li>تركيب المستخلص يختلف حسب النبات وطريقة الاستخلاص، ولا يحاكي التمرين ذلك.</li><li>خطوات التحضير مثال تعليمي شائع، وليست بروتوكولًا معتمدًا لمختبر معين.</li></ul>",
+      foot: "مادة تعليمية غير ربحية. البيانات محاكاة لأغراض التدريب.",
+      foot_back: "العودة إلى الموقع الشخصي"
+    },
+    en: {
+      title: "Green Nanoparticle Synthesis Lab",
+      back: "Dr. Mohammad Rafe Hatshan · personal site",
+      eyebrow: "Interactive teaching tool · Green chemistry & nanomaterials",
+      h1: "Green Nanoparticle Synthesis Lab",
+      lead: "Make silver nanoparticles with a plant extract, and watch them form from ion to particle.",
+      by: 'Developed by <a href="../../">Dr. Mohammad Rafe Hatshan</a>',
+      f1: "Animated preparation steps", f2: "Silver nanoparticles", f3: "Plasmon resonance peak",
+      caseLbl: "Case study",
+      caseTitle: "Silver nanoparticles with green tea extract",
+      caseTxt: "Polyphenols in the extract reduce silver ions to atoms; the atoms gather into nanoparticles, and the extract molecules then coat them and stop them clumping. One pot, no hazardous reducing agents.",
+      sim: "Simulated teaching model, not experimental data",
+      grpLbl: "Your group number", grpBtn: "Start",
+      grpHelp: "Each group number gives different data for the calculations, spectra and green metrics.",
+      tab_prep: "Step-by-step preparation", tab_calc: "Calculations", tab_uv: "Spectroscopy", tab_opt: "Optimisation lab", tab_green: "Green metrics",
+      check: "Check my answers", sol: "Step-by-step solution", calc_q: "Calculate",
+      prep_h: "Step-by-step preparation",
+      prep_goal: "Seven steps from weighing silver nitrate to dry powder. Watch each step at the bench, and in the reaction step look inside the solution at the nanoscale to see ions turn into particles.",
+      why: "Why?", safety: "Safety", prev: "Previous", next: "Next", replay: "↻ Replay step",
+      lb_bal: "Analytical balance", lb_vf: "Volumetric flask", lb_boil: "Boiling the leaves", lb_filt: "Filtration", lb_phm: "pH meter", lb_tube: "After centrifugation", lb_dish: "Dry powder",
+      calc_h: "Calculations",
+      calc_goal: "Work out what you need before entering the lab, then the yield after separation and drying.",
+      given_h: "Data",
+      uv_h: "UV-Vis characterisation",
+      uv_goal: "The absorption spectrum is the fingerprint of silver nanoparticles: the peak position reflects size, and its growth with time reflects reaction rate. Read the spectrum, estimate the size and find the rate constant.",
+      spec_h: "Absorption spectrum", spec_hint: "Hover over the points to read values. Faint vertical lines every 10 nm.",
+      cal_h: "Approximate calibration: peak position against diameter",
+      kin_h: "Following the reaction at the peak",
+      opt_h: "Optimisation lab",
+      opt_goal: "The target is particles 10–15 nm across, uniform in size, with near-complete conversion, using as little energy and time as possible. Change the conditions, run the reaction and see the result in the solution, the spectrum and an electron-microscope image.",
+      opt_ctrl: "Synthesis conditions", crit_h: "Target", submit: "Submit conditions", reset: "Back to starting settings",
+      o_ve: "Extract added to 50 mL", o_c: "Silver nitrate concentration", o_t: "Temperature", o_p: "pH", o_tm: "Reaction time",
+      react_h: "Inside the beaker", tem_h: "Transmission electron microscope image (simulated) and size distribution",
+      tem_note: "Each circle is a particle. A narrow distribution means uniform particles; aggregation shows particles stuck together in clusters.",
+      green_h: "Green metrics",
+      green_goal: "Compare the green route with the classic chemical route, which uses sodium borohydride as reducing agent and sodium citrate as stabiliser. Calculate the E-factor of each route, then consider what that number does not measure.",
+      routes_h: "Masses per preparation (water excluded)",
+      green_note: "The E-factor measures how much waste there is, not how hazardous it is. It is read together with the other green chemistry principles: renewable feedstocks, less hazardous chemicals and lower energy use.",
+      m_formulas: "Formula sheet", m_scope: "Beyond this exercise", m_refs: "References",
+      m_scope_body: "<ul><li>All numbers come from a simplified teaching model chosen to reflect trends reported in the literature; they are not experimental measurements.</li><li>The peak-position–diameter relation is approximate and depends on particle shape and the surrounding medium. Real size is measured by electron microscopy and dynamic light scattering.</li><li>Extract composition varies with the plant and extraction method; this is not simulated.</li><li>The preparation steps are a common teaching example, not a validated protocol for a particular laboratory.</li></ul>",
+      foot: "Non-profit teaching material. All data are simulated for training.",
+      foot_back: "Back to the personal site"
+    }
+  };
+  var LANG = "ar";
+  function tx(a, e) { return LANG === "ar" ? a : e; }
+  function initLang() {
+    var q = (location.search.match(/[?&]lang=(ar|en)/) || [])[1];
+    if (q) return q;
+    try { var s = localStorage.getItem("gn-lang"); if (s === "ar" || s === "en") return s; } catch (e) { }
+    return /^ar/i.test(navigator.language || "") ? "ar" : "en";
+  }
+  function applyStatic() {
+    var d = T[LANG], h = document.documentElement;
+    h.lang = LANG; h.dir = LANG === "ar" ? "rtl" : "ltr";
+    $$("[data-t]").forEach(function (e) { var v = d[e.getAttribute("data-t")]; e.innerHTML = v == null ? "" : v; });
+    $$("[data-tl]").forEach(function (e) { e.textContent = d[e.getAttribute("data-tl")] || ""; });
+    document.title = d.title;
+    var home = LANG === "ar" ? "../../?lang=ar" : "../../";
+    $("#backTop").href = home; $("#backFoot").href = home;
+    $("#backArrow").textContent = LANG === "ar" ? "→" : "←";
+    $("#langBtn").innerHTML = LANG === "ar" ? '<span lang="en">English</span>' : '<span lang="ar">العربية</span>';
+    $("#langBtn").setAttribute("aria-label", LANG === "ar" ? "Switch to English" : "التبديل إلى العربية");
+    $("#steps").setAttribute("aria-label", tx("مراحل المختبر", "Lab stages"));
+  }
+
+  /* ================= helpers ================= */
+  function f(v, d) { return Number(v).toFixed(d); }
+  function N(v, d) { return '<bdi class="n">' + f(v, d) + "</bdi>"; }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function ease(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
+  function seg(p, a, b) { return clamp((p - a) / (b - a), 0, 1); }
+  function mix(a, b, t) { return a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }); }
+  function rgb(c) { return "rgb(" + c.join(",") + ")"; }
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function gauss(r) { var u = 0, v = 0; while (!u) u = r(); while (!v) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ================= teaching model (simulated) ================= */
+  var RG = 8.314, EA = 45000;
+  function lamOf(d) { return 392 + 0.85 * d + 0.004 * d * d; }
+  function dOfLam(l) { return (-0.85 + Math.sqrt(0.7225 - 0.016 * (392 - l))) / 0.008; }
+  function model(p) {
+    var fpH = Math.pow(10, 0.25 * (p.pH - 7));
+    var k = 0.06 * Math.pow(p.Ve / 5, 0.8) * Math.exp(-EA / RG * (1 / (p.T + 273.15) - 1 / 333.15)) * fpH;
+    var X = 1 - Math.exp(-k * p.t);
+    var agg = p.pH > 10 || p.Ve / p.C < 1.5;
+    var d = Math.min(60, 6 + 14 * Math.pow(p.C, 0.35) * Math.pow(k / 0.06, -0.3) * Math.pow(p.Ve / 5, -0.5));
+    var pdi = 0.10 + 0.08 * Math.abs(Math.log10(k / 0.08)) + 0.02 * (p.C - 1);
+    if (agg) { d = d * 1.3 + 5; pdi += 0.15; }
+    pdi = clamp(pdi, 0.08, 0.5);
+    var dil = Math.max(1, Math.ceil(p.C - 1e-9));
+    return { k: k, X: X, agg: agg, d: d, pdi: pdi, lam: lamOf(d) + (agg ? 25 : 0), fw: 60 + 150 * pdi + (agg ? 60 : 0), Ainf: 0.9 * p.C / dil, A: 0.9 * X * p.C / dil, dil: dil, p: p };
+  }
+  function spectrum(m, X, Ve) {
+    var s = m.fw / 2.355, A = m.Ainf * X, pts = [];
+    for (var l = 300; l <= 700; l += 2) {
+      var y = A * Math.exp(-Math.pow(l - m.lam, 2) / (2 * s * s));
+      if (m.agg) y += 0.28 * A * Math.exp(-Math.pow(l - (m.lam + 120), 2) / (2 * 70 * 70));
+      y += 0.3 * ((Ve || 5) / 5) / m.dil * Math.exp(-(l - 300) / 28);
+      pts.push([l, y]);
+    }
+    return pts;
+  }
+  function solColor(X, d, agg) {
+    var base = [238, 232, 205], small = [222, 160, 46], big = [112, 64, 24], grey = [96, 86, 76];
+    var c = mix(small, big, clamp((d - 8) / 45, 0, 1)); if (agg) c = mix(c, grey, 0.6);
+    return mix(base, c, Math.pow(clamp(X, 0, 1), 0.7));
+  }
+  var RECIPE = { Ve: 5, C: 1, T: 60, pH: 8, t: 60 };
+
+  /* ================= charts ================= */
+  var CLIP = 0;
+  function ticks(lo, hi, n) {
+    var span = hi - lo || 1, step = Math.pow(10, Math.floor(Math.log10(span / n))), err = span / n / step;
+    step *= err >= 7.5 ? 10 : err >= 3.5 ? 5 : err >= 1.5 ? 2 : 1;
+    var t = [], v = Math.ceil(lo / step) * step;
+    for (; v <= hi + step * 1e-9; v += step) t.push(+v.toFixed(10));
+    return t;
+  }
+  function plot(o) {
+    var W = 560, H = o.h || 260, L = 50, R = 14, Tp = 14, B = 42, id = "cp" + (++CLIP);
+    var X = function (v) { return L + (v - o.xr[0]) / (o.xr[1] - o.xr[0]) * (W - L - R); };
+    var Y = function (v) { return H - B - (v - o.yr[0]) / (o.yr[1] - o.yr[0]) * (H - Tp - B); };
+    var s = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + (o.label || "") + '"><defs><clipPath id="' + id + '"><rect x="' + L + '" y="' + Tp + '" width="' + (W - L - R) + '" height="' + (H - Tp - B) + '"/></clipPath></defs>';
+    (o.vgrid || []).forEach(function (v) { s += '<line class="gridl" x1="' + X(v) + '" x2="' + X(v) + '" y1="' + Tp + '" y2="' + (H - B) + '"/>'; });
+    ticks(o.yr[0], o.yr[1], 5).forEach(function (t) { s += '<line class="gridl" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(t) + '" y2="' + Y(t) + '"/><text x="' + (L - 8) + '" y="' + (Y(t) + 4) + '" text-anchor="end">' + (o.yfmt ? o.yfmt(t) : t) + "</text>"; });
+    ticks(o.xr[0], o.xr[1], 7).forEach(function (t) { s += '<text x="' + X(t) + '" y="' + (H - B + 17) + '" text-anchor="middle">' + t + "</text>"; });
+    s += '<g clip-path="url(#' + id + ')">';
+    (o.areas || []).forEach(function (a) { s += '<polygon fill="' + a.fill + '" points="' + a.pts.map(function (q) { return X(q[0]).toFixed(1) + "," + Y(q[1]).toFixed(1); }).join(" ") + '"/>'; });
+    (o.lines || []).forEach(function (l) { s += '<line class="' + l.cls + '" x1="' + X(l.x1) + '" x2="' + X(l.x2) + '" y1="' + Y(l.y1) + '" y2="' + Y(l.y2) + '"/>'; });
+    (o.paths || []).forEach(function (p) { s += '<polyline class="ln" style="stroke:' + (p.stroke || "var(--blue)") + (p.dash ? ";stroke-dasharray:5 4" : "") + (p.w ? ";stroke-width:" + p.w : "") + '" points="' + p.pts.map(function (q) { return X(q[0]).toFixed(1) + "," + Y(q[1]).toFixed(1); }).join(" ") + '"/>'; });
+    (o.pts || []).forEach(function (p) { s += '<circle cx="' + X(p.x) + '" cy="' + Y(p.y) + '" r="' + (p.r || 3.6) + '" style="fill:' + (p.fill || "var(--blue)") + '"><title>' + (p.t || "") + "</title></circle>"; });
+    s += "</g>";
+    s += '<line class="axis" x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '"/><line class="axis" x1="' + L + '" x2="' + L + '" y1="' + Tp + '" y2="' + (H - B) + '"/>';
+    s += '<text class="lab" x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + o.xlab + "</text>";
+    s += '<text class="lab" transform="translate(14 ' + ((Tp + H - B) / 2) + ') rotate(-90)" text-anchor="middle">' + o.ylab + "</text>";
+    return s + "</svg>";
+  }
+
+  /* ================= reactor: beaker + nanoscale inset ================= */
+  function Reactor(g, uid, withDropper) {
+    g.innerHTML = "";
+    var defs = el("defs", {}, g);
+    var cp = el("clipPath", { id: uid + "bk" }, defs); el("path", { d: "M70 140h150v124q0 14-14 14H84q-14 0-14-14z" }, cp);
+    var ci = el("clipPath", { id: uid + "in" }, defs); el("circle", { cx: 395, cy: 165, r: 108 }, ci);
+    el("rect", { x: 46, y: 282, width: 200, height: 22, rx: 5, "class": "dark" }, g);
+    var hpT = el("text", { x: 76, y: 297, "text-anchor": "middle", "class": "st-txt", style: "fill:#FF9C7A;font-size:9px" }, g);
+    var lg = el("g", { "clip-path": "url(#" + uid + "bk)" }, g);
+    var liq = el("rect", { x: 60, y: 168, width: 170, height: 120 }, lg);
+    var bar = el("rect", { x: 130, y: 268, width: 30, height: 5, rx: 2.5, fill: "#F3F1EA" }, g);
+    el("path", { d: "M70 140h150v124q0 14-14 14H84q-14 0-14-14z", "class": "glass", fill: "none" }, g);
+    el("line", { x1: 74, y1: 168, x2: 92, y2: 168, stroke: "#8FA3AE" }, g);
+    var drop = null, dropper = null;
+    if (withDropper) {
+      dropper = el("g", {}, g);
+      el("rect", { x: 139, y: 34, width: 12, height: 60, rx: 4, fill: "#fff", stroke: "#8FA3AE" }, dropper);
+      el("rect", { x: 141, y: 56, width: 8, height: 36, fill: "#B9852F", "fill-opacity": ".75" }, dropper);
+      el("ellipse", { cx: 145, cy: 30, rx: 10, ry: 8, fill: "#4E8F3A" }, dropper);
+      drop = el("circle", { cx: 145, cy: 100, r: 3.2, fill: "#B9852F", opacity: 0 }, g);
+    }
+    /* magnifier link */
+    el("circle", { cx: 175, cy: 205, r: 14, fill: "none", stroke: "#0084BD", "stroke-width": 1.6 }, g);
+    el("line", { x1: 189, y1: 200, x2: 288, y2: 175, stroke: "#0084BD", "stroke-width": 1.2, "stroke-dasharray": "4 4" }, g);
+    el("circle", { cx: 395, cy: 165, r: 110, fill: "#FBFCFC", stroke: "#0084BD", "stroke-width": 2 }, g);
+    var ing = el("g", { "clip-path": "url(#" + uid + "in)" }, g);
+    var rnd = mulberry32(31), ions = [], phen = [], parts = [];
+    for (var i = 0; i < 46; i++) { var a = rnd() * Math.PI * 2, rr = Math.sqrt(rnd()) * 100; ions.push({ e: el("circle", { cx: 395 + rr * Math.cos(a), cy: 165 + rr * Math.sin(a), r: 3.2, fill: "#8C969D" }, ing), thr: 0.05 + rnd() * 0.85, x: 395 + rr * Math.cos(a), y: 165 + rr * Math.sin(a), ph: rnd() * 6.28 }); }
+    for (i = 0; i < 18; i++) { a = rnd() * Math.PI * 2; rr = Math.sqrt(rnd()) * 100; phen.push({ e: el("path", { d: "M0 -4l3.5 2v4l-3.5 2l-3.5 -2v-4z", fill: "none", stroke: "#4E8F3A", "stroke-width": 1.4 }, ing), x: 395 + rr * Math.cos(a), y: 165 + rr * Math.sin(a), ph: rnd() * 6.28 }); }
+    var grid = [[-60, -55], [0, -70], [60, -50], [-80, 5], [-25, -15], [35, 0], [85, 15], [-55, 55], [5, 50], [60, 65], [-10, 90], [-90, -45], [95, -25]];
+    grid.forEach(function (q, j) {
+      var gg = el("g", {}, ing);
+      var ring = el("circle", { cx: 0, cy: 0, r: 0, fill: "none", stroke: "#4E8F3A", "stroke-width": 2.4, "stroke-opacity": 0.75 }, gg);
+      var core = el("circle", { cx: 0, cy: 0, r: 0, fill: "url(#agp)" }, gg);
+      parts.push({ g: gg, ring: ring, core: core, bx: 395 + q[0] + (rnd() - 0.5) * 14, by: 165 + q[1] + (rnd() - 0.5) * 14, st: rnd() * 0.3, z: clamp(gauss(rnd), -2, 2) });
+    });
+    var CL = [[355, 130], [430, 190], [380, 215]];
+    el("line", { x1: 330, y1: 258, x2: 350, y2: 258, stroke: "#22343F", "stroke-width": 2 }, g);
+    el("text", { x: 340, y: 252, "text-anchor": "middle", "class": "st-txt", style: "font-size:9px" }, g).textContent = "20 nm";
+    var phase = el("text", { x: 395, y: 300, "text-anchor": "middle", "class": "st-lab", style: "font-size:12.5px;fill:#0E1D27" }, g);
+    var leg = el("text", { x: 395, y: 320, "text-anchor": "middle", "class": "st-lab", style: "font-size:10.5px" }, g);
+    return {
+      draw: function (o) { /* o: X, d, pdi, agg, T, time, dropP */
+        liq.setAttribute("fill", rgb(solColor(o.X, o.d, o.agg)));
+        hpT.textContent = Math.round(o.T) + "°C";
+        bar.setAttribute("transform", "translate(145 270) scale(" + (0.35 + 0.65 * Math.abs(Math.cos(o.time * 0.004))) + " 1) translate(-145 -270)");
+        if (drop) { var dp = o.dropP; drop.setAttribute("opacity", dp > 0 && dp < 1 ? 1 : 0); drop.setAttribute("cy", 100 + ((dp * 6) % 1) * 64); }
+        ions.forEach(function (n) { var on = o.X < n.thr; n.e.setAttribute("opacity", on ? 1 : 0); if (on) { n.e.setAttribute("cx", n.x + 3 * Math.sin(o.time * 0.002 + n.ph)); n.e.setAttribute("cy", n.y + 3 * Math.cos(o.time * 0.0023 + n.ph)); } });
+        phen.forEach(function (n) { n.e.setAttribute("transform", "translate(" + (n.x + 4 * Math.sin(o.time * 0.0015 + n.ph)) + " " + (n.y + 4 * Math.cos(o.time * 0.0017 + n.ph)) + ")"); n.e.setAttribute("opacity", o.dropP === undefined || o.dropP > 0.05 ? 1 : 0); });
+        parts.forEach(function (q, j) {
+          var gr = Math.pow(clamp((o.X - q.st) / (0.9 - q.st), 0, 1), 1 / 3), r = Math.min(24, 0.5 * o.d * (1 + o.pdi * q.z)) * gr;
+          var c = CL[j % 3], ax = o.agg ? lerp(q.bx, c[0] + (q.bx - c[0]) * 0.35, ease(o.X)) : q.bx, ay = o.agg ? lerp(q.by, c[1] + (q.by - c[1]) * 0.35, ease(o.X)) : q.by;
+          q.g.setAttribute("transform", "translate(" + ax.toFixed(1) + " " + ay.toFixed(1) + ")");
+          q.core.setAttribute("r", Math.max(0, r).toFixed(2)); q.ring.setAttribute("r", r > 0.5 ? (r + 2.2).toFixed(2) : 0);
+        });
+        phase.textContent = o.X < 0.03 ? tx("أيونات Ag⁺ ومركبات المستخلص", "Ag⁺ ions and extract molecules") : o.X < 0.3 ? tx("اختزال Ag⁺ إلى Ag⁰ وتكوّن النوى", "Ag⁺ reduced to Ag⁰; nuclei form") : o.X < 0.9 ? tx("نمو الجسيمات", "Particles grow") : o.agg ? tx("تكتّل: الغلاف لا يكفي لتثبيت الجسيمات", "Aggregation: not enough capping") : tx("جسيمات نانوية مغلّفة ومستقرة", "Capped, stable nanoparticles");
+        leg.textContent = tx("● أيون Ag⁺    ⬡ جزيء بوليفينول    ◎ جسيم فضة بغلاف", "● Ag⁺ ion    ⬡ polyphenol    ◎ capped Ag particle");
+        leg.setAttribute("direction", LANG === "ar" ? "rtl" : "ltr"); phase.setAttribute("direction", LANG === "ar" ? "rtl" : "ltr");
+      }
+    };
+  }
+
+  /* ================= 01 preparation theatre ================= */
+  var CAP = [
+    { ar: ["وزن نترات الفضة", 'زن <bdi class="n">8.5 mg</bdi> من نترات الفضة لتحضير <bdi class="n">50 mL</bdi> من محلول تركيزه <bdi class="n">1.0 mM</bdi>.', "نترات الفضة هي مصدر أيونات الفضة Ag⁺ التي ستُختزل إلى جسيمات.", "نترات الفضة مادة مؤكسدة وتترك بقعًا داكنة على الجلد. البس القفازات والنظارات."],
+      en: ["Weigh the silver nitrate", 'Weigh <bdi class="n">8.5 mg</bdi> of silver nitrate to make <bdi class="n">50 mL</bdi> of a <bdi class="n">1.0 mM</bdi> solution.', "Silver nitrate supplies the Ag⁺ ions that will be reduced to particles.", "Silver nitrate is an oxidiser and stains skin dark. Wear gloves and goggles."] },
+    { ar: ["الإذابة", "انقل المسحوق إلى دورق حجمي سعته 50 mL، وأكمل بالماء منزوع الأيونات حتى العلامة، ثم اقلب الدورق حتى يتجانس المحلول.", "الماء منزوع الأيونات ضروري: أيونات الكلوريد في ماء الصنبور ترسّب الفضة على هيئة كلوريد الفضة AgCl.", "احفظ المحلول في قارورة داكنة، فالضوء يحلل نترات الفضة."],
+      en: ["Dissolve", "Transfer the powder to a 50 mL volumetric flask, make up to the mark with deionised water and invert until uniform.", "Deionised water matters: chloride in tap water would precipitate the silver as AgCl.", "Store the solution in an amber bottle; light decomposes silver nitrate."] },
+    { ar: ["تحضير المستخلص", 'سخّن <bdi class="n">5 g</bdi> من أوراق الشاي الأخضر في <bdi class="n">100 mL</bdi> من الماء عند <bdi class="n">80 °C</bdi> مدة 15 دقيقة، ثم رشّح وبرّد.', "الماء الساخن يستخلص مركبات البوليفينول، وهي تعمل عاملًا مختزلًا وعاملًا مغلّفًا في الوقت نفسه.", "حضّر المستخلص طازجًا، فمركباته تتأكسد إذا تُرك وقتًا طويلًا."],
+      en: ["Prepare the extract", 'Heat <bdi class="n">5 g</bdi> of green tea leaves in <bdi class="n">100 mL</bdi> of water at <bdi class="n">80 °C</bdi> for 15 minutes, then filter and cool.', "Hot water extracts the polyphenols, which act as both reducing agent and capping agent.", "Use the extract fresh; its compounds oxidise if left standing."] },
+    { ar: ["ضبط الظروف", 'سخّن محلول نترات الفضة إلى <bdi class="n">60 °C</bdi> على سخان بمحرّك مغناطيسي، واضبط pH إلى <bdi class="n">8</bdi> بقطرات من هيدروكسيد الصوديوم المخفف.', "الحرارة وpH القاعدي الخفيف يسرّعان الاختزال، فتتكون نوى كثيرة في وقت قصير وتصغر الجسيمات.", "لا ترفع pH فوق 10 تقريبًا، فقد يترسب أكسيد الفضة."],
+      en: ["Set the conditions", 'Heat the silver nitrate solution to <bdi class="n">60 °C</bdi> on a stirring hotplate and adjust to pH <bdi class="n">8</bdi> with drops of dilute sodium hydroxide.', "Heat and mildly basic pH speed up reduction, so many nuclei form quickly and particles stay small.", "Do not go much above pH 10; silver oxide may precipitate."] },
+    { ar: ["التفاعل", 'أضف <bdi class="n">5 mL</bdi> من المستخلص قطرة قطرة مع التحريك المستمر. راقب اللون: من شبه عديم اللون إلى الأصفر ثم البني. في الدائرة ترى ما يحدث داخل المحلول بالمقياس النانوي.', "اللون الأصفر البني ناتج عن الرنين البلازموني السطحي لجسيمات الفضة، وهو أول دليل مرئي على تكوّنها.", "غطِّ الكأس بورق ألمنيوم لحمايته من الضوء أثناء التفاعل."],
+      en: ["The reaction", 'Add <bdi class="n">5 mL</bdi> of extract dropwise with constant stirring. Watch the colour: from almost colourless to yellow, then brown. The circle shows what happens inside the solution at the nanoscale.', "The yellow-brown colour comes from the surface plasmon resonance of silver particles, the first visible sign that they have formed.", "Cover the beaker with aluminium foil to protect it from light."] },
+    { ar: ["المتابعة بالأشعة فوق البنفسجية والمرئية", "خذ عينات على فترات زمنية، وسجّل طيف كل عينة بين 300 و700 nm.", "ظهور قمة قرب 400 إلى 450 nm يؤكد تكوّن الجسيمات، وارتفاعها يتبع تقدم التفاعل، وموقعها يعطي فكرة عن الحجم.", "خفّف العينة إذا زاد الامتصاص على 1.5، ليبقى القياس في المدى الخطي."],
+      en: ["Monitor by UV-Vis", "Take samples at intervals and record each spectrum from 300 to 700 nm.", "A peak near 400–450 nm confirms the particles; its height follows the reaction, and its position hints at size.", "Dilute the sample if absorbance exceeds 1.5 to stay in the linear range."] },
+    { ar: ["الفصل والتجفيف", 'افصل الجسيمات بالطرد المركزي عند <bdi class="n">10,000 rpm</bdi> مدة 15 دقيقة، واغسلها بالماء ثلاث مرات، ثم جففها عند <bdi class="n">60 °C</bdi>.', "الغسل يزيل بقايا المستخلص والأيونات التي لم تتفاعل، فيبقى مسحوق جسيمات الفضة المغلّفة.", "اجمع السائل الطافي وكل بقايا الفضة في حاوية نفايات المعادن الثقيلة، ولا تسكبها في المغسلة."],
+      en: ["Separate and dry", 'Centrifuge at <bdi class="n">10,000 rpm</bdi> for 15 minutes, wash three times with water, then dry at <bdi class="n">60 °C</bdi>.', "Washing removes leftover extract and unreacted ions, leaving a powder of capped silver particles.", "Collect the supernatant and all silver residues in the heavy-metal waste container; never pour them down the sink."] }
+  ];
+  var DUR = [5200, 5200, 7000, 5200, 10000, 7000, 7000];
+  var SC = { i: 0, p: 0, playing: false, raf: 0, t0: 0, auto: false, seen: {}, R5: null };
+  var LEAF = [], BUB = [];
+  function buildScene() {
+    var lv = $("#leaves"), rnd = mulberry32(5);
+    for (var i = 0; i < 9; i++) LEAF.push({ e: el("ellipse", { rx: 9, ry: 4, fill: i % 2 ? "#4E8F3A" : "#6BA34F" }, lv), x: 56 + rnd() * 110, y: 200 + rnd() * 70, ph: rnd() * 6.28, rot: rnd() * 180 });
+    var bb = $("#bubbles");
+    for (i = 0; i < 12; i++) BUB.push({ e: el("circle", { r: 2 + rnd() * 2.5, fill: "none", stroke: "#9CCBE6", "stroke-width": 1.2 }, bb), x: 52 + rnd() * 116, off: rnd() });
+    SC.R5 = Reactor($("#v5"), "r5", true);
+    var ch = $("#chips");
+    CAP.forEach(function (c, j) { var b = document.createElement("button"); b.type = "button"; b.textContent = j + 1; b.addEventListener("click", function () { SC.auto = false; goStep(j); }); ch.appendChild(b); });
+  }
+  var M5 = null;
+  function drawStep(i, p, now) {
+    var t;
+    if (i === 0) {
+      var ph = (p * 2) % 1, tri = ph < 0.5 ? ease(ph * 2) : ease((1 - ph) * 2);
+      if (p >= 0.98) tri = 0;
+      var sx = lerp(90, 300, tri), sy = lerp(168, 202, tri) - Math.sin(tri * Math.PI) * 50;
+      $("#spat").setAttribute("transform", "translate(" + sx + " " + sy + ") rotate(" + (ph > 0.42 && ph < 0.58 ? 25 : 0) + ")");
+      $("#spatPow").setAttribute("opacity", ph < 0.48 ? 1 : 0);
+      var pile = ease(seg(p, 0.2, 0.95));
+      $("#pile").setAttribute("transform", "translate(305 214) scale(" + pile + ") translate(-305 -214)");
+      $("#bal").textContent = f(0.0085 * pile, 4) + " g";
+    } else if (i === 1) {
+      var fill = ease(seg(p, 0.05, 0.75)), lvl = lerp(302, 176, fill);
+      $("#vfLiq").setAttribute("y", lvl); $("#vfLiq").setAttribute("height", 310 - lvl);
+      $("#stream").setAttribute("opacity", p > 0.05 && p < 0.75 ? 1 : 0);
+      var sw = p > 0.8 ? Math.sin((p - 0.8) * 60) * 7 * (1 - p) * 5 : 0;
+      $("#vf").setAttribute("transform", "rotate(" + sw + " 250 250)");
+    } else if (i === 2) {
+      var boil = seg(p, 0, 0.55), col = mix([220, 235, 243], [185, 133, 47], ease(boil));
+      var lv = p < 0.55 ? 176 : lerp(176, 230, ease(seg(p, 0.55, 1)));
+      $("#bk3Liq").setAttribute("fill", rgb(col)); $("#bk3Liq").setAttribute("y", lv); $("#bk3Liq").setAttribute("height", 290 - lv);
+      LEAF.forEach(function (L) { L.e.setAttribute("transform", "translate(" + (L.x + 4 * Math.sin(now * 0.002 + L.ph)) + " " + Math.max(lv + 8, L.y + 5 * Math.cos(now * 0.0025 + L.ph)) + ") rotate(" + (L.rot + 20 * Math.sin(now * 0.001 + L.ph)) + ")"); });
+      BUB.forEach(function (b) { var q = (now * 0.0006 + b.off) % 1; b.e.setAttribute("cx", b.x); b.e.setAttribute("cy", lerp(280, lv + 4, q)); b.e.setAttribute("opacity", p < 0.6 ? 1 - q * 0.6 : 0); });
+      $("#steam").setAttribute("opacity", p < 0.6 ? 0.4 + 0.3 * Math.sin(now * 0.004) : 0);
+      $("#filt").setAttribute("opacity", ease(seg(p, 0.45, 0.6)));
+      var fp = seg(p, 0.6, 1), fl = lerp(302, 262, ease(fp));
+      $("#fl3Liq").setAttribute("y", fl); $("#fl3Liq").setAttribute("height", 310 - fl);
+      $("#fdrop").setAttribute("cy", 222 + ((now * 0.0015) % 1) * 30); $("#fdrop").setAttribute("opacity", fp > 0 && fp < 1 ? 1 : 0);
+    } else if (i === 3) {
+      var Tn = lerp(25, 60, ease(seg(p, 0, 0.6)));
+      $("#hpT").textContent = Math.round(Tn) + "°C";
+      $("#therm").setAttribute("y", lerp(240, 130, (Tn - 25) / 35)); $("#therm").setAttribute("height", 260 - lerp(240, 130, (Tn - 25) / 35));
+      var phv = lerp(6.2, 8.0, ease(seg(p, 0.35, 0.95)));
+      $("#phv").textContent = "pH " + f(phv, 2);
+      $("#nd").setAttribute("opacity", p > 0.35 && p < 0.9 ? 1 : 0); $("#nd").setAttribute("cy", 86 + ((now * 0.0016) % 1) * 90);
+      $("#bar4").setAttribute("transform", "translate(195 274) scale(" + (0.35 + 0.65 * Math.abs(Math.cos(now * 0.004))) + " 1) translate(-195 -274)");
+    } else if (i === 4) {
+      t = 60 * ease(seg(p, 0.12, 1));
+      var mm = M5 || (M5 = model(RECIPE)), X = 1 - Math.exp(-mm.k * t);
+      SC.R5.draw({ X: X, d: mm.d, pdi: mm.pdi, agg: false, T: 60, time: now, dropP: seg(p, 0, 0.22) });
+      $("#clock").textContent = "t = " + Math.round(t) + " min";
+    } else if (i === 5) {
+      var m6 = M5 || (M5 = model(RECIPE)), times = [2, 5, 10, 20, 40], cols = ["#D6C9A0", "#C9A45A", "#B07A2C", "#8A5A1E", "#5E3609"];
+      var g = $("#uvChart"); g.innerHTML = "";
+      var x0 = 250, x1 = 505, y0 = 250, y1 = 60, Amax = m6.Ainf * 1.1;
+      el("line", { x1: x0, y1: y0, x2: x1, y2: y0, stroke: "#B9C2C7" }, g); el("line", { x1: x0, y1: y0, x2: x0, y2: y1, stroke: "#B9C2C7" }, g);
+      [300, 400, 500, 600, 700].forEach(function (l) { el("text", { x: lerp(x0, x1, (l - 300) / 400), y: y0 + 14, "text-anchor": "middle", "class": "st-txt", style: "font-size:9px" }, g).textContent = l; });
+      el("text", { x: (x0 + x1) / 2, y: y0 + 30, "text-anchor": "middle", "class": "st-lab", style: "font-size:10.5px" }, g).textContent = tx("الطول الموجي (nm)", "Wavelength (nm)");
+      var shown = Math.floor(seg(p, 0.1, 0.95) * times.length + 0.0001);
+      for (var j = 0; j < Math.min(times.length, shown + 1); j++) {
+        var part = j < shown ? 1 : (seg(p, 0.1, 0.95) * times.length) % 1;
+        var Xj = (1 - Math.exp(-m6.k * times[j])) * ease(part);
+        var pts = spectrum(m6, Xj, 5).map(function (q) { return lerp(x0, x1, (q[0] - 300) / 400).toFixed(1) + "," + lerp(y0, y1, Math.min(q[1], Amax) / Amax).toFixed(1); }).join(" ");
+        el("polyline", { points: pts, fill: "none", stroke: cols[j], "stroke-width": 2 }, g);
+        if (j < shown) el("text", { x: lerp(x0, x1, (m6.lam - 300) / 400) + 6, y: lerp(y0, y1, m6.Ainf * (1 - Math.exp(-m6.k * times[j])) / Amax) - 2, "class": "st-txt", style: "font-size:9px;fill:" + cols[j] }, g).textContent = times[j] + " min";
+      }
+      $("#cuv").setAttribute("fill", rgb(solColor(1 - Math.exp(-m6.k * times[Math.min(shown, 4)]), m6.d, false)));
+      $("#beam").setAttribute("stroke-dashoffset", -now * 0.03);
+      $("#clock").textContent = "λmax ≈ " + Math.round(m6.lam) + " nm";
+    } else if (i === 6) {
+      var spin = seg(p, 0, 0.55), sp = spin < 0.2 ? spin / 0.2 : spin > 0.85 ? (1 - spin) / 0.15 : 1;
+      SC.ang = (SC.ang || 0) + sp * 28;
+      $("#rotor").setAttribute("transform", "rotate(" + SC.ang + " 125 205)");
+      $("#rpm").textContent = Math.round(sp * 10000).toLocaleString("en") + " rpm";
+      $("#tube").setAttribute("opacity", ease(seg(p, 0.5, 0.62)));
+      var sep2 = ease(seg(p, 0.55, 0.75));
+      $("#sup").setAttribute("fill", rgb(mix([138, 90, 30], [236, 230, 210], sep2)));
+      $("#pel").setAttribute("opacity", sep2);
+      $("#dish").setAttribute("opacity", ease(seg(p, 0.8, 0.95)));
+    }
+    if (i !== 4 && i !== 5) $("#clock").textContent = "";
+  }
+  function goStep(i) {
+    cancelAnimationFrame(SC.raf);
+    SC.i = i; SC.p = 0; SC.seen[i] = true;
+    for (var j = 0; j < 7; j++) { var gv = $("#v" + (j + 1)); gv.removeAttribute("hidden"); gv.setAttribute("display", j === i ? "inline" : "none"); }
+    caption();
+    if (Object.keys(SC.seen).length === 7) markDone("prep");
+    if (REDUCED) { drawStep(i, 1, 0); SC.playing = false; return; }
+    SC.playing = true; SC.t0 = performance.now();
+    var loop = function (now) {
+      SC.p = Math.min(1, (now - SC.t0) / DUR[i]);
+      drawStep(i, SC.p, now);
+      if (SC.p < 1) SC.raf = requestAnimationFrame(loop);
+      else { SC.playing = false; if (SC.auto && i < 6) setTimeout(function () { if (SC.auto && SC.i === i) goStep(i + 1); }, 900); else { SC.auto = false; playLbl(); } }
+    };
+    SC.raf = requestAnimationFrame(loop);
+  }
+  function playLbl() { $("#playAll").textContent = SC.auto ? tx("❚❚ إيقاف العرض", "❚❚ Stop show") : tx("▶ شغّل التحضير كاملًا", "▶ Play the whole preparation"); }
+  function caption() {
+    var c = CAP[SC.i][LANG];
+    $("#capN").textContent = "STEP " + (SC.i + 1) + " / 7";
+    $("#capT").textContent = c[0]; $("#capB").innerHTML = c[1]; $("#capW").textContent = c[2]; $("#capS").textContent = c[3];
+    $$("#chips button").forEach(function (b, j) { b.setAttribute("aria-current", j === SC.i ? "true" : "false"); b.classList.toggle("seen", !!SC.seen[j]); b.setAttribute("aria-label", tx("الخطوة ", "Step ") + (j + 1) + ": " + CAP[j][LANG][0]); });
+    $("#prevS").disabled = SC.i === 0; $("#nextS").disabled = SC.i === 6;
+    $("#scene").setAttribute("aria-label", c[0]);
+    playLbl();
+  }
+
+  /* ================= answer fields ================= */
+  var FIELDS = {}, D = null, DONE = {}, CUR = "prep", ST = ["prep", "calc", "uv", "opt", "green"];
+  function field(st, id, label, unit, expect, tol, big) {
+    FIELDS[st] = FIELDS[st] || []; FIELDS[st].push({ id: id, type: "num", expect: expect, tol: tol, big: big });
+    return '<div class="field" id="f-' + id + '"><label for="i-' + id + '">' + label + (unit ? ' <span class="u">(' + unit + ")</span>" : "") + '</label><input id="i-' + id + '" inputmode="decimal" autocomplete="off" dir="ltr"><div class="msg" aria-live="polite"></div></div>';
+  }
+  function choice(st, id, label, opts, correct, why) {
+    FIELDS[st] = FIELDS[st] || []; FIELDS[st].push({ id: id, type: "sel", expect: function () { return correct; }, why: why });
+    return '<div class="field" id="f-' + id + '"><label for="i-' + id + '">' + label + '</label><select id="i-' + id + '"><option value="">' + tx("اختر", "Choose") + "</option>" +
+      opts.map(function (o, i) { return '<option value="' + i + '">' + o + "</option>"; }).join("") + '</select><div class="msg" aria-live="polite"></div></div>';
+  }
+  function parseNum(s, big) {
+    s = String(s || "").trim().replace(/[٠-٩]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩".indexOf(c); }).replace(/[−–]/g, "-").replace(/[%\s]/g, "");
+    s = big ? s.replace(/[,٬]/g, "").replace(/٫/g, ".") : s.replace(/[٫,]/g, ".");
+    if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s)) return NaN;
+    return parseFloat(s);
+  }
+  var rel = function (p) { return function (e) { return Math.abs(e) * p; }; };
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function check(st) {
+    var list = FIELDS[st] || [], good = 0, tried = 0;
+    list.forEach(function (F) {
+      var box = $("#f-" + F.id), e0 = $("#i-" + F.id), msg = box.querySelector(".msg");
+      box.classList.remove("ok", "bad");
+      if (e0.value.trim() === "") { msg.textContent = ""; return; }
+      tried++;
+      if (F.type === "sel") {
+        var ok = e0.value === String(F.expect());
+        box.classList.add(ok ? "ok" : "bad"); msg.textContent = ok ? tx("صحيح", "Correct") : (F.why ? F.why() : tx("راجع اختيارك.", "Reconsider your choice."));
+        if (ok) good++; return;
+      }
+      var v = parseNum(e0.value, F.big), e = F.expect();
+      if (isNaN(v)) { box.classList.add("bad"); msg.textContent = tx("اكتب رقمًا صحيحًا.", "Enter a valid number."); return; }
+      var tol = typeof F.tol === "function" ? F.tol(e) : F.tol;
+      if (Math.abs(v - e) <= tol) { box.classList.add("ok"); msg.textContent = tx("صحيح", "Correct"); good++; }
+      else { box.classList.add("bad"); msg.textContent = Math.abs(v - e) <= tol * 5 ? tx("قريبة، راجع التقريب أو القراءة.", "Close: check rounding or your reading.") : tx("غير صحيحة، راجع الحساب.", "Not correct: recheck the calculation."); }
+    });
+    $("#sc" + cap(st)).textContent = tried ? tx(good + " من " + list.length + " صحيحة", good + " of " + list.length + " correct") : tx("اكتب إجاباتك أولًا.", "Enter your answers first.");
+    if (good === list.length) markDone(st);
+  }
+
+  /* ================= group data ================= */
+  function makeData(g) {
+    var r = mulberry32(g * 7919 + 41), D = { g: g };
+    var V = [50, 100, 250][Math.floor(r() * 3)], C = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0][Math.floor(r() * 6)], Ve = [2, 5, 10][Math.floor(r() * 3)];
+    var c = { V: V, C: C, Ve: Ve, mAg: C * V * 169.87 / 1000, mTh: C * V * 107.87 / 1000 };
+    c.mRec = +(c.mTh * (0.72 + r() * 0.21)).toFixed(1); c.yld = c.mRec / c.mTh * 100; c.Cmix = C * V / (V + Ve);
+    D.calc = c;
+    var m, p;
+    for (var i = 0; i < 80; i++) {
+      p = { Ve: [3, 4, 5, 6, 8][Math.floor(r() * 5)], C: [0.8, 1.0][Math.floor(r() * 2)], T: [40, 50, 60, 70][Math.floor(r() * 4)], pH: [7, 7.5, 8, 8.5, 9][Math.floor(r() * 5)], t: 600 };
+      m = model(p); if (m.k >= 0.02 && m.k <= 0.12 && !m.agg) break;
+    }
+    var Ainf = +m.Ainf.toFixed(3), times = [5, 10, 15, 20, 30, 40, 50], A = [];
+    times.forEach(function (t) { var a = Ainf * (1 - Math.exp(-m.k * t)) + (r() - 0.5) * 0.008; A.push(+Math.min(a, Ainf - 0.002).toFixed(3)); });
+    var sxy = 0, sxx = 0;
+    times.forEach(function (t, j) { var q = A[j] / Ainf; if (q < 0.97) { var y = -Math.log(1 - q); sxy += t * y; sxx += t * t; } });
+    var kf = sxy / sxx;
+    D.uv = { m: m, p: p, Ainf: Ainf, times: times, A: A, k: kf, th: Math.LN2 / kf, lam: m.lam };
+    var a = 85 * (0.9 + r() * 0.2), nb = 38 * (0.9 + r() * 0.2), ci = 147 * (0.9 + r() * 0.2), ex = 100 * (0.85 + r() * 0.3), th = a * 107.87 / 169.87;
+    var gA = { a: +a.toFixed(1), nb: +nb.toFixed(1), ci: +ci.toFixed(1), pA: +(th * (0.86 + r() * 0.08)).toFixed(1), ex: +ex.toFixed(1), pB: +(th * (0.80 + r() * 0.1)).toFixed(1) };
+    gA.EA = (gA.a + gA.nb + gA.ci - gA.pA) / gA.pA; gA.EB = (gA.a + gA.ex - gA.pB) / gA.pB;
+    D.green = gA;
+    return D;
+  }
+
+  /* ---------- 02 calc ---------- */
+  function renderCalc() {
+    var c = D.calc;
+    $("#tGiven").innerHTML = "<tbody>" + [
+      [tx("حجم محلول نترات الفضة", "Silver nitrate solution volume"), c.V + " mL"],
+      [tx("تركيز نترات الفضة", "Silver nitrate concentration"), f(c.C, 1) + " mM"],
+      [tx("حجم المستخلص المضاف", "Extract added"), c.Ve + " mL"],
+      [tx("كتلة المسحوق الجاف المسترد", "Dry powder recovered"), f(c.mRec, 1) + " mg"],
+      ["M(AgNO3)", "169.87 g/mol"], ["M(Ag)", "107.87 g/mol"]
+    ].map(function (x) { return "<tr><th>" + x[0] + '</th><td class="num">' + x[1] + "</td></tr>"; }).join("") + "</tbody>";
+    $("#aCalc").innerHTML =
+      field("calc", "cm", tx("كتلة نترات الفضة اللازمة", "Mass of silver nitrate needed"), "mg", function () { return c.mAg; }, rel(0.01)) +
+      field("calc", "ct", tx("الكتلة النظرية للفضة", "Theoretical mass of silver"), "mg", function () { return c.mTh; }, rel(0.01)) +
+      field("calc", "cy", tx("المردود", "Yield"), "%", function () { return c.yld; }, 0.5) +
+      field("calc", "cx", tx("تركيز الفضة بعد إضافة المستخلص", "Silver concentration after adding extract"), "mM", function () { return c.Cmix; }, rel(0.01));
+    $("#solCalc .body").innerHTML =
+      '<span class="eq">m(AgNO3) = ' + f(c.C, 1) + " mM × " + f(c.V / 1000, 3) + " L × 169.87 = " + f(c.mAg, 2) + " mg</span>" +
+      '<span class="eq">m(Ag) = ' + f(c.C, 1) + " × " + f(c.V / 1000, 3) + " × 107.87 = " + f(c.mTh, 2) + " mg</span>" +
+      '<span class="eq">Yield = ' + f(c.mRec, 1) + " / " + f(c.mTh, 2) + " × 100 = " + f(c.yld, 1) + " %</span>" +
+      '<span class="eq">C(mix) = ' + f(c.C, 1) + " × " + c.V + " / (" + c.V + " + " + c.Ve + ") = " + f(c.Cmix, 3) + " mM</span>" +
+      "<p>" + tx("المردود أقل من 100% لأن جزءًا من الجسيمات يُفقد في الغسل والنقل، وبعض الأيونات لا تتفاعل. ولاحظ أن المسحوق الجاف يحوي أيضًا غلاف المستخلص، فالمردود الحقيقي للفضة يُقدّر بتحليل عنصري.", "The yield is below 100% because some particles are lost during washing and transfer, and some ions do not react. Note also that the dry powder includes the extract coating, so the true silver yield needs elemental analysis.") + "</p>";
+  }
+
+  /* ---------- 03 UV-Vis ---------- */
+  var KCOL = "#8A5A1E";
+  function renderUv() {
+    var u = D.uv, m = u.m, sp = spectrum(m, 1, u.p.Ve), ymax = Math.ceil((Math.max.apply(null, sp.map(function (q) { return q[1]; })) * 1.15) * 10) / 10;
+    var vg = []; for (var l = 310; l < 700; l += 10) vg.push(l);
+    var pts = sp.filter(function (q) { return q[0] % 10 === 0 && q[0] >= 340 && q[0] <= 560; }).map(function (q) { return { x: q[0], y: q[1], r: 2.6, fill: KCOL, t: q[0] + " nm · A = " + f(q[1], 3) }; });
+    $("#cSpec").innerHTML = plot({ h: 270, xr: [300, 700], yr: [0, ymax], vgrid: vg, xlab: tx("الطول الموجي (nm)", "Wavelength (nm)"), ylab: tx("الامتصاص", "Absorbance"), label: "UV-Vis", yfmt: function (t) { return +t.toFixed(1); },
+      paths: [{ pts: sp, stroke: KCOL, w: 2.4 }], pts: pts });
+    $("#tCal").innerHTML = "<thead><tr><th>" + tx("القطر (nm)", "Diameter (nm)") + "</th>" + [10, 20, 30, 40, 50, 60].map(function (d) { return '<td class="num">' + d + "</td>"; }).join("") + "</tr></thead><tbody><tr><th>λmax (nm)</th>" +
+      [10, 20, 30, 40, 50, 60].map(function (d) { return '<td class="num">' + f(lamOf(d), 0) + "</td>"; }).join("") + "</tr></tbody>";
+    $("#tKin").innerHTML = "<thead><tr><th>t (min)</th>" + u.times.map(function (t) { return '<td class="num">' + t + "</td>"; }).join("") + '<td class="num">∞</td></tr></thead><tbody><tr><th>A</th>' +
+      u.A.map(function (a) { return '<td class="num">' + f(a, 3) + "</td>"; }).join("") + '<td class="num">' + f(u.Ainf, 3) + "</td></tr></tbody>";
+    var kp = u.times.map(function (t, j) { return { x: t, y: u.A[j], fill: KCOL, t: t + " min · A = " + f(u.A[j], 3) }; });
+    var cur = []; for (var t = 0; t <= 55; t += 1) cur.push([t, u.Ainf * (1 - Math.exp(-u.k * t))]);
+    $("#cKin").innerHTML = plot({ h: 200, xr: [0, 55], yr: [0, Math.ceil(u.Ainf * 11) / 10], xlab: tx("الزمن (min)", "Time (min)"), ylab: "A", yfmt: function (q) { return +q.toFixed(1); }, pts: [{ x: 0, y: 0, fill: KCOL }].concat(kp) });
+    $("#aUv").innerHTML =
+      field("uv", "ul", tx("موقع القمة λmax", "Peak position λmax"), "nm", function () { return u.lam; }, 4) +
+      field("uv", "ud", tx("القطر التقريبي من جدول المعايرة", "Approximate diameter from the calibration"), "nm", function () {
+        var v = parseNum($("#i-ul").value); return !isNaN(v) && Math.abs(v - u.lam) <= 4 ? dOfLam(v) : dOfLam(u.lam);
+      }, 2) +
+      field("uv", "uk", tx("ثابت السرعة k", "Rate constant k"), "min⁻¹", function () { return u.k; }, rel(0.08)) +
+      field("uv", "uh", tx("زمن نصف التفاعل t½", "Half-life t½"), "min", function () { return u.th; }, rel(0.08));
+    var rows = u.times.map(function (t, j) { var q = u.A[j] / u.Ainf; return q < 0.97 ? '<span class="eq">t = ' + t + "   −ln(1 − " + f(u.A[j], 3) + " / " + f(u.Ainf, 3) + ") = " + f(-Math.log(1 - q), 4) + "</span>" : ""; }).join("");
+    $("#solUv .body").innerHTML =
+      "<p>" + tx("أعلى نقطة في الطيف عند ", "The spectrum peaks at ") + N(u.lam, 0) + " nm. " + tx("بالاستيفاء في جدول المعايرة يكون القطر نحو ", "Interpolating in the calibration table gives a diameter of about ") + N(dOfLam(u.lam), 0) + " nm.</p>" + rows +
+      '<span class="eq">k = Σ(t·y) / Σ(t²) = ' + f(u.k, 4) + " min⁻¹</span>" +
+      '<span class="eq">t½ = 0.693 / ' + f(u.k, 4) + " = " + f(u.th, 1) + " min</span>" +
+      "<p>" + tx("الميل يُحسب من النقاط قبل اكتمال التفاعل فقط، لأن القيم القريبة من A∞ تضخم الخطأ في اللوغاريتم. حساب k من نقطتين يعطي قيمة قريبة ومقبولة.", "Use only points before the reaction is nearly complete, because values close to A∞ magnify the error in the logarithm. A two-point estimate of k is close and accepted.") + "</p>";
+  }
+
+  /* ---------- 04 optimise ---------- */
+  var OPT0 = { Ve: 2, C: 2, T: 30, pH: 6, t: 30 }, OR = null, ORUN = { raf: 0, on: false };
+  function optP() { return { Ve: +$("#oVe").value, C: +$("#oC").value, T: +$("#oT").value, pH: +$("#oP").value, t: +$("#oTm").value }; }
+  function criteria(m) {
+    var p = m.p;
+    return [
+      { ok: m.d >= 10 && m.d <= 15, t: tx("القطر بين 10 و15 nm", "Diameter 10–15 nm"), v: f(m.d, 1) + " nm" },
+      { ok: m.pdi <= 0.2, t: tx("توزيع ضيق: PDI ≤ 0.20", "Narrow distribution: PDI ≤ 0.20"), v: f(m.pdi, 2) },
+      { ok: m.X >= 0.95, t: tx("تحويل ≥ 95%", "Conversion ≥ 95%"), v: f(m.X * 100, 1) + " %" },
+      { ok: !m.agg, t: tx("بلا تكتّل", "No aggregation"), v: m.agg ? tx("تكتّل", "aggregated") : "—" },
+      { ok: p.T <= 70, t: tx("طاقة أقل: T ≤ 70 °C", "Less energy: T ≤ 70 °C"), v: p.T + " °C" },
+      { ok: p.t <= 60, t: tx("زمن ≤ 60 دقيقة", "Time ≤ 60 min"), v: p.t + " min" }
+    ];
+  }
+  function temSvg(m) {
+    var r = mulberry32(11), s = '<svg viewBox="0 0 300 200" role="img" aria-label="TEM"><rect width="300" height="200" fill="#D9DCD6"/>', px = 1.4;
+    for (var i = 0; i < 260; i++) s += '<circle cx="' + (r() * 300).toFixed(1) + '" cy="' + (r() * 200).toFixed(1) + '" r="0.8" fill="#C7CBC4"/>';
+    var CLs = [[70, 60], [200, 70], [120, 140], [240, 150], [50, 160]], n = 42;
+    for (i = 0; i < n; i++) {
+      var x = 12 + r() * 276, y = 12 + r() * 160, z = clamp(gauss(r), -2.2, 2.2), d = m.d * Math.exp(m.pdi * z);
+      if (m.agg) { var c = CLs[i % 5]; x = lerp(x, c[0], 0.78); y = lerp(y, c[1], 0.78); }
+      s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (d * px / 2).toFixed(2) + '" fill="#2E3438" fill-opacity=".85"/>';
+    }
+    s += '<rect x="214" y="184" width="70" height="4" fill="#fff"/><text x="249" y="179" text-anchor="middle" style="font-family:var(--mono);font-size:10px;fill:#fff">50 nm</text></svg>';
+    return s;
+  }
+  function histSvg(m) {
+    var pts = [], area = [[0, 0]], sg = m.pdi, mu = Math.log(m.d), xm = m.d * 2.2 > 100 ? 160 : 100;
+    for (var d = 1; d <= xm; d += 1) { var y = Math.exp(-Math.pow(Math.log(d) - mu, 2) / (2 * sg * sg)) / (d * sg * Math.sqrt(2 * Math.PI)); pts.push([d, y]); area.push([d, y]); }
+    area.push([xm, 0]);
+    var ym = Math.max.apply(null, pts.map(function (q) { return q[1]; })) * 1.15;
+    return plot({ h: 230, xr: [0, xm], yr: [0, ym], xlab: tx("القطر (nm)", "Diameter (nm)"), ylab: tx("التكرار", "Frequency"), yfmt: function () { return ""; },
+      areas: [{ pts: area, fill: "rgba(78,143,58,.25)" }, { pts: [[10, 0], [10, ym], [15, ym], [15, 0]], fill: "rgba(0,132,189,.08)" }], paths: [{ pts: pts, stroke: "#4E8F3A" }] });
+  }
+  function drawOpt(keepRun) {
+    var p = optP(), m = model(p);
+    $("#vVe").textContent = f(p.Ve, 1) + " mL"; $("#vC").textContent = f(p.C, 1) + " mM"; $("#vT").textContent = p.T + " °C"; $("#vP").textContent = f(p.pH, 1); $("#vTm").textContent = p.t + " min";
+    $("#oCrit").innerHTML = criteria(m).map(function (c) { return '<li class="' + (c.ok ? "pass" : "fail") + '"><span class="ic">' + (c.ok ? "✓" : "✕") + "</span><span>" + c.t + '</span><span class="v">' + c.v + "</span></li>"; }).join("");
+    $("#oStats").innerHTML = [[tx("القطر", "Diameter"), f(m.d, 1) + " nm"], ["PDI", f(m.pdi, 2)], [tx("التحويل", "Conversion"), f(m.X * 100, 1) + " %"], ["λmax", f(m.lam, 0) + " nm"], [tx("ثابت السرعة", "Rate constant"), f(m.k, 3) + " min⁻¹"], [tx("التخفيف للقياس", "Dilution for UV"), "× " + m.dil]]
+      .map(function (s) { return '<div class="stat"><span>' + s[0] + "</span><b>" + s[1] + "</b></div>"; }).join("");
+    var sp = spectrum(m, m.X, p.Ve), ym = Math.max(0.6, Math.max.apply(null, sp.map(function (q) { return q[1]; })) * 1.15);
+    $("#cOSpec").innerHTML = plot({ h: 230, xr: [300, 700], yr: [0, ym], xlab: tx("الطول الموجي (nm)", "Wavelength (nm)"), ylab: tx("الامتصاص", "Absorbance"), yfmt: function (t) { return +t.toFixed(1); }, paths: [{ pts: sp, stroke: KCOL, w: 2.4 }] });
+    $("#oTem").innerHTML = temSvg(m); $("#oHist").innerHTML = histSvg(m);
+    if (!keepRun) { stopRun(); OR.draw({ X: m.X, d: m.d, pdi: m.pdi, agg: m.agg, T: p.T, time: performance.now() }); $("#oClock").textContent = "t = " + p.t + " min"; }
+    return m;
+  }
+  function runLbl() { $("#oRun").textContent = ORUN.on ? tx("❚❚ إيقاف", "❚❚ Stop") : tx("▶ شغّل التفاعل", "▶ Run the reaction"); }
+  function stopRun() { cancelAnimationFrame(ORUN.raf); ORUN.on = false; runLbl(); }
+  function startRun() {
+    var p = optP(), m = model(p), dur = 7000, t0 = performance.now();
+    ORUN.on = true; runLbl();
+    var loop = function (now) {
+      var q = Math.min(1, (now - t0) / dur), t = p.t * q, X = 1 - Math.exp(-m.k * t);
+      OR.draw({ X: X, d: m.d, pdi: m.pdi, agg: m.agg, T: p.T, time: now });
+      $("#oClock").textContent = "t = " + Math.round(t) + " min";
+      if (q < 1) ORUN.raf = requestAnimationFrame(loop); else { ORUN.on = false; runLbl(); }
+    };
+    ORUN.raf = requestAnimationFrame(loop);
+  }
+  function submitOpt() {
+    var m = drawOpt(true), C = criteria(m), fails = C.filter(function (c) { return !c.ok; });
+    if (!fails.length) {
+      $("#oRes").innerHTML = '<div class="result ok"><b>' + tx("ظروفك تحقق المطلوب.", "Your conditions meet the target.") + "</b> " + tx("في المختبر الحقيقي تتأكد من الحجم بالمجهر الإلكتروني وتشتت الضوء الديناميكي، ومن البنية بحيود الأشعة السينية.", "In a real lab you would confirm size by electron microscopy and dynamic light scattering, and structure by X-ray diffraction.") + "</div>";
+      $("#scOpt").textContent = tx("6 من 6", "6 of 6"); markDone("opt");
+    } else {
+      var hints = [];
+      if (!C[3].ok) hints.push(tx("التكتّل سببه نقص المستخلص المغلّف مقارنة بالفضة، أو pH أعلى من 10.", "Aggregation comes from too little capping extract for the silver, or pH above 10."));
+      if (!C[0].ok) hints.push(m.d > 15 ? tx("لتصغير الجسيمات: زد سرعة التكوّن بالحرارة أو pH أعلى قليلًا، وزد المستخلص، وقلّل تركيز الفضة.", "For smaller particles: speed up nucleation with heat or slightly higher pH, add more extract, and lower the silver concentration.") : tx("الجسيمات أصغر من المطلوب: خفّف شدة الظروف قليلًا.", "Particles are smaller than needed: soften the conditions a little."));
+      if (!C[1].ok) hints.push(tx("التوزيع العريض يحدث حين يكون التكوّن بطيئًا جدًا أو سريعًا جدًا.", "A broad distribution appears when nucleation is far too slow or far too fast."));
+      if (!C[2].ok) hints.push(tx("التحويل غير مكتمل: أطِل الزمن أو سرّع التفاعل.", "Conversion is incomplete: allow more time or speed up the reaction."));
+      if (!C[4].ok || !C[5].ok) hints.push(tx("قلّل الحرارة أو الزمن لتوفير الطاقة.", "Lower the temperature or time to save energy."));
+      $("#oRes").innerHTML = '<div class="result bad"><b>' + tx("لم تتحقق كل الشروط بعد:", "Not all targets are met yet:") + "</b><ul>" + hints.map(function (h) { return "<li>" + h + "</li>"; }).join("") + "</ul></div>";
+      $("#scOpt").textContent = tx((6 - fails.length) + " من 6", (6 - fails.length) + " of 6");
+    }
+  }
+
+  /* ---------- 05 green ---------- */
+  function renderGreen() {
+    var g = D.green;
+    $("#tRoutes").innerHTML = "<thead><tr><th></th><th>" + tx("الطريقة الكيميائية", "Chemical route") + "</th><th>" + tx("الطريقة الخضراء", "Green route") + "</th></tr></thead><tbody>" +
+      [["AgNO3", f(g.a, 1), f(g.a, 1)], ["NaBH4", f(g.nb, 1), "—"], [tx("سترات الصوديوم", "Sodium citrate"), f(g.ci, 1), "—"], [tx("المادة الجافة في المستخلص", "Extract dry matter"), "—", f(g.ex, 1)], [tx("ناتج جسيمات الفضة", "Silver nanoparticle product"), f(g.pA, 1), f(g.pB, 1)]]
+        .map(function (x) { return '<tr><th style="text-align:start;font-weight:500">' + x[0] + '</th><td class="num">' + x[1] + (x[1] === "—" ? "" : " mg") + '</td><td class="num">' + x[2] + (x[2] === "—" ? "" : " mg") + "</td></tr>"; }).join("") + "</tbody>";
+    $("#aGreen").innerHTML =
+      field("green", "ga", tx("معامل البيئة للطريقة الكيميائية", "E-factor, chemical route"), "", function () { return g.EA; }, rel(0.02)) +
+      field("green", "gb", tx("معامل البيئة للطريقة الخضراء", "E-factor, green route"), "", function () { return g.EB; }, rel(0.02)) +
+      '<div style="grid-column:1/-1">' +
+      choice("green", "gm1", tx("الرقمان متقاربان. لماذا تبقى الطريقة الخضراء أفضل؟", "The two numbers are close. Why is the green route still preferred?"),
+        [tx("تستخدم مادة متجددة غير خطرة بدل بوروهيدريد الصوديوم الذي يطلق الهيدروجين القابل للاشتعال", "It uses a renewable, non-hazardous material instead of sodium borohydride, which releases flammable hydrogen"), tx("لأنها تعطي كتلة أكبر من الفضة دائمًا", "Because it always gives more silver"), tx("لأنها لا تحتاج أي طاقة", "Because it needs no energy at all")], 0,
+        function () { return tx("راجع الجدول: كتلة الفضة متقاربة، والطريقة تحتاج تسخينًا. الفرق في طبيعة المواد.", "Check the table: silver masses are similar and the route needs heating. The difference is in the nature of the chemicals."); }) +
+      "</div>" + '<div style="grid-column:1/-1">' +
+      choice("green", "gm2", tx("أين تتخلص من السائل الطافي وبقايا الفضة؟", "Where do the supernatant and silver residues go?"),
+        [tx("في المغسلة مع ماء كثير", "Down the sink with plenty of water"), tx("في حاوية نفايات المعادن الثقيلة", "In the heavy-metal waste container"), tx("مع النفايات العضوية", "With the organic waste")], 1,
+        function () { return tx("الفضة سامة للكائنات المائية، فلا تُسكب في المجاري.", "Silver is toxic to aquatic life, so it never goes down the drain."); }) + "</div>";
+    $("#solGreen .body").innerHTML =
+      '<span class="eq">E(chemical) = (' + f(g.a, 1) + " + " + f(g.nb, 1) + " + " + f(g.ci, 1) + " − " + f(g.pA, 1) + ") / " + f(g.pA, 1) + " = " + f(g.EA, 2) + "</span>" +
+      '<span class="eq">E(green) = (' + f(g.a, 1) + " + " + f(g.ex, 1) + " − " + f(g.pB, 1) + ") / " + f(g.pB, 1) + " = " + f(g.EB, 2) + "</span>" +
+      "<p>" + tx("الطريقة الخضراء أقل فضلات قليلًا، لكن الفرق الأهم لا يظهر في الرقم: بوروهيدريد الصوديوم مادة خطرة تتفاعل مع الماء وتطلق الهيدروجين، أما المستخلص فمادة متجددة وآمنة ويعمل مختزلًا ومثبتًا معًا.", "The green route makes slightly less waste, but the bigger difference does not show in the number: sodium borohydride is hazardous and releases hydrogen with water, while the extract is renewable and safe, and acts as both reducer and stabiliser.") + "</p>";
+  }
+
+  /* ================= navigation ================= */
+  function show(s) {
+    CUR = s;
+    $$(".steps button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.s === s ? "true" : "false"); });
+    $$(".station").forEach(function (x) { x.hidden = x.id !== "s-" + s; });
+    if (s !== "prep") { SC.auto = false; }
+    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search + "#" + s);
+  }
+  function markDone(st) { DONE[st] = true; paintDone(); }
+  function paintDone() {
+    $$(".steps button").forEach(function (b) { b.classList.toggle("done", !!DONE[b.dataset.s]); });
+    var n = ST.filter(function (s) { return DONE[s]; }).length;
+    $("#progBar").style.width = (n / ST.length * 100) + "%";
+    $("#progTxt").textContent = tx("أنجزت " + n + " من " + ST.length, n + " of " + ST.length + " done");
+  }
+  function renderAll() {
+    FIELDS = {};
+    renderCalc(); renderUv(); renderGreen(); drawOpt(); caption();
+    $$(".field input").forEach(function (i) { i.addEventListener("keydown", function (e) { if (e.key === "Enter") check(i.closest(".station").id.slice(2)); }); });
+    paintDone();
+  }
+  function load(g) {
+    g = Math.max(1, Math.min(9999, Math.round(g) || 1));
+    $("#grp").value = g;
+    try { localStorage.setItem("gn-group", String(g)); } catch (e) { }
+    D = makeData(g);
+    var keepPrep = DONE.prep; DONE = {}; if (keepPrep) DONE.prep = true;
+    ["Calc", "Uv", "Opt", "Green"].forEach(function (k) { $("#sc" + k).textContent = ""; });
+    $("#oRes").innerHTML = "";
+    renderAll();
+  }
+  function setLang(l) {
+    var keep = {}; $$(".field input, .field select").forEach(function (i) { keep[i.id] = i.value; });
+    var shown = ["calc", "uv", "green"].filter(function (k) { return $("#sc" + cap(k)).textContent.trim() !== ""; }), optShown = $("#oRes").innerHTML !== "";
+    LANG = l;
+    try { localStorage.setItem("gn-lang", l); } catch (e) { }
+    applyStatic(); renderAll();
+    Object.keys(keep).forEach(function (id) { var i = document.getElementById(id); if (i) i.value = keep[id]; });
+    shown.forEach(check);
+    if (optShown) submitOpt();
+    if (!SC.playing) drawStep(SC.i, SC.p || 1, performance.now());
+  }
+
+  buildScene();
+  OR = Reactor($("#oReact"), "ro", false);
+  $$(".steps button").forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.s); var top = $("#steps").getBoundingClientRect().top + window.scrollY; if (window.scrollY > top) window.scrollTo({ top: top, behavior: "smooth" }); }); });
+  $$("[data-check]").forEach(function (b) { b.addEventListener("click", function () { check(b.dataset.check); }); });
+  $("#prevS").addEventListener("click", function () { SC.auto = false; if (SC.i > 0) goStep(SC.i - 1); });
+  $("#nextS").addEventListener("click", function () { SC.auto = false; if (SC.i < 6) goStep(SC.i + 1); });
+  $("#replay").addEventListener("click", function () { SC.auto = false; goStep(SC.i); });
+  $("#playAll").addEventListener("click", function () { if (SC.auto) { SC.auto = false; playLbl(); } else { SC.auto = true; goStep(0); } });
+  ["oVe", "oC", "oT", "oP", "oTm"].forEach(function (id) { $("#" + id).addEventListener("input", function () { drawOpt(); $("#oRes").innerHTML = ""; }); });
+  $("#oReset").addEventListener("click", function () { $("#oVe").value = OPT0.Ve; $("#oC").value = OPT0.C; $("#oT").value = OPT0.T; $("#oP").value = OPT0.pH; $("#oTm").value = OPT0.t; $("#oRes").innerHTML = ""; drawOpt(); });
+  $("#oRun").addEventListener("click", function () { if (ORUN.on) { stopRun(); drawOpt(); } else startRun(); });
+  $("#oSubmit").addEventListener("click", submitOpt);
+  $("#grpGo").addEventListener("click", function () { load(parseNum($("#grp").value)); });
+  $("#grp").addEventListener("keydown", function (e) { if (e.key === "Enter") load(parseNum($("#grp").value)); });
+  $("#langBtn").addEventListener("click", function () { setLang(LANG === "ar" ? "en" : "ar"); });
+
+  LANG = initLang(); applyStatic();
+  var saved = 0; try { saved = parseInt(localStorage.getItem("gn-group"), 10) || 0; } catch (e) { }
+  load(saved || (1 + Math.floor(Math.random() * 99)));
+  var h = (location.hash || "").slice(1);
+  show(ST.indexOf(h) >= 0 ? h : "prep");
+  goStep(0);
+  window.__gn = { data: function () { return D; }, load: load, model: model, lamOf: lamOf, dOfLam: dOfLam, criteria: criteria, setLang: setLang, goStep: goStep, SC: SC, check: check };
+})();
+</script>
+</body>
+</html>
