@@ -404,16 +404,16 @@ label.qopt.wrong{border-color:var(--pink);background:color-mix(in srgb,var(--pin
     </article>
     <article class="src c-orange">
       <div class="chip" aria-hidden="true"><small>3</small><b>nRT</b></div>
-      <h3>طقس الرياض الشهري 2024</h3>
+      <h3>طقس الرياض الشهري <span id="wxmYear">2024</span></h3>
       <span class="pub">الإدارة الوطنية الأمريكية للمحيطات والغلاف الجوي (NOAA) <sup class="ref"><a href="#ref-3">[3]</a></sup></span>
-      <p>متوسطات شهرية لدرجة الحرارة ونقطة الندى والضغط، محسوبة من 10,047 رصدة في محطة مطار الملك خالد الدولي، من يناير إلى نوفمبر.</p>
+      <p>متوسطات شهرية لدرجة الحرارة ونقطة الندى والضغط، محسوبة من <span id="wxmCount">10,047</span> رصدة في محطة مطار الملك خالد الدولي، <span id="wxmRange">من يناير إلى نوفمبر</span>.</p>
       <div class="go"><a class="open" href="#analyze" data-ds="wxm">افتح في أداة التحليل</a></div>
     </article>
     <article class="src c-orange">
       <div class="chip" aria-hidden="true"><small>3</small><b>P·T</b></div>
       <h3>يوم شتوي ويوم صيفي في الرياض</h3>
       <span class="pub">الإدارة الوطنية الأمريكية للمحيطات والغلاف الجوي (NOAA) <sup class="ref"><a href="#ref-3">[3]</a></sup></span>
-      <p>أرصاد كل ثلاث ساعات للحرارة ونقطة الندى والضغط ليومي 15 يناير و15 يوليو 2024 في المحطة نفسها. التوقيت عالمي (UTC).</p>
+      <p>أرصاد كل ثلاث ساعات للحرارة ونقطة الندى والضغط ليومي 15 يناير و15 يوليو <span id="wxdYear">2024</span> في المحطة نفسها. التوقيت عالمي (UTC).</p>
       <div class="go"><a class="open" href="#analyze" data-ds="wxd">افتح في أداة التحليل</a></div>
     </article>
   </div>
@@ -629,7 +629,7 @@ label.qopt.wrong{border-color:var(--pink);background:color-mix(in srgb,var(--pin
   <ol class="refs">
     <li id="ref-1"><div>الهيئة العامة للإحصاء. <span class="en">National-Level Air Quality Concentrations in Saudi Arabia</span>. منشورة على بوابة بيانات كابسارك بترخيص <span class="en">CC BY 4.0</span>، آخر تحديث 13 أبريل 2026. <span class="url">data.kapsarc.org/explore/dataset/air-quality-concentrations-at-the-national-level</span></div></li>
     <li id="ref-2"><div>هيئة تنظيم المياه والكهرباء. <span class="en">Desalinated Water Produced in SWCC Plants, 2013–2019</span>. منشورة على بوابة بيانات كابسارك بترخيص <span class="en">Public Domain</span>. <span class="url">data.kapsarc.org/explore/dataset/desalinated-water-produced-in-swcc-plants-2013-2019</span></div></li>
-    <li id="ref-3"><div>الإدارة الوطنية الأمريكية للمحيطات والغلاف الجوي <span class="en">(NOAA)</span>. <span class="en">Saudi Arabia Hourly Climate Integrated Surface Data</span>، محطة <span class="en">KING KHALED INTL</span>، أرصاد عام 2024. منشورة على بوابة بيانات كابسارك بترخيص <span class="en">Public Domain</span>. المتوسطات الشهرية محسوبة من الأرصاد المنشورة بعد استبعاد القيم المفقودة. <span class="url">data.kapsarc.org/explore/dataset/saudi-hourly-weather-data</span></div></li>
+    <li id="ref-3"><div>الإدارة الوطنية الأمريكية للمحيطات والغلاف الجوي <span class="en">(NOAA)</span>. <span class="en">Saudi Arabia Hourly Climate Integrated Surface Data</span>، محطة <span class="en">KING KHALED INTL</span>، <span id="wxRefYear">أرصاد عام 2024</span>. منشورة على بوابة بيانات كابسارك بترخيص <span class="en">Public Domain</span>. المتوسطات الشهرية محسوبة من الأرصاد المنشورة بعد استبعاد القيم المفقودة. <span class="url">data.kapsarc.org/explore/dataset/saudi-hourly-weather-data</span></div></li>
     <li id="ref-4"><div>هيئة المسح الجيولوجي الأمريكية. <span class="en">U.S. Geological Survey, Water Science School: Hardness of Water</span>. تصنيف عسر الماء بوحدة mg/L CaCO₃.</div></li>
     <li id="ref-5"><div>ثابت الغازات <span class="en">R = 8.314462618 J·mol⁻¹·K⁻¹</span> حسب <span class="en">CODATA 2018</span>، والكتل المولية محسوبة من الأوزان الذرية القياسية للاتحاد الدولي للكيمياء البحتة والتطبيقية <span class="en">(IUPAC)</span>.</div></li>
     <li id="ref-6"><div>حدود المناطق الإدارية في خريطة جودة الهواء: <span class="en">geoBoundaries, Saudi Arabia ADM1 (gbOpen)</span>، مأخوذة من بيانات <span class="en">© OpenStreetMap contributors</span> بترخيص <span class="en">Open Database License (ODbL) 1.0</span>، ومبسّطة هنا للعرض فقط ولا تُستخدم مرجعًا للحدود. <span class="url">geoboundaries.org · openstreetmap.org/copyright</span></div></li>
@@ -1048,6 +1048,77 @@ function getJson(u){
     return r.json();
   });
 }
+/* Weather at KING KHALED INTL: the publisher's API computes the monthly means for the
+   latest year that has July records. Placeholders for missing readings (999.9, 9999.9)
+   are excluded. The two sample days use the 3-hourly synoptic reports, which are the
+   records that carry a sea-level pressure, exactly as in the embedded snapshot. */
+var WX_API=API+"saudi-hourly-weather-data/records";
+var WX_ST='station_name="KING KHALED INTL"';
+var AR_MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+function wxq(sel,where,group){
+  return getJson(WX_API+"?timezone=UTC&limit=100"+(sel?"&select="+encodeURIComponent(sel):"")+"&where="+encodeURIComponent(where)+(group?"&group_by="+encodeURIComponent(group):""));
+}
+function fin(v){return typeof v==="number"&&isFinite(v);}
+function r2(v){return Math.round(v*100)/100;}
+function wxDay(y,mm){
+  var w=WX_ST+" and observation_date>=date'"+y+"-"+mm+"-15' and observation_date<date'"+y+"-"+mm+"-16'"+
+        " and air_temperature<100 and air_temperature_dew_point<100 and atmospheric_sea_level_pressure<2000";
+  return wxq("observation_date,air_temperature,air_temperature_dew_point,atmospheric_sea_level_pressure",w).then(function(r){
+    var by={};
+    (r&&r.results||[]).forEach(function(o){
+      var h=Number(String(o.observation_date).slice(11,13));
+      if(h%3===0&&!by[h]&&fin(o.air_temperature)&&fin(o.air_temperature_dew_point)&&fin(o.atmospheric_sea_level_pressure))
+        by[h]=[o.air_temperature,o.air_temperature_dew_point,o.atmospheric_sea_level_pressure];
+    });
+    for(var h=0;h<24;h+=3) if(!by[h]) return null;
+    return by;
+  });
+}
+function wxLive(){
+  return wxq("",WX_ST+" and month(observation_date)=7 and air_temperature<100","year(observation_date) as y").then(function(r){
+    var ys=(r&&r.results||[]).map(function(o){return Number(o.y);}).filter(function(v){return v>=2000&&v<3000;});
+    if(!ys.length) return null;
+    var y=String(Math.max.apply(null,ys)),yw=WX_ST+" and year(observation_date)="+y+" and air_temperature<100",g="month(observation_date) as m";
+    var none=function(){return null;};
+    return Promise.all([
+      wxq("count(*) as n,avg(air_temperature) as t,min(air_temperature) as tmin,max(air_temperature) as tmax",yw,g),
+      wxq("avg(air_temperature_dew_point) as td",yw+" and air_temperature_dew_point<100",g),
+      wxq("count(*) as n,avg(atmospheric_sea_level_pressure) as p",yw+" and atmospheric_sea_level_pressure<2000",g),
+      wxDay(y,"01").catch(none),wxDay(y,"07").catch(none)
+    ]).then(function(res){
+      var T={},D={},P={};
+      (res[0]&&res[0].results||[]).forEach(function(o){if(fin(o.n)&&fin(o.t)&&fin(o.tmin)&&fin(o.tmax)) T[Number(o.m)]=o;});
+      (res[1]&&res[1].results||[]).forEach(function(o){if(fin(o.td)) D[Number(o.m)]=o;});
+      (res[2]&&res[2].results||[]).forEach(function(o){if(fin(o.n)&&fin(o.p)) P[Number(o.m)]=o;});
+      var months=Object.keys(T).map(Number).filter(function(m){return m>=1&&m<=12;}).sort(function(a,b){return a-b;});
+      if(months.length<6||!T[7]) return null;
+      var n=0;
+      var rows=months.map(function(m){
+        n+=T[m].n;
+        return [m,T[m].n,r2(T[m].t),T[m].tmin,T[m].tmax,D[m]?r2(D[m].td):"",P[m]?P[m].n:0,P[m]?r2(P[m].p):""];
+      });
+      var days=null,jan=res[3],jul=res[4];
+      if(jan&&jul){
+        days=[];
+        for(var h=0;h<24;h+=3) days.push([h,jan[h][0],jan[h][1],jan[h][2],jul[h][0],jul[h][1],jul[h][2]]);
+      }
+      return {y:y,rows:rows,n:n,from:AR_MONTHS[months[0]-1],to:AR_MONTHS[months[months.length-1]-1],days:days};
+    });
+  });
+}
+function applyWx(wx){
+  var range="من "+wx.from+" إلى "+wx.to;
+  DS=DS.map(function(d){
+    if(d.id==="wxm") return {id:"wxm",name:"طقس الرياض الشهري "+wx.y,note:"NOAA، محطة مطار الملك خالد الدولي، متوسطات محسوبة من الأرصاد المنشورة، "+wx.from+" إلى "+wx.to+". المرجع [3]",x:d.x,y:d.y,seq:d.seq,rows:tab(WXM_COLS,wx.rows)};
+    if(d.id==="wxd"&&wx.days) return {id:"wxd",name:"يوم شتوي ويوم صيفي في الرياض "+wx.y,note:d.note,x:d.x,y:d.y,seq:d.seq,rows:tab(WXD_COLS,wx.days)};
+    return d;
+  });
+  $("wxmYear").textContent=wx.y;
+  $("wxmCount").textContent=wx.n.toLocaleString("en-US");
+  $("wxmRange").textContent=range;
+  if(wx.days) $("wxdYear").textContent=wx.y;
+  $("wxRefYear").textContent=wx.days||wx.y==="2024"?"أرصاد عام "+wx.y:"أرصاد عامي 2024 و"+wx.y;
+}
 function liveStatus(ok,text){
   var el=$("liveStatus");el.textContent="";
   var b=document.createElement("span");
@@ -1062,12 +1133,14 @@ function refresh(){
   var oldDes=null;DS.forEach(function(d){if(d.id==="desal") oldDes=d;});
   Promise.all([
     getJson(API+"air-quality-concentrations-at-the-national-level/exports/json").then(aqFromApi).catch(none),
-    getJson(API+"desalinated-water-produced-in-swcc-plants-2013-2019/exports/json").then(function(r){return desFromApi(r,oldDes);}).catch(none)
+    getJson(API+"desalinated-water-produced-in-swcc-plants-2013-2019/exports/json").then(function(r){return desFromApi(r,oldDes);}).catch(none),
+    wxLive().catch(none)
   ]).then(function(res){
-    var aq=res[0],des=res[1];
+    var aq=res[0],des=res[1],wx=res[2];
     if(aq) DS=aq.concat(DS.filter(function(d){return d.id.indexOf("aq")!==0;}));
     if(des) DS=DS.map(function(d){return d.id==="desal"?des:d;});
-    if(aq||des){
+    if(wx) applyWx(wx);
+    if(aq||des||wx){
       var cur=$("dsSel").value;
       fillSel();
       if(cur!=="__own__"){
@@ -1075,8 +1148,12 @@ function refresh(){
         loadDs(has?cur:DS[0].id);
       }
     }
-    if(aq&&des) liveStatus(true,"قُرئت بيانات جودة الهواء وإنتاج التحلية من الناشر مباشرة عند فتح الصفحة. بيانات الطقس ثابتة لعام 2024.");
-    else if(aq||des) liveStatus(true,"قُرئت بيانات "+(aq?"جودة الهواء":"إنتاج التحلية")+" من الناشر مباشرة، والباقي نسخة محفوظة بتاريخ 22 نوفمبر 2026.");
+    var got=[];
+    if(aq) got.push("جودة الهواء");
+    if(des) got.push("إنتاج التحلية");
+    if(wx) got.push("طقس محطة المطار لعام "+wx.y);
+    var all=aq&&des&&wx&&wx.days;
+    if(got.length) liveStatus(true,"قُرئت بيانات "+got.join(" و")+" من الناشر مباشرة عند فتح الصفحة"+(all?".":"، والباقي نسخة محفوظة بتاريخ 22 نوفمبر 2026."));
     else liveStatus(false,"تعذر الاتصال بالناشر الآن، والمعروض نسخة محفوظة بتاريخ 22 نوفمبر 2026.");
   });
 }
