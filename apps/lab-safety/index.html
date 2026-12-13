@@ -196,16 +196,22 @@ html[lang="en"] .chap h2{font-weight:600}
 
 /* ---------- 02 hazard language ---------- */
 .picts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:14px}
-.pc{display:block;width:100%;perspective:900px;height:236px;cursor:pointer;border:0;background:none;padding:0;text-align:start}
-.pc .in{display:block;position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
-.pc.flip .in{transform:rotateY(180deg)}
-.pc .fa,.pc .ba{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);padding:14px;display:flex;flex-direction:column}
+.pc{display:block;width:100%;height:236px;cursor:pointer;border:0;background:none;padding:0;text-align:start}
+/* Flat flip: the card narrows to nothing, swaps face at the midpoint, then opens again. No 3D, so the back text is never mirrored. */
+.pc .in{display:block;position:relative;width:100%;height:100%}
+.pc.flip .in{animation:pcFlipA .5s cubic-bezier(.4,0,.2,1)}
+.pc.seen:not(.flip) .in{animation:pcFlipB .5s cubic-bezier(.4,0,.2,1)}
+@keyframes pcFlipA{0%,100%{transform:scaleX(1)}50%{transform:scaleX(0)}}
+@keyframes pcFlipB{0%,100%{transform:scaleX(1)}50%{transform:scaleX(0)}}
+.pc .fa,.pc .ba{position:absolute;inset:0;transition:visibility 0s linear .25s;border-radius:16px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);padding:14px;display:flex;flex-direction:column}
 .pc .fa{align-items:center;justify-content:center;gap:8px;text-align:center}
 .pc .fa svg{width:110px;height:110px;transition:transform .4s}
 .pc:hover .fa svg{transform:scale(1.06) rotate(-2deg)}
 .pc .fa b{font-size:15px;line-height:1.4}
 .pc .fa small{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
-.pc .ba{transform:rotateY(180deg);background:var(--navy);color:#DDE6EA;border-color:var(--navy);font-size:13.2px;line-height:1.6;overflow:auto}
+.pc .ba{visibility:hidden;background:var(--navy);color:#DDE6EA;border-color:var(--navy);font-size:13.2px;line-height:1.6;overflow:auto}
+.pc.flip .fa{visibility:hidden}
+.pc.flip .ba{visibility:visible}
 .pc .ba b{color:#fff;font-size:14.5px;display:block;margin-bottom:4px}
 .pc .ba .ex{margin-top:auto;padding-top:8px;color:var(--brass-lt);font-size:12.8px}
 .pc.seen .fa::after{content:"✓";position:absolute;top:10px;inset-inline-end:12px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font-size:12px;display:grid;place-items:center}
@@ -786,7 +792,7 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid var(--brass)}
       checkBtn: "اطلب فتح الباب", kitReset: "ابدأ من جديد",
       done1: "اكتملت المحطة الأولى: أنت جاهز للدخول.",
       c2k: "المحطة الثانية", c2h: "لغة الخطر", c2s: "الرموز والملصقات وصحائف بيانات السلامة تخبرك بالكثير، إن قرأتها.",
-      pictH: "رموز الخطر التسعة في نظام GHS", pictGoal: "اقلب كل بطاقة لتعرف ما يعنيه الرمز وأين تراه في المعمل. تكتمل هذه المهمة حين تقلب البطاقات التسع.",
+      pictH: "رموز الخطر التسعة في نظام GHS", pictGoal: "اضغط على كل بطاقة لتعرف ما يعنيه الرمز وأين تراه في المعمل. تكتمل هذه المهمة حين تضغط على البطاقات التسع.",
       sigH: "كلمة التنبيه", sigGoal: "تظهر على الملصق كلمة واحدة فقط من اثنتين، تدل على شدة الخطر.",
       sigD: "خطر · Danger", sigDt: "للمخاطر الأشد.", sigW: "تحذير · Warning", sigWt: "للمخاطر الأقل شدة.",
       sigCat: "في نظام GHS تعني الفئة 1 أشد درجات الخطر داخل الصنف، وهذا عكس مقياس NFPA حيث 4 هو الأشد. لا تخلط بينهما.",
@@ -833,7 +839,7 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid var(--brass)}
       checkBtn: "Ask to open the door", kitReset: "Start again",
       done1: "Station one complete: you are ready to enter.",
       c2k: "Station two", c2h: "The language of hazard", c2s: "Pictograms, labels and safety data sheets tell you a great deal, if you read them.",
-      pictH: "The nine GHS hazard pictograms", pictGoal: "Flip each card to learn what the pictogram means and where you meet it in the lab. This task is complete once you have flipped all nine.",
+      pictH: "The nine GHS hazard pictograms", pictGoal: "Click each card to learn what the pictogram means and where you meet it in the lab. This task is complete once you have clicked all nine.",
       sigH: "Signal word", sigGoal: "A label carries only one of two words, which shows how severe the hazard is.",
       sigD: "Danger", sigDt: "for the more severe hazards.", sigW: "Warning", sigWt: "for the less severe hazards.",
       sigCat: "In the GHS, category 1 is the most severe within a hazard class, the opposite of the NFPA scale, where 4 is the most severe. Don't mix them up.",
@@ -938,7 +944,7 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid var(--brass)}
     });
     pictCount();
   }
-  function pictCount() { var n = Object.keys(FLIPPED).length; $("#pictCount").textContent = tx("قلبت ", "Flipped ") + n + " / 9"; }
+  function pictCount() { var n = Object.keys(FLIPPED).length; $("#pictCount").textContent = tx("فتحت ", "Opened ") + n + " / 9"; }
 
   /* ================= label ================= */
   var LAB = {
