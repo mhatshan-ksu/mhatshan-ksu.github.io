@@ -12,7 +12,7 @@ window.SITE = {
     name:      { en: "Dr. Mohammad Rafe Hatshan", ar: "د. محمد رافع بن هتشان" },
     shortName: { en: "Mohammad Hatshan",           ar: "محمد بن هتشان" },
     initials:  "MH",
-    title:     { en: "Associate Professor, Analytical Chemistry", ar: "أستاذ الكيمياء التحليلية المشارك" },
+    title:     { en: "Associate Professor of Chemistry", ar: "أستاذ الكيمياء المشارك" },
     department:{ en: "Department of Chemistry", ar: "قسم الكيمياء" },
     college:   { en: "College of Science", ar: "كلية العلوم" },
     university:{ en: "King Saud University", ar: "جامعة الملك سعود" },
@@ -60,8 +60,8 @@ window.SITE = {
   about: {
     paragraphs: [
       {
-        en: "Mohammad Rafe Hatshan is an Associate Professor of Analytical Chemistry in the Department of Chemistry, College of Science, King Saud University. His work brings together teaching, research supervision and academic leadership at department and college level. He served as Director of the Central Laboratory of the College of Science from 2021 to 2024, and as Head of the Department of Chemistry from 2024 to 2026.",
-        ar: "أستاذ الكيمياء التحليلية المشارك بقسم الكيمياء في كلية العلوم بجامعة الملك سعود، يجمع بين التدريس والإشراف البحثي والخبرة القيادية على مستوى القسم والكلية. تولّى إدارة المختبر المركزي بكلية العلوم من 2021 إلى 2024، ثم رئاسة قسم الكيمياء من 2024 إلى 2026."
+        en: "Mohammad Rafe Hatshan is an Associate Professor of Chemistry in the Department of Chemistry, College of Science, King Saud University. His work brings together teaching, research supervision and academic leadership at department and college level. He served as Director of the Central Laboratory of the College of Science from 2021 to 2024, and as Head of the Department of Chemistry from 2024 to 2026.",
+        ar: "أستاذ الكيمياء المشارك بقسم الكيمياء في كلية العلوم بجامعة الملك سعود، يجمع بين التدريس والإشراف البحثي والخبرة القيادية على مستوى القسم والكلية. تولّى إدارة المختبر المركزي بكلية العلوم من 2021 إلى 2024، ثم رئاسة قسم الكيمياء من 2024 إلى 2026."
       },
       {
         en: "He teaches in the bachelor’s, master’s and doctoral programmes in chemistry and in three executive master’s programmes, and supervises student projects, research and theses at all three levels. His university and professional service includes chairing the Strategic Partnerships Committee of the College of Science and serving on the Board of Directors of the Saudi Chemical Society since April 2022.",
