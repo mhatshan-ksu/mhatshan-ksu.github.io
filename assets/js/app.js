@@ -1433,7 +1433,9 @@
   }
   function setThemeLabel() { $("themeToggle").setAttribute("aria-label", ui(currentTheme() === "dark" ? "themeToLight" : "themeToDark")); }
   function setupTheme() {
-    var saved = store("theme"); if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+    /* A shared link may ask for a theme (?theme=light or ?theme=dark); it applies to that visit only. */
+    var q = null; try { q = new URL(location.href).searchParams.get("theme"); } catch (e) {}
+    var saved = q === "light" || q === "dark" ? q : store("theme"); if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
     $("themeToggle").addEventListener("click", function () {
       var next = currentTheme() === "dark" ? "light" : "dark";
       function apply() { root.setAttribute("data-theme", next); store("theme", next); setThemeLabel(); }
