@@ -62,7 +62,7 @@
       qrHint: "Scan to open this profile", qrHintContact: "Scan to save my contact details",saveContact: "Save contact (vCard)", downloadQr: "Download QR", shareProfile: "Share profile",
       linkCopied: "Profile link copied", qrSaved: "QR code downloaded", vcfSaved: "Contact card downloaded", copyFail: "Copy not available in this browser",
       disclaimer: "Personal academic website. Not an official King Saud University website; its colours reflect the author’s affiliation with the university.",
-      updated: "Last updated", backToTop: "Back to top",
+      updated: "Last updated", backToTop: "Back to top", rights: "All rights reserved.",
       themeToLight: "Switch to light theme", themeToDark: "Switch to dark theme", langSwitch: "التبديل إلى العربية",
       menuOpen: "Open menu", menuClose: "Close menu", newTab: "(opens in a new tab)",
       msg: {
@@ -138,7 +138,7 @@
       qrHint: "امسح الرمز لفتح هذه الصفحة", qrHintContact: "امسح الرمز لحفظ بيانات التواصل",saveContact: "حفظ جهة الاتصال (vCard)", downloadQr: "تحميل رمز QR", shareProfile: "مشاركة الصفحة",
       linkCopied: "تم نسخ رابط الصفحة", qrSaved: "تم تحميل رمز QR", vcfSaved: "تم تحميل بطاقة التواصل", copyFail: "النسخ غير متاح في هذا المتصفح",
       disclaimer: "موقع أكاديمي شخصي، وليس موقعًا رسميًا لجامعة الملك سعود؛ وتتبع ألوانه هوية الجامعة انتماءً إليها.",
-      updated: "آخر تحديث", backToTop: "العودة إلى الأعلى",
+      updated: "آخر تحديث", backToTop: "العودة إلى الأعلى", rights: "جميع الحقوق محفوظة.",
       themeToLight: "التبديل إلى الوضع الفاتح", themeToDark: "التبديل إلى الوضع الداكن", langSwitch: "Switch to English",
       menuOpen: "فتح القائمة", menuClose: "إغلاق القائمة", newTab: "(يفتح في نافذة جديدة)",
       msg: {
