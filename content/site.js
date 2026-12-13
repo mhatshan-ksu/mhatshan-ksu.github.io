@@ -74,7 +74,7 @@ window.SITE = {
     ],
     facts: [
       { label: { en: "Rank", ar: "الرتبة" }, value: { en: "Associate Professor", ar: "أستاذ مشارك" } },
-      { label: { en: "Field", ar: "التخصص" }, value: { en: "Analytical Chemistry", ar: "الكيمياء التحليلية" } },
+      { label: { en: "Field", ar: "التخصص" }, value: { en: "Chemistry", ar: "الكيمياء" } },
       { label: { en: "Affiliation", ar: "جهة العمل" }, value: { en: "Department of Chemistry, College of Science, King Saud University", ar: "قسم الكيمياء، كلية العلوم، جامعة الملك سعود" } },
       { label: { en: "Societies", ar: "الجمعيات" }, value: { en: "Saudi Chemical Society (Board Member) · American Chemical Society", ar: "الجمعية الكيميائية السعودية (عضو مجلس الإدارة) · الجمعية الكيميائية الأمريكية" } }
     ]
