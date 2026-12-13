@@ -165,7 +165,7 @@
     }
   };
 
-  var SECTIONS = ["home", "about", "news", "media", "education", "research", "publications", "team", "teaching", "students", "activities", "tools", "contact"];
+  var SECTIONS = ["home", "about", "tools", "news", "media", "education", "research", "publications", "team", "teaching", "students", "activities", "contact"];
   /* Optional sections are shown only when they have content */
   function hasContent(s) {
     if (s === "team") return !!(SITE.team && SITE.team.members && SITE.team.members.length);
