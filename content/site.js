@@ -505,6 +505,6 @@ window.SITE = {
   /* ---------- Site settings ---------- */
   site: {
     url: "https://mhatshan-ksu.github.io/",          /* set to the live address after deployment, e.g. https://username.github.io/ */
-    lastUpdated: "2026-12-07"
+    lastUpdated: "2026-12-12"
   }
 };
