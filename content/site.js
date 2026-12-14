@@ -499,12 +499,23 @@ window.SITE = {
       tags: [ { en: "Case-based", ar: "قضايا تحليلية" }, { en: "Two levels", ar: "مستويان" }, { en: "Quality control", ar: "ضبط الجودة" } ],
       url: "apps/unknown-sample/",      /* hosted with this website */
       language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
+    },
+    {
+      icon: "ptable",
+      title: { en: "Interactive Periodic Table", ar: "الجدول الدوري التفاعلي" },
+      text: {
+        en: "Colour the table by any property and watch the trends appear, then ask it by properties instead of names: “light, conducts, high melting point”. Ends with mystery-element puzzles.",
+        ar: "لوّن الجدول حسب أي خاصية وشاهد الاتجاهات تظهر، ثم اسأله بالمواصفات بدل الأسماء: «خفيف وموصل ودرجة انصهاره مرتفعة». وفي النهاية ألغاز العنصر المجهول."
+      },
+      tags: [ { en: "Property maps", ar: "خرائط الخواص" }, { en: "Search by properties", ar: "البحث بالمواصفات" }, { en: "Mystery element", ar: "العنصر المجهول" } ],
+      url: "apps/periodic-explorer/",   /* hosted with this website */
+      language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
     }
   ],
 
   /* ---------- Site settings ---------- */
   site: {
     url: "https://mhatshan-ksu.github.io/",          /* set to the live address after deployment, e.g. https://username.github.io/ */
-    lastUpdated: "2026-12-12"
+    lastUpdated: "2026-12-14"
   }
 };
