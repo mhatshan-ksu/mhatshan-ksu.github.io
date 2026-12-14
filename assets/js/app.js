@@ -245,6 +245,7 @@
     shield: '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.3 2.3 4.3-4.6"/>',
     lens: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.3 15.3 5.2 5.2"/><path d="M9 8.6a1.9 1.9 0 1 1 2.6 1.8c-.7.3-1.1.8-1.1 1.6M10.5 13.6v.1"/>',
     chart: '<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/><circle cx="18.5" cy="5.5" r="1.5"/>',
+    ptable: '<rect x="3" y="3.5" width="4" height="4" rx=".6"/><rect x="17" y="3.5" width="4" height="4" rx=".6"/><rect x="3" y="9.5" width="4" height="4" rx=".6"/><rect x="10" y="9.5" width="4" height="4" rx=".6"/><rect x="17" y="9.5" width="4" height="4" rx=".6"/><path d="M5 17.5h14M7 20.5h10"/>',
     mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
     phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
     building: '<path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5M9 11h.01M12 11h.01M15 11h.01"/>',
