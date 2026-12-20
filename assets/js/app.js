@@ -246,6 +246,8 @@
     lens: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.3 15.3 5.2 5.2"/><path d="M9 8.6a1.9 1.9 0 1 1 2.6 1.8c-.7.3-1.1.8-1.1 1.6M10.5 13.6v.1"/>',
     chart: '<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/><circle cx="18.5" cy="5.5" r="1.5"/>',
     ptable: '<rect x="3" y="3.5" width="4" height="4" rx=".6"/><rect x="17" y="3.5" width="4" height="4" rx=".6"/><rect x="3" y="9.5" width="4" height="4" rx=".6"/><rect x="10" y="9.5" width="4" height="4" rx=".6"/><rect x="17" y="9.5" width="4" height="4" rx=".6"/><path d="M5 17.5h14M7 20.5h10"/>',
+    flask: '<path d="M9.5 3h5M10.2 3v6L5 18.4A1.7 1.7 0 0 0 6.5 21h11a1.7 1.7 0 0 0 1.5-2.6L13.8 9V3M7.6 14.5h8.8"/>',
+    benzene: '<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="4.4"/>',
     mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
     phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
     building: '<path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5M9 11h.01M12 11h.01M15 11h.01"/>',
