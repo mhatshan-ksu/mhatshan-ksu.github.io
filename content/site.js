@@ -510,12 +510,34 @@ window.SITE = {
       tags: [ { en: "Property maps", ar: "خرائط الخواص" }, { en: "Search by properties", ar: "البحث بالمواصفات" }, { en: "Mystery element", ar: "العنصر المجهول" } ],
       url: "apps/periodic-explorer/",   /* hosted with this website */
       language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
+    },
+    {
+      icon: "flask",
+      title: { en: "Fundamentals of General Chemistry (Practical)", ar: "أساسيات الكيمياء العامة عملي" },
+      text: {
+        en: "Understand the experiment before the lab, then test yourself: ten general chemistry experiments, each with the idea, the steps and the reason for every step, a worked example, an animated virtual lab and a quiz.",
+        ar: "افهم التجربة قبل دخول المختبر، ثم اختبر نفسك: عشر تجارب في الكيمياء العامة، لكل تجربة فكرتها وخطواتها وسبب كل خطوة، ومثال محلول، ومختبر افتراضي متحرك تنفّذ فيه التجربة بنفسك، واختبار."
+      },
+      tags: [ { en: "General chemistry", ar: "الكيمياء العامة" }, { en: "Virtual lab", ar: "مختبر افتراضي" }, { en: "Quizzes", ar: "اختبارات" } ],
+      url: "apps/general-chemistry-lab/",   /* hosted with this website */
+      language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
+    },
+    {
+      icon: "benzene",
+      title: { en: "Fundamentals of Organic Chemistry (Practical)", ar: "أساسيات الكيمياء العضوية عملي" },
+      text: {
+        en: "Eleven organic chemistry experiments, from solubility to naming an unknown by its functional groups: the idea, the steps and their reasons, the equations, an animated virtual lab whose unknown changes every time, and a quiz.",
+        ar: "إحدى عشرة تجربة في الكيمياء العضوية، من الذوبانية إلى التعرف على مادة مجهولة من مجموعاتها الوظيفية: الفكرة والخطوات وأسبابها، والمعادلات، ومختبر افتراضي متحرك يتغير فيه المجهول كل مرة، واختبار لكل تجربة."
+      },
+      tags: [ { en: "Organic chemistry", ar: "الكيمياء العضوية" }, { en: "Virtual lab", ar: "مختبر افتراضي" }, { en: "Unknowns", ar: "مجاهيل" } ],
+      url: "apps/organic-chemistry-lab/",   /* hosted with this website */
+      language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
     }
   ],
 
   /* ---------- Site settings ---------- */
   site: {
     url: "https://mhatshan-ksu.github.io/",          /* set to the live address after deployment, e.g. https://username.github.io/ */
-    lastUpdated: "2026-12-14"
+    lastUpdated: "2026-12-20"
   }
 };
