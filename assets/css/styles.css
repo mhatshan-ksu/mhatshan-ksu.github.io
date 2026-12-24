@@ -268,6 +268,7 @@ button, input, select { font: inherit; color: inherit; }
           mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='48.497' viewBox='0 0 84 48.497'%3E%3Cpath d='M0 24.249 14 0h28l14 24.249L42 48.497H14zM56 24.249h28' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E");
   -webkit-mask-size: 84px 48.497px; mask-size: 84px 48.497px;
 }
+.hero__snow { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: -2;
   background:
@@ -863,8 +864,33 @@ button, input, select { font: inherit; color: inherit; }
 .site-footer__name { color: #EEEBE1; }
 .site-footer a { color: #7CC6EA; }
 
-/* ---------- Toast ---------- */
-.toast {
+/* Saudi Founding Day (assets/js/founding.js) */
+:root { --fd-tower: #B98D60; --fd-wall: #A87A4E; --fd-dark: #6B4526; --fd-win: #5B3A20; --fd-lit: #FFD98A; --fd-net: #9A6A3C; --fd-text: #7A4E28; --fd-palm: #7C7A4C; }
+:root[data-theme="dark"] { --fd-tower: #6E4C31; --fd-wall: #5A3D27; --fd-dark: #2B1A0F; --fd-win: #24160C; --fd-lit: #FFC861; --fd-net: #D9A871; --fd-text: #E8BE8C; --fd-palm: #41482F; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fd-tower: #6E4C31; --fd-wall: #5A3D27; --fd-dark: #2B1A0F; --fd-win: #24160C; --fd-lit: #FFC861; --fd-net: #D9A871; --fd-text: #E8BE8C; --fd-palm: #41482F; } }
+.founding { margin-bottom: 26px; padding-inline-start: 16px; border-inline-start: 2px solid var(--fd-net); }
+.founding__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin: 0; color: var(--fd-text); }
+.founding__title strong { font-family: var(--font-display); font-size: 1.65rem; font-weight: 700; line-height: 1.35; }
+.founding__title span { font-size: .95rem; }
+.founding__note { max-width: 52ch; margin: 2px 0 0; font-size: .86rem; line-height: 1.65; color: var(--muted); }
+.founding__scene { position: absolute; inset-inline: 0; bottom: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.founding__scene svg { position: absolute; left: 0; bottom: 0; display: block; }
+.has-founding .hero__scroll, .has-snow .hero__scroll { display: none; }
+.founding__tower { fill: var(--fd-tower); }
+.founding__wall { fill: var(--fd-wall); }
+.founding__band { fill: none; stroke: var(--fd-dark); stroke-opacity: .35; stroke-width: 1.2; }
+.founding__door { fill: var(--fd-dark); }
+.founding__palm { fill: var(--fd-palm); }
+.founding__win { fill: var(--fd-win); }
+.founding__win.is-lit { fill: var(--fd-lit); animation: fd-glow 7s ease-in-out var(--d, 0s) infinite; }
+.founding__net { fill: var(--fd-net); fill-opacity: .1; stroke: var(--fd-net); stroke-opacity: .6; stroke-width: 1; }
+.founding__si { fill: var(--fd-net); }
+.founding__o { fill: var(--bg); stroke: var(--fd-net); stroke-width: 1; }
+.founding__in > * { animation: fd-rise 1.4s var(--ease) var(--d, 0s) backwards; }
+@keyframes fd-rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes fd-glow { 50% { opacity: .55; } }
+
+/* ---------- Toast ---------- */.toast {
   position: fixed; left: 50%; bottom: 24px; z-index: 250; translate: -50% 20px; opacity: 0; pointer-events: none;
   padding: 12px 20px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: .9rem; box-shadow: var(--shadow-md);
   transition: opacity .3s var(--ease), translate .3s var(--ease);
@@ -891,7 +917,7 @@ main, .site-footer { transition: opacity .25s var(--ease); }
 
 /* ---------- Print ---------- */
 @media print {
-  .site-header, .loader, .hero__lattice, .hero__scroll, .vcard__actions, .pub-tools, .chips, .segmented, .toast, .portrait__orbit, .msg { display: none !important; }
+  .site-header, .loader, .hero__lattice, .hero__snow, .founding__scene, .hero__scroll, .vcard__actions, .pub-tools, .chips, .segmented, .toast, .portrait__orbit, .msg { display: none !important; }
   body { background: #fff; color: #000; }
   .section { padding: 24px 0; }
   .section--dark { background: #fff; color: #000; }
