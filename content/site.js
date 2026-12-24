@@ -538,6 +538,8 @@ window.SITE = {
   /* ---------- Site settings ---------- */
   site: {
     url: "https://mhatshan-ksu.github.io/",          /* set to the live address after deployment, e.g. https://username.github.io/ */
-    lastUpdated: "2026-12-20"
+    lastUpdated: "2026-12-20",
+    winterSnow: { from: "12-21", to: "01-31" },      /* ice crystals behind the hero, month-day, every year. Delete this line to turn them off */
+    foundingDay: { from: "02-21", to: "02-23" }      /* Saudi Founding Day skyline, every year. Preview: ?season=founding */
   }
 };
