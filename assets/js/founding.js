@@ -29,6 +29,93 @@
   function n(v) { return Math.round(v * 10) / 10; }
   function seed(i) { var x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }
 
+  /* The builder: a water molecule (oxygen body on two hydrogens, H–O–H angle 104.5°) in a shemagh and agal.
+     It carries mud bricks one by one and lays a stepped Najdi merlon. Water makes the clay workable, then
+     evaporates: each brick is laid dark and wet, and turns lighter as it dries. */
+  var cv = document.createElement("canvas"), c = cv.getContext("2d"), TAU = Math.PI * 2, HALF = 104.5 / 2 * Math.PI / 180;
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches, seen = true, raf = 0, last = 0, dark = false, toned = -1e9;
+  var R = 19, CW = 0, CH = 0, PACE = 78, TOTAL = 10, me = { x: 0, go: 0, walk: 0, dir: 1, job: "fetch", t: 0, load: false, laid: [], fade: 1 };
+  cv.className = "founding__builder";
+  function bw() { return R * 1.36; }
+  function bh() { return R * 0.64; }
+  function slot(i) {                                        /* rows of 4, 3, 2 and 1 bricks */
+    var row = 0, n = 4; while (i >= n) { i -= n; n--; row++; }
+    return [R * 0.6 + (4 - n) * bw() / 2 + i * bw() + bw() / 2, CH - 6 - row * bh() - bh() / 2];
+  }
+  function stand() { return R * 0.6 + 4 * bw() + R * 1.75; }          /* where it stops beside the new merlon */
+  function pile() { return CW - R * 3.4; }                            /* the wet clay */
+  function mix(a, b, q) { return "rgb(" + a.map(function (v, i) { return Math.round(v + (b[i] - v) * q); }).join(",") + ")"; }
+  function brick(x, y, age, a) {
+    var q = Math.min(1, age / 9), w = bw(), h = bh();
+    c.save(); c.translate(x, y); c.rotate(a || 0); c.fillStyle = dark ? mix([64, 40, 24], [176, 130, 88], q) : mix([98, 62, 36], [222, 180, 130], q);
+    c.fillRect(-w / 2, -h / 2, w, h); c.strokeStyle = dark ? "#24160C" : "#5B3A20"; c.lineWidth = 1.1; c.strokeRect(-w / 2, -h / 2, w, h);
+    c.globalAlpha *= 0.4; c.lineWidth = 1; c.beginPath(); [[-0.3, -0.12, 0.13], [0.08, 0.16, 0.16], [0.24, -0.2, 0.1]].forEach(function (s) { c.moveTo(s[0] * w, s[1] * h); c.lineTo((s[0] + s[2]) * w, (s[1] - 0.06) * h); }); c.stroke();   /* straw */
+    c.restore();
+  }
+  function hands() { var L = 1.15 * R, r = 0.42 * R; return CH - 5 - (L * Math.cos(HALF) + r) - R * 1.62; }     /* height of a carried brick */
+
+  function figure(t) {
+    var moving = Math.min(1, Math.abs(me.go) / 45), L = 1.15 * R, r = 0.42 * R, joy = me.job === "joy", hop = joy ? Math.abs(Math.sin(me.t * 5)) * R * 0.34 : 0, dip = me.job === "lift" ? Math.sin(Math.min(1, me.t / 0.5) * Math.PI) * R * 0.18 : 0;
+    var body = dark ? "#2F9FD6" : "#0084BD", line = dark ? "#CFE8F5" : "#00557C", up = me.load || joy || me.job === "toss";
+    c.save(); c.lineCap = c.lineJoin = "round"; c.translate(me.x, CH - 5);
+    c.globalAlpha = 0.28; c.fillStyle = "#1d0f05"; c.beginPath(); c.ellipse(0, 1, R * 1.4, R * 0.16, 0, 0, TAU); c.fill(); c.globalAlpha = 1;
+    c.translate(0, -Math.abs(Math.sin(me.walk)) * 2.2 * moving - hop + dip); c.rotate(Math.sin(me.walk) * 0.11 * moving); c.translate(0, -(L * Math.cos(HALF) + r));
+    [-1, 1].forEach(function (k) { c.fillStyle = "#fff"; c.strokeStyle = line; c.lineWidth = 1.4; c.beginPath(); c.arc(k * L * Math.sin(HALF), L * Math.cos(HALF), r, 0, TAU); c.fill(); c.stroke(); });
+    c.fillStyle = body; c.beginPath(); c.arc(0, 0, R, 0, TAU); c.fill();
+    /* shemagh: white cloth with a red check, falling on both sides of the face */
+    var sw = -me.dir * moving * R * 0.14;
+    var cloth = new Path2D(); cloth.moveTo(-1.2 * R + sw, 0.82 * R); cloth.quadraticCurveTo(-1.16 * R, 0, -0.98 * R, -0.5 * R); cloth.quadraticCurveTo(-0.62 * R, -1.24 * R, 0, -1.24 * R); cloth.quadraticCurveTo(0.62 * R, -1.24 * R, 0.98 * R, -0.5 * R); cloth.quadraticCurveTo(1.16 * R, 0, 1.2 * R + sw, 0.82 * R);
+    cloth.quadraticCurveTo(0.96 * R + sw, 0.86 * R, 0.74 * R + sw, 0.7 * R); cloth.quadraticCurveTo(0.88 * R, 0.1 * R, 0.7 * R, -0.34 * R); cloth.quadraticCurveTo(0, -0.74 * R, -0.7 * R, -0.34 * R); cloth.quadraticCurveTo(-0.88 * R, 0.1 * R, -0.74 * R + sw, 0.7 * R); cloth.quadraticCurveTo(-0.96 * R + sw, 0.86 * R, -1.2 * R + sw, 0.82 * R); cloth.closePath();
+    c.fillStyle = "#fff"; c.fill(cloth); c.save(); c.clip(cloth); c.strokeStyle = "#C2272D"; c.globalAlpha = 0.8; c.lineWidth = R * 0.06; c.beginPath();
+    for (var g = -3; g <= 3; g += 0.3) { c.moveTo((g - 1.4) * R, -1.4 * R); c.lineTo((g + 1.4) * R, 1.4 * R); c.moveTo((g + 1.4) * R, -1.4 * R); c.lineTo((g - 1.4) * R, 1.4 * R); } c.stroke(); c.restore();
+    c.strokeStyle = dark ? "#E9D9D9" : "#8E2A2E"; c.lineWidth = 0.9; c.stroke(cloth);
+    c.strokeStyle = "#15110E"; c.lineWidth = R * 0.13; [0, 0.17].forEach(function (o) { c.beginPath(); c.moveTo((-0.95 + o * 0.45) * R, (-0.56 - o) * R); c.quadraticCurveTo(0, (-1.08 - o) * R, (0.95 - o * 0.45) * R, (-0.56 - o) * R); c.stroke(); });   /* agal */
+    /* face */
+    var e = me.dir * R * 0.12, shut = (t + 1) % 4.3 < 0.13; c.fillStyle = c.strokeStyle = "#fff"; c.lineWidth = R * 0.11;
+    [-1, 1].forEach(function (k) { var ex = e + k * R * 0.32, ey = -R * 0.1; c.beginPath(); if (joy) { c.arc(ex, ey + R * 0.06, R * 0.14, Math.PI, TAU); c.stroke(); } else if (shut) { c.moveTo(ex - R * 0.12, ey); c.lineTo(ex + R * 0.12, ey); c.stroke(); } else { c.ellipse(ex, ey, R * 0.12, R * 0.17, 0, 0, TAU); c.fill(); } });
+    c.beginPath(); c.arc(e, R * 0.17, R * 0.22, 0.25, Math.PI - 0.25); c.stroke();
+    /* arms: raised with a brick or in celebration, otherwise relaxed */
+    c.strokeStyle = body; c.lineWidth = R * 0.24;
+    [-1, 1].forEach(function (k) { c.beginPath(); c.moveTo(k * R * 0.9, R * 0.12); if (up) c.quadraticCurveTo(k * R * 1.5, -R * 0.6, k * (joy ? R * 1.3 : bw() * 0.46), -R * (joy ? 1.35 : 1.42)); else c.quadraticCurveTo(k * R * 1.36, R * 0.24, k * R * (1.3 + 0.1 * Math.sin(me.walk) * k), R * 0.62); c.stroke(); });
+    if (me.load) brick(0, -R * 1.62, 0);
+    c.restore();
+  }
+  function paint(t) {
+    var i, p; c.clearRect(0, 0, CW, CH);
+    /* wet clay with a little water beside it */
+    p = pile() + R * 1.9; c.fillStyle = dark ? "#2F86B0" : "#4FB0DC"; c.beginPath(); c.ellipse(p + R * 0.35, CH - 5, R * 1.1, R * 0.2, 0, 0, TAU); c.fill();
+    c.fillStyle = dark ? "#40281A" : "#623E24"; c.beginPath(); c.moveTo(p - R * 1.05, CH - 4); c.quadraticCurveTo(p - R * 0.7, CH - 4 - R * 0.95, p - R * 0.1, CH - 4 - R * 0.9); c.quadraticCurveTo(p + R * 0.45, CH - 4 - R * 0.8, p + R * 0.75, CH - 4); c.closePath(); c.fill();
+    c.globalAlpha = me.fade; me.laid.forEach(function (b, n) { var q = slot(n); if (b.fly < 1) {
+      var k = b.fly, x0 = stand(), y0 = hands(); brick(x0 + (q[0] - x0) * k, y0 + (q[1] - y0) * k - Math.sin(k * Math.PI) * R * 0.55, 0); } else brick(q[0], q[1], b.age); });
+    c.globalAlpha = 1; figure(t);
+  }
+  function walkTo(x, dt) {
+    var d = x - me.x; me.go += (Math.max(-PACE, Math.min(PACE, d * 5)) - me.go) * Math.min(1, dt * 9); me.x += me.go * dt; me.walk += Math.abs(me.go) * dt / (R * 0.62);
+    if (Math.abs(me.go) > 12) me.dir = me.go > 0 ? 1 : -1; if (Math.abs(d) < 1.5) { me.go = 0; return true; } return false;
+  }
+  function job(name) { me.job = name; me.t = 0; }
+  function work(dt) {
+    me.t += dt; me.laid.forEach(function (b) { if (b.fly < 1) b.fly = Math.min(1, b.fly + dt / 0.5); else b.age += dt; });
+    if (me.job === "fetch") { if (walkTo(pile(), dt)) job("lift"); }
+    else if (me.job === "lift") { if (me.t > 0.25) me.load = true; if (me.t > 0.55) job("carry"); }
+    else if (me.job === "carry") { if (walkTo(stand(), dt)) { me.dir = -1; me.load = false; me.laid.push({ fly: 0, age: 0 }); job("toss"); } }
+    else if (me.job === "toss") { if (me.t > 0.6) job(me.laid.length < TOTAL ? "fetch" : "joy"); }
+    else if (me.job === "joy") { if (me.t > 7) job("clear"); }                                          /* long enough to see the last bricks dry */
+    else { me.fade = Math.max(0, 1 - me.t / 1.4); if (!me.fade) { me.laid = []; me.fade = 1; job("fetch"); } }
+  }
+  function tone(t) {
+    if (t - toned < 500) return; toned = t; var m = /(\d+)\D+(\d+)\D+(\d+)/.exec(getComputedStyle(document.body).backgroundColor); dark = !!m && +m[1] + +m[2] + +m[3] < 330;
+  }
+  function step(t) { raf = 0; var dt = Math.min(0.05, (t - last) / 1000 || 0); last = t; tone(t); work(dt); paint(t / 1000); run(); }
+  function run() { if (!raf && !still && seen && !document.hidden && CW) raf = requestAnimationFrame(step); }
+  function place(w, k) {                                    /* called after every rebuild of the skyline */
+    var wide = w > 760, dpr = Math.min(2, window.devicePixelRatio || 1), old = CW, from = old ? me.x / old : 0.75;
+    R = wide ? 19 : 14; CW = Math.min(w - 16, wide ? 330 : 236); CH = Math.round(R * 5.2);
+    cv.width = Math.round(CW * dpr); cv.height = Math.round(CH * dpr); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cv.style.width = CW + "px"; cv.style.height = CH + "px"; cv.style.left = Math.round(wide ? w * 0.252 : w * 0.06) + "px"; box.appendChild(cv);
+    me.x = from * CW; if (still && !me.laid.length) { me.x = pile() - R * 1.2; me.load = true; for (var i = 0; i < 7; i++) me.laid.push({ fly: 1, age: 9 }); }
+    toned = -1e9; tone(0); paint(0); toned = -1e9; run();
+  }
   function build() {
     var w = hero.clientWidth; if (!w || w === W) return; W = w;
     var pad = parseFloat(getComputedStyle(hero).paddingBottom) || 100, k = Math.max(0.62, Math.min(1, pad / 118)), H = 430 * k, s = "", i, j;
@@ -78,7 +165,7 @@
     box.style.height = H + "px";
     box.innerHTML = '<svg width="' + w + '" height="' + n(H) + '" viewBox="0 0 ' + w + " " + n(H) + '">' + s + "</svg>";
     box.querySelectorAll("[data-d]").forEach(function (e) { e.style.setProperty("--d", (first || e.classList.contains("founding__win") ? e.getAttribute("data-d") : 0) + "s"); });
-    first = false;
+    first = false; if (c) place(w, k);
   }
   /* the sheet fades where it passes behind the text, so the text stays easy to read */
   function clear() {
@@ -93,4 +180,7 @@
   if ("ResizeObserver" in window) { var ro = new ResizeObserver(fit); ro.observe(hero); if (copy) ro.observe(copy); } else window.addEventListener("resize", fit);
   new MutationObserver(function () { requestAnimationFrame(clear); }).observe(root, { attributes: true, attributeFilter: ["lang", "dir"] });
   setTimeout(clear, 2500);
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; run(); }).observe(box);
+  document.addEventListener("visibilitychange", run);
+  new MutationObserver(function () { toned = -1e9; if (still) { tone(0); paint(0); } }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
 })();
