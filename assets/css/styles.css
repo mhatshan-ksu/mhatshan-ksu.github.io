@@ -897,6 +897,7 @@ button, input, select { font: inherit; color: inherit; }
 .founding__note { max-width: 52ch; margin: 2px 0 0; font-size: .86rem; line-height: 1.65; color: var(--muted); }
 .founding__scene { position: absolute; inset-inline: 0; bottom: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .founding__scene svg { position: absolute; left: 0; bottom: 0; display: block; }
+.founding__builder { position: absolute; bottom: 0; }
 .has-founding .hero__scroll, .has-snow .hero__scroll { display: none; }
 .founding__tower { fill: var(--fd-tower); }
 .founding__wall { fill: var(--fd-wall); }
