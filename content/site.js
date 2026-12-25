@@ -376,6 +376,7 @@ window.SITE = {
         ar: "مختبر تعليمي تفاعلي باللغة العربية مبني على بيانات بيئية سعودية مفتوحة: جودة الهواء في المناطق، وإنتاج المياه المحلاة، وأرصاد طقس الرياض، مع حاسبات لتركيز الغازات وعسر الماء وثاني أكسيد الكربون الناتج من الاحتراق، وتمارين تحليلية موجّهة."
       },
       tags: [ { en: "Open data", ar: "بيانات مفتوحة" }, { en: "Calculators", ar: "حاسبات" }, { en: "Analytical exercises", ar: "تمارين تحليلية" } ],
+      short: { en: "Saudi air, water and weather data, with calculators", ar: "بيانات الهواء والماء والطقس السعودية مع حاسبات" },
       url: "lab/",          /* hosted with this website: lab/index.html */
       language: { en: "Arabic", ar: "عربي" }
     },
@@ -387,6 +388,7 @@ window.SITE = {
         ar: "مختبر تفاعلي ثلاثي الأبعاد للكيمياء التحليلية يضم اثنتي عشرة تقنية من تقنيات التحليل الآلي: أدِر كل جهاز، واطّلع على أجزائه من الداخل، وتتبّع مسار العينة والإشارة، واختبر فهمك، مع ورقة قوانين وملاحظات دراسية لكل تقنية."
       },
       tags: [ { en: "3D models", ar: "نماذج ثلاثية الأبعاد" }, { en: "Instrumental analysis", ar: "التحليل الآلي" }, { en: "Self-assessment", ar: "تقييم ذاتي" } ],
+      short: { en: "Twelve instruments to rotate and look inside", ar: "اثنا عشر جهازًا تديرها وتستكشفها من الداخل" },
       url: "apps/3d-lab-explorer/",   /* hosted with this website */
       language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
     },
@@ -398,6 +400,7 @@ window.SITE = {
         ar: "تجربة تفاعلية في كروماتوغرافيا الغاز باستخدام كاشف التأين باللهب (GC–FID)، تؤدي فيها دور المحلل الكيميائي، بدءًا من تحضير العينة وتشغيل الجهاز، مرورًا بقراءة الكروماتوغرام وتحليل النتائج، وصولًا إلى اتخاذ القرار بشأن مدى مطابقة كل شحنة من مخففات الدهانات للحدود المسموح بها لتركيز البنزين والتولوين. تتضمن التجربة مجموعة متنوعة من الحالات التحليلية، تتدرج من النتائج الواضحة إلى النتائج القريبة من الحدود المسموح بها، بالإضافة إلى إجراء التحليل الكمي باستخدام المعيار الداخلي (Internal Standard)."
       },
       tags: [ { en: "Gas chromatography", ar: "كروماتوغرافيا الغاز" }, { en: "Case-based learning", ar: "تعلّم بالحالات" }, { en: "Quantitation", ar: "التحليل الكمي" } ],
+      short: { en: "You are the analyst: does the shipment pass?", ar: "أنت المحلل: هل الشحنة مطابقة للحدود؟" },
       url: "apps/thinner-case/",      /* hosted with this website */
       language: { en: "English, with Arabic subtitles", ar: "إنجليزي مع ترجمة عربية" }
     },
@@ -409,6 +412,7 @@ window.SITE = {
         ar: "مختبر افتراضي تفاعلي لمطياف الأشعة فوق البنفسجية والمرئية (UV–Vis)، يتمحور حول تجربة التقدير الكمي للحديد الكلي في مياه الآبار باستخدام كاشف 1,10-فينانثرولين. يتيح المختبر التعرّف على مكونات الجهاز، وإعادة بناء المسار الضوئي، وفهم العلاقة اللوغاريتمية للامتصاصية، وتحضير المحاليل على طاولة المختبر، ثم وضع خلايا القياس في الجهاز، وإجراء القياسات، وتحليل القراءات وإعداد منحنى المعايرة، باستخدام بيانات تعليمية مُحاكاة."
       },
       tags: [ { en: "UV-Vis spectroscopy", ar: "مطيافية UV-Vis" }, { en: "Calibration", ar: "المعايرة" }, { en: "Virtual lab", ar: "مختبر افتراضي" } ],
+      short: { en: "Measure iron in well water, step by step", ar: "قدّر الحديد في مياه الآبار خطوة بخطوة" },
       url: "apps/uv-vis-lab/",        /* hosted with this website */
       language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
     },
@@ -420,6 +424,7 @@ window.SITE = {
         ar: "هل الطريقة صالحة للغرض؟ ست مراحل تفاعلية تغطي أربع خصائص للتحقق وفق دليل ICH Q2(R2): احسب، وافحص النتائج، ثم قرّر بنفسك."
       },
       tags: [ { en: "Method validation", ar: "التحقق من الطرق" }, { en: "ICH Q2(R2)", ar: "ICH Q2(R2)" }, { en: "Calculations", ar: "حسابات" } ],
+      short: { en: "Six stages following ICH Q2(R2)", ar: "ست مراحل وفق دليل ICH Q2(R2)" },
       url: "apps/method-validation/",   /* hosted with this website */
       language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
     },
@@ -431,6 +436,7 @@ window.SITE = {
         ar: "قطرة بعد قطرة: راقب لون الكاشف وقراءة pH، وابنِ منحنى المعايرة بنفسك، في خمس مراحل تفاعلية تضم سبعة كواشف للحمض والقاعدة ومعايرة المعقدات بـ EDTA."
       },
       tags: [ { en: "Titration", ar: "المعايرة" }, { en: "Indicators", ar: "الكواشف" }, { en: "Titration curve", ar: "منحنى المعايرة" } ],
+      short: { en: "Watch the colour and build the curve", ar: "راقب اللون وابنِ منحنى المعايرة بنفسك" },
       url: "apps/titration/",           /* hosted with this website */
       language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
     },
@@ -442,6 +448,7 @@ window.SITE = {
         ar: "من أول حقنة إلى طريقة متينة: في خمس مراحل تفاعلية، غيّر الطور المتحرك والعمود، وافصل عينة من أربعة مركبات، وشاهد الفصل يتحسن ضمن حد ضغط الجهاز."
       },
       tags: [ { en: "HPLC", ar: "HPLC" }, { en: "Method development", ar: "تطوير الطرق" }, { en: "Separation", ar: "الفصل" } ],
+      short: { en: "Separate four compounds within the pressure limit", ar: "افصل أربعة مركبات ضمن حد الضغط" },
       url: "apps/hplc-method-development/",   /* hosted with this website */
       language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
     },
@@ -453,6 +460,7 @@ window.SITE = {
         ar: "حضّر جسيمات الفضة النانوية بمستخلص نباتي في سبع خطوات تحضير متحركة، وشاهد تكوّنها من الأيون حتى الجسيم، وتابع قمة الرنين البلازموني."
       },
       tags: [ { en: "Green chemistry", ar: "الكيمياء الخضراء" }, { en: "Nanoparticles", ar: "الجسيمات النانوية" }, { en: "Animated steps", ar: "خطوات متحركة" } ],
+      short: { en: "Silver nanoparticles from a plant extract", ar: "جسيمات الفضة بمستخلص نباتي" },
       url: "apps/green-nanosynthesis/", /* hosted with this website */
       language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
     },
@@ -464,6 +472,7 @@ window.SITE = {
         ar: "من تلميع القطب إلى الفولتاموجرام، ومن ميل تافل إلى إنتاج الهيدروجين: سبع خطوات متحركة تغطي الفولتامتري الحلقي وتحليل الماء ومحفزاته."
       },
       tags: [ { en: "Cyclic voltammetry", ar: "الفولتامتري الحلقي" }, { en: "Water splitting", ar: "تحليل الماء" }, { en: "Catalysis", ar: "التحفيز" } ],
+      short: { en: "From a polished electrode to hydrogen", ar: "من تلميع القطب إلى إنتاج الهيدروجين" },
       url: "apps/electrochemistry/",    /* hosted with this website */
       language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
     },
@@ -475,6 +484,7 @@ window.SITE = {
         ar: "ألف سؤال في ثمانية محاور، وعشرون سؤالًا جديدة في كل جولة: تدرّب مع الحلول المفصّلة أو ادخل وضع الاختبار، ثم راجع نتيجتك حسب المحور."
       },
       tags: [ { en: "1000 questions", ar: "1000 سؤال" }, { en: "Practice and exam", ar: "تدريب واختبار" }, { en: "Worked solutions", ar: "حلول مفصّلة" } ],
+      short: { en: "A thousand questions with worked solutions", ar: "ألف سؤال مع حلول مفصّلة" },
       url: "apps/question-bank/",       /* hosted with this website */
       language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
     },
@@ -486,6 +496,7 @@ window.SITE = {
         ar: "اعرف المخاطر، واعرف مكان أدوات الطوارئ، واعرف ماذا تفعل في الثواني الأولى: ست محطات تفاعلية، من باب المعمل إلى اختبار الجاهزية."
       },
       tags: [ { en: "GHS pictograms", ar: "رموز GHS" }, { en: "Emergencies", ar: "الطوارئ" }, { en: "Readiness check", ar: "اختبار الجاهزية" } ],
+      short: { en: "Six stations, from the lab door to readiness", ar: "ست محطات من باب المعمل إلى الجاهزية" },
       url: "apps/lab-safety/",          /* hosted with this website */
       language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
     },
@@ -497,6 +508,7 @@ window.SITE = {
         ar: "عينة بلا اسم، وميزانية محدودة، والقرار لك: أربع قضايا لمستوى البكالوريوس والدراسات العليا، تختار فيها التحاليل وتقرأ الأدلة وتغلق القضية."
       },
       tags: [ { en: "Case-based", ar: "قضايا تحليلية" }, { en: "Two levels", ar: "مستويان" }, { en: "Quality control", ar: "ضبط الجودة" } ],
+      short: { en: "Four cases: read the evidence and decide", ar: "أربع قضايا: اقرأ الأدلة واتخذ القرار" },
       url: "apps/unknown-sample/",      /* hosted with this website */
       language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
     },
@@ -508,6 +520,7 @@ window.SITE = {
         ar: "لوّن الجدول حسب أي خاصية وشاهد الاتجاهات تظهر، ثم اسأله بالمواصفات بدل الأسماء: «خفيف وموصل ودرجة انصهاره مرتفعة». وفي النهاية ألغاز العنصر المجهول."
       },
       tags: [ { en: "Property maps", ar: "خرائط الخواص" }, { en: "Search by properties", ar: "البحث بالمواصفات" }, { en: "Mystery element", ar: "العنصر المجهول" } ],
+      short: { en: "Colour it by property and watch the trends", ar: "لوّنه حسب الخاصية وشاهد الاتجاهات" },
       url: "apps/periodic-explorer/",   /* hosted with this website */
       language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
     },
@@ -519,6 +532,7 @@ window.SITE = {
         ar: "افهم التجربة قبل دخول المختبر، ثم اختبر نفسك: عشر تجارب في الكيمياء العامة، لكل تجربة فكرتها وخطواتها وسبب كل خطوة، ومثال محلول، ومختبر افتراضي متحرك تنفّذ فيه التجربة بنفسك، واختبار."
       },
       tags: [ { en: "General chemistry", ar: "الكيمياء العامة" }, { en: "Virtual lab", ar: "مختبر افتراضي" }, { en: "Quizzes", ar: "اختبارات" } ],
+      short: { en: "Ten experiments with a virtual lab and quizzes", ar: "عشر تجارب مع مختبر افتراضي واختبارات" },
       url: "apps/general-chemistry-lab/",   /* hosted with this website */
       language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
     },
@@ -530,6 +544,7 @@ window.SITE = {
         ar: "إحدى عشرة تجربة في الكيمياء العضوية، من الذوبانية إلى التعرف على مادة مجهولة من مجموعاتها الوظيفية: الفكرة والخطوات وأسبابها، والمعادلات، ومختبر افتراضي متحرك يتغير فيه المجهول كل مرة، واختبار لكل تجربة."
       },
       tags: [ { en: "Organic chemistry", ar: "الكيمياء العضوية" }, { en: "Virtual lab", ar: "مختبر افتراضي" }, { en: "Unknowns", ar: "مجاهيل" } ],
+      short: { en: "Eleven experiments, up to naming an unknown", ar: "إحدى عشرة تجربة حتى كشف المجهول" },
       url: "apps/organic-chemistry-lab/",   /* hosted with this website */
       language: { en: "English and Arabic", ar: "إنجليزي وعربي" }
     }
