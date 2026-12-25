@@ -56,7 +56,7 @@
       topics: { environment: "Environment", nanomaterials: "Nanomaterials", analytical: "Sensing & Analysis", biomedical: "Biomedical", energy: "Energy & Catalysis", computational: "Computational" },
       executiveTitle: "Executive Master’s Programmes", supervisionTitle: "Research Supervision", coursesTitle: "Courses",
       conferencesTitle: "Conferences & Workshops", projectsTitle: "Research Projects",
-      openTool: "Open the tool", language: "Language",
+      openTool: "Open the tool", aboutTool: "About this tool", closeInfo: "Close", language: "Language",
       email: "Email", phone: "Office telephone", office: "Office", facultyPage: "University profile",
       profilesTitle: "Academic profiles",
       qrHint: "Scan to open this profile", qrHintContact: "Scan to save my contact details",saveContact: "Save contact (vCard)", downloadQr: "Download QR", shareProfile: "Share profile",
@@ -132,7 +132,7 @@
       topics: { environment: "البيئة", nanomaterials: "المواد النانوية", analytical: "الاستشعار والتحليل", biomedical: "التطبيقات الحيوية", energy: "الطاقة والحفز", computational: "الكيمياء الحاسوبية" },
       executiveTitle: "برامج الماجستير التنفيذية", supervisionTitle: "الإشراف الأكاديمي والبحثي", coursesTitle: "المقررات",
       conferencesTitle: "المؤتمرات وورش العمل", projectsTitle: "المشاريع البحثية",
-      openTool: "فتح الأداة", language: "اللغة",
+      openTool: "فتح الأداة", aboutTool: "نبذة عن الأداة", closeInfo: "إغلاق", language: "اللغة",
       email: "البريد الإلكتروني", phone: "هاتف المكتب", office: "المكتب", facultyPage: "الصفحة الجامعية",
       profilesTitle: "الملفات الأكاديمية",
       qrHint: "امسح الرمز لفتح هذه الصفحة", qrHintContact: "امسح الرمز لحفظ بيانات التواصل",saveContact: "حفظ جهة الاتصال (vCard)", downloadQr: "تحميل رمز QR", shareProfile: "مشاركة الصفحة",
@@ -1053,16 +1053,30 @@
       return "<li><strong>" + esc(c.year || "") + "</strong> · " + esc(tr(c.title)) + (c.role ? " · " + esc(tr(c.role)) : "") + (c.place ? " · " + esc(tr(c.place)) : "") + "</li>";
     }).join("") + "</ul></div>" : "";
   }
+  function toolTitle(t) { return esc(tr(t.title)).replace(/[–-]/g, "\u2060$&\u2060"); }   /* names such as GC-FID stay on one line */
+  function toolLink(t) {
+    return t.url ? '<a class="tool__link" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">' + esc(ui("openTool")) + ' <span class="sr-only">' + esc(tr(t.title)) + " " + esc(ui("newTab")) + "</span>" + icon("ext") + "</a>" : "";
+  }
   function renderTools() {
     $("toolsList").innerHTML = (SITE.tools || []).map(function (t, i) {
-      return '<article class="tool reveal" data-d="' + i * 0.08 + '"><div class="tool__icon">' + icon(t.icon || "chart") + "</div><div>" +
-        "<h3>" + esc(tr(t.title)) + "</h3><p>" + esc(tr(t.text)) + "</p>" +
-        '<div class="tool__tags">' + (t.tags || []).map(function (g) { return "<span>" + esc(tr(g)) + "</span>"; }).join("") +
-        (t.language ? "<span>" + esc(ui("language")) + ": " + esc(tr(t.language)) + "</span>" : "") + "</div>" +
-        (t.url ? '<a class="tool__link" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">' + esc(ui("openTool")) + ' <span class="sr-only">' + esc(ui("newTab")) + "</span>" + icon("ext") + "</a>" : "") +
-      "</div></article>";
+      return '<article class="tool reveal" data-d="' + (i % 4) * 0.06 + '"><div class="tool__top"><div class="tool__icon">' + icon(t.icon || "chart") + "</div>" +
+        '<button type="button" class="tool__info" data-tool="' + i + '" aria-haspopup="dialog" aria-label="' + esc(ui("aboutTool")) + ": " + esc(tr(t.title)) + '" title="' + esc(ui("aboutTool")) + '"><span aria-hidden="true">i</span></button></div>' +
+        "<h3>" + toolTitle(t) + "</h3><p>" + esc(tr(t.short || t.text)) + "</p>" + toolLink(t) + "</article>";
     }).join("");
   }
+  /* Full description of a tool, opened from the "i" button on its card */
+  function showTool(i) {
+    var t = SITE.tools[i], d = document.getElementById("toolDialog"); if (!t) return;
+    if (!d) {
+      d = document.createElement("dialog"); d.id = "toolDialog"; d.className = "tool-dialog"; d.setAttribute("aria-labelledby", "toolDialogTitle"); document.body.appendChild(d);
+      d.addEventListener("click", function (e) { if (e.target === d || e.target.closest(".tool-dialog__close")) d.close(); });
+    }
+    d.innerHTML = '<div class="tool-dialog__body"><div class="tool__top"><div class="tool__icon">' + icon(t.icon || "chart") + '</div><button type="button" class="tool-dialog__close" aria-label="' + esc(ui("closeInfo")) + '"><span aria-hidden="true">×</span></button></div>' +
+      '<h3 id="toolDialogTitle">' + toolTitle(t) + "</h3><p>" + esc(tr(t.text)) + '</p><div class="tool__tags">' +
+      (t.tags || []).map(function (g) { return "<span>" + esc(tr(g)) + "</span>"; }).join("") + (t.language ? "<span>" + esc(ui("language")) + ": " + esc(tr(t.language)) + "</span>" : "") + "</div>" + toolLink(t) + "</div>";
+    if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+  }
+  $("toolsList").addEventListener("click", function (e) { var b = e.target.closest(".tool__info"); if (b) showTool(+b.getAttribute("data-tool")); });
 
   /* ------------------------------------------------------------------ */
   /* Research team and supervised students                               */
