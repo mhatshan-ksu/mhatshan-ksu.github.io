@@ -688,6 +688,11 @@ button, input, select { font: inherit; color: inherit; }
 .comic__x { width: 44px; height: 44px; border-radius: 50%; font-size: 1.5rem; line-height: 1; }
 .comic__page { overflow: hidden; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; min-height: 0; padding: 0 8px; }
 .comic__page img { max-width: 100%; max-height: 100%; object-fit: contain; cursor: pointer; }
+.comic__zoom { display: grid; place-items: center; padding: 0; }
+.comic__zoom svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.comic__zoom[aria-pressed="true"] { background: #EEEBE1; color: #0B2231; }
+.comic--zoom .comic__page { display: block; place-items: normal; overflow: auto; padding: 0; }
+.comic--zoom .comic__page img { display: block; max-width: none; max-height: none; width: max(100%, 780px); height: auto; cursor: default; }
 .comic__nav { display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px 14px; }
 .comic__nav button { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 18px; border-radius: 999px; font-size: .92rem; }
 .comic__nav button:disabled { opacity: .35; cursor: default; }
