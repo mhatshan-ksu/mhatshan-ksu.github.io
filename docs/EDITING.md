@@ -112,7 +112,7 @@ Copy the block inside `tools: [ … ]`, change the title, description, tags and 
 A tool can be hosted with the website itself: put it in its own folder (for example `lab/index.html`, which holds the Chemical Data Lab) and set `url: "lab/"`. To update the lab, replace `lab/index.html` with the new version and publish.
 
 ### Add a game or a comic
-In `content/site.js` → `play`. A game needs `title`, `short`, `cover` and `url`. For a comic, put its page images in `assets/comics/<name>/` (1.jpg, 2.jpg …) and add to `comics`:
+In `content/site.js` → `play`. A game needs `title`, `short`, `cover` and `url`. For a comic, put its page images in `assets/comics/<name>/` (1.jpg, 2.jpg …, about 1400 px wide), with a landscape `cover.jpg` for the card, and add to `comics`:
 
 ```js
 { title: { en: "…", ar: "…" }, short: { en: "…", ar: "…" }, cover: "assets/comics/name/1.jpg",
