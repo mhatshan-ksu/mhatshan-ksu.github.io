@@ -19,7 +19,7 @@
       news: { more: "Read more", showAll: function (n) { return "Show all " + n + " updates"; }, showLess: "Show fewer" },
       media: { play: function (t) { return "Play video: " + t; }, watchOn: function (h) { return "Watch on " + h; }, showAll: function (n) { return "Show all " + n + " items"; }, clip: function (k) { return "Clip " + k; }, clips: "Clips", unmute: "🔊 Sound on" },
       nav: { home: "Home", about: "About", news: "News", media: "Events & Media", education: "Education & Career", research: "Research", publications: "Publications", team: "Team", teaching: "Teaching", students: "Students", activities: "Activities", tools: "Digital Tools", contact: "Contact" },
-      title: { team: "Research Team", students: "Supervised Students" },
+      title: { play: "Fun with Science", team: "Research Team", students: "Supervised Students" },
       degreeFilter: "Filter by degree", statusFilter: "Filter by status", allDegrees: "All degrees", allStatus: "All",
       degree: { phd: "PhD", msc: "MSc", bsc: "BSc" }, degreeLong: { phd: "Doctoral", msc: "Master’s", bsc: "Undergraduate" },
       status: { current: "Current", graduated: "Graduated" },
@@ -37,6 +37,7 @@
         publications: "Peer-reviewed journal articles, searchable and filterable. Each entry links to its DOI.",
         teaching: "Teaching across all degree levels in chemistry, executive programmes and research supervision.",
         activities: "Committee work, administrative responsibilities and professional society service.",
+        play: "Chemistry you can play and read.",
         tools: "Interactive learning resources and digital projects for chemistry education.",
         contact: "Verified contact details, academic profiles and a digital contact card."
       },
@@ -56,6 +57,7 @@
       topics: { environment: "Environment", nanomaterials: "Nanomaterials", analytical: "Sensing & Analysis", biomedical: "Biomedical", energy: "Energy & Catalysis", computational: "Computational" },
       executiveTitle: "Executive Master’s Programmes", supervisionTitle: "Research Supervision", coursesTitle: "Courses",
       conferencesTitle: "Conferences & Workshops", projectsTitle: "Research Projects",
+      play: { games: "Games", comics: "Comics", go: "Play", read: "Read", soon: "Coming soon", soonComics: "The first chemistry comic is on its way.", soonGames: "The first chemistry game is on its way.", prev: "Previous page", next: "Next page", page: function (n, t) { return "Page " + n + " of " + t; } },
       openTool: "Open the tool", aboutTool: "About this tool", closeInfo: "Close", language: "Language",
       email: "Email", phone: "Office telephone", office: "Office", facultyPage: "University profile",
       profilesTitle: "Academic profiles",
@@ -92,7 +94,7 @@
       news: { more: "التفاصيل", showAll: function (n) { return "عرض كل المستجدات (" + n + ")"; }, showLess: "عرض أقل" },
       media: { play: function (t) { return "تشغيل الفيديو: " + t; }, watchOn: function (h) { return "شاهد على " + h; }, showAll: function (n) { return "عرض الكل (" + n + ")"; }, clip: function (k) { return "مقطع " + k; }, clips: "المقاطع", unmute: "🔊 تشغيل الصوت" },
       nav: { home: "الرئيسية", about: "نبذة", news: "المستجدات", media: "فعاليات ولقاءات إعلامية", education: "المؤهلات والمسيرة", research: "البحث العلمي", publications: "المنشورات", team: "فريق العمل", teaching: "التدريس", students: "الطلاب", activities: "الأنشطة الأكاديمية", tools: "الأدوات الرقمية", contact: "التواصل" },
-      title: { team: "فريق العمل", students: "الطلاب المُشرَف عليهم" },
+      title: { play: "الترفيه العلمي", team: "فريق العمل", students: "الطلاب المُشرَف عليهم" },
       degreeFilter: "التصفية حسب الدرجة", statusFilter: "التصفية حسب الحالة", allDegrees: "كل الدرجات", allStatus: "الكل",
       degree: { phd: "دكتوراه", msc: "ماجستير", bsc: "بكالوريوس" }, degreeLong: { phd: "دكتوراه", msc: "ماجستير", bsc: "بكالوريوس" },
       status: { current: "حاليون", graduated: "متخرجون" },
@@ -113,6 +115,7 @@
         publications: "أبحاث محكّمة في مجلات علمية، مع إمكانية البحث والتصفية، وكل بحث مرتبط بمعرّفه الرقمي DOI.",
         teaching: "التدريس في جميع المراحل الجامعية في الكيمياء، والبرامج التنفيذية، والإشراف البحثي.",
         activities: "العمل في اللجان، والمسؤوليات الإدارية، والخدمة في الجمعيات المهنية.",
+        play: "كيمياء تلعبها وتقرؤها.",
         tools: "موارد تعليمية تفاعلية ومشاريع رقمية لتعليم الكيمياء.",
         contact: "بيانات تواصل موثقة، وروابط الملفات الأكاديمية، وبطاقة تواصل رقمية."
       },
@@ -132,6 +135,7 @@
       topics: { environment: "البيئة", nanomaterials: "المواد النانوية", analytical: "الاستشعار والتحليل", biomedical: "التطبيقات الحيوية", energy: "الطاقة والحفز", computational: "الكيمياء الحاسوبية" },
       executiveTitle: "برامج الماجستير التنفيذية", supervisionTitle: "الإشراف الأكاديمي والبحثي", coursesTitle: "المقررات",
       conferencesTitle: "المؤتمرات وورش العمل", projectsTitle: "المشاريع البحثية",
+      play: { games: "الألعاب", comics: "الكوميكس", go: "العب", read: "اقرأ", soon: "قريبًا", soonComics: "أول كوميكس كيميائي في الطريق.", soonGames: "أول لعبة كيميائية في الطريق.", prev: "الصفحة السابقة", next: "الصفحة التالية", page: function (n, t) { return "صفحة " + n + " من " + t; } },
       openTool: "فتح الأداة", aboutTool: "نبذة عن الأداة", closeInfo: "إغلاق", language: "اللغة",
       email: "البريد الإلكتروني", phone: "هاتف المكتب", office: "المكتب", facultyPage: "الصفحة الجامعية",
       profilesTitle: "الملفات الأكاديمية",
@@ -165,13 +169,14 @@
     }
   };
 
-  var SECTIONS = ["home", "about", "tools", "news", "media", "education", "research", "publications", "team", "teaching", "students", "activities", "contact"];
+  var SECTIONS = ["home", "about", "tools", "play", "news", "media", "education", "research", "publications", "team", "teaching", "students", "activities", "contact"];
   /* Optional sections are shown only when they have content */
   function hasContent(s) {
     if (s === "team") return !!(SITE.team && SITE.team.members && SITE.team.members.length);
     if (s === "students") return !!(SITE.students && SITE.students.list && SITE.students.list.length);
     if (s === "news") return NEWS.length > 0;
     if (s === "media") return MEDIA.length > 0;
+    if (s === "play") return !!SITE.play;
     return true;
   }
   function visibleSections() { return SECTIONS.filter(hasContent); }
@@ -359,7 +364,7 @@
   /* ------------------------------------------------------------------ */
   function renderNav() {
     var vis = visibleSections();
-    $("navList").innerHTML = vis.filter(function (s) { return s !== "home"; }).map(function (s) {
+    $("navList").innerHTML = vis.filter(function (s) { return s !== "home" && s !== "play"; }).map(function (s) {
       return '<li><a href="#' + s + '" data-sec="' + s + '">' + esc(ui("nav." + s)) + "</a></li>";
     }).join("");
     /* Show/hide optional sections, number the visible ones (01, 02 …) and alternate their backgrounds */
@@ -1079,6 +1084,72 @@
   $("toolsList").addEventListener("click", function (e) { var b = e.target.closest(".tool__info"); if (b) showTool(+b.getAttribute("data-tool")); });
 
   /* ------------------------------------------------------------------ */
+  /* Games and comics                                                    */
+  /* ------------------------------------------------------------------ */
+  /* Placeholder strip shown until the first comic is added */
+  var STRIP = '<svg viewBox="0 0 520 325" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+    '<rect width="520" height="325" fill="#F3E9CF"/><g stroke="#0B2231" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">' +
+    '<path d="M18 18H292L252 307H18Z" fill="#8FD3F0"/><path d="M310 18H502V150H292Z" fill="#F6C24A"/><path d="M289 168H502V307H270Z" fill="#F08A5D"/>' +
+    '<path d="M60 300 112 198V150H168V198L222 300Z" fill="#fff"/><path d="M80 262H201L222 300H60Z" fill="#17A2B8"/><path d="M104 150H176" fill="none"/>' +
+    '<circle cx="122" cy="238" r="8" fill="#17A2B8"/><circle cx="152" cy="216" r="6" fill="#17A2B8"/>' +
+    '<path d="M54 44H232Q246 44 246 58V94Q246 108 232 108H176L152 134 150 108H54Q40 108 40 94V58Q40 44 54 44Z" fill="#fff"/>' +
+    '<path d="M405 36C424 66 437 80 437 100A32 32 0 0 1 373 100C373 80 386 66 405 36Z" fill="#2C8FD6"/><path d="M394 112Q405 122 416 112" fill="none"/>' +
+    '<path d="M385 180 398 212 430 192 424 224 462 226 432 246 456 274 420 268 414 298 392 274 362 294 366 262 328 258 358 238 336 210 372 216Z" fill="#FFE27A"/></g>' +
+    '<g fill="#0B2231"><circle cx="394" cy="96" r="5"/><circle cx="416" cy="96" r="5"/><circle cx="118" cy="76" r="7"/><circle cx="143" cy="76" r="7"/><circle cx="168" cy="76" r="7"/></g></svg>';
+  /* The same for games: a handheld console with a hexagon-lattice puzzle on its screen */
+  var CONSOLE = '<svg viewBox="0 0 520 325" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+    '<rect width="520" height="325" fill="#8FD3F0"/><g fill="#BFE6F7"><circle cx="58" cy="66" r="26"/><circle cx="470" cy="270" r="34"/><circle cx="452" cy="46" r="14"/><circle cx="70" cy="282" r="16"/></g>' +
+    '<g stroke="#0B2231" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="46" y="68" width="428" height="190" rx="62" fill="#F08A5D"/><rect x="154" y="88" width="212" height="150" rx="14" fill="#0F3A52"/>' +
+    '<path d="M88 146H104V130H122V146H138V164H122V180H104V164H88Z" fill="#F3E9CF"/><circle cx="414" cy="134" r="13" fill="#F6C24A"/><circle cx="414" cy="180" r="13" fill="#17A2B8"/><circle cx="391" cy="157" r="13" fill="#fff"/><circle cx="437" cy="157" r="13" fill="#2C8FD6"/>' +
+    '<path d="M225 117 251 132V162L225 177 199 162V132Z" fill="#F6C24A"/><path d="M277 117 303 132V162L277 177 251 162V132Z" fill="#fff"/><path d="M251 162 277 177V207L251 222 225 207V177Z" fill="#17A2B8"/>' +
+    '<path d="M303 162 329 177V207L303 222 277 207V177Z" fill="none" stroke="#8FD3F0" stroke-dasharray="7 9"/></g></svg>';
+  function coverImg(x) { return x.cover ? '<img src="' + esc(x.cover) + '" alt="" loading="lazy" decoding="async">' : STRIP; }
+  function playTags(x) { return (x.tags || []).length ? '<div class="tool__tags">' + x.tags.map(function (g) { return "<span>" + esc(tr(g)) + "</span>"; }).join("") + "</div>" : ""; }
+  function playCard(x, i, kind) {
+    var name = ' <span class="sr-only">' + esc(tr(x.title)) + (x.url ? " " + esc(ui("newTab")) : "") + "</span>", label = esc(ui(kind === "game" ? "play.go" : "play.read"));
+    var act = x.url
+      ? '<a class="play-card__go" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">' + label + name + icon("ext") + "</a>"
+      : '<button type="button" class="play-card__go" data-comic="' + i + '" aria-haspopup="dialog">' + label + name + "</button>";
+    return '<article class="play-card play-card--' + kind + ' reveal"><div class="play-card__cover">' + coverImg(x) + '</div><div class="play-card__body"><h4>' + esc(tr(x.title)) + "</h4><p>" + esc(tr(x.short || x.text || "")) + "</p>" + playTags(x) + act + "</div></article>";
+  }
+  function renderPlay() {
+    var P = SITE.play || {}, G = P.games || [], C = P.comics || [];
+    function group(key, html) { return '<div class="play__group play__group--' + key + '"><h3 class="cv__label reveal">' + esc(ui("play." + key)) + '</h3><div class="play__grid">' + html + "</div></div>"; }
+    $("playList").classList.toggle("play--pair", G.length < 2 && C.length < 2);   /* side by side while there is one of each */
+    function soon(art, text) { return '<article class="play-card play-card--soon reveal"><div class="play-card__cover">' + art + '</div><div class="play-card__body"><h4>' + esc(ui("play.soon")) + "</h4><p>" + esc(ui(text)) + "</p></div></article>"; }
+    $("playList").innerHTML = group("games", G.length ? G.map(function (g, i) { return playCard(g, i, "game"); }).join("") : soon(CONSOLE, "play.soonGames")) +
+      group("comics", C.length ? C.map(function (c, i) { return playCard(c, i, "comic"); }).join("")
+        : soon(STRIP, "play.soonComics"));
+  }
+  /* Comic reader: one page at a time; arrows, swipe or a tap on the page. Direction follows the comic, not the site language. */
+  function openComic(i) {
+    var c = SITE.play.comics[i], d = document.getElementById("comicDialog"), n = 0; if (!c || !(c.pages || []).length) return;
+    if (d) d.remove();
+    var rtl = (c.dir || "rtl") === "rtl", last = c.pages.length - 1, x0 = null;
+    d = document.createElement("dialog"); d.id = "comicDialog"; d.className = "comic"; d.setAttribute("aria-label", tr(c.title));
+    d.innerHTML = '<div class="comic__bar"><strong>' + esc(tr(c.title)) + '</strong><span class="comic__count" aria-live="polite"></span><button type="button" class="comic__x" aria-label="' + esc(ui("closeInfo")) + '"><span aria-hidden="true">×</span></button></div>' +
+      '<div class="comic__page"><img alt=""></div><div class="comic__nav" dir="' + (rtl ? "rtl" : "ltr") + '"><button type="button" data-go="-1">' + icon("arrow") + "<span>" + esc(ui("play.prev")) + '</span></button><button type="button" data-go="1"><span>' + esc(ui("play.next")) + "</span>" + icon("arrow") + "</button></div>";
+    document.body.appendChild(d);
+    var img = d.querySelector("img"), btn = d.querySelectorAll("[data-go]"), box = d.querySelector(".comic__page");
+    function go(k) {
+      n = Math.max(0, Math.min(last, n + k)); img.src = c.pages[n]; img.alt = tr(c.title) + ", " + ui("play.page")(n + 1, last + 1); box.scrollTop = 0;
+      d.querySelector(".comic__count").textContent = ui("play.page")(n + 1, last + 1); btn[0].disabled = n === 0; btn[1].disabled = n === last;
+      if (n < last) new Image().src = c.pages[n + 1];
+    }
+    d.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-go]"); if (b) go(+b.getAttribute("data-go"));
+      else if (e.target === d || e.target.closest(".comic__x")) d.close();
+      else if (e.target === img) go(1);
+    });
+    d.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); go((e.key === "ArrowLeft") === rtl ? 1 : -1); } });
+    box.addEventListener("touchstart", function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    box.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) go((dx > 0) === rtl ? 1 : -1); });
+    d.addEventListener("close", function () { d.remove(); });
+    go(0); if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+  }
+  $("playList").addEventListener("click", function (e) { var b = e.target.closest("[data-comic]"); if (b) openComic(+b.getAttribute("data-comic")); });
+
+  /* ------------------------------------------------------------------ */
   /* Research team and supervised students                               */
   /* ------------------------------------------------------------------ */
   function initials(name) {
@@ -1510,7 +1581,7 @@
   function renderAll() {
     var wasIn = booted;
     applyBindings(); renderNav(); renderHeroStats(); renderAbout(); renderNews(); renderMedia(); renderTimeline(); renderResearch();
-    renderPubTools(); renderPubs(); renderCites(); renderTeam(); renderTeaching(); renderStudents(); renderActivities(); renderTools(); renderContact(); renderQR(); renderMsgCount(); setThemeLabel();
+    renderPubTools(); renderPubs(); renderCites(); renderTeam(); renderTeaching(); renderStudents(); renderActivities(); renderTools(); renderPlay(); renderContact(); renderQR(); renderMsgCount(); setThemeLabel();
     $("menuToggle").setAttribute("aria-label", ui("menuOpen"));
     if (wasIn) document.querySelectorAll(".reveal").forEach(function (el) {
       var r = el.getBoundingClientRect(); if (r.top < window.innerHeight) el.classList.add("is-in");
