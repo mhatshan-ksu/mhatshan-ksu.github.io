@@ -57,7 +57,7 @@
       topics: { environment: "Environment", nanomaterials: "Nanomaterials", analytical: "Sensing & Analysis", biomedical: "Biomedical", energy: "Energy & Catalysis", computational: "Computational" },
       executiveTitle: "Executive Master’s Programmes", supervisionTitle: "Research Supervision", coursesTitle: "Courses",
       conferencesTitle: "Conferences & Workshops", projectsTitle: "Research Projects",
-      play: { games: "Games", comics: "Comics", go: "Play", read: "Read", soon: "Coming soon", soonComics: "The first chemistry comic is on its way.", soonGames: "The first chemistry game is on its way.", prev: "Previous page", next: "Next page", page: function (n, t) { return "Page " + n + " of " + t; } },
+      play: { games: "Games", comics: "Comics", go: "Play", read: "Read", soon: "Coming soon", soonComics: "The first chemistry comic is on its way.", soonGames: "The first chemistry game is on its way.", zoom: "Enlarge the page", prev: "Previous page", next: "Next page", page: function (n, t) { return "Page " + n + " of " + t; } },
       openTool: "Open the tool", aboutTool: "About this tool", closeInfo: "Close", language: "Language",
       email: "Email", phone: "Office telephone", office: "Office", facultyPage: "University profile",
       profilesTitle: "Academic profiles",
@@ -135,7 +135,7 @@
       topics: { environment: "البيئة", nanomaterials: "المواد النانوية", analytical: "الاستشعار والتحليل", biomedical: "التطبيقات الحيوية", energy: "الطاقة والحفز", computational: "الكيمياء الحاسوبية" },
       executiveTitle: "برامج الماجستير التنفيذية", supervisionTitle: "الإشراف الأكاديمي والبحثي", coursesTitle: "المقررات",
       conferencesTitle: "المؤتمرات وورش العمل", projectsTitle: "المشاريع البحثية",
-      play: { games: "الألعاب", comics: "الكوميكس", go: "العب", read: "اقرأ", soon: "قريبًا", soonComics: "أول كوميكس كيميائي في الطريق.", soonGames: "أول لعبة كيميائية في الطريق.", prev: "الصفحة السابقة", next: "الصفحة التالية", page: function (n, t) { return "صفحة " + n + " من " + t; } },
+      play: { games: "الألعاب", comics: "الكوميكس", go: "العب", read: "اقرأ", soon: "قريبًا", soonComics: "أول كوميكس كيميائي في الطريق.", soonGames: "أول لعبة كيميائية في الطريق.", zoom: "تكبير الصفحة", prev: "الصفحة السابقة", next: "الصفحة التالية", page: function (n, t) { return "صفحة " + n + " من " + t; } },
       openTool: "فتح الأداة", aboutTool: "نبذة عن الأداة", closeInfo: "إغلاق", language: "اللغة",
       email: "البريد الإلكتروني", phone: "هاتف المكتب", office: "المكتب", facultyPage: "الصفحة الجامعية",
       profilesTitle: "الملفات الأكاديمية",
@@ -1128,22 +1128,24 @@
     if (d) d.remove();
     var rtl = (c.dir || "rtl") === "rtl", last = c.pages.length - 1, x0 = null;
     d = document.createElement("dialog"); d.id = "comicDialog"; d.className = "comic"; d.setAttribute("aria-label", tr(c.title));
-    d.innerHTML = '<div class="comic__bar"><strong>' + esc(tr(c.title)) + '</strong><span class="comic__count" aria-live="polite"></span><button type="button" class="comic__x" aria-label="' + esc(ui("closeInfo")) + '"><span aria-hidden="true">×</span></button></div>' +
-      '<div class="comic__page"><img alt=""></div><div class="comic__nav" dir="' + (rtl ? "rtl" : "ltr") + '"><button type="button" data-go="-1">' + icon("arrow") + "<span>" + esc(ui("play.prev")) + '</span></button><button type="button" data-go="1"><span>' + esc(ui("play.next")) + "</span>" + icon("arrow") + "</button></div>";
+    d.innerHTML = '<div class="comic__bar"><strong>' + esc(tr(c.title)) + '</strong><span class="comic__count" aria-live="polite"></span><button type="button" class="comic__x comic__zoom" aria-pressed="false" aria-label="' + esc(ui("play.zoom")) + '" title="' + esc(ui("play.zoom")) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.3 15.3 5.2 5.2M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></button><button type="button" class="comic__x" aria-label="' + esc(ui("closeInfo")) + '"><span aria-hidden="true">×</span></button></div>' +
+      '<div class="comic__page" dir="' + (rtl ? "rtl" : "ltr") + '"><img alt=""></div><div class="comic__nav" dir="' + (rtl ? "rtl" : "ltr") + '"><button type="button" data-go="-1">' + icon("arrow") + "<span>" + esc(ui("play.prev")) + '</span></button><button type="button" data-go="1"><span>' + esc(ui("play.next")) + "</span>" + icon("arrow") + "</button></div>";
     document.body.appendChild(d);
     var img = d.querySelector("img"), btn = d.querySelectorAll("[data-go]"), box = d.querySelector(".comic__page");
+    function zoomed() { return d.classList.contains("comic--zoom") || (window.visualViewport && window.visualViewport.scale > 1.05); }   /* then a drag moves around the page */
     function go(k) {
-      n = Math.max(0, Math.min(last, n + k)); img.src = c.pages[n]; img.alt = tr(c.title) + ", " + ui("play.page")(n + 1, last + 1); box.scrollTop = 0;
+      n = Math.max(0, Math.min(last, n + k)); img.src = c.pages[n]; img.alt = tr(c.title) + ", " + ui("play.page")(n + 1, last + 1); box.scrollTop = 0; box.scrollLeft = 0;
       d.querySelector(".comic__count").textContent = ui("play.page")(n + 1, last + 1); btn[0].disabled = n === 0; btn[1].disabled = n === last;
       if (n < last) new Image().src = c.pages[n + 1];
     }
     d.addEventListener("click", function (e) {
       var b = e.target.closest("[data-go]"); if (b) go(+b.getAttribute("data-go"));
+      else if ((b = e.target.closest(".comic__zoom"))) { b.setAttribute("aria-pressed", String(d.classList.toggle("comic--zoom"))); box.scrollTop = 0; box.scrollLeft = 0; }
       else if (e.target === d || e.target.closest(".comic__x")) d.close();
-      else if (e.target === img) go(1);
+      else if (e.target === img && !zoomed()) go(1);
     });
     d.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); go((e.key === "ArrowLeft") === rtl ? 1 : -1); } });
-    box.addEventListener("touchstart", function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    box.addEventListener("touchstart", function (e) { x0 = e.touches.length === 1 && !zoomed() ? e.touches[0].clientX : null; }, { passive: true });
     box.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) go((dx > 0) === rtl ? 1 : -1); });
     d.addEventListener("close", function () { d.remove(); });
     go(0); if (d.showModal) d.showModal(); else d.setAttribute("open", "");
