@@ -298,7 +298,8 @@
     document.title = tr(P.name) + " · " + tr(P.title) + " · " + tr(P.university);
     var md = document.querySelector('meta[name="description"]');
     var sep = lang === "ar" ? "، " : ", ";
-    if (md) md.setAttribute("content", tr(P.name) + ": " + tr(P.title) + sep + tr(P.department) + sep + tr(P.university) + ".");
+    if (md) md.setAttribute("content", tr(P.name) + " (" + (lang === "ar" ? "محمد هتشان، Mohammad Hatshan" : "Mohammad Hatshan, محمد هتشان") + "): " + tr(P.title) + sep + tr(P.department) + sep + tr(P.university) + ". " +
+      (lang === "ar" ? "الأبحاث والمنشورات والتدريس وأدوات تفاعلية لتعلّم الكيمياء." : "Research, publications, teaching and interactive chemistry learning tools."));
     /* Canonical address of the language shown, so search engines index the English (/) and
        Arabic (/?lang=ar) versions as two pages instead of treating one as a copy of the other. */
     var home = (document.querySelector('meta[property="og:url"]') || {}).content || "https://mhatshan-ksu.github.io/";
