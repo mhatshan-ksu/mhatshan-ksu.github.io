@@ -61,7 +61,8 @@ $html = [regex]::Replace($html, '<meta property="og:image" content="[^"]*">', "<
 [IO.File]::WriteAllText($idx, $html, $utf8)
 
 $today = (Get-Date).ToString("yyyy-MM-dd")
-[IO.File]::WriteAllText((Join-Path $Root "sitemap.xml"), "<?xml version=`"1.0`" encoding=`"UTF-8`"?>`n<urlset xmlns=`"http://www.sitemaps.org/schemas/sitemap/0.9`">`n  <url><loc>$SiteUrl</loc><lastmod>$today</lastmod></url>`n  <url><loc>$($SiteUrl)?lang=ar</loc><lastmod>$today</lastmod></url>`n  <url><loc>$($SiteUrl)lab/</loc><lastmod>$today</lastmod></url>`n</urlset>`n", $utf8)
+$appUrls = -join (Get-ChildItem (Join-Path $Root "apps") -Directory | Where-Object { Test-Path (Join-Path $_.FullName "index.html") } | ForEach-Object { "  <url><loc>$($SiteUrl)apps/$($_.Name)/</loc><lastmod>$today</lastmod></url>`n" })   # every learning tool, so search engines find them
+[IO.File]::WriteAllText((Join-Path $Root "sitemap.xml"), "<?xml version=`"1.0`" encoding=`"UTF-8`"?>`n<urlset xmlns=`"http://www.sitemaps.org/schemas/sitemap/0.9`">`n  <url><loc>$SiteUrl</loc><lastmod>$today</lastmod></url>`n  <url><loc>$($SiteUrl)?lang=ar</loc><lastmod>$today</lastmod></url>`n  <url><loc>$($SiteUrl)lab/</loc><lastmod>$today</lastmod></url>`n$appUrls</urlset>`n", $utf8)
 [IO.File]::WriteAllText((Join-Path $Root "robots.txt"), "User-agent: *`nAllow: /`nSitemap: $($SiteUrl)sitemap.xml`n", $utf8)
 
 # --- Cache-busting: stamp each local .css/.js reference with a short hash of that file ---
