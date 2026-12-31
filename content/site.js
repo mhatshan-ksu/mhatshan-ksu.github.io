@@ -366,6 +366,16 @@ window.SITE = {
     conferences: []
   },
 
+  /* ---------- Games and comics ----------
+     Game:  { title, text, short, tags, cover, url }
+     Comic: { title, short, cover, pages: ["assets/comics/name/1.jpg", …], dir: "rtl" or "ltr" }
+            Pages open in the reader inside the site; use url instead of pages for a comic hosted elsewhere.
+     While games or comics is empty, the site shows one "coming soon" card in its place. */
+  play: {
+    games: [],
+    comics: []
+  },
+
   /* ---------- Digital academic tools ---------- */
   tools: [
     {
@@ -553,7 +563,7 @@ window.SITE = {
   /* ---------- Site settings ---------- */
   site: {
     url: "https://mhatshan-ksu.github.io/",          /* set to the live address after deployment, e.g. https://username.github.io/ */
-    lastUpdated: "2026-12-20",
+    lastUpdated: "2026-12-31",
     winterSnow: { from: "12-21", to: "01-31" },      /* ice crystals behind the hero, month-day, every year. Delete this line to turn them off */
     foundingDay: { from: "02-21", to: "02-23" }      /* Saudi Founding Day skyline, every year. Preview: ?season=founding */
   }
