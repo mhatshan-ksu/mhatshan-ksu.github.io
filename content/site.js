@@ -373,7 +373,16 @@ window.SITE = {
      While games or comics is empty, the site shows one "coming soon" card in its place. */
   play: {
     games: [],
-    comics: []
+    comics: [
+      {
+        title: { en: "The Lab Is Not a Cafeteria!", ar: "المختبر مو بوفيه!" },
+        short: { en: "Three students bring breakfast to the chemistry lab. An Arabic comic on laboratory safety.", ar: "ثلاثة طلاب يدخلون مختبر الكيمياء ومعهم الفطور. كوميكس توعوي عن السلامة في المختبر." },
+        tags: [ { en: "Episode 1", ar: "الحلقة الأولى" }, { en: "12 pages", ar: "12 صفحة" }, { en: "In Arabic", ar: "بالعربية" } ],
+        cover: "assets/comics/lab-not-buffet/cover.jpg",
+        pages: ["assets/comics/lab-not-buffet/1.jpg", "assets/comics/lab-not-buffet/2.jpg", "assets/comics/lab-not-buffet/3.jpg", "assets/comics/lab-not-buffet/4.jpg", "assets/comics/lab-not-buffet/5.jpg", "assets/comics/lab-not-buffet/6.jpg", "assets/comics/lab-not-buffet/7.jpg", "assets/comics/lab-not-buffet/8.jpg", "assets/comics/lab-not-buffet/9.jpg", "assets/comics/lab-not-buffet/10.jpg", "assets/comics/lab-not-buffet/11.jpg", "assets/comics/lab-not-buffet/12.jpg"],
+        dir: "rtl"
+      }
+    ]
   },
 
   /* ---------- Digital academic tools ---------- */
